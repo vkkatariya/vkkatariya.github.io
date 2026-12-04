@@ -396,6 +396,7 @@ test.describe('final fixes', () => {
   test('roadmap scroll-progress strip is cleared when leaving the roadmap', async ({ page }) => {
     await page.goto(SPA);
     await page.locator('#shared-nav .links a[href="#roadmap"]').click();
+    await page.waitForTimeout(700); // the page eases in; scrolling before it has its full height can be clamped
     await page.evaluate(() => window.scrollTo(0, 1200));
     await expect.poll(() => page.evaluate(() => document.getElementById('progress-bar').style.width)).not.toBe('0px');
     await page.evaluate(() => showPage('about'));
@@ -945,6 +946,16 @@ test.describe('glassmorphism', () => {
       expect(f).toMatch(/blur\(\d+px\)/);
     });
   }
+
+  test('the /me card and the open search window are glass too', async ({ page }) => {
+    await page.goto(SPA);
+    await page.evaluate(() => showPage('me'));
+    await page.waitForTimeout(600);
+    expect(await page.locator('#pg-me .me-card').evaluate(e => getComputedStyle(e).backdropFilter)).toMatch(/blur\(\d+px\)/);
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('#sxOv')).toBeVisible();
+    expect(await page.locator('.sx-panel').evaluate(e => getComputedStyle(e).backdropFilter)).toMatch(/blur\(\d+px\)/);
+  });
 
   test('#gl-bg is a direct child of body, outside every .page', async ({ page }) => {
     await page.goto(SPA);
