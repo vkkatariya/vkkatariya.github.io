@@ -53,6 +53,9 @@ jobs:
       - name: Add .nojekyll (bypass Jekyll processing)
         run: touch .nojekyll
 
+      - name: Remove private working files (mirrors .vercelignore)
+        run: rm -rf tasks homelab-configs docs tests .claude CONTEXT.md CLAUDE.md AGENTS.md playwright.config.js
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

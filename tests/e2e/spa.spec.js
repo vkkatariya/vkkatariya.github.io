@@ -579,10 +579,43 @@ test.describe('pop-up + project polish', () => {
     expect(await hoverTransform(page, '#pg-projects .cs-stat')).toBe('matrix(1.015, 0, 0, 1.015, 0, -3)');
   });
 
-  test('home timeline icons carry a hue per entry type', async ({ page }) => {
+  test('home timeline icons all carry the one home colour, not neutral white', async ({ page }) => {
     const strokes = await page.locator('#pg-home .tl-item .tl-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
-    expect(new Set(strokes).size).toBeGreaterThanOrEqual(5);
+    expect(new Set(strokes).size).toBe(1);
     expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
+  });
+});
+
+// ─── One accent colour per page ──────────────────────────────────────────────
+
+test.describe('two-tone pages', () => {
+  const PAGES = { home: '--sand', projects: '--lime', about: '--orange' };
+  for (const theme of ['dark', 'light']) {
+    test(`${theme}: every hue token and --acc inside Home, Projects and About resolves to that page's single colour`, async ({ page }) => {
+      await page.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
+      await page.goto(SPA);
+      const res = await page.evaluate(({ PAGES }) => {
+        const root = getComputedStyle(document.documentElement), out = {};
+        for (const [pg, tok] of Object.entries(PAGES)) {
+          const cs = getComputedStyle(document.getElementById('pg-' + pg));
+          const probe = document.createElement('i'); document.getElementById('pg-' + pg).appendChild(probe);
+          const norm = v => { probe.style.color = v; return getComputedStyle(probe).color; };
+          const want = norm(root.getPropertyValue(tok).trim());
+          out[pg] = ['--blue','--teal','--cyan','--indigo','--purple','--pink','--orange','--lime','--sand','--green','--amber','--acc'].filter(n => norm(cs.getPropertyValue(n).trim()) !== want);
+          probe.remove();
+        }
+        return out;
+      }, { PAGES });
+      expect(res).toEqual({ home: [], projects: [], about: [] });
+    });
+  }
+
+  test('shared nav: Home sand, Projects lime, About orange, Roadmap neutral grey', async ({ page }) => {
+    await page.goto(SPA);
+    const icon = n => page.locator(`#shared-nav a[href="#${n}"] svg.i`).evaluate(e => getComputedStyle(e).color);
+    const [h, p, r, a] = [await icon('home'), await icon('projects'), await icon('roadmap'), await icon('about')];
+    expect(new Set([h, p, r, a]).size).toBe(4);
+    expect(r).toBe('rgb(136, 135, 128)'); // #888780
   });
 });
 
@@ -610,12 +643,12 @@ test.describe('roadmap sand grey', () => {
 // ─── Home all-projects icons + /me logo ──────────────────────────────────────
 
 test.describe('home project icons and /me logo', () => {
-  test('all-projects card icons carry the project hues, not neutral white', async ({ page }) => {
+  test('all-projects card icons carry the home colour, not neutral white', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     const strokes = await page.locator('#pg-home .pcard .pcard-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
     expect(strokes.length).toBeGreaterThanOrEqual(3); // several shapes per icon
-    expect(new Set(strokes).size).toBe(3); // one hue per project
+    expect(new Set(strokes).size).toBe(1); // one page colour for every project
     expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
   });
 
@@ -856,4 +889,40 @@ test.describe('roadmap hero has no dead space', () => {
       expect(heading.y - (buttons.y + buttons.height)).toBeLessThan(160);
     });
   }
+});
+
+// ─── Review fixes: modal focus, headers, link hygiene ────────────────────────
+
+test.describe('review fixes', () => {
+  test('closed topic modal is inert (out of the tab order); open modal is reachable', async ({ page }) => {
+    await page.goto(SPA);
+    const inert = () => page.locator('#modal-overlay').evaluate(e => e.inert);
+    expect(await inert()).toBe(true);
+    await page.evaluate(() => document.getElementById('modal-close').focus());
+    expect(await page.evaluate(() => document.activeElement.id)).not.toBe('modal-close');
+    await page.evaluate(() => openModal(TOPICS[0].id));
+    expect(await inert()).toBe(false);
+    await page.evaluate(() => closeModal());
+    expect(await inert()).toBe(true);
+  });
+
+  test('every target=_blank link has rel noopener noreferrer, and no javascript: hrefs remain', () => {
+    const html = readFileSync('prototypes/portfolio-combined.html', 'utf8');
+    const blank = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || [];
+    expect(blank.length).toBeGreaterThan(0);
+    expect(blank.filter(a => !/rel="[^"]*noopener[^"]*noreferrer/.test(a))).toEqual([]);
+    expect(html).not.toMatch(/href="javascript:/);
+  });
+
+  test('vercel.json sends the security headers; private files are excluded from Vercel and Pages', () => {
+    const keys = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.flatMap(h => h.headers.map(x => x.key));
+    expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
+    const ignore = readFileSync('.vercelignore', 'utf8');
+    const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md']) {
+      expect(ignore).toContain('/' + p);
+      expect(pages).toContain(p);
+    }
+    expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
+  });
 });
