@@ -2823,6 +2823,7 @@ html.light footer.roadmap-footer a { color: var(--w); }
    (20px base, 16px <=560px, 14px <=380px; the two inline-padded widgets carry their own). */
 #pg-home .w[class*="hue-"] { border-left: 4px solid var(--h); padding-left: 17px; }
 #pg-home .w[class*="hue-"]:hover { border-left-color: var(--h) !important; }
+#pg-home .w[class*="hue-"][data-nobar]:hover { border-left-color: transparent !important; } /* alternate widgets keep the edge empty on hover/click */
 @media (max-width: 560px) { #pg-home .w[class*="hue-"] { padding-left: 13px; } }
 @media (max-width: 380px) { #pg-home .w[class*="hue-"] { padding-left: 11px; } }
 #pg-home .w[class*="hue-"] .wlbl-row { color: var(--h); }
