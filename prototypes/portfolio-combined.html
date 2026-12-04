@@ -32,7 +32,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 <link rel="manifest" href="assets/site.webmanifest">
 <meta name="theme-color" content="#1B1C1D">
 <meta name="theme-color" content="#ECECEC" media="(prefers-color-scheme: light)">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image" content="https://vishal-katariya.com/prototypes/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://vishal-katariya.com/prototypes/portfolio-combined">
@@ -40,7 +40,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 <meta property="og:description" content="CS student at Hochschule Darmstadt. ML Engineering, Full-Stack, Infrastructure.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="assets/og-image.png">
+<meta name="twitter:image" content="https://vishal-katariya.com/prototypes/assets/og-image.png">
+<link rel="canonical" href="https://vishal-katariya.com/prototypes/portfolio-combined">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=DM+Mono:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -329,7 +330,6 @@ html.light body::before {
 }
 .sx-flash { outline: 2px solid var(--acc); outline-offset: 5px; border-radius: 14px; transition: outline-color .6s; }
 @media (max-width: 560px) { .sx-ft span:not(:last-child) { display: none; } }
-.nav-lang { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; }
 .tbtn.nav-profile { padding: 0; width: 42px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--w30); }
 .tbtn.nav-profile:hover { transform: scale(1.07); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent); }
 .nav-profile-mark { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; }
@@ -353,7 +353,6 @@ html.light body::before {
   .links a { padding: 10px 11px; }
   .tbtn.srch { padding: 0; width: 42px; border-color: transparent; background: transparent; }
   .tbtn.srch .srch-label, .tbtn.srch kbd { display: none; }
-  .nav-lang { display: none; }
 }
 @media (max-width: 560px) {
   .tbtn.srch { display: none; }
@@ -3586,10 +3585,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.1; letter-spacing: -.02em; color: var(--w); }
 #pg-me .me-title svg.i { color: var(--h); }
 #pg-me .me-text { max-width: 66ch; margin: 0 0 20px; font-family: var(--read); font-size: 16px; line-height: 1.6; color: var(--w80); }
-#pg-me .me-url { display: block; width: fit-content; margin: 0 0 28px; font-family: var(--mono); font-size: 11px; letter-spacing: .4px; color: var(--w60);
-  text-decoration: underline; text-decoration-color: var(--w30); text-underline-offset: 3px;
-  transition: color .24s cubic-bezier(.2,.7,.2,1), text-decoration-color .24s cubic-bezier(.2,.7,.2,1); }
-#pg-me .me-url:hover { color: var(--w); text-decoration-color: var(--h); }
+#pg-me .me-url { display: block; width: fit-content; margin: 0 0 28px; font-family: var(--mono); font-size: 11px; letter-spacing: .4px; color: var(--w60); }
 @media (max-width: 560px) { .page-wrap { padding: 96px 16px 64px; } #pg-me .me-card { padding: 28px 22px; } }
 
 /* ── TWO-TONE PAGES: graphite + ONE accent per page (Home sand, Projects lime, About orange; Roadmap keeps its palette) ──
@@ -3730,7 +3726,6 @@ html.light { --c-roadmap: #66655F; }
         <span class="srch-label">search…</span>
         <kbd id="sxKbd" aria-hidden="true">Ctrl K</kbd>
       </button>
-      <button class="tbtn nav-lang" id="langBtn" onclick="toggleLang()">EN</button>
       <button class="tbtn nav-theme" id="themeBtn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
         <svg width="16" height="16" aria-hidden="true"><use id="theme-ico" href="#ic-moon"></use></svg>
       </button>
@@ -3824,8 +3819,7 @@ html.light { --c-roadmap: #66655F; }
       </div>
       <div class="cg" id="cg"></div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
-        <span class="sub">contributions · 2026</span>
-        <span style="font-family:var(--data);font-size:22px;font-weight:500;letter-spacing:-1px;" id="cc">401</span>
+        <span class="sub">activity · illustrative</span>
       </div>
     </div>
 
@@ -4431,7 +4425,7 @@ html.light { --c-roadmap: #66655F; }
     <!-- Architecture note -->
     <div class="cs-body-full">
       <div class="cs-h">access + privacy</div>
-      <p class="cs-p">Finance Buddy is <strong>private by design</strong> — it contains real financial data and is only accessible through Tailscale on authorised devices. The route <code style="font-family:'DM Mono',monospace;font-size:12px;color:var(--w60)">buddy.auxois-wyrm.ts.net</code> never touches the public internet. No public ports, all traffic through WireGuard.</p>
+      <p class="cs-p">Finance Buddy is <strong>private by design</strong> — it contains real financial data and is only accessible through Tailscale on authorised devices. Its address is private to the tailnet and never touches the public internet. No public ports, all traffic through WireGuard.</p>
     </div>
   </section>
 
@@ -4795,7 +4789,7 @@ html.light { --c-roadmap: #66655F; }
           <div class="nd-hw">Radxa Rock 5T · Caddy + Tailscale IP allowlist</div>
           <div class="nd-svc">
             <span class="nd-svc-item">/me/* · gated dashboard</span>
-            <span class="nd-svc-item">auxois-wyrm.ts.net</span>
+            <span class="nd-svc-item">private tailnet</span>
             <span class="nd-svc-item">no public ports</span>
           </div>
           <div class="nd-state"><span class="nd-dot" aria-hidden="true">●</span> private · tailscale only</div>
@@ -6103,7 +6097,7 @@ html.light { --c-roadmap: #66655F; }
     <div class="me-logo"><img src="assets/logo-192.webp" alt="VK" width="64" height="64" decoding="async"></div>
     <h2 class="me-title"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Private section</h2>
     <p class="me-text">/me is reachable only from the Tailnet. Connect to Tailscale and open the private site.</p>
-    <a class="me-url" href="https://me.auxois-wyrm.ts.net" rel="noopener noreferrer">me.auxois-wyrm.ts.net</a>
+    <span class="me-url">private tailnet host</span>
     <button type="button" class="np" onclick="showPage('home')">Back home</button>
   </div>
 
@@ -6199,27 +6193,7 @@ function toggleTheme() {
   if (ico) ico.setAttribute('href', document.documentElement.classList.contains('light') ? '#ic-sun' : '#ic-moon');
 })();
 
-// ── Language toggle (EN/DE stub) ──
-const COPY = {
-  EN: {
-    eyebrow: 'CS student · Darmstadt · 2026',
-    role: ['ML Engineering','Full-Stack','Infrastructure']
-  },
-  DE: {
-    eyebrow: 'Informatikstudent · Darmstadt · 2026',
-    role: ['ML Engineering','Full-Stack','Infrastruktur']
-  }
-};
-let lang = 'EN';
-function toggleLang() {
-  lang = lang === 'EN' ? 'DE' : 'EN';
-  document.getElementById('langBtn').textContent = lang;
-  const eyebrow = document.querySelector('.hero-eyebrow'); if (eyebrow && eyebrow.childNodes[2]) eyebrow.childNodes[2].nodeValue = ' ' + COPY[lang].eyebrow + ' ';
-}
-
-// ── Simulated GitHub contribution grid (cells only) ──
-// Cells are random for visual interest. The count is fixed in HTML at <span id="cc">401</span>.
-// Do NOT add a setInterval here that writes to #cc — it will override the static value.
+// ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
 const g = document.getElementById('cg');
 const L = ['','l1','l2','l3','l4'];
 const cols = window.innerWidth <= 560 ? 20 : 26;
@@ -7093,12 +7067,13 @@ if (financeChart) {
     const row = document.createElement('div');
     row.className = 'bar-row';
     row.innerHTML = `
-      <span class="bar-lbl">${d.label}</span>
+      <span class="bar-lbl"></span>
       <div class="bar-track">
         <div class="bar-fill" style="width:0%;background:${d.color}" data-w="${d.pct}"></div>
       </div>
       <span class="bar-val">${d.pct}%</span>
     `;
+    row.querySelector('.bar-lbl').textContent = d.label;
     financeChart.appendChild(row);
   });
 }
@@ -7115,10 +7090,10 @@ const chartObserver = new IntersectionObserver((entries) => {
 const financeChartWrap = document.getElementById('finance-buddy');
 if (financeChartWrap) chartObserver.observe(financeChartWrap);
 
+const ROUTES = ['home','projects','roadmap','about','me'];
 function showPage(id, opts) {
   const options = opts || {};
-  const valid = ['home','projects','roadmap','about','me'];
-  if (!valid.includes(id)) return; // let in-page anchors work normally
+  if (!ROUTES.includes(id)) return; // let in-page anchors work normally
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
   const page = document.getElementById('pg-' + id);
   if (page) {
@@ -7167,7 +7142,7 @@ function showPage(id, opts) {
 // ── Site search (Ctrl/Cmd+K or "/"): index crawled from the live DOM + TOPICS, ranked client-side.
 // #pg-me is the private gate page and is never indexed.
 (function () {
-  const PAGES = ['home', 'projects', 'roadmap', 'about'];
+  const PAGES = ROUTES.filter(p => p !== 'me');
   const TYPE = { page: 'Pages', project: 'Projects', topic: 'Roadmap topics', path: 'Roadmap', about: 'About', home: 'Home' };
   const LIMIT = { page: 4, project: 4, topic: 5, path: 6, about: 4, home: 4 };
   const MULT = { page: 1.25, project: 1.2, topic: 1.1, path: 1, about: 1, home: 1 };
@@ -7406,21 +7381,13 @@ function showPage(id, opts) {
 })();
 function routeFromHash() {
   const hash = location.hash.replace('#','') || 'home';
-  const valid = ['home','projects','roadmap','about','me'];
-  if (valid.includes(hash)) showPage(hash);
+  if (ROUTES.includes(hash)) showPage(hash);
   else {
     const home = document.getElementById('pg-home');
     if (home) home.classList.add('active', 'page-visible');
   }
 }
-window.addEventListener('hashchange', (e) => {
-  const hash = location.hash.replace('#','');
-  const valid = ['home','projects','roadmap','about','me'];
-  if (valid.includes(hash)) {
-    e.preventDefault();
-    showPage(hash);
-  }
-});
+window.addEventListener('hashchange', () => showPage(location.hash.replace('#','')));
 window.addEventListener('DOMContentLoaded', routeFromHash);
 
 </script>

@@ -6,9 +6,6 @@ on:
     paths:
       - 'index.html'
       - 'prototypes/**'
-      - 'lib/**'
-      - 'assets/**'
-      - 'CNAME'
   workflow_dispatch:
 
 permissions:
@@ -53,8 +50,8 @@ jobs:
       - name: Add .nojekyll (bypass Jekyll processing)
         run: touch .nojekyll
 
-      - name: Remove private working files (mirrors .vercelignore)
-        run: rm -rf tasks homelab-configs docs tests .claude CONTEXT.md CLAUDE.md AGENTS.md playwright.config.js
+      - name: Remove everything listed in .vercelignore (Pages ignores that file)
+        run: grep '^/' .vercelignore | sed 's#^/##' | xargs rm -rf
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -120,7 +117,6 @@ jobs:
           check 'id="pg-roadmap"'         "pg-roadmap section"
           check 'id="pg-about"'           "pg-about section"
           check 'id="themeBtn"'           "theme toggle button"
-          check 'id="langBtn"'            "language toggle button"
           check 'id="pg-me"'              "pg-me section"
           check 'id="modal-overlay"'      "roadmap modal"
           check 'id="shared-nav"'         "shared navigation"
@@ -134,8 +130,8 @@ jobs:
               && echo "✓ $2" \
               || { echo "::error::Missing $2"; fail=1; }
           }
-          check 'HERMES OAUTH'        "HERMES OAUTH widget"
-          check 'GITHUB ACTIVITY'     "GITHUB ACTIVITY widget"
+          check 'id="cg"'             "GitHub activity widget"
+          check 'id="hermes-desktop-oauth"' "Hermes OAuth project card"
           check 'topics-grid'         "CS roadmap topics grid"
           check 'careers-grid'        "CS roadmap careers grid"
           exit $fail
