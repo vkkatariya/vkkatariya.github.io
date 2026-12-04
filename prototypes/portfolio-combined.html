@@ -3591,6 +3591,47 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   transition: color .24s cubic-bezier(.2,.7,.2,1), text-decoration-color .24s cubic-bezier(.2,.7,.2,1); }
 #pg-me .me-url:hover { color: var(--w); text-decoration-color: var(--h); }
 @media (max-width: 560px) { .page-wrap { padding: 96px 16px 64px; } #pg-me .me-card { padding: 28px 22px; } }
+
+/* ── TWO-TONE PAGES: graphite + ONE accent per page (Home sand, Projects lime, About orange; Roadmap keeps its palette) ──
+   --c-* are defined once on :root so they follow the theme (sand/lime/orange are redefined per theme above).
+   Each page then points every hue token at its own colour, so existing .hue-* classes, --acc and status colours all collapse to it.
+   Never write `--lime: var(--lime)` on the same element: a custom property cannot reference itself. */
+:root { --c-home: var(--sand); --c-projects: var(--lime); --c-about: var(--orange); --c-roadmap-nav: #888780; }
+#pg-home, #pg-projects, #pg-about {
+  --blue: var(--pc); --teal: var(--pc); --cyan: var(--pc); --indigo: var(--pc); --purple: var(--pc); --pink: var(--pc);
+  --orange: var(--pc); --lime: var(--pc); --sand: var(--pc); --green: var(--pc); --amber: var(--pc);
+  --acc: var(--pc); --acc-dim: color-mix(in srgb, var(--pc) 12%, transparent); --h: var(--pc);
+}
+#pg-home { --pc: var(--c-home); }
+#pg-projects { --pc: var(--c-projects); --nothing-red: var(--c-projects); }
+#pg-about { --pc: var(--c-about); }
+/* the hue classes above were resolved against the old tokens at :root; re-resolve them inside the pages */
+#pg-home .hue-blue, #pg-home .hue-teal, #pg-home .hue-cyan, #pg-home .hue-indigo, #pg-home .hue-purple, #pg-home .hue-pink, #pg-home .hue-orange, #pg-home .hue-lime, #pg-home .hue-sand,
+#pg-projects .hue-blue, #pg-projects .hue-teal, #pg-projects .hue-cyan, #pg-projects .hue-indigo, #pg-projects .hue-purple, #pg-projects .hue-pink, #pg-projects .hue-orange, #pg-projects .hue-lime, #pg-projects .hue-sand,
+#pg-about .hue-blue, #pg-about .hue-teal, #pg-about .hue-cyan, #pg-about .hue-indigo, #pg-about .hue-purple, #pg-about .hue-pink, #pg-about .hue-orange, #pg-about .hue-lime, #pg-about .hue-sand { --h: var(--pc); }
+/* home timeline: one colour, the badge text already names the entry type */
+#pg-home .tl-item { --h: var(--pc); }
+#pg-home .tl-item:has(.tl-badge) { --h: var(--pc); }
+/* tinted pills with hardcoded rgba() fills/borders */
+#pg-home .tl-badge, #pg-projects .stat-badge, #pg-about .lang-card.native, #pg-about .edu-badge {
+  border-color: color-mix(in srgb, var(--pc) 28%, transparent); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pc);
+}
+#pg-about .lang-card.native { background: none; }
+html.light #pg-home .tl-badge { border-color: color-mix(in srgb, var(--pc) 28%, transparent); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pc); }
+/* contribution grid: the page colour at four strengths */
+#pg-home .cc.l1 { background: color-mix(in srgb, var(--pc) 28%, transparent); }
+#pg-home .cc.l2 { background: color-mix(in srgb, var(--pc) 48%, transparent); }
+#pg-home .cc.l3 { background: color-mix(in srgb, var(--pc) 72%, transparent); }
+#pg-home .cc.l4 { background: var(--pc); }
+/* homelab LEDs */
+#pg-home .led-dot { fill: var(--pc); }
+/* top glow follows the active page; Roadmap keeps the original blue */
+body:has(#pg-home.active)::after { background: radial-gradient(ellipse, color-mix(in srgb, var(--c-home) 7%, transparent) 0%, transparent 70%); }
+body:has(#pg-projects.active)::after { background: radial-gradient(ellipse, color-mix(in srgb, var(--c-projects) 6%, transparent) 0%, transparent 70%); }
+body:has(#pg-about.active)::after { background: radial-gradient(ellipse, color-mix(in srgb, var(--c-about) 7%, transparent) 0%, transparent 70%); }
+/* shared nav: each link in its page colour; Roadmap is a neutral grey */
+#shared-nav a.hue-sand { --h: var(--c-home); } #shared-nav a.hue-lime { --h: var(--c-projects); } #shared-nav a.hue-orange { --h: var(--c-about); }
+#shared-nav a.hue-grey { --h: var(--c-roadmap-nav); }
 </style>
 </head>
 <body>
@@ -3650,10 +3691,10 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
     </a>
 
     <nav class="pill links" aria-label="Sections">
-      <a class="hue-blue" href="#home" aria-label="home" aria-current="true" onclick="showPage('home')"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>home</span></a>
-      <a class="hue-teal" href="#projects" aria-label="projects" onclick="showPage('projects')"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span>projects</span></a>
-      <a class="hue-indigo" href="#roadmap" aria-label="roadmap" onclick="showPage('roadmap')"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>roadmap</span></a>
-      <a class="hue-purple" href="#about" aria-label="about" onclick="showPage('about')"><svg class="i" aria-hidden="true"><use href="#i-figure"/></svg><span>about</span></a>
+      <a class="hue-sand" href="#home" aria-label="home" aria-current="true" onclick="showPage('home')"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>home</span></a>
+      <a class="hue-lime" href="#projects" aria-label="projects" onclick="showPage('projects')"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span>projects</span></a>
+      <a class="hue-grey" href="#roadmap" aria-label="roadmap" onclick="showPage('roadmap')"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>roadmap</span></a>
+      <a class="hue-orange" href="#about" aria-label="about" onclick="showPage('about')"><svg class="i" aria-hidden="true"><use href="#i-figure"/></svg><span>about</span></a>
     </nav>
 
     <div class="pill tools">
@@ -3818,9 +3859,9 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
             <rect x="4" y="15" width="24" height="5" rx="2.5" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
             <rect x="4" y="7" width="24" height="5" rx="2.5" fill="rgba(255,255,255,.11)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
             <!-- LEDs -->
-            <circle cx="24" cy="25.5" r="1.3" fill="#3DDC84" class="ico-blink"/>
-            <circle cx="24" cy="17.5" r="1.3" fill="#3DDC84" class="ico-blink2"/>
-            <circle cx="24" cy="9.5" r="1.3" fill="#3DDC84"/>
+            <circle cx="24" cy="25.5" r="1.3" class="ico-blink led-dot"/>
+            <circle cx="24" cy="17.5" r="1.3" class="ico-blink2 led-dot"/>
+            <circle cx="24" cy="9.5" r="1.3" class="led-dot"/>
             <!-- drive slots -->
             <rect x="6.5" y="24.5" width="9" height="2" rx=".8" fill="rgba(255,255,255,.1)"/>
             <rect x="6.5" y="16.5" width="7" height="2" rx=".8" fill="rgba(255,255,255,.1)"/>
@@ -7011,14 +7052,14 @@ function scrollInRoadmap(id) {
 // PROJECTS — Finance spending chart
 // ═══════════════════════════════════════════
 const financeData = [
-  { label: 'Rent', pct: 34.8, color: '#5b9cf6', val: '€15,200' },
-  { label: 'Education', pct: 19.7, color: '#c084fc', val: '€8,615' },
-  { label: 'Shopping', pct: 10.9, color: '#3ddc84', val: '€4,758' },
-  { label: 'Groceries', pct: 9.2, color: '#ffbb33', val: '€4,023' },
-  { label: 'Insurance', pct: 9.2, color: '#ff8c42', val: '€4,023' },
-  { label: 'Transport', pct: 7.4, color: '#f472b6', val: '€3,234' },
-  { label: 'Dining', pct: 4.8, color: '#34d399', val: '€2,099' },
-  { label: 'Other', pct: 4.0, color: '#888', val: '€1,749' },
+  { label: 'Rent', pct: 34.8, color: 'var(--c-projects)', val: '€15,200' },
+  { label: 'Education', pct: 19.7, color: 'var(--c-projects)', val: '€8,615' },
+  { label: 'Shopping', pct: 10.9, color: 'var(--c-projects)', val: '€4,758' },
+  { label: 'Groceries', pct: 9.2, color: 'var(--c-projects)', val: '€4,023' },
+  { label: 'Insurance', pct: 9.2, color: 'var(--c-projects)', val: '€4,023' },
+  { label: 'Transport', pct: 7.4, color: 'var(--c-projects)', val: '€3,234' },
+  { label: 'Dining', pct: 4.8, color: 'var(--c-projects)', val: '€2,099' },
+  { label: 'Other', pct: 4.0, color: 'var(--c-projects)', val: '€1,749' },
 ];
 const financeChart = document.getElementById('financeChart');
 if (financeChart) {
