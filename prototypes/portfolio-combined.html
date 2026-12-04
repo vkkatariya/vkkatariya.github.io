@@ -341,7 +341,7 @@ html.light body::before {
   .links a span { display: none; }
   .links a[aria-current="true"] span { display: inline; }
 }
-/* ≤1000px the links show icons plus the active label; ≤700px brand = logo mark only, tools drop search/lang;
+/* ≤1000px the links show icons plus the active label; ≤700px brand = logo mark only, tools drop the search label;
    ≤560px all four links are icon-only so none scrolls out of view (they carry aria-labels) */
 @media (max-width: 700px) {
   .top { padding: 0 8px; margin-bottom: -64px; } /* 14 + 50 - 64 = 0 */
@@ -3585,14 +3585,13 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.1; letter-spacing: -.02em; color: var(--w); }
 #pg-me .me-title svg.i { color: var(--h); }
 #pg-me .me-text { max-width: 66ch; margin: 0 0 20px; font-family: var(--read); font-size: 16px; line-height: 1.6; color: var(--w80); }
-#pg-me .me-url { display: block; width: fit-content; margin: 0 0 28px; font-family: var(--mono); font-size: 11px; letter-spacing: .4px; color: var(--w60); }
 @media (max-width: 560px) { .page-wrap { padding: 96px 16px 64px; } #pg-me .me-card { padding: 28px 22px; } }
 
 /* ── TWO-TONE PAGES: graphite + ONE accent per page (Home sand, Projects lime, About orange; Roadmap keeps its palette) ──
    --c-* are defined once on :root so they follow the theme (sand/lime/orange are redefined per theme above).
    Each page then points every hue token at its own colour, so existing .hue-* classes, --acc and status colours all collapse to it.
    Never write `--lime: var(--lime)` on the same element: a custom property cannot reference itself. */
-:root { --c-home: var(--sand); --c-projects: var(--lime); --c-about: var(--orange); --c-roadmap-nav: #888780; }
+:root { --c-home: var(--sand); --c-projects: var(--lime); --c-about: var(--orange); }
 #pg-home, #pg-projects, #pg-about {
   --blue: var(--pc); --teal: var(--pc); --cyan: var(--pc); --indigo: var(--pc); --purple: var(--pc); --pink: var(--pc);
   --orange: var(--pc); --lime: var(--pc); --sand: var(--pc); --green: var(--pc); --amber: var(--pc);
@@ -3613,7 +3612,6 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   border-color: color-mix(in srgb, var(--pc) 28%, transparent); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pc);
 }
 #pg-about .lang-card.native { background: none; }
-html.light #pg-home .tl-badge { border-color: color-mix(in srgb, var(--pc) 28%, transparent); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pc); }
 /* contribution grid: the page colour at four strengths */
 #pg-home .cc.l1 { background: color-mix(in srgb, var(--pc) 28%, transparent); }
 #pg-home .cc.l2 { background: color-mix(in srgb, var(--pc) 48%, transparent); }
@@ -3627,7 +3625,7 @@ body:has(#pg-projects.active)::after { background: radial-gradient(ellipse, colo
 body:has(#pg-about.active)::after { background: radial-gradient(ellipse, color-mix(in srgb, var(--c-about) 7%, transparent) 0%, transparent 70%); }
 /* shared nav: each link in its page colour; Roadmap is a neutral grey */
 #shared-nav a.hue-sand { --h: var(--c-home); } #shared-nav a.hue-lime { --h: var(--c-projects); } #shared-nav a.hue-orange { --h: var(--c-about); }
-#shared-nav a.hue-grey { --h: var(--c-roadmap-nav); }
+#shared-nav a.hue-grey { --h: var(--c-roadmap); }
 /* ── ROADMAP SAND GREY: the Roadmap page uses the neutral sand grey (#888780) instead of its nine hues ──
    Everything inside the roadmap sections is remapped to --pc, EXCEPT the month-by-month timeline (#timeline) and the career paths (#careers),
    which keep their colours. The topic modal and progress widget belong to the topics block, so they follow too. Light theme uses a darker
@@ -3952,7 +3950,7 @@ html.light { --c-roadmap: #66655F; }
     </div>
 
     <!-- 10 · PROJECTS STAT · 1×1 -->
-    <div class="w s11 hue-sand" data-nobar style="display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+    <div class="w s11 hue-sand" data-nobar data-barless style="display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
       <div class="wlbl-row">
         <svg class="ico ico-pulse" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x=".5" y=".5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x="7.5" y=".5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x=".5" y="7.5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x="7.5" y="7.5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/></svg>
         projects
@@ -4192,7 +4190,7 @@ html.light { --c-roadmap: #66655F; }
 <!-- PROJECT INDEX GRID -->
 <section style="position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 80px">
   <div class="proj-index">
-    <a href="#projects" class="pi hue-blue p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('finance-buddy')">
+    <a href="#projects" class="pi hue-blue p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('finance-buddy');return false">
       <div class="pi-num">01 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="8" width="2.5" height="4" fill="rgba(255,255,255,.5)"/><rect x="5.25" y="5" width="2.5" height="7" fill="rgba(255,255,255,.5)"/><rect x="9.5" y="2" width="2.5" height="10" fill="rgba(255,255,255,.5)"/></svg>Finance Buddy</div>
       <div class="pi-sub">Personal finance tracker</div>
@@ -4204,7 +4202,7 @@ html.light { --c-roadmap: #66655F; }
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Prototype complete</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-teal p-red" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('homelab')">
+    <a href="#projects" class="pi hue-teal p-red" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('homelab');return false">
       <div class="pi-num">02 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="4.5" height="5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="1" width="4.5" height="3" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="1" y="8" width="4.5" height="4" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="6" width="4.5" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>Homelab Dashboard</div>
       <div class="pi-sub">Realtime ops · 2-node cluster</div>
@@ -4216,7 +4214,7 @@ html.light { --c-roadmap: #66655F; }
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Prototype complete</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-cyan" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('typeshift')">
+    <a href="#projects" class="pi hue-cyan" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('typeshift');return false">
       <div class="pi-num">03 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="7" rx="1.5" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><line x1="3.5" y1="5.5" x2="5" y2="5.5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="8" y1="5.5" x2="9.5" y2="5.5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="4" y1="8" x2="9" y2="8" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>TypeShift</div>
       <div class="pi-sub">Cross-platform AI · collab</div>
@@ -4228,7 +4226,7 @@ html.light { --c-roadmap: #66655F; }
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>In progress</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-indigo" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('orlon-bot')">
+    <a href="#projects" class="pi hue-indigo" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('orlon-bot');return false">
       <div class="pi-num">04 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="3" y="4" width="7" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><circle cx="5" cy="7" r=".8" fill="rgba(255,255,255,.5)"/><circle cx="8" cy="7" r=".8" fill="rgba(255,255,255,.5)"/><line x1="6.5" y1="1.5" x2="6.5" y2="4" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="6.5" cy="1.5" r=".8" fill="rgba(255,255,255,.5)"/></svg>orlon-bot</div>
       <div class="pi-sub">QLoRA fine-tune · Telegram</div>
@@ -4240,7 +4238,7 @@ html.light { --c-roadmap: #66655F; }
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>In progress</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-purple p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('portfolio-website')">
+    <a href="#projects" class="pi hue-purple p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('portfolio-website');return false">
       <div class="pi-num">05 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="2" width="10" height="9" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><line x1="1.5" y1="5" x2="11.5" y2="5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="3.5" cy="3.5" r=".6" fill="rgba(255,255,255,.5)"/><circle cx="5.5" cy="3.5" r=".6" fill="rgba(255,255,255,.5)"/></svg>Portfolio Website</div>
       <div class="pi-sub">This site · Vercel + Tailscale</div>
@@ -4253,7 +4251,7 @@ html.light { --c-roadmap: #66655F; }
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Live</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-pink" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('hermes-desktop-oauth')">
+    <a href="#projects" class="pi hue-pink" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('hermes-desktop-oauth');return false">
       <div class="pi-num">06 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="3" y="6" width="7" height="5.5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><path d="M4.5 6V4.5a2 2 0 0 1 4 0V6" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><circle cx="6.5" cy="9" r=".8" fill="rgba(255,255,255,.5)"/></svg>Hermes One (OAuth fork)</div>
       <div class="pi-sub">Hermes One · OAuth for gated dashboards</div>
@@ -4268,7 +4266,7 @@ html.light { --c-roadmap: #66655F; }
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>13 PRs merged</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-orange" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('openclaw-dashboard')">
+    <a href="#projects" class="pi hue-orange" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('openclaw-dashboard');return false">
       <div class="pi-num">07 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="4.5" height="5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="1" width="4.5" height="3" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="1" y="8" width="4.5" height="4" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="6" width="4.5" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>OpenClaw Dashboard</div>
       <div class="pi-sub">Control UI for OpenClaw gateway</div>
@@ -4281,7 +4279,7 @@ html.light { --c-roadmap: #66655F; }
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>Active dev</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-lime" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('unilox-fitness-ai')">
+    <a href="#projects" class="pi hue-lime" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('unilox-fitness-ai');return false">
       <div class="pi-num">08 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><path d="M1 6.5H3.5L5 3L6.5 10L8 4L9.5 6.5H12" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>UNILOX Fitness AI</div>
       <div class="pi-sub">AI Gym & Fitness Assistant · 7 modules</div>
@@ -6096,8 +6094,7 @@ html.light { --c-roadmap: #66655F; }
   <div class="me-card glass-card">
     <div class="me-logo"><img src="assets/logo-192.webp" alt="VK" width="64" height="64" decoding="async"></div>
     <h2 class="me-title"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Private section</h2>
-    <p class="me-text">/me is reachable only from the Tailnet. Connect to Tailscale and open the private site.</p>
-    <span class="me-url">private tailnet host</span>
+    <p class="me-text">/me is reachable only from the Tailnet. Connect to Tailscale and open it from your bookmarks.</p>
     <button type="button" class="np" onclick="showPage('home')">Back home</button>
   </div>
 
@@ -6882,7 +6879,7 @@ function balanceBars() {
 // Home: the big widgets (2x2, 3x2) always keep their bar; the smaller ones alternate in page order. Grid sizes are irregular, so a
 // row/column checkerboard would not read as odd/even here.
 function balanceHomeBars() {
-  const small = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')].filter(el => !el.matches('.s22, .s32, .s41, [data-nobar]')); // [data-nobar] in the markup = never barred (Projects stat), not counted
+  const small = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')].filter(el => !el.matches('.s22, .s32, .s41, [data-barless]')); // [data-barless] = never barred (Projects stat), not counted
   small.forEach((el, i) => el.toggleAttribute('data-nobar', i % 2 === 1));
 }
 balanceHomeBars();

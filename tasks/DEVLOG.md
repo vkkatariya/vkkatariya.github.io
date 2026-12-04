@@ -5,6 +5,22 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-04] Claude Code (cloud) — claude/funny-cori-987mm5 · /code-review of the SPA (5 findings)
+
+**Mode:** Execution
+**Did:**
+- Project index cards (`href="#projects"`): handlers now `return false`, so the hash and history stay put (no second `showPage` from `hashchange`).
+- `/me` card: copy no longer promises a destination ("open it from your bookmarks"); the placeholder span and its CSS are gone.
+- `--c-roadmap-nav` removed; the Roadmap nav link uses `--c-roadmap`, which already has the darker light-theme grey.
+- `balanceHomeBars()` skips `[data-barless]` (the Projects stat) instead of `[data-nobar]`, so a second run no longer drops its own tags.
+- Stale "search/lang" comment fixed; the redundant `html.light #pg-home .tl-badge` rule removed. The home `[data-nobar]:hover` rule is kept on purpose: `#pg-home .w[class*="hue-"]:hover` out-ranks the global `[data-nobar]` rule.
+- Tests: index-card hash test and light-theme Roadmap nav test (both fail on the old HTML).
+- Lesson: a Python `re.sub` replacement with `\'` wrote literal backslashes into the handlers; the suite still passed because no test clicked those cards. Caught by a manual click, now covered by a test.
+
+**State:** `lint:html` clean; 116/116 e2e tests pass (scratch Playwright config, see previous entry).
+**Blocked / Next:** none new.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-04] Claude Code (cloud) — claude/funny-cori-987mm5 · review findings 1-10 (clean/minimal pass)
 
 **Mode:** Execution
