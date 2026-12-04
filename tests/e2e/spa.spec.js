@@ -836,3 +836,39 @@ test.describe('roadmap hero has no dead space', () => {
     });
   }
 });
+
+// ─── Review fixes: modal focus, headers, link hygiene ────────────────────────
+
+test.describe('review fixes', () => {
+  test('closed topic modal is inert (out of the tab order); open modal is reachable', async ({ page }) => {
+    await page.goto(SPA);
+    const inert = () => page.locator('#modal-overlay').evaluate(e => e.inert);
+    expect(await inert()).toBe(true);
+    await page.evaluate(() => document.getElementById('modal-close').focus());
+    expect(await page.evaluate(() => document.activeElement.id)).not.toBe('modal-close');
+    await page.evaluate(() => openModal(TOPICS[0].id));
+    expect(await inert()).toBe(false);
+    await page.evaluate(() => closeModal());
+    expect(await inert()).toBe(true);
+  });
+
+  test('every target=_blank link has rel noopener noreferrer, and no javascript: hrefs remain', () => {
+    const html = readFileSync('prototypes/portfolio-combined.html', 'utf8');
+    const blank = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || [];
+    expect(blank.length).toBeGreaterThan(0);
+    expect(blank.filter(a => !/rel="[^"]*noopener[^"]*noreferrer/.test(a))).toEqual([]);
+    expect(html).not.toMatch(/href="javascript:/);
+  });
+
+  test('vercel.json sends the security headers; private files are excluded from Vercel and Pages', () => {
+    const keys = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.flatMap(h => h.headers.map(x => x.key));
+    expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
+    const ignore = readFileSync('.vercelignore', 'utf8');
+    const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md']) {
+      expect(ignore).toContain('/' + p);
+      expect(pages).toContain(p);
+    }
+    expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
+  });
+});
