@@ -3893,7 +3893,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
     </div>
 
     <!-- 10 · PROJECTS STAT · 1×1 -->
-    <div class="w s11 hue-sand" style="display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+    <div class="w s11 hue-sand" data-nobar style="display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
       <div class="wlbl-row">
         <svg class="ico ico-pulse" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x=".5" y=".5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x="7.5" y=".5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x=".5" y="7.5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x="7.5" y="7.5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/></svg>
         projects
@@ -6841,7 +6841,7 @@ function balanceBars() {
 // Home: the big widgets (2x2, 3x2) always keep their bar; the smaller ones alternate in page order. Grid sizes are irregular, so a
 // row/column checkerboard would not read as odd/even here.
 function balanceHomeBars() {
-  const small = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')].filter(el => !el.matches('.s22, .s32, .s41'));
+  const small = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')].filter(el => !el.matches('.s22, .s32, .s41, [data-nobar]')); // [data-nobar] in the markup = never barred (Projects stat), not counted
   small.forEach((el, i) => el.toggleAttribute('data-nobar', i % 2 === 1));
 }
 balanceHomeBars();

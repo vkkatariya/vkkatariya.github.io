@@ -12,6 +12,7 @@
 - Homepage widgets now follow the odd/even accent bar rule from Projects/Roadmap/About: big widgets (`.s22`, `.s32`, `.s41`: Identity, Featured Project, About) always keep the 4px hue left bar; the smaller ones (`.s11`, `.s12`, `.s21`) alternate in page order, the even ones get `[data-nobar]` (transparent edge, same 4px width, so nothing shifts).
 - `balanceHomeBars()` added next to `balanceBars()` in `prototypes/portfolio-combined.html`; a layout checkerboard does not fit the irregular home grid, so it counts page order instead.
 - Fix after review: hovering or clicking a bar-less widget brought the hue bar back (the home hover rule is `!important` and out-ranked `[data-nobar]`). Added `#pg-home .w[data-nobar]:hover` keeping the edge transparent, plus a hover+click test.
+- Projects stat widget (`.hue-sand`, "8 shipped") never carries a bar: `data-nobar` in the markup, excluded from the alternation count (Hermes now keeps a bar, Contact does not).
 - Replaced the "every home widget has a bar" test with one that checks big = bar, small = alternate, width 4px and top 1px on all.
 
 **State:** `npm test` 109/109, `lint:html` 0 errors, 1280px dark screenshot checked. Phones (single column) and light theme not re-screenshotted.
