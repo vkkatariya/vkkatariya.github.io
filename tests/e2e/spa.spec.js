@@ -579,22 +579,55 @@ test.describe('pop-up + project polish', () => {
     expect(await hoverTransform(page, '#pg-projects .cs-stat')).toBe('matrix(1.015, 0, 0, 1.015, 0, -3)');
   });
 
-  test('home timeline icons carry a hue per entry type', async ({ page }) => {
+  test('home timeline icons all carry the one home colour, not neutral white', async ({ page }) => {
     const strokes = await page.locator('#pg-home .tl-item .tl-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
-    expect(new Set(strokes).size).toBeGreaterThanOrEqual(5);
+    expect(new Set(strokes).size).toBe(1);
     expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
+  });
+});
+
+// ─── One accent colour per page ──────────────────────────────────────────────
+
+test.describe('two-tone pages', () => {
+  const PAGES = { home: '--sand', projects: '--lime', about: '--orange' };
+  for (const theme of ['dark', 'light']) {
+    test(`${theme}: every hue token and --acc inside Home, Projects and About resolves to that page's single colour`, async ({ page }) => {
+      await page.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
+      await page.goto(SPA);
+      const res = await page.evaluate(({ PAGES }) => {
+        const root = getComputedStyle(document.documentElement), out = {};
+        for (const [pg, tok] of Object.entries(PAGES)) {
+          const cs = getComputedStyle(document.getElementById('pg-' + pg));
+          const probe = document.createElement('i'); document.getElementById('pg-' + pg).appendChild(probe);
+          const norm = v => { probe.style.color = v; return getComputedStyle(probe).color; };
+          const want = norm(root.getPropertyValue(tok).trim());
+          out[pg] = ['--blue','--teal','--cyan','--indigo','--purple','--pink','--orange','--lime','--sand','--green','--amber','--acc'].filter(n => norm(cs.getPropertyValue(n).trim()) !== want);
+          probe.remove();
+        }
+        return out;
+      }, { PAGES });
+      expect(res).toEqual({ home: [], projects: [], about: [] });
+    });
+  }
+
+  test('shared nav: Home sand, Projects lime, About orange, Roadmap neutral grey', async ({ page }) => {
+    await page.goto(SPA);
+    const icon = n => page.locator(`#shared-nav a[href="#${n}"] svg.i`).evaluate(e => getComputedStyle(e).color);
+    const [h, p, r, a] = [await icon('home'), await icon('projects'), await icon('roadmap'), await icon('about')];
+    expect(new Set([h, p, r, a]).size).toBe(4);
+    expect(r).toBe('rgb(136, 135, 128)'); // #888780
   });
 });
 
 // ─── Home all-projects icons + /me logo ──────────────────────────────────────
 
 test.describe('home project icons and /me logo', () => {
-  test('all-projects card icons carry the project hues, not neutral white', async ({ page }) => {
+  test('all-projects card icons carry the home colour, not neutral white', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     const strokes = await page.locator('#pg-home .pcard .pcard-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
     expect(strokes.length).toBeGreaterThanOrEqual(3); // several shapes per icon
-    expect(new Set(strokes).size).toBe(3); // one hue per project
+    expect(new Set(strokes).size).toBe(1); // one page colour for every project
     expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
   });
 
