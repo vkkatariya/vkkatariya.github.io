@@ -17,7 +17,7 @@
 - Tests: index-card hash test and light-theme Roadmap nav test (both fail on the old HTML).
 - Lesson: a Python `re.sub` replacement with `\'` wrote literal backslashes into the handlers; the suite still passed because no test clicked those cards. Caught by a manual click, now covered by a test.
 
-**State:** `lint:html` clean; 116/116 e2e tests pass (scratch Playwright config, see previous entry).
+**State:** `lint:html` clean; 117/117 e2e tests pass (scratch Playwright config, see previous entry).
 **Blocked / Next:** none new.
 **Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
 
