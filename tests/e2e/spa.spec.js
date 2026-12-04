@@ -862,16 +862,19 @@ test.describe('roadmap nav on phones and card surfaces', () => {
     });
   }
 
-  test('a topic card darkens a step on hover, like the phase and career cards', async ({ page }) => {
+  test('a topic card is a glass surface and keeps it on hover (no solid fill swap)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     await page.evaluate(() => showPage('roadmap'));
     const card = page.locator('#pg-roadmap .topic-card').first();
     await card.scrollIntoViewIfNeeded();
     const token = name => page.evaluate(n => { const d = document.createElement('div'); d.style.background = `var(${n})`; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; }, name);
-    expect(await card.evaluate(e => getComputedStyle(e).backgroundColor)).toBe(await token('--bg2'));
+    const bg = () => card.evaluate(e => getComputedStyle(e).backgroundColor);
+    expect(await bg()).toBe(await token('--gl-fill'));
     await card.hover();
-    await expect.poll(() => card.evaluate(e => getComputedStyle(e).backgroundColor)).toBe(await token('--bg3'));
+    await page.waitForTimeout(450);
+    expect(await bg()).toBe(await token('--gl-fill'));
+    expect(await card.evaluate(e => getComputedStyle(e).backdropFilter)).toMatch(/blur\(/);
   });
 });
 
@@ -924,5 +927,31 @@ test.describe('review fixes', () => {
       expect(pages).toContain(p);
     }
     expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
+  });
+});
+
+test.describe('glassmorphism', () => {
+  const OUTER = {
+    home: '#pg-home .w',
+    projects: '#pg-projects .pi',
+    roadmap: '#pg-roadmap .phase-card',
+    about: '#pg-about .edu-card',
+  };
+  for (const [pg, sel] of Object.entries(OUTER)) {
+    test(`outer cards blur their backdrop on ${pg}`, async ({ page }) => {
+      await page.goto(SPA + '#' + pg);
+      await page.waitForTimeout(600);
+      const f = await page.locator(sel).first().evaluate(e => getComputedStyle(e).backdropFilter);
+      expect(f).toMatch(/blur\(\d+px\)/);
+    });
+  }
+
+  test('#gl-bg is a direct child of body, outside every .page', async ({ page }) => {
+    await page.goto(SPA);
+    const r = await page.evaluate(() => {
+      const bg = document.getElementById('gl-bg');
+      return { direct: bg.parentElement === document.body, inPage: !!bg.closest('.page'), pages: document.querySelectorAll('.page #gl-bg').length };
+    });
+    expect(r).toEqual({ direct: true, inPage: false, pages: 0 });
   });
 });

@@ -279,8 +279,8 @@ showPage(slug)   // toggles .active on #pg-{slug} divs
 
 | Context | Style | CSS technique |
 |---|---|---|
-| Navbar, widget frames | Liquid Glass | `backdrop-filter: blur(40px) saturate(180%)` |
-| Widget card surfaces | Neomorphism | dual `box-shadow` |
+| Navbar pill, every outer card on all pages | Glassmorphism (light) | one recipe in the GLASSMORPHISM block at the end of the stylesheet: `--gl-fill` tint, `backdrop-filter: blur(var(--gl-blur)) saturate(1.2)`, inset hairline + soft drop. Soft glow behind from `#gl-bg`. Not liquid glass |
+| Pop-ups (search panel, modal) | Mostly solid glass | `--bg2` at 82% |
 | CTAs, project cards | NeoPOP | offset 3D shadow, vanilla CSS |
 | Labels, data widgets | NothingOS | DM Mono, dot labels, uppercase letter-spacing |
 
