@@ -5,6 +5,22 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-04] Claude Code (local) — feat/glassmorphism · light glassmorphism on all pages
+
+**Mode:** Builder
+**Did:**
+- Folded the handover block into `prototypes/portfolio-combined.html`: `#gl-bg` glow layer (direct child of `<body>`), one glass recipe (fill, blur 10px/8px phone, saturate 1.2, inset hairline, soft drop) for the pill, progress widget and outer cards on Home, Projects, Roadmap, About.
+- Removed what it replaces: `body::after` and the three `body:has(#pg-*.active)::after` rules, Widget-zone solid bg2/no-blur rules, `.pcard` gradient glass, `.pill` liquid glass, `!important` widget hover shadow and solid-background hovers. `--glass-*` tokens stay (still used by the timeline, search panel, roadmap nav).
+- Roadmap internal nav keeps its own glass styling to match the preview. Coloured bars and odd/even rule untouched; `/me` untouched.
+- Contrast: "01 / 04" moved clear of the bar-chart icon (`.proj-head` padding), light `system time` and `currently enrolled` darkened. Two pre-existing light/dark misses remain (roadmap "learning path overview", about "Education"), same as before.
+- Computed-style parity check against `glass-preview.html` (rest + hover, dark + light, 4 pages): 1 diff, the light Projects `.pi` hover shadow, kept as the handover's recipe intends.
+- New tests: outer cards blur on all four pages; `#gl-bg` outside every `.page`. Docs: CLAUDE.md design-layers table, CONTEXT.md.
+
+**State:** Screenshots checked at 1440, 820, 390 (dark + light). Full `npm test` and the blurred-element count / phone scroll check not finished when this was written.
+**Decided:** Keep `.timeline` and `.sx-panel`/modal as before (timeline keeps its own glass; pop-ups mostly solid per handover).
+**Blocked / Next:** Vishal review; real-phone scroll test (Projects ~79 and Roadmap ~65 blurred elements); no merge or deploy until go-ahead.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `CLAUDE.md`, `CONTEXT.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-04] Claude Code (local) — feat/roadmap-sand-grey · sand grey on the Roadmap page
 
 **Mode:** Execution
