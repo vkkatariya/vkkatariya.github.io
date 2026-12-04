@@ -320,12 +320,13 @@ test.describe('final fixes', () => {
 
   test('home: big widgets keep the hue bar on the left, the small ones alternate (odd keep, even transparent), none on top', async ({ page }) => {
     await page.goto(SPA);
-    const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== 'rgba(0, 0, 0, 0)' }; }));
+    const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== 'rgba(0, 0, 0, 0)' }; }));
     expect(ws.length).toBeGreaterThanOrEqual(12);
     expect(ws.some(w => w.big)).toBe(true);
     let i = 0;
     for (const w of ws) {
       expect(w.left).toBe('4px'); expect(w.top).toBe('1px'); // same width either way, so text never shifts
+      if (w.never) { expect(w.bar, 'Projects stat has no bar').toBe(false); continue; } // not counted in the alternation
       expect(w.bar).toBe(w.big || i % 2 === 0);
       if (!w.big) i++;
     }
