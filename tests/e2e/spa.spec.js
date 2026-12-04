@@ -320,6 +320,7 @@ test.describe('final fixes', () => {
 
   test('home: big widgets keep the hue bar on the left, the small ones alternate (odd keep, even transparent), none on top', async ({ page }) => {
     await page.goto(SPA);
+    await page.waitForTimeout(600); // balanceHomeBars() runs on load; the edge colour then fades out over the .w transition
     const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== 'rgba(0, 0, 0, 0)' }; }));
     expect(ws.length).toBeGreaterThanOrEqual(12);
     expect(ws.some(w => w.big)).toBe(true);
