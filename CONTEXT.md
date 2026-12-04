@@ -22,7 +22,7 @@ A personal portfolio web app at `vishal-katariya.com`.
 
 **Phase 0 — HTML Prototypes:** in progress
 - `prototypes/portfolio-combined.html` — single-file SPA, all 5 pages (home, projects, roadmap, about, me). Primary source of truth.
-- `prototypes/resume/resume.html` — aesthetic resume using the portfolio design system (earlier iterations and dark variants beside it; `vercel.json` redirects the old `/prototypes/resume` URLs).
+- `prototypes/resume/resume.html` — aesthetic resume using the portfolio design system (plus a dark variant; `vercel.json` redirects the old `/prototypes/resume` URLs).
 
 **Phase 1 — SvelteKit production scaffold:** NOT STARTED
 
@@ -55,7 +55,7 @@ A personal portfolio web app at `vishal-katariya.com`.
 `/me/*` is private and never deployed to the public Vercel site. Access is enforced at the homelab edge, not inside the page:
 
 1. **Preferred: Caddy `remote_ip` matcher** (see `homelab-configs/me-tailscale-caddy.conf`):
-   - Match the Tailscale IPv4 CGNAT range `100.64.0.0/10`.
+   - Match the Tailscale ranges: IPv4 CGNAT `100.64.0.0/10` and IPv6 ULA `fd7a:115c:a1e0::/48`.
    - Return `403` to any non-Tailnet client before the request reaches the upstream.
    - Upstream is the static server/container bound to `127.0.0.1:8900` on athena.
 

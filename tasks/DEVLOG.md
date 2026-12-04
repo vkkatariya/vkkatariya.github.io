@@ -5,6 +5,25 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-04] Claude Code (cloud) — claude/funny-cori-987mm5 · review findings 1-10 (clean/minimal pass)
+
+**Mode:** Execution
+**Did:**
+- #1 Caddy `/me` gate: allows the Tailscale IPv6 ULA `fd7a:115c:a1e0::/48` as well as `100.64.0.0/10`; upstream `127.0.0.1:8900`; comment says the site name must resolve on the tailnet. CONTEXT.md updated. The site address itself is not changed (needs athena's real MagicDNS name).
+- #2 SPA `og:image`/`twitter:image` absolute, `<link rel="canonical">` added; the og test now covers the SPA.
+- #3 Only the concrete sink hardened: `financeData` label set with `textContent`. Not done: moving the 36 inline `onclick`s and hashing inline scripts to drop `'unsafe-inline'` (large refactor, needs a hash step on every edit), and a CSP for the Pages mirror.
+- #4 `devlog.yml` passes `github.base_ref` through `env`; `ci.yml` got `permissions: contents: read`. Actions are still pinned by tag, not SHA (could not look up SHAs from here).
+- #5 `pages.yml` deletes exactly what `.vercelignore` lists (one list); dead `lib/assets/CNAME` triggers removed.
+- #6 Smoke check asserts `id="cg"` and `id="hermes-desktop-oauth"` instead of strings that only lived in comments; dropped the `langBtn` check.
+- #7 Deleted resume-v1, v2, v2-dark, v3, v3-dark, their five redirects, and test entries; `rel="noopener noreferrer"` on the remaining resume links. Old `/prototypes/resume-v*` URLs now 404.
+- #8 Contribution widget relabelled "activity · illustrative", fake `401` total removed (grid stays decorative).
+- #9 Removed the EN/DE toggle (button, stub, CSS, tests), the unused `COPY`, the no-op `preventDefault`; one `ROUTES` list (search derives its list from it); `index.html` forwards `#me` too.
+- #10 Public SPA no longer shows the tailnet name or hostnames: Finance Buddy text, infra widget ("private tailnet"), `/me` card (the link is now a plain label, so the card has no clickable gate URL). CONTEXT.md and the Caddy config still name the tailnet; the repo is public, so moving them is Vishal's call.
+
+**State:** `lint:html` clean; 114/114 e2e tests pass. In this cloud container `npx playwright test` with the repo config fails to launch the browser, so I ran it with a scratch config pointing at `/opt/pw-browsers/chromium`.
+**Blocked / Next:** Vishal: restore the `/me` link if wanted; decide on #3 and on the tailnet names in the repo files; real MagicDNS name for the Caddy site address.
+**Modified:** `.github/workflows/{ci,devlog,pages}.yml`, `homelab-configs/me-tailscale-caddy.conf`, `CONTEXT.md`, `README.md`, `index.html`, `vercel.json`, `prototypes/portfolio-combined.html`, `prototypes/resume/*`, `tests/e2e/*`, `tasks/DEVLOG.md`
+
 ## [2026-12-04] Claude Code (local) — feat/roadmap-sand-grey · sand grey on the Roadmap page
 
 **Mode:** Execution
