@@ -24,7 +24,6 @@ Also:
 
 - **Site search**: `Ctrl/⌘ + K` or `/` opens a ranked, typo-tolerant search over every page, project, topic and timeline entry. On phones it is a floating button. The private `/me` page is never indexed (a test enforces this).
 - **Dark and light themes**, remembered across visits (`vk-theme`).
-- **EN / DE toggle** for the main UI strings (German coverage is partial).
 - **Intro splash** (`index.html`): a short animation on the same design tokens, then a redirect to the portfolio. `/#stay` shows it without redirecting, and section hashes like `/#projects` are forwarded.
 - **Resume** (`prototypes/resume/resume.html`, served at `/prototypes/resume`): a one-page A4 resume in the same design system, with a print stylesheet. A dark variant (`resume-dark.html`) sits beside it. The PDF is `prototypes/assets/cv.pdf`.
 - **Responsive and accessible**: checked from 320px to 1920px in both themes, with visible focus rings, `prefers-reduced-motion` support, and a WCAG AA contrast audit.

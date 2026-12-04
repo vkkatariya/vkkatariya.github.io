@@ -130,7 +130,7 @@ jobs:
               && echo "✓ $2" \
               || { echo "::error::Missing $2"; fail=1; }
           }
-          check 'id="cg"'             "GitHub activity widget"
+          check 'id="cg"'             "activity grid"
           check 'id="hermes-desktop-oauth"' "Hermes OAuth project card"
           check 'topics-grid'         "CS roadmap topics grid"
           check 'careers-grid'        "CS roadmap careers grid"

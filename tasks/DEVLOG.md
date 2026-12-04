@@ -20,7 +20,8 @@
 - #9 Removed the EN/DE toggle (button, stub, CSS, tests), the unused `COPY`, the no-op `preventDefault`; one `ROUTES` list (search derives its list from it); `index.html` forwards `#me` too.
 - #10 Public SPA no longer shows the tailnet name or hostnames: Finance Buddy text, infra widget ("private tailnet"), `/me` card (the link is now a plain label, so the card has no clickable gate URL). CONTEXT.md and the Caddy config still name the tailnet; the repo is public, so moving them is Vishal's call.
 
-**State:** `lint:html` clean; 114/114 e2e tests pass. In this cloud container `npx playwright test` with the repo config fails to launch the browser, so I ran it with a scratch config pointing at `/opt/pw-browsers/chromium`.
+**Review follow-up:** reviewer subagent found a stale README bullet (EN/DE toggle, removed), a vacuous `/me` index test, no `/#me` forwarding test; fixed, plus a Caddy TODO for the site address and a clearer smoke-check label. Left for Vishal: catch-all redirect for the old resume-v* URLs (now 404), dead-end `/me` card.
+**State:** `lint:html` clean; 114/114 e2e tests pass (+1 new `/#me` test after the follow-up). In this cloud container `npx playwright test` with the repo config fails to launch the browser, so I ran it with a scratch config pointing at `/opt/pw-browsers/chromium`.
 **Blocked / Next:** Vishal: restore the `/me` link if wanted; decide on #3 and on the tailnet names in the repo files; real MagicDNS name for the Caddy site address.
 **Modified:** `.github/workflows/{ci,devlog,pages}.yml`, `homelab-configs/me-tailscale-caddy.conf`, `CONTEXT.md`, `README.md`, `index.html`, `vercel.json`, `prototypes/portfolio-combined.html`, `prototypes/resume/*`, `tests/e2e/*`, `tasks/DEVLOG.md`
 

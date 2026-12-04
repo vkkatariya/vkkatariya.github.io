@@ -83,6 +83,12 @@ test.describe('index.html splash (design system)', () => {
     await expect(page.locator('#pg-projects')).toHaveClass(/active/);
   });
 
+  test('the /#me hash is forwarded too', async ({ page }) => {
+    await page.goto('/index.html#me');
+    await page.waitForURL(/portfolio-combined.*#me/, { timeout: 6000 });
+    await expect(page.locator('#pg-me')).toHaveClass(/active/);
+  });
+
   test('tapping the logo enters the portfolio immediately', async ({ page }) => {
     await page.goto(STAY);
     await page.locator('#enter').click();
