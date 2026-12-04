@@ -477,8 +477,9 @@ test.describe('site search', () => {
 
   test('the private /me page is never indexed', async ({ page }) => {
     await open(page);
-    // project case studies are public and name the tailnet suffix, but the /me gate hostname and copy live only in #pg-me
-    for (const q of ['me.auxois', 'Connect to Tailscale and open the private site']) {
+    // the /me gate copy lives only in #pg-me, which is never indexed; the public SPA names no tailnet host at all
+    expect(readFileSync('prototypes/portfolio-combined.html', 'utf8')).not.toContain('ts.net');
+    for (const q of ['Connect to Tailscale and open the private site']) {
       await page.fill('#sxQ', q);
       await expect(page.locator('.sx-item')).toHaveCount(0);
     }
