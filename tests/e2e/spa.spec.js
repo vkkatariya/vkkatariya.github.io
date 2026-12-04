@@ -479,7 +479,7 @@ test.describe('site search', () => {
     await open(page);
     // the /me gate copy lives only in #pg-me, which is never indexed; the public SPA names no tailnet host at all
     expect(readFileSync('prototypes/portfolio-combined.html', 'utf8')).not.toContain('ts.net');
-    for (const q of ['Connect to Tailscale and open the private site']) {
+    for (const q of ['open it from your bookmarks']) {
       await page.fill('#sxQ', q);
       await expect(page.locator('.sx-item')).toHaveCount(0);
     }
@@ -881,6 +881,24 @@ test.describe('review fixes', () => {
     expect(await inert()).toBe(false);
     await page.evaluate(() => closeModal());
     expect(await inert()).toBe(true);
+  });
+
+  test('project index cards open Projects and scroll to the case study without touching the URL hash', async ({ page }) => {
+    await page.goto(SPA + '#home');
+    await page.evaluate(() => showPage('projects')); // like "view all" or a search jump: the page changes, the hash stays
+    const before = await page.evaluate(() => history.length);
+    await page.locator('a.pi[onclick*="finance-buddy"]').click();
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    expect(await page.evaluate(() => location.hash)).toBe('#home');
+    expect(await page.evaluate(() => history.length)).toBe(before);
+  });
+
+  test('the Roadmap nav link uses the darker grey in light theme (AA contrast)', async ({ page }) => {
+    await page.goto(SPA);
+    const hue = () => page.evaluate(() => getComputedStyle(document.querySelector('#shared-nav a.hue-grey')).getPropertyValue('--h').trim());
+    expect(await hue()).toBe('#888780');
+    await page.evaluate(() => document.documentElement.classList.add('light'));
+    expect(await hue()).toBe('#66655F');
   });
 
   test('every target=_blank link has rel noopener noreferrer, and no javascript: hrefs remain', () => {
