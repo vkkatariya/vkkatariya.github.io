@@ -586,6 +586,27 @@ test.describe('pop-up + project polish', () => {
   });
 });
 
+// ─── Roadmap sand grey ───────────────────────────────────────────────────────
+
+test.describe('roadmap sand grey', () => {
+  for (const theme of ['dark', 'light']) {
+    test(`${theme}: roadmap blocks use the sand grey, the month-by-month timeline and career paths keep their colours`, async ({ page }) => {
+      await page.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
+      await page.goto(SPA + '#roadmap');
+      await page.waitForTimeout(600);
+      const r = await page.evaluate(() => {
+        const rgb = (el, name) => { const i = document.createElement('i'); i.style.color = getComputedStyle(el).getPropertyValue(name); document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+        const grey = rgb(document.documentElement, '--c-roadmap');
+        const h = id => rgb(document.getElementById(id), '--h');
+        const s = document.querySelector('#pg-roadmap section.hue-blue');
+        return { grey, overview: h('roadmap'), topics: h('topics'), resources: h('resources'), timeline: h('timeline'), careers: h('careers'), blue: rgb(s, '--blue') };
+      });
+      expect(r.overview).toBe(r.grey); expect(r.topics).toBe(r.grey); expect(r.resources).toBe(r.grey); expect(r.blue).toBe(r.grey);
+      expect(r.timeline).not.toBe(r.grey); expect(r.careers).not.toBe(r.grey);
+    });
+  }
+});
+
 // ─── Home all-projects icons + /me logo ──────────────────────────────────────
 
 test.describe('home project icons and /me logo', () => {

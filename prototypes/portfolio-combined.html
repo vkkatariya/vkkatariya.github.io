@@ -3591,6 +3591,31 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   transition: color .24s cubic-bezier(.2,.7,.2,1), text-decoration-color .24s cubic-bezier(.2,.7,.2,1); }
 #pg-me .me-url:hover { color: var(--w); text-decoration-color: var(--h); }
 @media (max-width: 560px) { .page-wrap { padding: 96px 16px 64px; } #pg-me .me-card { padding: 28px 22px; } }
+
+/* ── ROADMAP SAND GREY: the Roadmap page uses the neutral sand grey (#888780) instead of its nine hues ──
+   Everything inside the roadmap sections is remapped to --pc, EXCEPT the month-by-month timeline (#timeline) and the career paths (#careers),
+   which keep their colours. The topic modal and progress widget belong to the topics block, so they follow too. Light theme uses a darker
+   grey so text keeps AA contrast. Status colours (green/amber/red badges) collapse to the grey as on the other pages. */
+:root { --c-roadmap: #888780; }
+html.light { --c-roadmap: #66655F; }
+:root[data-theme="light"] { --c-roadmap: #66655F; }
+#pg-roadmap section:not(#timeline):not(#careers), .modal, #progress-widget, #progress-bar, #roadmap-internal-nav .nav-links a:not([href="#careers"]) {
+  --pc: var(--c-roadmap);
+  --blue: var(--pc); --teal: var(--pc); --cyan: var(--pc); --indigo: var(--pc); --purple: var(--pc); --pink: var(--pc);
+  --orange: var(--pc); --lime: var(--pc); --sand: var(--pc); --green: var(--pc); --amber: var(--pc); --red: var(--pc);
+  --acc: var(--pc); --acc-dim: color-mix(in srgb, var(--pc) 12%, transparent); --h: var(--pc);
+}
+/* hue classes re-resolve against the remapped tokens; phase attributes too */
+#pg-roadmap section:not(#timeline):not(#careers) [class*="hue-"], #pg-roadmap section:not(#timeline):not(#careers) [data-phase],
+.modal[data-phase], #roadmap-internal-nav .nav-links a:not([href="#careers"]) { --h: var(--pc); }
+/* tinted pills with hardcoded rgba() fills and borders */
+#pg-roadmap .badge, .modal .badge, #pg-roadmap .resource-level, .modal .resource-level, .modal .modal-daily {
+  background: color-mix(in srgb, var(--pc) 12%, transparent); border-color: color-mix(in srgb, var(--pc) 28%, transparent); color: var(--pc);
+}
+#pg-roadmap .topic-card.completed { border-color: color-mix(in srgb, var(--pc) 22%, transparent); }
+#progress-bar { background: var(--pc); }
+/* resource cards are <a>: the level row inherited the browser's default link blue */
+#pg-roadmap .resource-item .resource-meta { color: var(--w60); }
 </style>
 </head>
 <body>

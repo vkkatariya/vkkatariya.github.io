@@ -5,6 +5,23 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-04] Claude Code (local) — feat/roadmap-sand-grey · sand grey on the Roadmap page
+
+**Mode:** Execution
+**Did:**
+- Roadmap page uses the neutral sand grey (`--c-roadmap`: `#888780` dark, `#66655F` light for AA contrast) instead of its nine hues. Scoped remap of every hue token, `--acc`, `--h` to the grey on all roadmap sections except `#timeline` (month-by-month) and `#careers` (career paths), which keep their colours.
+- Also grey: hero, overview phase cards, getting started, mind map, topics grid, topic modal, progress widget, top scroll bar, resources, and the roadmap nav icons except the Careers link (follows its section).
+- Badge and level pills with hardcoded green/amber/red rgba now use the grey; status colours collapse to it as on the other pages.
+- Fixed the resource cards' level row inheriting the browser's default link blue.
+- Tests: 2 new (dark + light) check overview/topics/resources are grey and timeline/careers are not.
+
+**State:** `npm test` 111/111, `lint:html` clean; dark and light full-page screenshots checked at 1280px. Phones not checked. A computed-colour scan found no leftover colour in the grey scope apart from the Careers nav icon and the `CS.` logo dot.
+**Decided:** nav icon for Careers stays indigo because it points at the excepted block. Light theme uses a darker grey than the dark `#888780`.
+**Blocked / Next:** Vishal review. Overlaps #53 (nav Roadmap link grey) only in intent, not in code.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
+---
+
 ## [2026-12-04] Claude Code (local) — feat/home-odd-even-bars · odd/even hue bars on the homepage
 
 **Mode:** Execution
