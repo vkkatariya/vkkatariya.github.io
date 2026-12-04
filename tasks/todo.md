@@ -4,6 +4,16 @@
 
 ---
 
+## One accent colour per page (2026-12-04)
+
+Goal: graphite + one accent per page. Home `--sand`, Projects `--lime`, About `--orange`; Roadmap unchanged; nav links in page colours, Roadmap link grey `#888780`.
+- [x] Scoped token remap (`#pg-home`, `#pg-projects`, `#pg-about`), via `--c-*` on `:root` so it follows the theme
+- [x] Hardcoded colours: timeline, badges, contribution grid, homelab LEDs, finance bars, top glow (per active page), `--nothing-red`
+- [x] Tests: two rewritten (timeline icons, project icons), new two-tone test (both themes) and nav test
+- [x] README Colour paragraph
+- [ ] Not checked: focus ring / search palette / pop-ups outside the pages, SVG icons with hardcoded `rgba()` strokes
+- [ ] Decision: status colours (`.skill-row.pct-low` amber, `.resource-level`) are now the page colour on Home/Projects/About
+
 ## Status legend
 - `[ ]` — queued
 - `[~]` — in progress

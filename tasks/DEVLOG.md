@@ -5,6 +5,21 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-04] Claude Code (local) — feat/two-tone-pages · one accent colour per page
+
+**Mode:** Builder
+**Did:**
+- Home sand, Projects lime, About orange; Roadmap untouched. `#pg-home/#pg-projects/#pg-about` remap every hue token, `--acc`, `--h` to the page colour (`--c-*` on `:root`, so light theme follows).
+- Hardcoded colours handled: timeline, badge fills, contribution grid (4 strengths), homelab LEDs, finance bars, `--nothing-red`, top glow per active page. Nav links in page colours, Roadmap link grey `#888780`.
+- Tests: two rewritten by design (timeline icons, project icons), new two-tone test (dark + light) and nav test. README Colour paragraph updated.
+
+**State:** `lint:html` 0 errors; screenshots dark+light for all four pages checked at 1280px; `npm test` 112/112; phone light home checked at 390px. Focus ring, search palette, pop-ups and SVG icons with hardcoded `rgba()` strokes not checked.
+**Decided:** `prototypes/two-tone-preview.html` did not exist; built from the handover notes and the mockup JPGs. Status colours (amber/green) collapse to the page colour too.
+**Blocked / Next:** Vishal to review the PR; Roadmap recolour later.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `README.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+---
+
 ## [2026-12-04] Claude Code (local) — feat/home-odd-even-bars · odd/even hue bars on the homepage
 
 **Mode:** Execution
