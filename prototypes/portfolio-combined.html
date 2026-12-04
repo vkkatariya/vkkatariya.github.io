@@ -3661,13 +3661,16 @@ body{isolation:isolate}
 :root #pg-home :is(.w,.about-contact,.pcard),
 :root #pg-projects :is(.pi,.cs-stat,.feat,.vis-wrap,.cs-skills),
 :root #pg-roadmap :is(.phase-card,.guide-col,.tl-header,.tl-body-inner,.topic-card,.career-card,.resource-item,.mapbox,.mcard),
-:root #pg-about :is(.photo-frame,.edu-card,.skill-group,.lang-card,.int-card,.contact-card){
+:root #pg-about :is(.photo-frame,.edu-card,.skill-group,.lang-card,.int-card,.contact-card),
+:root #pg-me .me-card{
   background:var(--gl-fill);
   -webkit-backdrop-filter:blur(var(--gl-blur)) saturate(1.2);backdrop-filter:blur(var(--gl-blur)) saturate(1.2);
   box-shadow:inset 0 0 0 1px var(--gl-line),inset 0 1px 0 var(--gl-hi),var(--gl-drop)}
 
 /* pop-ups sit over text, so they stay mostly solid */
 :root .sx-panel,:root .modal{background:color-mix(in srgb,var(--bg2) 82%,transparent);box-shadow:inset 0 0 0 1px var(--gl-line),var(--gl-drop)}
+/* search window: glass too, but denser than the cards because results text sits on it */
+:root .sx-panel{-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(1.2);backdrop-filter:blur(var(--gl-blur)) saturate(1.2)}
 /* nested items: tint only, no second blur */
 :root :is(#pg-projects,#pg-roadmap,#pg-about) :is(.nd-node,.pipe-stage,.plat,.cs-tech,.pi-tag,.edu-mod,.edu-tag,.sk,.cc-icon,.chip){background:var(--gl-sub)}
 
