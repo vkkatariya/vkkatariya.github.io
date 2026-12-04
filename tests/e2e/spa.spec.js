@@ -331,6 +331,18 @@ test.describe('final fixes', () => {
     }
   });
 
+  test('home: a widget without a bar stays without one on hover and click', async ({ page }) => {
+    await page.goto(SPA);
+    const w = page.locator('#pg-home .w[data-nobar]').first();
+    const edge = () => w.evaluate(e => getComputedStyle(e).borderLeftColor);
+    await w.hover();
+    await page.waitForTimeout(400); // past the .35s transition
+    expect(await edge()).toBe('rgba(0, 0, 0, 0)');
+    await w.click({ position: { x: 20, y: 20 } });
+    await page.waitForTimeout(400);
+    expect(await edge()).toBe('rgba(0, 0, 0, 0)');
+  });
+
   // index of each item among its siblings -> does it carry the 4px hue edge?
   const projectBars = page => page.evaluate(() => {
     const bar = e => { const c = getComputedStyle(e); return c.borderLeftWidth === '4px' && c.borderLeftColor !== 'rgba(0, 0, 0, 0)'; };
