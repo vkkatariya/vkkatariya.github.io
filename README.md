@@ -54,7 +54,7 @@ The look combines four layers, each used where it fits:
 | Numbers and data | DM Mono |
 | `V` / `K` initials only | Cormorant Garamond italic |
 
-**Colour**: a neutral graphite base (`#1B1C1D` dark) with a teal accent (`#2FD9BE`). Nine hues (blue, teal, cyan, indigo, purple, pink, orange, lime, sand) colour nav icons, widgets and project cards through a per-element `--h` token. Each hue has a darker variant in the light theme so text and icons keep AA contrast.
+**Colour**: a neutral graphite base (`#1B1C1D` dark) with **one accent per page**: Home sand, Projects lime, About orange. Inside those pages every hue token (`--blue` ... `--amber`, `--acc`, `--h`) is remapped to the page colour (`--c-home`, `--c-projects`, `--c-about`). The shared nav shows each link in its page colour, Roadmap in neutral grey `#888780`. Roadmap keeps its nine-hue palette for now. Each hue has a darker variant in the light theme so text and icons keep AA contrast.
 
 ---
 
