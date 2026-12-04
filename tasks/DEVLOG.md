@@ -5,6 +5,23 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-04] Claude Code (local) — fix/review-findings · code + security review fixes
+
+**Mode:** Execution
+**Did:**
+- Closed roadmap modal is `inert` (was focusable via opacity/pointer-events only); `openModal` clears it, `closeModal` sets it. First try with `visibility:hidden` broke focus-in (child stayed hidden), so switched to `inert`.
+- `vercel.json` now sends CSP (`frame-ancestors 'none'`, no external scripts, Google Fonts allowed), nosniff, Referrer-Policy, Permissions-Policy. CSP verified clean (no violations) on index, SPA hashes, `/me` gate and four resume pages with a local server sending the same headers.
+- `.vercelignore` now tracked (tasks, homelab-configs, docs, tests, .claude, .github, CONTEXT/CLAUDE/AGENTS/README, package files); `pages.yml` removes the private paths before upload because Pages ignores `.vercelignore`.
+- 3 GitHub links got `rel="noopener noreferrer"`; 14 `javascript:void(0)` hrefs became `#projects` (their onclick already returns false).
+- 3 tests added (modal inert, link hygiene, headers + ignore lists).
+
+**State:** `npm test` 112/112, `lint:html` clean.
+**Decided / left:** not changed on purpose: tailnet hostnames shown on the page (`me.`/`buddy.auxois-wyrm.ts.net`), clear-text email, Google Fonts (self-host later), 36 inline `onclick`s (why the CSP keeps `'unsafe-inline'`). Reviews were not full line-by-line (CSS and static body only grepped).
+**Blocked / Next:** Vishal decides on the tailnet name and font self-hosting. Verify headers on the live Vercel deploy after merge.
+**Modified:** `prototypes/portfolio-combined.html`, `vercel.json`, `.vercelignore`, `.github/workflows/pages.yml`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
+---
+
 ## [2026-12-04] Claude Code (local) — feat/home-odd-even-bars · odd/even hue bars on the homepage
 
 **Mode:** Execution
