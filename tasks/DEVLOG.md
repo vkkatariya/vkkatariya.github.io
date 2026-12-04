@@ -14,9 +14,11 @@
 - Roadmap internal nav keeps its own glass styling to match the preview. Coloured bars and odd/even rule untouched; `/me` untouched.
 - Contrast: "01 / 04" moved clear of the bar-chart icon (`.proj-head` padding), light `system time` and `currently enrolled` darkened. Two pre-existing light/dark misses remain (roadmap "learning path overview", about "Education"), same as before.
 - Computed-style parity check against `glass-preview.html` (rest + hover, dark + light, 4 pages): 1 diff, the light Projects `.pi` hover shadow, kept as the handover's recipe intends.
-- New tests: outer cards blur on all four pages; `#gl-bg` outside every `.page`. Docs: CLAUDE.md design-layers table, CONTEXT.md.
+- Follow-up at Vishal's request: `/me` `.me-card` and the search window (`.sx-panel`) are glass too (same recipe; panel keeps its 82% fill for legibility).
+- New tests: outer cards blur on all four pages; `#gl-bg` outside every `.page`; `/me` card + search panel blur. Docs: CLAUDE.md design-layers table, CONTEXT.md.
+- Test race fixed: the roadmap scroll-progress spec scrolled before the page finished easing in (failed only in full runs with glass); added the 700ms settle other specs use.
 
-**State:** Screenshots checked at 1440, 820, 390 (dark + light). Full `npm test` and the blurred-element count / phone scroll check not finished when this was written.
+**State:** `npm test` 123/123, `lint:html` clean. Screenshots viewed for most pages/sizes plus `/me` and search (dark + light). Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done.
 **Decided:** Keep `.timeline` and `.sx-panel`/modal as before (timeline keeps its own glass; pop-ups mostly solid per handover).
 **Blocked / Next:** Vishal review; real-phone scroll test (Projects ~79 and Roadmap ~65 blurred elements); no merge or deploy until go-ahead.
 **Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `CLAUDE.md`, `CONTEXT.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
