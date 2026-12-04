@@ -6837,6 +6837,13 @@ function balanceBars() {
     cards.forEach(el => el.toggleAttribute('data-nobar', shown.includes(el) && (slot(xs, el.offsetLeft) + slot(ys, el.offsetTop)) % 2 === 1));
   });
 }
+// Home: the big widgets (2x2, 3x2) always keep their bar; the smaller ones alternate in page order. Grid sizes are irregular, so a
+// row/column checkerboard would not read as odd/even here.
+function balanceHomeBars() {
+  const small = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')].filter(el => !el.matches('.s22, .s32, .s41'));
+  small.forEach((el, i) => el.toggleAttribute('data-nobar', i % 2 === 1));
+}
+balanceHomeBars();
 let barsQueued = false;
 function queueBars() {
   if (barsQueued) return;
