@@ -5,6 +5,18 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-05] Claude Code (local) — docs/openwiki-setup · commit OpenWiki index, workflow and agent-doc blocks
+
+**Mode:** Execution
+**Did:**
+- Committed the user's OpenWiki setup as given: generated `openwiki/` index, `.github/workflows/openwiki-update.yml`, and the OpenWiki blocks in `AGENTS.md` and `CLAUDE.md`.
+- Left `prototypes/glass-preview.html` out (throwaway mockup, handover said never commit).
+
+**State:** committed locally, NOT pushed. `openwiki/` was generated before PR #57 and still names two tailnet hostnames (`runtime-services.md`, `routes-and-site-map.md`); the repo is public and Vercel serves the root, so `openwiki/` is also not in `.vercelignore`.
+**Decided:** hold the push until Vishal picks: regenerate/sanitise the wiki, and add `/openwiki` to `.vercelignore` and the `pages.yml` list.
+**Blocked / Next:** Vishal's call on the two points above.
+**Modified:** `AGENTS.md`, `CLAUDE.md`, `.github/workflows/openwiki-update.yml`, `openwiki/**`, `tasks/DEVLOG.md`
+
 ## [2026-12-04] Claude Code (cloud) — claude/funny-cori-987mm5 · /code-review of the SPA (5 findings)
 
 **Mode:** Execution
