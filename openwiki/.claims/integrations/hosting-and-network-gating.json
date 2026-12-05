@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1a38fc7a0e1b3eb7972c574983273ac43ca10d95d0dff0c8d8fd15a29a210bed",
+  "claims": [
+    {
+      "id": "claim_43eac04f80ec4ade802f21380a3f1ecf",
+      "statement": "The checked-in Vercel configuration declares a static deployment with no framework, serves from the repository root with clean URLs, and defines redirects for legacy prototype paths; it does not specify a private-access gate or route `/me` to athena.",
+      "evidence": [
+        {
+          "resource": "repo://vercel.json#L1-L72",
+          "version": "repo-lines-v1:sha256:d0fd97c2462e03a04321f4feb3e123e7b37d789b71f7c2d9cb3d64bd363814de:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3e78f5a4e924af4a17cb30bfc3bbd0c",
+      "statement": "The documented hosting model separates public Vercel portfolio delivery from private `/me` services intended for athena behind Tailscale, but repository reference/configuration files alone do not establish deployment, DNS, or live infrastructure state.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L31-L63",
+          "version": "repo-lines-v1:sha256:168564f5a807b966db2645650cadfe2d6156c96872149e38cff318f88473e2d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYzg0Zjk2NWNkZGI1MDFhMDI4NTZmYzgzOWUyNGMwMmNmZjU5YmYyZmVhNDBmZjViOGQ1ODQzNmUwNzFmYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMzE3OTc1YmRhZjUzYTkwOTNkNzIxNDBmZGNlNGMwMDM0MjI3ZjFiM2JlNWM0MjJmOTE4MWFmMTgyMmY5YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ODE5ZDY5MTEyMjViODkxYTFlYzI3NDY0NzZlNmQxOGVmNTE4MGYxNzQ0NzI3YjU5M2U3MDliYWRjNGNiZjQifQ"
+        },
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L1-L7",
+          "version": "repo-lines-v1:sha256:ab4e24b5ad0033b581e8447ff87b5674257c62c95cef76f33892a330e55f1e68:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE5OTQ2MTg0ODRmNjg1YmRiYjQxZjE2ODU3ZWE0ZDAzZmFmZDk5ZmM1MzMzZmI2M2Y3ZGRhYjc4MWRiNTg1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZlZTNmNmVlOTRhMzRhYzJkYjJkNGRjMjYwZTk5YzZjZjVkYTgyYTc2MjQyZTQ1MTNmNWI1NDE0MDBlNjFiZCJ9"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L1-L5",
+          "version": "repo-lines-v1:sha256:991ec469ada3a48e71916a18b460941d05b572b3fa8633ec273d2f1bb4e2b646:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JjOTM0ZmZlMWFmNjc1MjBjZGQ5YTdjYTRmOTZiOGRjMjhlODEyMDQxOTRhZWMwZDE3MzI5MjFiNzYzNTk3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTUwMjRlMDU0MmM1YzYyODEzMDlhMmVmMzdiNjNjMWU3Y2QxNGMxMDNkNTY0ZDJhNTcwMDQzNjdjZmZjN2FjYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_04ee08c2e9bd454a99a7cbf2a9101bdf",
+      "statement": "The Caddy reference uses a remote_ip matcher that returns HTTP 403 for source addresses outside the Tailscale IPv4 range 100.64.0.0/10 before proxying allowed requests to localhost:8900; this depends on the upstream being inaccessible directly from public interfaces.",
+      "evidence": [
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L7-L20",
+          "version": "repo-lines-v1:sha256:b796dc02b09f2fcf400fb5bc88c66b805d0d12e27d9b906f333c9f98b0c1bbc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMGQ2NDUyZTMzNjQ1NjNlN2Y5NmMyMWUxNDIyYTUyMTY4MjAyNmQ1Y2Y5OGM4YTEzZWZjNDQ4M2NmMzA4ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNzE5YTE4MDMwZTU3ZGM3YzhiY2ViMTE5ZGJmYjlkMTYyMzYxNzQ2NTk3NGQzZGEzNjQzOWU4ZmE1ZjY1ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTMyNzQxZGQ5NzcxYTA0YWI0OWZkMmQ3YzFkZWM4N2QzYmE0OGM4OWFiNDZjMmRiMmEzZTZmY2JmNzAzZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8774a086a1b64f82bf8c477640643d14",
+      "statement": "The documented alternative is binding the upstream only to the Tailscale IP and proxying to it, without the Caddy remote_ip matcher; the upstream must not listen on 0.0.0.0 or a public interface, and the reference recommends Caddy reverse proxy with automatic HTTPS for production.",
+      "evidence": [
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L22-L29",
+          "version": "repo-lines-v1:sha256:688791a6f9937ac7f8ea70ca3cfcaf5bc32fef5ab43655eafae512884b46ba56:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdiZmIzYTQ4ZmU1ZWQ0ZTQ0ZTUxYTAwZmVjN2IxYzI4NDU2OGZiNTZlYzdiZTBhNjdmZTFkMTdhN2FjNjAxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMwZjQyMjA1ZDcyNTY2NThmYjgyMTU0NTAwOTBkNWMxNWU1MzE3YWZjMDU1Y2NjNzY0ZmU0MDFiYjY3OGIyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBjZDE1NTFlOGU1NDgwM2RhY2M4NmZlYzEyNTNmMzliZDQ1ZjhlNDE0ZmQ0ZjE2N2MxNjA1OGNjMmViMTljMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFhMTA0YjBkZDJlZTJiMDZhYzJmZWU3MmU1ZTkzMWVjMjYyM2Y0OTYxZDA4YzY1MTExMGFjMjZmYmQxMzU1NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_264159a314a645a2a1044530715e19df",
+      "statement": "The documented private-access boundary is network/proxy enforcement rather than page-level passwords or client-side checks, and private `/me` content must not be included in the public Vercel deployment.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L49-L63",
+          "version": "repo-lines-v1:sha256:e263b5baf7c839f8ccf9b9c953e9aa01912f457463ccea86de6a2b4243846f2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZjQ0MTI3NDM3NzJjOWU3M2M2OTQ2YjNhNjQ1YThlZmIxNzI3MjBlMjBlMGZmNDQwNGQ0ODhhN2QwNTlhZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMzE3OTc1YmRhZjUzYTkwOTNkNzIxNDBmZGNlNGMwMDM0MjI3ZjFiM2JlNWM0MjJmOTE4MWFmMTgyMmY5YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiYWExODQ0OTIyMGI4MGY5NjUxMjA3NDVjYzE3ZjJjYzBhYzJjNmZhN2Q3YzRiZDdhODQzNTY5N2Y2MDcwNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ODE5ZDY5MTEyMjViODkxYTFlYzI3NDY0NzZlNmQxOGVmNTE4MGYxNzQ0NzI3YjU5M2U3MDliYWRjNGNiZjQifQ"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L31-L36",
+          "version": "repo-lines-v1:sha256:06950de5e5ac4ae457f93fa166de1faf80e251036f09906058d755edc1e7a0c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg1NDkyMWZlNmUxZWM3ZDYzNjc2NzE4YjM2NTRmZDhhMTg3NDYwODE1ZmM0MzZjNmQ2ZTJlZWNkNWY3ZTg3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTlkNTQ1ZmVhY2I1ZDI1YjRiMzhlYjgyODQ0MjVjNjRkMzQ2YmRmNTdjMTI4YmVkOTM5ZDhhZjE4Y2U2MWViZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09f76c27cb754496b6af5c9da6ff779c",
+      "statement": "The Caddy reference specifies an IPv4 source-range example only; it does not specify IPv6 behavior, Tailnet ACL policy, or broader identity authorization.",
+      "evidence": [
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L31-L36",
+          "version": "repo-lines-v1:sha256:06950de5e5ac4ae457f93fa166de1faf80e251036f09906058d755edc1e7a0c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg1NDkyMWZlNmUxZWM3ZDYzNjc2NzE4YjM2NTRmZDhhMTg3NDYwODE1ZmM0MzZjNmQ2ZTJlZWNkNWY3ZTg3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTlkNTQ1ZmVhY2I1ZDI1YjRiMzhlYjgyODQ0MjVjNjRkMzQ2YmRmNTdjMTI4YmVkOTM5ZDhhZjE4Y2U2MWViZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L7-L20",
+          "version": "repo-lines-v1:sha256:b796dc02b09f2fcf400fb5bc88c66b805d0d12e27d9b906f333c9f98b0c1bbc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMGQ2NDUyZTMzNjQ1NjNlN2Y5NmMyMWUxNDIyYTUyMTY4MjAyNmQ1Y2Y5OGM4YTEzZWZjNDQ4M2NmMzA4ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNzE5YTE4MDMwZTU3ZGM3YzhiY2ViMTE5ZGJmYjlkMTYyMzYxNzQ2NTk3NGQzZGEzNjQzOWU4ZmE1ZjY1ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTMyNzQxZGQ5NzcxYTA0YWI0OWZkMmQ3YzFkZWM4N2QzYmE0OGM4OWFiNDZjMmRiMmEzZTZmY2JmNzAzZTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-12T14:54:45.447Z"
+  }
+}

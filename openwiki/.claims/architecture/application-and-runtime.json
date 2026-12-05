@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b5bbdd5687cdcc7ecc07f23163f26ff92b748d5e9e55661a6beb613880db8e20",
+  "claims": [
+    {
+      "id": "claim_70a1faa33ff44ae29a8af907f40cfe02",
+      "statement": "The deployed public portfolio is a static, framework-free application whose principal surface is a single HTML SPA containing its browser-side page behavior and styling; there is no application server or build artifact.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L14",
+          "version": "repo-lines-v1:sha256:a6fa71af6b76e758de375e5a3e5ad9849a9e91c001d6ce67848fc09856042ebb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZTIwNWJmOTkxNzQ0ODliNjE2YmNiMzk2MTQwMGIwOWE5YTFjZjJmNTQ0MTU3Mzg0ZWZiMmYyYzczMGViOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxZDhjNjQ5ZjU2YTM3ZDhkNWYwNDhlOTI1MTc0MjRmNGZlMDBhZjcxZGI2MTUwNzcyYTVhODhmMmU4MjlhYzYifQ"
+        },
+        {
+          "resource": "repo://package.json#L1-L20",
+          "version": "repo-lines-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_012f19542bbc4cd8a688684fcb0f6da6",
+      "statement": "Root index.html serves as an animated entrypoint that redirects to the SPA, supports a stay mode, forwards recognized section hashes, skips the intro for repeat visits in the tab session, handles storage failures by replaying, and offers a no-JavaScript meta-refresh fallback.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L119-L140",
+          "version": "repo-lines-v1:sha256:c2de63ba17ddc3b8c517b7016ee4dba14ddf17e79d0c978f5da85aef75c5066f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTRhMzIxMjBjMDM0ZWFmYzc2ZDQxMzgxNjZiZWI4YzdhOTY4YTM2MzNhMDAwOGU3NGY0MDZkZDlkMjEyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZWQ4MWNkMTZkZjg4ZDY5MjE2NjQ2ZDhkYWRhNzYzNGIzM2E2OTg2ZTljMjNhNzI2MzFkMTkzM2I2MzVhNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxOTQ4MzUwMGE0ZGU1OTkzODBmNDgyNGZjZWYzMDcwOTdmN2QwOTkzZDJkMmEyOWJmZWE0NTllMWRmYTMwNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://index.html#L30-L36",
+          "version": "repo-lines-v1:sha256:3f36476e7cfe2a3adab8ae84fd4f57a86b6e64c46fdd6d711e5e0a1e601f4f9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODlmYjcxMGU1MzEyZDMwNzYyYzAzMzdhY2QzYjUyZWZjMmNhZTkyNzlmNmU2OGJmMjVhYjYyZjM4NzZkZTFmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU0NjNiZjBiNTQyMGY2ZDRlZDM5NDhiMmVhM2NmYzljM2UxNmJhYmIxYjRlN2JjN2RhMDU4NDFiMzY3NTA4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyNWNjMmNlZTNjNzZmNDYxN2VlYTMyYzUwNzE4MjUyMzdjYTI1ODRmZTdiY2IwNGRmM2Q2M2EwOWQ1M2Q2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTkwOTM0ZmE0OGZiM2IwZThhNGI0Y2NiZDI1M2YzNmFlM2UyZDQ1ZDUxYWM0ZWYyMDkwZDIyZmM1YmJlYmM0YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_87444b725870455b8333880d3ed96e5b",
+      "statement": "The SPA uses in-place page switching; its public Me section is only informational, while real private Me content is served separately from a Tailscale-restricted home server and is excluded from the public deploys.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L50-L60",
+          "version": "repo-lines-v1:sha256:e9870249b844846e4c50ec1eb1d232fd0ccf53dd05b6ef31f7e0ae04968c78fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDVjYWE2ZGE4Yzk4YWM1OTkyZThhZTY3ZDU2ZjQ1MGUzMDY1ZTllMDY5ZmJlNjgwODJjNTNiMDljMmY2NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOGNiZDAzNzczZDUxZDE1ZDE1ZWI3NmE0ZTdkMTM4MGUxYmFkOTRiZjBjMGU0MTFiYjQ2MTZiOTM1ZmRhZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiN2Q3YmUwOGIwZDQ2NmJlMTI5NTdkMTNmMDRlYjgzYzBjMDE4Y2ZlYjEzNDNkNTQwZDJkYjQ4MWVjNWNhOTkifQ"
+        },
+        {
+          "resource": "repo://README.md#L8-L25",
+          "version": "repo-lines-v1:sha256:c35dd2da1bd38b98118a6831c055105359e137685fc2fca450107e749dc50d9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNTkyZTZkODg0NGY2NzEzYjk0N2FiZDI5ZjgwYjUyYWNkMGU1NGI0MjUzYjMwYThkOTQ0NTJjM2M1MWJkYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNmVlOWJiNzJhNjc0MmY3NzE2ODkwNDExNDRmN2IyZTM4ZDliZWJmMjY2M2E4NzhkNDJiMjAzOGIzNDZmYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5YTIzNjFmYWQ3MzgzMDA3ZmViN2YyMGFhMWE0MzUzZjY1NWRlMGI2NjZmOWYyYmZjYWIzODg4OTNlMmFiOWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f1bbe88eac442b89c5dd90acd7212d3",
+      "statement": "Vercel deploys repository-root static output with clean URLs and explicit compatibility redirects, while GitHub Pages is a separate mirror deployment; extensionless routes and redirect mappings form part of the public URL contract.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L48-L60",
+          "version": "repo-lines-v1:sha256:b8bdb1246cee44674645917399a9eaf9d438b404f4e1c14377b2239b747cec20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNTVkODgwNmRhN2M2ZDk0ZTViZTBkZWRiOTJlMmRiMjEzMGU0MzFkYzhkMzE1ODM1OWZmN2Q5MjAyODVmMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlYWNkZDc2YmZlYWQwZWRmMmRiNTU4ZjZhY2ViNzU1MDk0YmMwN2VjMTRiNThjMDM1NGVlMjU2M2FhZmQyYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiN2Q3YmUwOGIwZDQ2NmJlMTI5NTdkMTNmMDRlYjgzYzBjMDE4Y2ZlYjEzNDNkNTQwZDJkYjQ4MWVjNWNhOTkifQ"
+        },
+        {
+          "resource": "repo://README.md#L98-L111",
+          "version": "repo-lines-v1:sha256:96db2d764be0a1bdf70815712773b055423bdc71bb4c050d166a8c43f580b6a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMWM5YTcyZmNiMjBlNDI2ODUzZTUyNzNmZDVjOTlkMWRiYjkzNjVmNDk2NGJjMTA4NmZjMDcyMDVlNTg5ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3N2Q1ZTkyM2VlNGQ1YzY3MGM0ODg3ZjRmOTg3MDcyYzE0MzQzYzk2MTlmMTAyNzlmZWQ3NWFlOTZiYTc1YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YjIyNDk3NmNmMDdkNjc5Mjg1YmEwM2U3M2VjOWZiNTJjZjMyMzhkZmMzNzgyYmVjYjdhYWVhZWRjYjQ3OTIifQ"
+        },
+        {
+          "resource": "repo://vercel.json#L1-L16",
+          "version": "repo-lines-v1:sha256:9795e59452e7fdd734aaa3cacf3aba1b0df3b08b0fa9bb961c306002508d459c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NWU1M2ZjMWQwYjhhNjRkODQ0M2U3ZmM5YzgzOGQ2MTVjMWRiZTc2OTkyZWRjYzVkOGExMDAyYjljZDQ3OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aba89c4ae2044e3e9173bd9e98adee81",
+      "statement": "The resume is an independent static HTML surface and the site has no application backend; development/build and quality checks use direct static serving, HTML lint, and Playwright browser tests.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L21-L25",
+          "version": "repo-lines-v1:sha256:a404c6f5dea38f43d6a7a4dddfe8b8c28971b6f3cf68fd47bcf342aee721903f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkNjdjODg5YmFhOTJlYjJkNWNiMmJmZmFjZGI5ZmUxN2MwYzZiNzg4NzVlNDg0NDZiMWNlYzc1ODQ5NDFmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI1OTJlNmQ4ODQ0ZjY3MTNiOTQ3YWJkMjlmODBiNTJhY2QwZTU0YjQyNTNiMzBhOGQ5NDQ1MmMzYzUxYmRiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY3M2I4NmVmNjU2ODdjYTUxNTcyNzQwNDIwMTkyNGI1OGQzYmY3YWU4ZjExY2E0ZGE1ZDlkOWZhYzRiMDYzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTlhMjM2MWZhZDczODMwMDdmZWI3ZjIwYWExYTQzNTNmNjU1ZGUwYjY2NmY5ZjJiZmNhYjM4ODg5M2UyYWI5YyJ9"
+        },
+        {
+          "resource": "repo://README.md#L62-L83",
+          "version": "repo-lines-v1:sha256:7983663aacd6d862bd17a3ae5112c1958d14326ae15356587bf6992d802dbffa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYmNhZDg3MGM0M2M4M2M3NGZlOGYzNWJmZDdlYzkxNzI2YzVlMzNhMDU2Nzc3ZDkzYTFkOTg0MTFkYWQwN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMGUyODM0ZTY5MmUzMmViYzIzYjBhZWM0MzI4NDdiOTlhMjkzOGQ4MGUyMGZlZTI1NzQ5YWY1YjYyZjQ0NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNzQwNWE3ZjQ5YzhjMzlmOGM0Mzg0YmQyZDgwMzRkNTIyNTA4YmViZWI5ZmUxMWFmMTFmMGFjOGM1NmYwZDQifQ"
+        },
+        {
+          "resource": "repo://package.json#L1-L20",
+          "version": "repo-lines-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c33828769e034bc396ee42d44d19dcb1",
+      "statement": "The SPA is the current runtime, while a SvelteKit rewrite is only planned and not started.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L117-L130",
+          "version": "repo-lines-v1:sha256:a25b43968a34287ac166cd3d3858a697459db4762bde9a54fc6d2ddf7dc054eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMWY5NzczYzU4MzZhOWIzNWY5ODMxMzBmZjg1YTQ2NWZmZWI1NTJkZjk0NmUyM2NiMDM3YTFkYWQ0YTZlOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMjhlZjJkYjlhYWQxMDg5ZTU5NDUxNTg5MWQ0MTU1Y2NlZGFiZTBjNjA4M2NkM2M4ZjdmNjUzZmVjZmNkYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwM2VlNDg3MTM0ZWU4YzhhOGJjNWM0ZmFkNWZhY2E3NTM4M2E5MjY0MjBmMGViZjUwZDU1ZWViOGI0NzEzY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80ebcad8bb8a4418a6894eeab399afb9",
+      "statement": "The public portfolio is implemented as one static HTML document that co-locates its page markup, shared styles, and browser-side behavior, rather than as a running SvelteKit application.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L1-L20",
+          "version": "repo-lines-v1:sha256:d9088bb7de5873f9909dc1c82410808e18ad1eebe3d77396e77414565d641498:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMGI2ZjVlMzA5ZGY4ZmNlODgxNWY5MDhkZDY4MjFiMDQ5NmNmNDNjZDlmYjRmZjdlYTljMGNlNzQ3NzA4MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZTE4OGNmZTE5ZWVjZWI0ZDIyY2VmNWM0MjM5ZDZkZjc0OTgzM2QxZDgyYWNiMWI0MGRjNGQ5ODM5MzFkYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjIwYmJkOTdmYmUxNDkxYmQxMTkxMTQ1YzQxNzg1NjhlNWUwYWFiYTI3Y2QyN2I5ODliNDhjNGUxYzQwYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36e3ac169e1e40019f267c60a3c387f1",
+      "statement": "Portfolio navigation changes page surfaces in place within the combined HTML document, while shared navigation and styling serve the different surfaces rather than each surface being a separately loaded framework route.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L1-L300",
+          "version": "repo-lines-v1:sha256:0f7c375bbea435865d4673b28017ea6f09a1847590e7d953dbd432fc0f94cc17:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZDBiNmY1ZTMwOWRmOGZjZTg4MTVmOTA4ZGQ2ODIxYjA0OTZjZjQzY2Q5ZmI0ZmY3ZWE5YzBjZTc0NzcwODI2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhZWQ0YWZjYWM1OGUxNTJiYmVmZmM2NzBjMjQ2OGNhMmU5ZWM2OThhNDVlMGI0M2I1OGQ0YWQ1NzQzZWEwOGVhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzZjFhNGEyOGNmYmFmMjFhYjRmNjE5MjhkYWFlZjIxZTViM2U2NmFjZTliMDhiOWU3ZDNmNzY2MjczOTI4NzA4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4341f095bc94cfab8d868491632afed",
+      "statement": "The combined portfolio document initializes theme from browser local storage and guards storage access so blocked storage does not prevent startup; its shared CSS defines theme tokens and reduced-motion and focus-visible behavior.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L1-L20",
+          "version": "repo-lines-v1:sha256:d9088bb7de5873f9909dc1c82410808e18ad1eebe3d77396e77414565d641498:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMGI2ZjVlMzA5ZGY4ZmNlODgxNWY5MDhkZDY4MjFiMDQ5NmNmNDNjZDlmYjRmZjdlYTljMGNlNzQ3NzA4MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZTE4OGNmZTE5ZWVjZWI0ZDIyY2VmNWM0MjM5ZDZkZjc0OTgzM2QxZDgyYWNiMWI0MGRjNGQ5ODM5MzFkYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjIwYmJkOTdmYmUxNDkxYmQxMTkxMTQ1YzQxNzg1NjhlNWUwYWFiYTI3Y2QyN2I5ODliNDhjNGUxYzQwYjQifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L46-L190",
+          "version": "repo-lines-v1:sha256:1ac4e7ee6cca0aac6e9a3a163cf55113939ee78198a1a8a448e16780bfbf69fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwZDcyOTc2Mjk5YzM1MWFiYjFmNjhiYjgxMTk5ZDUyZjczMmMxNzI2NDU1NTRhYTJkNTYyNWMxM2I1YjllNGM4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjNjgwNDRkMjEwMTJlNTdkZDVhY2Y0NjJlNDBmZjQxMmU2N2ZkYWJkMjBhYmJiMGI1ZGNlNDA1YzNjMWEyNTFjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0NjZmMDgyMTliZjQ0NGMwMjAyNGYwM2QxNGEwZWZlMWYzMmMzNDdjNGY3NmM5YTMxNmU4MGE0YzNkMjI2YmM0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyY2UxNDYxNTRiMmIwZjMwODUzNjNmMjAzNmFjZGQ2ZDEwMGVhYjRmZTc5MTkyMGIxNzYxMjNmYjFjOGQyOTZjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_76855a33f69a4e7fb021d099b7e50f0c",
+      "statement": "The current npm build is a no-op and static files are served directly; linting and Playwright tests are checks rather than a Svelte compilation/build pipeline.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L62-L83",
+          "version": "repo-lines-v1:sha256:7983663aacd6d862bd17a3ae5112c1958d14326ae15356587bf6992d802dbffa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYmNhZDg3MGM0M2M4M2M3NGZlOGYzNWJmZDdlYzkxNzI2YzVlMzNhMDU2Nzc3ZDkzYTFkOTg0MTFkYWQwN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMGUyODM0ZTY5MmUzMmViYzIzYjBhZWM0MzI4NDdiOTlhMjkzOGQ4MGUyMGZlZTI1NzQ5YWY1YjYyZjQ0NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNzQwNWE3ZjQ5YzhjMzlmOGM0Mzg0YmQyZDgwMzRkNTIyNTA4YmViZWI5ZmUxMWFmMTFmMGFjOGM1NmYwZDQifQ"
+        },
+        {
+          "resource": "repo://README.md#L98-L111",
+          "version": "repo-lines-v1:sha256:96db2d764be0a1bdf70815712773b055423bdc71bb4c050d166a8c43f580b6a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMWM5YTcyZmNiMjBlNDI2ODUzZTUyNzNmZDVjOTlkMWRiYjkzNjVmNDk2NGJjMTA4NmZjMDcyMDVlNTg5ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3N2Q1ZTkyM2VlNGQ1YzY3MGM0ODg3ZjRmOTg3MDcyYzE0MzQzYzk2MTlmMTAyNzlmZWQ3NWFlOTZiYTc1YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YjIyNDk3NmNmMDdkNjc5Mjg1YmEwM2U3M2VjOWZiNTJjZjMyMzhkZmMzNzgyYmVjYjdhYWVhZWRjYjQ3OTIifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a8100f3885441378aa68769cf71e733",
+      "statement": "SvelteKit is future planned work rather than the current runtime, so the combined HTML remains the public application's implementation boundary until migration occurs.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L117-L130",
+          "version": "repo-lines-v1:sha256:a25b43968a34287ac166cd3d3858a697459db4762bde9a54fc6d2ddf7dc054eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMWY5NzczYzU4MzZhOWIzNWY5ODMxMzBmZjg1YTQ2NWZmZWI1NTJkZjk0NmUyM2NiMDM3YTFkYWQ0YTZlOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMjhlZjJkYjlhYWQxMDg5ZTU5NDUxNTg5MWQ0MTU1Y2NlZGFiZTBjNjA4M2NkM2M4ZjdmNjUzZmVjZmNkYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwM2VlNDg3MTM0ZWU4YzhhOGJjNWM0ZmFkNWZhY2E3NTM4M2E5MjY0MjBmMGViZjUwZDU1ZWViOGI0NzEzY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L1-L20",
+          "version": "repo-lines-v1:sha256:d9088bb7de5873f9909dc1c82410808e18ad1eebe3d77396e77414565d641498:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMGI2ZjVlMzA5ZGY4ZmNlODgxNWY5MDhkZDY4MjFiMDQ5NmNmNDNjZDlmYjRmZjdlYTljMGNlNzQ3NzA4MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZTE4OGNmZTE5ZWVjZWI0ZDIyY2VmNWM0MjM5ZDZkZjc0OTgzM2QxZDgyYWNiMWI0MGRjNGQ5ODM5MzFkYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjIwYmJkOTdmYmUxNDkxYmQxMTkxMTQ1YzQxNzg1NjhlNWUwYWFiYTI3Y2QyN2I5ODliNDhjNGUxYzQwYjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-12T14:54:45.447Z"
+  }
+}
