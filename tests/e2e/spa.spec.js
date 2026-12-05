@@ -266,14 +266,14 @@ test.describe('final fixes', () => {
     await expect.poll(async () => (await box.boundingBox()).width).toBeGreaterThan(100); // width eases open over .3s
   });
 
-  test('every home widget label carries a hue (Hermes, About and Contact included)', async ({ page }) => {
+  test('every home widget label carries a hue (Dice, About and Contact included)', async ({ page }) => {
     await page.goto(SPA);
     const rows = await page.locator('#pg-home .w').evaluateAll(ws => ws.map(w => {
       const l = w.querySelector('.wlbl-row');
       return { label: l ? l.textContent.trim().toLowerCase() : '', color: l ? getComputedStyle(l).color : '', bar: getComputedStyle(w).borderLeftWidth };
     }).filter(r => r.label));
     expect(rows.length).toBeGreaterThanOrEqual(11); // 11 home widgets since "now" + "homelab" became one glass widget
-    for (const name of ['hermes oauth', 'about', 'contact']) {
+    for (const name of ['dice', 'about', 'contact']) {
       const r = rows.find(x => x.label.includes(name));
       expect(r, name).toBeTruthy();
       expect(r.bar).toBe('4px');
