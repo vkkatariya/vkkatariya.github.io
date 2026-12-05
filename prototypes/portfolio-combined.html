@@ -14,6 +14,9 @@
   });
 })();
 </script>
+<script id="glass-restore">(function(){var d={gl:'on',gls:'light',glb:'glow'},ok={gl:['on','off'],gls:['light','medium','strong'],glb:['glow','shapes','plain']},s={};
+try{s=JSON.parse(localStorage.getItem('vk-glass'))||{}}catch(e){}
+for(var k in d)document.documentElement.setAttribute('data-'+k,ok[k].indexOf(s[k])>-1?s[k]:d[k])})();</script>
 <script>
 window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
@@ -3667,6 +3670,29 @@ html:root.light{--w60:#404347}
 /* solid fallback */
 @media (prefers-reduced-transparency:reduce){html:root,html:root.light{--gl-fill:var(--bg2);--gl-blur:0px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root,html:root.light{--gl-fill:var(--bg2)}}
+
+/* ── Try-the-glass widget: three <html> attributes override the glass variables (defaults on / light / glow = the base look above) ── */
+html:root[data-gls="medium"]{--gl-fill:rgba(255,255,255,.065);--gl-blur:18px}
+html:root[data-gls="strong"]{--gl-fill:rgba(255,255,255,.10);--gl-blur:28px}
+html:root.light[data-gls="medium"]{--gl-fill:rgba(255,255,255,.52)}
+html:root.light[data-gls="strong"]{--gl-fill:rgba(255,255,255,.66)}
+html:root[data-glb="shapes"] #gl-bg i{background:linear-gradient(140deg,color-mix(in srgb,var(--gl-a) 36%,transparent),color-mix(in srgb,var(--gl-a) 6%,transparent));filter:blur(6px)}
+html:root.light[data-glb="shapes"] #gl-bg i{background:linear-gradient(140deg,color-mix(in srgb,var(--gl-a) 30%,transparent),color-mix(in srgb,var(--gl-a) 6%,transparent))}
+html:root[data-glb="plain"] #gl-bg i{display:none}
+@media (max-width:560px){html:root[data-gls][data-glb]{--gl-blur:8px}}
+html:root[data-gl="off"][data-gls],html:root.light[data-gl="off"][data-gls]{--gl-fill:var(--bg2);--gl-blur:0px;--gl-line:var(--w12);--gl-hi:transparent}
+html:root[data-gl="off"] #gl-bg{display:none}
+
+#pg-home #home-glass{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px 16px}
+#home-glass .wlbl-row{margin-bottom:0}
+#home-glass .gx{display:flex;flex-direction:column;gap:7px}
+#home-glass .gx-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#home-glass .gx-k{width:74px;font:11px var(--mono);color:var(--w60)}
+#home-glass button{font:11px var(--mono);line-height:1;min-height:26px;padding:0 11px;border-radius:999px;border:1px solid var(--w12);background:transparent;color:var(--w);cursor:pointer}
+#home-glass button:hover{border-color:var(--w30)}
+#home-glass button:focus-visible{outline:2px solid var(--c-home);outline-offset:2px}
+#home-glass button[aria-pressed="true"]{background:var(--w);border-color:var(--w);color:var(--bg)}
+#home-glass button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -3857,53 +3883,15 @@ html:root.light{--w60:#404347}
       <span class="sub">6 core · always building</span>
     </div>
 
-    <!-- 5 · CURRENTLY BUILDING · 1×1 -->
-    <a class="w s11 hue-purple" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('orlon-bot')?.scrollIntoView({behavior:'smooth'}),500);return false;" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;">
-      <div class="wlbl-row">
-        <svg class="ico ico-blink" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1.5" width="11" height="10" rx="2" stroke="rgba(255,255,255,.3)" stroke-width="1" fill="rgba(255,255,255,.03)"/><polyline points="3,6 5.5,8 3,10" stroke="rgba(255,255,255,.6)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="7" y1="10" x2="10.5" y2="10" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-linecap="round"/></svg>
-        now
+    <!-- 5 · TRY THE GLASS · 2×1 -->
+    <div class="w s21 hue-teal" id="home-glass">
+      <div class="wlbl-row"><svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="8" height="8" rx="2" stroke="rgba(255,255,255,.4)"/><rect x="4" y="4" width="8" height="8" rx="2" stroke="rgba(255,255,255,.4)" fill="rgba(255,255,255,.08)"/></svg>try the glass<span class="gx-na" hidden> · unavailable</span></div>
+      <div class="gx">
+        <div class="gx-r" role="group" aria-label="glass"><span class="gx-k">glass</span><button type="button" data-key="gl" data-val="off">off</button><button type="button" data-key="gl" data-val="on">on</button></div>
+        <div class="gx-r" role="group" aria-label="strength"><span class="gx-k">strength</span><button type="button" data-key="gls" data-val="light">light</button><button type="button" data-key="gls" data-val="medium">medium</button><button type="button" data-key="gls" data-val="strong">strong</button></div>
+        <div class="gx-r" role="group" aria-label="behind it"><span class="gx-k">behind it</span><button type="button" data-key="glb" data-val="glow">soft glow</button><button type="button" data-key="glb" data-val="shapes">shapes</button><button type="button" data-key="glb" data-val="plain">plain</button></div>
       </div>
-      <div style="font-size:14px;font-weight:600;line-height:1.4;color:rgba(240,240,240,.85);">orlon-bot<br><span style="font-family:var(--data);font-size:11px;color:var(--w60);font-weight:400">QLoRA · training</span></div>
-      <div class="dp">
-        <span class="on"></span><span class="on"></span><span></span><span></span><span></span>
-      </div>
-      <div class="pi-arrow" style="top:14px;right:14px;font-size:18px;color:var(--w60)">↗</div>
-    </a>
-
-    <!-- 6 · HOMELAB STATUS · 1×1 -->
-    <a class="w s11 hue-pink" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('homelab')?.scrollIntoView({behavior:'smooth'}),500);return false;" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;">
-      <div class="wlbl-row">
-        <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="3" rx="1.2" stroke="rgba(255,255,255,.3)" stroke-width="1" fill="rgba(255,255,255,.05)"/><rect x="1" y="5" width="11" height="3" rx="1.2" stroke="rgba(255,255,255,.3)" stroke-width="1" fill="rgba(255,255,255,.05)"/><rect x="1" y="9" width="11" height="3" rx="1.2" stroke="rgba(255,255,255,.3)" stroke-width="1" fill="rgba(255,255,255,.05)"/><circle cx="10.5" cy="2.5" r=".9" fill="rgba(61,220,132,.8)" class="ico-blink2"/><circle cx="10.5" cy="6.5" r=".9" fill="rgba(61,220,132,.8)" class="ico-blink3"/></svg>
-        homelab
-      </div>
-      <div style="display:flex;align-items:flex-end;justify-content:space-between">
-        <div>
-          <div style="font-family:var(--data);font-size:28px;font-weight:500;color:var(--green);line-height:1;letter-spacing:-1px;">2/3</div>
-          <div class="sub" style="margin-top:4px;">nodes online</div>
-        </div>
-        <!-- 3D animated server icon -->
-        <div class="ico ico-float" style="opacity:.5">
-          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
-            <!-- shadow layers -->
-            <rect x="5" y="25" width="24" height="5" rx="2.5" fill="rgba(0,0,0,.6)" transform="translate(.5,1.5)"/>
-            <rect x="5" y="17" width="24" height="5" rx="2.5" fill="rgba(0,0,0,.5)" transform="translate(.5,1.5)"/>
-            <rect x="5" y="9" width="24" height="5" rx="2.5" fill="rgba(0,0,0,.4)" transform="translate(.5,1.5)"/>
-            <!-- units -->
-            <rect x="4" y="23" width="24" height="5" rx="2.5" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
-            <rect x="4" y="15" width="24" height="5" rx="2.5" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
-            <rect x="4" y="7" width="24" height="5" rx="2.5" fill="rgba(255,255,255,.11)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
-            <!-- LEDs -->
-            <circle cx="24" cy="25.5" r="1.3" class="ico-blink led-dot"/>
-            <circle cx="24" cy="17.5" r="1.3" class="ico-blink2 led-dot"/>
-            <circle cx="24" cy="9.5" r="1.3" class="led-dot"/>
-            <!-- drive slots -->
-            <rect x="6.5" y="24.5" width="9" height="2" rx=".8" fill="rgba(255,255,255,.1)"/>
-            <rect x="6.5" y="16.5" width="7" height="2" rx=".8" fill="rgba(255,255,255,.1)"/>
-          </svg>
-        </div>
-      </div>
-      <div class="pi-arrow" style="top:14px;right:14px;font-size:18px;color:var(--w60)">↗</div>
-    </a>
+    </div>
 
     <!-- 8 · TECH STACK · 1×2 -->
     <div class="w s12 hue-orange">
@@ -7331,5 +7319,14 @@ window.addEventListener('DOMContentLoaded', routeFromHash);
 
 </script>
 
+<script id="glass-controls">(function(){var root=document.documentElement,w=document.getElementById('home-glass');
+var mq=window.matchMedia('(prefers-reduced-transparency: reduce)');
+var blur=window.CSS&&(CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'));
+function sync(){var na=mq.matches||!blur;w.querySelector('.gx-na').hidden=!na;
+w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(root.getAttribute('data-'+k)===b.dataset.val));
+b.disabled=na||(k!=='gl'&&root.getAttribute('data-gl')==='off')})}
+w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;root.setAttribute('data-'+b.dataset.key,b.dataset.val);sync();
+try{localStorage.setItem('vk-glass',JSON.stringify({gl:root.getAttribute('data-gl'),gls:root.getAttribute('data-gls'),glb:root.getAttribute('data-glb')}))}catch(err){}});
+if(mq.addEventListener)mq.addEventListener('change',sync);sync()})();</script>
 </body>
 </html>

@@ -4,6 +4,20 @@
 
 ---
 
+## "Try the glass" widget (2026-12-05)
+
+Source: `tasks/handover-glass-widget.md` (local, untracked). Branch `feat/glass-widget` from `origin/dev` (glass work is merged: `#gl-bg` and `--gl-fill/blur/line/hi/sub/a` exist under the expected names; CSP already allows inline scripts, so `vercel.json` is untouched).
+Goal: one homepage widget (`#home-glass`, 2x1) replaces the "now" and "homelab" tiles; it sets `data-gl`, `data-gls`, `data-glb` on `<html>` (defaults on / light / glow), saved as `vk-glass`.
+
+- [ ] T1.1 Failing tests in `tests/e2e/glass-widget.spec.js` (replace tiles, defaults, whole-site change, off, reload, head restore, junk storage, blocked storage)
+- [ ] T1.2 Markup: replace the two tiles; head restore script next to the theme restore; CSS after the glass block; body controls script
+- [ ] T1.3 Check the new icon in light mode (L-061); `lint:html` + `npm test`; commit `feat(homepage): add try-the-glass widget`
+- [ ] T2.1 Failing tests: phone rows, fits at 5 widths, touch size, reduced transparency, theme keeps choice, readable (pixel-measured, 2 themes x 3 x 3)
+- [ ] T2.2 Phone CSS, fallback CSS, contrast fixes (labels first, then shape alpha; stop and ask if a combination needs a redesign)
+- [ ] T2.3 Screenshots desktop / tablet / 390px, dark + light; CONTEXT/CLAUDE widget lists; DEVLOG; commit `style(homepage): widget layout, fallbacks and contrast`; push; PR against `dev`. No merge or deploy without go-ahead.
+
+Risks: removing 2 s11 tiles changes the home grid flow (check rows at all widths); odd/even bar rule must still work (widget gets no special bar); real-phone scroll test with `strong` needs a device.
+
 ## Glassmorphism surfaces (2026-12-04)
 
 Source: `tasks/handover-glass.md` (local only, not committed). Reference: `prototypes/glass-preview.html` (throwaway, never committed). Branch `feat/glassmorphism` from `origin/dev` (has `--c-roadmap`).
