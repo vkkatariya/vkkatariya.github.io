@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:720b54a75881a3b7d23d96787bac1f9276327bd9d1ce51b066b98129eb8cd180",
+  "claims": [
+    {
+      "id": "claim_d3a0321fdcc84e4b81f42ca97abc09ea",
+      "statement": "The current production root serves a static intro splash that forwards to the combined portfolio SPA at `/prototypes/portfolio-combined`; the SPA, rather than separate public server routes, hosts the home, projects, roadmap, and about views selected client-side.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L1-L34",
+          "version": "repo-lines-v1:sha256:3939d061fd63ba34a4b4232db6a41c7c0856dc7e2d2024193819da5162449602:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMGI2ZjVlMzA5ZGY4ZmNlODgxNWY5MDhkZDY4MjFiMDQ5NmNmNDNjZDlmYjRmZjdlYTljMGNlNzQ3NzA4MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0M2YwNjVlZTIzMGZjNmJkMWVhZDEzNjZkOTliY2Y2YWNmZmRhMGUwOGQxZjVhNjhhMzUzMTUzMTA3YzhkMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZWQ1OGY5OTViMmFmMjQ4OGJlODkzOTE3ZDJkYjk3YjdlNWIzNmI3NTljMjFiMGQzMTYzOTJiZDM3NzBmODMifQ"
+        },
+        {
+          "resource": "repo://index.html#L108-L139",
+          "version": "repo-lines-v1:sha256:884e9d16dfc5599d4939865a8c7d300b7b8f3b58b9f53ee405170194a3f644cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZGQ4ZTJiZGVkYmQ2ZWFhODgzZGZkZjY5YmVkOTM1NjNiNmJjNmFhYThiNzJlYzllNmE2N2ZiYmUxZjI3N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MGI4ZDVlYTM3ODk1ZDYzMWEyNjlmY2QxMGEwM2QwMjljZTQ0ODQ3NDJlZDRiZGY3MDQ3NGM3MGMyMWYwM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMjIxYmE5NzFjYWYzYTA3MDcyMmUwMGZmYmEwZWY2ZmQ3YzYxM2E5NjU0MTAzNThlMjVjYzRhY2MwMjc1MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZWQ4MWNkMTZkZjg4ZDY5MjE2NjQ2ZDhkYWRhNzYzNGIzM2E2OTg2ZTljMjNhNzI2MzFkMTkzM2I2MzVhNTIifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7043-L7066",
+          "version": "repo-lines-v1:sha256:21822755bbe72cb385439b7eb3124fe92f22dbb6bacbc7f3882998447af46dd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjM2RhYThjYWVhNGEwODk0YzM2OTNlYzRkMWI5MTE3Yjg5NmE0ZTZmOTgzNGJkM2JhNDcwMzM4NjgxMGIxNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OWI4YjFhYTUxNThmYjM2MzAwZDAzNzM2YTdmMzljMWYzNmQ4ODBiMGNlYzdiYzJkMGE5OWMzMDA2ZTQzYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYTQxNmZiOGU3YmIxMjVmMDQxYWE0YzA2ZDEyZTJlODJkYzQ2ZmMzYjdkZjA2MjNmYmM1ZWQ4MGY0MDNlODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MDYwOTQxMzMyOWY0OGFjY2YwM2U2YWZkZjA4ZmUzNDMzMTg2MWI1ZDQ1MjJhZjFhM2RiMjM3M2RkNTVkZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cb1ca4f08ca4674af8065cf15fd5217",
+      "statement": "The root splash preserves only recognized public page hashes during forwarding, supports `#stay` to remain on the splash, and skips the intro on repeat visits in the tab session; the SPA view selection is client-side navigation, not server routing.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L112-L138",
+          "version": "repo-lines-v1:sha256:166f4fb2f01221619608b2641d0342dc9d416d61ee34dfdb6d32c42ae1d36081:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MzllNmRhMTQ3OGRjMzllYTk0MTU5MWEzYzc3YzBlYjQxMTg2M2Y4MjExNGE2M2Y0ZmIzMDM2ZDkzZTM2MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMzBjOGVhYjU2ZTkwZmEwNjllNTk0YjA0ZDEwYWVlOTBjNjg2NGMwNDM0MGNiZWE3NDZkZTEzOTJiNDQ0MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZWQ1NGVkYzQyZmJiYmMzNjk4OGIyYTE4NGI2N2U0OTU2OGJlNDgwNzgzMjUzOGJhOWI3ZWRkYTUzNzQ0ZDgifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7043-L7066",
+          "version": "repo-lines-v1:sha256:21822755bbe72cb385439b7eb3124fe92f22dbb6bacbc7f3882998447af46dd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjM2RhYThjYWVhNGEwODk0YzM2OTNlYzRkMWI5MTE3Yjg5NmE0ZTZmOTgzNGJkM2JhNDcwMzM4NjgxMGIxNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OWI4YjFhYTUxNThmYjM2MzAwZDAzNzM2YTdmMzljMWYzNmQ4ODBiMGNlYzdiYzJkMGE5OWMzMDA2ZTQzYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYTQxNmZiOGU3YmIxMjVmMDQxYWE0YzA2ZDEyZTJlODJkYzQ2ZmMzYjdkZjA2MjNmYmM1ZWQ4MGY0MDNlODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MDYwOTQxMzMyOWY0OGFjY2YwM2U2YWZkZjA4ZmUzNDMzMTg2MWI1ZDQ1MjJhZjFhM2RiMjM3M2RkNTVkZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c23a5f6f1414f00ae34edf998a21498",
+      "statement": "The current Vercel static configuration enables clean URLs and declares non-permanent redirects from legacy prototype/about/projects/roadmap URLs to the combined SPA or hash sections, and from resume aliases to files in the resume directory.",
+      "evidence": [
+        {
+          "resource": "repo://vercel.json#L1-L72",
+          "version": "repo-lines-v1:sha256:d0fd97c2462e03a04321f4feb3e123e7b37d789b71f7c2d9cb3d64bd363814de:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76e43b427cf9432e84aa2a69804ff20c",
+      "statement": "The documented `/projects`, `/about`, and `/roadmap` clean paths are not current reliable Vercel routes: deployment documentation reports that rewrites with `framework: null` failed, while the SPA URL is the workaround.",
+      "evidence": [
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L163-L181",
+          "version": "repo-lines-v1:sha256:0069588b8ce93c4b9554c12766a4dd198bf2ed4aff4f1a17d1ad8b55cdc16d2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MzNiNjI1MjkxZjUzMDU3M2RmNjExZGRiYzZlOWM2YmM4YmI3NTg2NTFmMTZjYTA3ZjRmZWFmMDA3MzkzYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0YjFmM2UyYzI3NTEyZDFjM2M1ODRiYTJiMjk0ZmY1ZDA5MTJkMmZhOGVhODhkMDRmNGU2ZjY3M2FhZDgxNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZjFiMTEzZTQ4ZjI0MTM1YTI3ODQzOGVkMTk4ZTA2ZTIwOTI3YzIxZjFjYzY4MTljY2U2MjYwMjk2NzVhYjgifQ"
+        },
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L31-L37",
+          "version": "repo-lines-v1:sha256:17d4951cd7d6f1261954c73950588b410dc0573e96bff2ee17524d7506370be5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRkOTgyODdlMDU3Y2ZmZjZiNWU4ZWVlYjZjZTY5ZWU0NWIwNDA1ZGYyNTFiMTA4OWVjNmI1MWViOWVlMzE4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWU4NDdmZDMzMzVlODMyYTUxMzBlZThjNjBmMzIyZDYxY2Q0MTUxNDA0YmRkOGE1MzU1N2M0ODAwYzgzYzc4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc4ZWMwN2FjZWRlYzg5M2QwMjA0MGM5YzRmYWEyZjE5NWQxMTk2NGI2Nzg3MmQ2NTE2YTI1YzgxYTA5YWY5OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e39a7377e917495ebfdb34e3d859a9d1",
+      "statement": "Standalone project applications are linked from the portfolio’s projects surface and run on separate subdomains; the portfolio does not host them as components of a monolithic app.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L224-L231",
+          "version": "repo-lines-v1:sha256:5ded72449b999d11d94f6508dbe56cadcb5c6d94e04375c8551c84033fa04e26:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJhYTlhMmQ0OTQ4YjIwMmIyMDQ5MGFjMjNmYzNmOGNhMmZhMDY5MDBjYzA5ZjYzMzJmYjgzNTE4NDMyNjliMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ3ZTc5NzIzNGNmZmExOTYwM2JjYjExNGRjNDgyNGY1NWM0ZDJkZjE5OTcwOWMwZjIyZDUyMzliNTRlYzdlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L31-L37",
+          "version": "repo-lines-v1:sha256:1166a6f63c8b082f4402389862c02f9a01acd2a19060fc72b1c5e2dbb080a952:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FjODRmOTY1Y2RkYjUwMWEwMjg1NmZjODM5ZTI0YzAyY2ZmNTliZjJmZWE0MGZmNWI4ZDU4NDM2ZTA3MWZiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5OTZmNmIzM2VlMzJhNWEzY2ZlMDNmMmViNWFiMzdiZDNjY2EyMGQwN2M3OGMzZDVmMjIwNmI4ZDI1YWYyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTVjYTgzMDE2YTcyNzk2MjdmZjNkYzU0NDA4NDI4NjFhZDAxMWEyM2Y1YjkxNWZlYjc0ZWJjYTYwZDE2MWE3OCJ9"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L6-L18",
+          "version": "repo-lines-v1:sha256:f3e84dbb4d0e7dc026d37d98fa6ead1576199fec0d66c595adb9fd88aa2c76cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMmEwNDE3NzU2ZGZmNGJmZjBhNWE3OTFkNmVmZmU2YzYxOTg1MzA2MTMzN2EzMGYwYjVkZDBhNGM2NTg4MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmM2IyZjhkMGQ3MzA0MjRjNmU3YzY1ZjMxNmRhNWQ1MzU3NGVmZWEwYzc0Y2Q2ZTZjOTdkMTMxNWJkNDdmMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmZTUwYjczYmRkZWViNzc3NjhlMmFiNmU0YmVjY2FmZmIwZWI1NzEwZGY3NzA5Y2VjNGYzN2ZkMzllMzgzZmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d1c401cf5a04522a1ed13fdf9fe0797",
+      "statement": "The prototype’s `me` section is not the private-content boundary: intended `/me/*` services are excluded from public Vercel and gated at athena’s Tailscale/reverse-proxy network boundary before reaching the upstream.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L53-L77",
+          "version": "repo-lines-v1:sha256:760551177c3c160f3082c9f63c76995ffa9c0717b11f4c538258050cb325640e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNGI3ZTcyOGFmNGM2NWYzMmI0YTM4YjYwNzJlOGM1NTIxNTE1NjZmZWY0YzMyODI3MTJmNjllNzdkZjlhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYjA2ODJiYzVlZWM2YWY3ZDEzMzBjOGQyYjlmZDNhNGE1MGE1ODkxYmM1YWNkYzMxZjhkYTA2ZTIzMDhkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMGRhZWQzM2VjMjZmZTk0OTg4ZTBjNzRmYjlkMmZmMzlhMDcwODhhZWE0ZDYzMDNjMDgzMTZlZjhlNDFlOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyN2NkODBhYTlhNjg4ODllZjYwOWI5NmRmNmJjNjFlMDlhODk5ODJkMDMzZWM2MTllNzkyY2UwMTQ0ZWJjYmEifQ"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L82-L86",
+          "version": "repo-lines-v1:sha256:65b5417782d87601a6b4493bb7cde329e2d8a05e571534261716db67ed8e4384:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIxZmY4MWE2M2UzODBhYmU3Y2I2OGViNTBjMDI5YWM0OWI4ZmMyZDc0ZDA1Njg3NzAwZGZiMzllNjJiNWNkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA0ZGRhMmI5Y2ZiMjM4NjBiNjg4YTE4Mzg2OWNhNWY4ZjhjNWRkMGE0OGViZjkxOTQwODRmYjlmN2ViNzNjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc1NjRkYWZmZWE4ZjQyOTNmZmFjYWZiODM3ZjE1YzAyNjY1NzQ3ZTNiZmU5OTRhYmM3YmQ1Yjk4MjI0MGQzMyJ9"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7043-L7047",
+          "version": "repo-lines-v1:sha256:c3c06622de97d9c51cc68ea9e1c0464aaa34570955561d487f3de0db918753a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMzZGFhOGNhZWE0YTA4OTRjMzY5M2VjNGQxYjkxMTdiODk2YTRlNmY5ODM0YmQzYmE0NzAzMzg2ODEwYjE2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNjZmUyMmY4OWU5NjM4Yzg5ZGI4NzM3MmI2N2RiYzQzYmEzYjdhZmQ4Y2Y1MjRkOTc3MjY3NWJhZmFkM2JiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRhNDE2ZmI4ZTdiYjEyNWYwNDFhYTRjMDZkMTJlMmU4MmRjNDZmYzNiN2RmMDYyM2ZiYzVlZDgwZjQwM2U4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ4NTBmYmFiNmVjZmE0M2YxMGJmOTI1ODQ0OWY5Yzg1MGY3ZjRlN2ZjMzJjNjI5ODYzNzczMDdjMDJmMDBhNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e1121ba47d7495aa67f592994564ff4",
+      "statement": "The documented SvelteKit clean-path route map is planned rather than the current serving model; the repository context marks Phase 1 as not started.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L13-L29",
+          "version": "repo-lines-v1:sha256:16a00f480f07abf603929e999207a404c35b0fe476de11fc1ba970362c787ad8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMWQxYWMwZDdhOTBiODI4ZTI3NzgwZjdmNTFiNDU5ZDE1NjAzOWQxMTZhYzVkMDg2ZjU2MWU4ZTZkOWEyOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlZGU5N2U2MTRhMDkxMzc0Y2ZkMjE2NWI5YWZkYjJjYjU3ZWE5ODQxOTAyMGUyOWFiNmNmMzRjM2MxMWE4MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiODEyN2ZiMmYzMTQ5ZGI5YzI5NTQwNTk2OTIxNWI3YmEyODE2OTQyODE5YmVhOGZhNGVlMGNiMGI5N2I3NjUifQ"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L215-L221",
+          "version": "repo-lines-v1:sha256:e855d7a2e285478472c97ceedeef901271cf64c1fcc8683c2e92e036c1edfa78:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkNGI1YWQ5M2U4ZDQ2NjQ0NTRlZGJjYjgyN2Y2MzM2MjQwNTFkZjg5NDJiZTAzNDk3YjU5MThjNTE2ZjA0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTllYWQxMzg4OTUzYzRkZGNkMWI3MmExNGZkYjkzY2M1MTc2ZjliZjg3Zjc5ODg0NGQ2ZTAwZTdjZTczZmU2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2QzOWM5OThhNDdjNjNjZTYxMGMzMDRjODRlNDQ5YTE3OTAzZGU4OWE5MDAwMzE5ZmY3ZmYxNGY5MDJlMjExMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjE5ODBjNzA1M2JmNzM2ZGZjOTAyZTk4YWE0M2RjYTVmMTA5Nzc0ZWYxYmQyZjkyZWQxM2YxZTYyZWE4YzBjZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-12T14:54:45.447Z"
+  }
+}

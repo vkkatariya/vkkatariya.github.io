@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9bd3f3a30f6e35dda5d85e82f6e2c186c6eef8ade5d9802a1db04cfead80dc19",
+  "claims": [
+    {
+      "id": "claim_222898204887428f83249663755bfd93",
+      "statement": "The portfolio is a static single-file browser application with no server-side runtime, API routes, or build step; its core browser features persist theme and roadmap preferences in localStorage.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html",
+          "version": "repo-file-v1:sha256:e12d05dd3fd5e3ee1504b0f2249d49e3d01fa1265dd6adfc3811ddd71b788744"
+        }
+      ]
+    },
+    {
+      "id": "claim_1655a4591b294a8cb5c0600a3bef28cf",
+      "statement": "Google Fonts is the principal external resource loaded during page operation; external font unavailability affects typography through CSS fallback rather than requiring a server API for application behavior.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L44-L46",
+          "version": "repo-lines-v1:sha256:28ac523a174f1b73809b59e6060a63aaed42c845bc74ceb7b9a44c5d02aaaad0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA5Y2Y0ZDE5OWM0Y2IyYjk3OWIzODlhMThmMmJmOGRjZGFkMmE3NjA2MDE2MzJlY2ZlZjEwODc2MTczNjA3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ3Mjk3NjI5OWMzNTFhYmIxZjY4YmI4MTE5OWQ1MmY3MzJjMTcyNjQ1NTU0YWEyZDU2MjVjMTNiNWI5ZTRjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDVhZDIzZTQzYjU4NDE2MTY5NjYwZTNiMWUxMTExMTkxZDhlY2M1Yjk1N2YxNjQ2YjgyMDhlNjQ4NTc1MGI3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBiNGMyNDlhZWEwODIzNWUxNDNiNzI4ZDNlMjAzYjg2NjFjN2U5ZWEzZDRkYzY4YWMxMGVjZjY2MjczNjZlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a2659a5b3f14de2b60c153cf25df712",
+      "statement": "Links to GitHub, learning resources, and the private-site address are outbound navigation targets rather than APIs consumed by the portfolio.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L3890-L3890",
+          "version": "repo-lines-v1:sha256:5057ada5150781fa46dcfffc29d9e5cb27b44fc9200c8836f855dbf4f15000ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA1N2FkYTUxNTA3ODFmYTQ2ZGNmZmZjMjlkOWU1Y2IyN2I0NGZjOTIwMGM4ODM2Zjg1NWRiZjRmMTUwMDBiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA1N2FkYTUxNTA3ODFmYTQ2ZGNmZmZjMjlkOWU1Y2IyN2I0NGZjOTIwMGM4ODM2Zjg1NWRiZjRmMTUwMDBiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNlYTcwNjljZjgzYTQyZDBmZjFiZjIyMmQwYjQ3NDk2MGI3NWE2NzU2ZTI3MGFjMjYzN2EwOTJlMTE5NjFiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzIwZWY2ZWI0MmZmNmJiN2E1MTk5YzE3ODZhMDhiNzdjMDY2NzRkNDMxOTA3ZDM1NThiMTk0OTQzZjAxY2RkMiJ9"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L6040-L6040",
+          "version": "repo-lines-v1:sha256:3af1ffaeb419ce03aa2f7ebb6f34aa0f2775513c8dcaec5cfa7f79a8ff47fc78:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FmMWZmYWViNDE5Y2UwM2FhMmY3ZWJiNmYzNGFhMGYyNzc1NTEzYzhkY2FlYzVjZmE3Zjc5YThmZjQ3ZmM3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FmMWZmYWViNDE5Y2UwM2FhMmY3ZWJiNmYzNGFhMGYyNzc1NTEzYzhkY2FlYzVjZmE3Zjc5YThmZjQ3ZmM3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NhYjBhN2FlMDkyNzBjNGU3ZDdiZmZhNDE2MDg4MjhlZjAzODkxNmEwNTY4ZTBmYmM5MDg4NGMxYjQ4ZTlkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRjYjYwMzNkYjdhMjlkMWQ0ZWUzY2Q0NzA2YmU0ZmE4OTc1NTE3MjFmZDZkYmUyYjZiNDY2ZWE4MTAwMTRkZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_98442c00b7984a2f93bd51f5144bcf81",
+      "statement": "Vercel is configured to serve the repository root as a static site with clean URLs and legacy redirects; the configuration does not establish application API credentials.",
+      "evidence": [
+        {
+          "resource": "repo://vercel.json#L1-L72",
+          "version": "repo-lines-v1:sha256:d0fd97c2462e03a04321f4feb3e123e7b37d789b71f7c2d9cb3d64bd363814de:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d8b0a3093374404ac087b8298530a77",
+      "statement": "The private /me content is excluded from public deployments and its access control is enforced at the network layer on a Tailscale-connected home server, not by client-side authentication in the public SPA.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffbe2929d21b4ff796f40453b975608c",
+      "statement": "The repository's .env.local contains Vercel CLI OIDC state rather than application configuration, and should be treated as sensitive instead of documented or exposed as an app credential.",
+      "evidence": [
+        {
+          "resource": "repo://.env.local",
+          "version": "repo-file-v1:sha256:99242d589e966c4eb365e0f477168f79a9fd7894622d98b5c94352ce431f24e4"
+        }
+      ]
+    },
+    {
+      "id": "claim_dea69c77e7d843ed929db27772be9164",
+      "statement": "The repository documents HTML lint and Playwright checks as its CI/local verification; it does not define an integration-specific remote-service test suite.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-12T14:26:02.025Z"
+  }
+}
