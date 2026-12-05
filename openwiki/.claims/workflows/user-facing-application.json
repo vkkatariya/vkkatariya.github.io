@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6a9a239e2c19492e4a997ea7780110741a045a84b09be9e91ab5439f8a815596",
+  "claims": [
+    {
+      "id": "claim_509aa06aceca411087e6ce2844a87f0d",
+      "statement": "The public site is a static single-file HTML application without a framework, bundler, or build step, with root index.html serving as an intro and prototypes/portfolio-combined.html as the SPA.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        },
+        {
+          "resource": "repo://index.html",
+          "version": "repo-file-v1:sha256:77f9095a5141dfbd4f7c690513ef4f5430dd9b2cdc10409ff6cd842e79ba391b"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd6d8abfad7f4828aacb348be067da6c",
+      "statement": "The root intro applies the saved vk-theme preference before rendering and hands visitors to the portfolio with a supported hash allowlist, except #stay, which keeps the intro visible; no-JavaScript visitors are redirected by a meta refresh.",
+      "evidence": [
+        {
+          "resource": "repo://index.html",
+          "version": "repo-file-v1:sha256:77f9095a5141dfbd4f7c690513ef4f5430dd9b2cdc10409ff6cd842e79ba391b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5050d426405b44a09217ad4cb66c00bb",
+      "statement": "The intro uses sessionStorage key vk-intro to skip repeat intro playback within a tab session, falls back to playing if storage is blocked, and uses a reduced-motion-aware shortened transition.",
+      "evidence": [
+        {
+          "resource": "repo://index.html",
+          "version": "repo-file-v1:sha256:77f9095a5141dfbd4f7c690513ef4f5430dd9b2cdc10409ff6cd842e79ba391b"
+        }
+      ]
+    },
+    {
+      "id": "claim_d360bda8194546d78ef7acbaf2b54162",
+      "statement": "The SPA provides five in-place views through showPage(slug); the public Me view is only an information card, while private /me content is served separately behind a Tailscale network boundary and excluded from public deploys.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        }
+      ]
+    },
+    {
+      "id": "claim_0935e6f3a8b74ef2a3778cb8b9e29d96",
+      "statement": "Theme selection and Roadmap progress are stored client-side in localStorage rather than being server-backed user state.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        }
+      ]
+    },
+    {
+      "id": "claim_0316e11cfe194b71b29a70698afe8b2b",
+      "statement": "The entry page depends on external Google Fonts and deferred Vercel Speed Insights and Analytics scripts, while the static application remains directly served from repository files.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        },
+        {
+          "resource": "repo://index.html",
+          "version": "repo-file-v1:sha256:77f9095a5141dfbd4f7c690513ef4f5430dd9b2cdc10409ff6cd842e79ba391b"
+        }
+      ]
+    },
+    {
+      "id": "claim_9838e30038534f6ca79cf6b4368d6020",
+      "statement": "Local development should use http-server because the extensionless SPA URL used by the intro is resolved there but not by direct file opening or Python's basic server; documented checks include HTML lint and Playwright tests.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_67421805107c41a99f1fec4f3b6ac79a",
+      "statement": "The public root document is an animated splash that hands visitors to the single-document portfolio SPA, using location.replace for automatic handoff, a direct enter link, a same-tab sessionStorage skip, reduced-motion handling, a no-JavaScript refresh, and a limited hash allowlist; #stay preserves the splash.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L103-L139",
+          "version": "repo-lines-v1:sha256:94f745e207a54a3e545a98fe1351095859fb738836c46481b43b30adfa745be7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MGI4ZDVlYTM3ODk1ZDYzMWEyNjlmY2QxMGEwM2QwMjljZTQ0ODQ3NDJlZDRiZGY3MDQ3NGM3MGMyMWYwM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2NDc1OWU1YTIyZWUyY2JhYWRkOGFmYzAyYzdkMzUyYThmZDE2M2RmYzRhODQzNDUyMjY1ZmU4M2FlZDAwMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZWQ4MWNkMTZkZjg4ZDY5MjE2NjQ2ZDhkYWRhNzYzNGIzM2E2OTg2ZTljMjNhNzI2MzFkMTkzM2I2MzVhNTIifQ"
+        },
+        {
+          "resource": "repo://index.html#L29-L31",
+          "version": "repo-lines-v1:sha256:2663c61e44cdf0678e066dcf6c7d030de27ce887e9a8e4279fe1bf8adc4a7d8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzMDMwZGY5NWVjZTA5ZDk2NzIwNjdkNWUxMDY0ZDM0YjJlMjgyOWZjZTA4MmY4MGY4NWQ1NWRlMjlmNjk0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM5OWZiZjljMWFjOTc1NWI2YzBkZjQxMDM4YjE5N2IxMzczMGRiNzVlYTNkZmY2ODgxMDdkNjAwMjg2Zjk4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThjYjRlNzJiODJjNzE0YTE1ZWEzNWEzM2U3ZjY3YjU2MjU5Yjg1NmY2YTFkNjQ4ZTE4ODk0ZmZmZjQxODdmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNiNTgzMzY4ZGI2Y2IyMWVkMThjYWRkNjk2OGRlN2MzNTYwNDc5ODJlMTk5YjMzOGFkZDI5ODY5OWY1N2NiZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_02b7b4e5911f44f5b7c4e16a17a3473f",
+      "statement": "The portfolio's five main views are sections switched within the browser SPA rather than separate server routes, while standalone project applications are linked from Projects and run on their own subdomains.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L15-L30",
+          "version": "repo-lines-v1:sha256:13adafb4f987f44fffdb29357ffdd23f2d630471b1d968d3f345c336a12d099c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NDYxMDM1ZmFjNjhlY2NiNjQ4NDIyNzNjODFjNzM3NWMxNTRkODFjMzgyNzJmZmI0YmEzM2MzZTRhNzAzMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmY2E5NWY2ODcwMzQ5MjcwMDY3NWM3MDk5NWFiZWNkNThkOTBkN2Y4MzlkOGUwYjU2ZWFiMzJiMDlkMTQ1MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNGViZGZkNGE0MmViZWZiOGQ0ZWRlNDAyNmZlMzc3NjJhN2MyZjdmOTNiMjM2OWYyMjQzOWQ2YjZlNDY2ODYifQ"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L36-L43",
+          "version": "repo-lines-v1:sha256:1bafa3433df0c097059229d41573d3fc91768d66119ed3cef8105425d2e9be7b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM3ZTUwMzhkZDljMjZhZjM3ZDFjMDg4OGM4N2E4M2NjMjI4ZjVjYjRlNDg0ZTRjZmNiNTQzN2VkNTRkZTZhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNkYjdhM2Y5NzExMjE3NDliYTU1MzcwYjFiMDg4ZDAwNTYwMGVlMjAyODY1M2EzNzdmZDcwOWI1Y2ZiMmI2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkwMDFmMDZkYjMyODBhYzg5Zjk5NTE0ZTllYmRkZWQyYzViN2I5NzUwNWFjNjExYzNkYTAyYjVjODZjNGFlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFiOTNiYzQ5MzcyNDcxYmU3MGI2ZjdhNDJiMjc5YTE3N2Y1OGNkYmM4NmRkMTdhZTE1Zjc2NWJhNmI2ZTBiZiJ9"
+        },
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L24-L37",
+          "version": "repo-lines-v1:sha256:d87a88a7b270438997ce113a187c8c774e768ac844ba77ea717eab372af3146b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNjk2MzAxZjRjODA0ZTQ5M2EyMGNhODBjZTRlYWNkOTkyYzg2Njk4ZGViZmUxMTY1Nzk5ZTY0NTNiNGZkMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MjY4YmEyYzljY2I5NTI5N2NmNWNjMjUyNjAzNzhmODBkNzk1OWU5ODMwNzIzOGJiMTAwYzQyODAwZjlmNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3OGVjMDdhY2VkZWM4OTNkMDIwNDBjOWM0ZmFhMmYxOTVkMTE5NjRiNjc4NzJkNjUxNmEyNWM4MWEwOWFmOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fc0a47ae881427296241ff40baff90a",
+      "statement": "Vercel's static configuration provides clean URLs and legacy prototype redirects, but the deployment notes caution that arbitrary section paths such as /projects are not dependable rewrites in the static framework:null setup.",
+      "evidence": [
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L161-L180",
+          "version": "repo-lines-v1:sha256:80e4c4cfc33a60139ce8e13aebcc7bf2e70b4024667b784c73742439d9a95510:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDFiZWUyNzk4MzA4MWNlNmIwMmJiMGZhNTk3NDYyOWI2Zjg0NWM0ZjQ5ODEwYmYyMjM4ODQzMjRiOTIxOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMGE0NDgwZjExZDEyN2U5Yjk2OWUzZjUzYjE1NWU2ZGM3ZGE0MTVkZGUzODQ5ZDQ5YjYxZDhjZDgyYWFkZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhM2ZiNWNlOWVhYjAyYTU3ZTNjMmI5ZmFjNWIyNGVjOGE1YWZjYjYxYzRmYTAwZWQ0ZTMzNThkZWJkZWU5NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMTc2MzY1YTQ4OWE3NTc2YThhYjIyNzllNDhlZDkyY2RkNmZkNmEyNTQ4YWE1ZDllNjYxNmE5YmNhZGM5YWUifQ"
+        },
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L21-L29",
+          "version": "repo-lines-v1:sha256:b82e21d9f3a55b068583ecd5e28e7f7854633b6bd3d659c785a8ad7534d91cb0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlhNzY4Njk5MjZlMTllODkzMjY2YWJiMzYzZjNlNGNlMTFjNDc1Mjg1ZTdmMzU2ZDg5OGM5NTFjOGQ3NGM3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRkNTgyZjNjOWExNmU3ODFmYjBmYmI0N2Y2ZDE0ODE2MDc3ZGVjOWU2MmI1NmNkYjZkMTRjMjFjMjdjOTcxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNiYzQwMWY5ZjkxMjk5ZDQ4NWQ3ZjE4ZTYxMDA2NjFjODViNzlkYjNlODY2OWExMTNlNjA1YTBlMDJjYjQ4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRkNDE2MWJhN2U1MjZjMTQyZTQyNDczMzc4YWFhM2QyMmIzZTAxMGY5M2QzMTI3OTkzZDY5ZGNjMjljNmQxYiJ9"
+        },
+        {
+          "resource": "repo://vercel.json#L1-L18",
+          "version": "repo-lines-v1:sha256:40bacd577f80263c4e7de5477ac57f5bfcda8e334e99da80093ba8ffbdeb9c01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ODljYzE5ZTM5N2I2ZTI3NWEwZGExZjJiZDU2YzdkMTZiYmJkNDBhOWYyODE3Y2ViYTZjZDk2ZDhlMWYzOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOGRiNTM2ZDMzZmU0MmY5OGMwZmZkYzQxN2E3NWZjMGRmYTI2NmY3MTM5N2VkMDM2OGY1MTIwMzgxZTJjNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e29538ea7a9f486e8e42bb4f6a7078f9",
+      "statement": "The public Me view is only informational; private /me content is separately hosted and excluded from public Vercel, with Caddy returning 403 to non-Tailscale clients before proxying allowed requests to localhost:8900 (or service binding may be restricted to the Tailscale IP).",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L48-L65",
+          "version": "repo-lines-v1:sha256:14519cfa8c4d9fa564b641a3b547d2f86a79e9e178d71b04ead13fe888036369:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWE4YTFkMDBmYmViOGFhOGE3MTYxNmZmYjY5NWE3ZTAxNjdkYTMwMmMxNjg3ZjAzZDg2MmFjY2Q3YTVhY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OTZmNmI5MzNkNmJhMDE4ODQ2NmY0MGVkOWFhMDY5YTNhZTU5YTZjYTA2MmZhN2RhNGQ4YzIxMzhjN2JjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4ODRkMzk4NWRjODljYTQ2ZDk0NWM1ZDUyNWQ3NTUwMmIzZjgzMzFlZGMyZjg5NDdiNGUyMjU1NDhmZTUwNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ZTAxY2JiNWZjODlhZWFmZmNkYWQ4ZDk5ZmRlNDFlZjNjNGUyODc3YTI2MjgxZTYyZTEzZDQ3YTNhNTdlNDEifQ"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L1-L36",
+          "version": "repo-lines-v1:sha256:914b925f7412a8336b5df9f3e2375e147dd57fc31dc09d2fd5338bb7fe010fd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYzkzNGZmZTFhZjY3NTIwY2RkOWE3Y2E0Zjk2YjhkYzI4ZTgxMjA0MTk0YWVjMGQxNzMyOTIxYjc2MzU5NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NTQ5MjFmZTZlMWVjN2Q2MzY3NjcxOGIzNjU0ZmQ4YTE4NzQ2MDgxNWZjNDM2YzZkNmUyZWVjZDVmN2U4NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5a9dc875fa341b6b30fa74270ccf323",
+      "statement": "Theme and roadmap interaction preferences are client-side storage rather than server-backed account state, so browser storage failure or clearing can discard them.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L173-L185",
+          "version": "repo-lines-v1:sha256:db427bd23bf2eaf104c61918c8a5daaa5f0910f4d908661d78de9b13baeaef41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNzc4MjljMjcwZWEwYzk0NzYxZjgzOTRkZjNlZmY0Yjc1NzhkOTQ1ODRhYTM2ODY5YjMxNjc1NDQyNTgyZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYWFmZjU3YTU1NTlkYzZiZWJlZjQ3MmZiMGZmMTI4MTYyMjlhYjhlM2ZiZjI1YjJlNmM3ZGQwZjU5NjJiNmQifQ"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L88-L91",
+          "version": "repo-lines-v1:sha256:ecf8b54f21cd17b7d554ec397217e165c27593a60684a286d48c709258515aff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE2OTc1N2UwNDU2Y2UzYmE2OTZmMzcxYTZlMzQ1ZDYwMmYxMDg4M2YxYzMyNjBkM2JiYmNjNTA5MzVmZWJjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY5MTY1ZDUyMGY1ZmEyNjAxMTMwNTIxMzMzNGFjYjc1YzI3ZWY3ZjkyYmY1N2E0MGE2N2Y2Y2RhYzM5ZWQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBmZTBiYmY4MzIxMzU4YzY1NjUzMDNhMTE5NGM0MjYyNzFmY2E5YTAyODQ2MjU2YTQ4NTU5MzgwYWJkM2NiYiJ9"
+        },
+        {
+          "resource": "repo://index.html#L4-L9",
+          "version": "repo-lines-v1:sha256:5567e757092a5b99b47d7ffa7feff9e3946bf2b1afa48c8d432aa5a33ddd4469:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxNGEzMjEyMGMwMzRlYWZjNzZkNDEzODE2NmJlYjhjN2E5NjhhMzYzM2EwMDA4ZTc0ZjQwNmRkOWQyMTI2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmYjA0OGVlYWJjMjhhZTAzZGIxNTNmMzlkM2IyZTg3Zjk4ZDc1NmM5ZDg4NjMxYzQ0YjgxZDgwMDlmODUzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg4ZjAxNzJjNzlmYTdmZWI5YjMyZWM5YWQ1YWI5YjM4NDhiMTY4MmVjMTRiZWMxZDZjZTgxZjFhNzYzM2VmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhkN2E4NTc3YWZiMmNiZjU5ZjljZGM0MjMyNjUzZDlhMDQ1MDY3N2M3YWIyODI1NTllMzJjMTNmYTY1MTY3MCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-12T14:54:45.447Z"
+  }
+}

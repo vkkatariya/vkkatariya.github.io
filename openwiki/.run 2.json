@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "runId": "3e32544b-41e5-454e-a1ba-8571d0c4a435",
+  "mode": "init",
+  "phase": "generating",
+  "startedAt": "2026-11-12T14:26:02.025Z",
+  "language": "en",
+  "languageChanged": false,
+  "requiredRewritePages": [],
+  "initialPages": [],
+  "sourceFingerprint": "sha256:310c88538a70b29e7f39571ee47a7a559067c1c02775eb469323e24a09094a86",
+  "targetGitHead": "99b38876ae49866da31409af46cb17fce918dea5",
+  "actor": {
+    "producerActor": "openwiki/0.9.0",
+    "metadataModel": "gpt-6-luna"
+  },
+  "previousLastUpdate": null,
+  "wikiGoal": "A code wiki for this repository with mermaind diagrams ,mind map ,tree and mental models",
+  "beforeContentSnapshot": "8e409e982a1989bfa9fa6e88babb70d6f2e30a03d8fd6e9b73d901134061127c",
+  "preparedWiki": {
+    "generatedProvenance": []
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "da61651c-c547-46d4-acc6-0891c1f83213",
+        "path": "/openwiki/architecture/application-and-runtime.md",
+        "title": "Application and Runtime Architecture",
+        "purpose": "Explain the repository's main application surfaces, entrypoints, runtime boundaries, and how they compose into the deployed product.",
+        "seedPaths": [
+          "README.md",
+          "index.html",
+          "package.json",
+          "vercel.json"
+        ],
+        "relatedPages": [],
+        "instructions": [],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "28ac57bc-a341-4b03-b87a-7ad0c9fb1604",
+        "path": "/openwiki/architecture/deployment-model.md",
+        "title": "Deployment Model",
+        "purpose": "Describe the dual-deployment design, environment/configuration differences, and operational consequences of changing shared application behavior.",
+        "seedPaths": [
+          ".env.local",
+          "README.md",
+          "docs/design-dual-deployment.md",
+          "vercel.json"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/application-and-runtime.md",
+          "/openwiki/operations/testing-and-release.md"
+        ],
+        "instructions": [],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "f01d6cf3-e631-42ac-850f-663fe7e294d8",
+        "path": "/openwiki/integrations/runtime-services.md",
+        "title": "Runtime Services and Integrations",
+        "purpose": "Map external services, credentials, and integration boundaries used by the application, including configuration ownership and failure implications.",
+        "seedPaths": [
+          ".env.local",
+          "README.md",
+          "vercel.json"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/deployment-model.md",
+          "/openwiki/workflows/user-facing-application.md"
+        ],
+        "instructions": [],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "032ed971-c501-420e-916a-fc347354c24d",
+        "path": "/openwiki/operations/testing-and-release.md",
+        "title": "Testing and Release Operations",
+        "purpose": "Document available test layers and commands, what their coverage establishes, and deployment/release checks that protect behavior across environments.",
+        "seedPaths": [
+          "README.md",
+          "package.json",
+          "playwright.config.js",
+          "tests/e2e",
+          "vercel.json"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/deployment-model.md",
+          "/openwiki/workflows/user-facing-application.md"
+        ],
+        "instructions": [],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "ef1e6dc6-d55d-4e77-a991-2e4a6b08319d",
+        "path": "/openwiki/workflows/user-facing-application.md",
+        "title": "User-Facing Application Workflow",
+        "purpose": "Trace the primary user-facing flow from the browser entry surface through its application behavior and relevant external/runtime boundaries.",
+        "seedPaths": [
+          "README.md",
+          "index.html",
+          "package.json"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/application-and-runtime.md",
+          "/openwiki/integrations/runtime-services.md"
+        ],
+        "instructions": [],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "25a2b32d-0bcc-46b3-855e-498bc5106e0b",
+        "path": "/openwiki/quickstart.md",
+        "title": "Repository Quickstart",
+        "purpose": "Route coding agents to the application architecture, primary user journeys, deployment model, and test/operations guidance before making changes.",
+        "seedPaths": [
+          "README.md",
+          "docs/design-dual-deployment.md",
+          "package.json",
+          "tests/e2e"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "Give readers a concise task-routing map to the other planned pages; generated folder indexes provide navigation."
+        ],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      }
+    ],
+    "deletePages": [],
+    "deferredClaimPages": []
+  }
+}
