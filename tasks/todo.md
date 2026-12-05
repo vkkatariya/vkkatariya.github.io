@@ -4,6 +4,31 @@
 
 ---
 
+## Glassmorphism surfaces (2026-12-04)
+
+Source: `tasks/handover-glass.md` (local only, not committed). Reference: `prototypes/glass-preview.html` (throwaway, never committed). Branch `feat/glassmorphism` from `origin/dev` (has `--c-roadmap`).
+Goal: soft glow behind, light-strength glass on outer surfaces of `prototypes/portfolio-combined.html`. Not liquid glass. No layout, type or palette changes.
+
+- [x] 1. Markup: `<div id="gl-bg" aria-hidden="true">` as a direct child of `<body>` (outside every `.page`, L-015)
+- [x] 2. Fold the block in as one source of truth (L-023/L-024), replacing, not stacking on:
+  - `body::after` (L172) and the three `body:has(#pg-*.active)::after` rules from the two-tone block
+  - "Homepage: Widget zone" block (L2771) and the "No glass, no blur" comments (L433, L2773): bg2 fill + `backdrop-filter:none` on `.w`/`.about-contact`
+  - `#pg-home .pcard` gradient glass (blur 28px, saturate 1.6)
+  - `.pill` liquid-glass (blur 40/28px, saturate 180%/1.6); same for `#roadmap-internal-nav` if the preview treats it so
+  - `#pg-home .w:hover` `!important` shadow, and any other hover rule that sets a solid background or its own shadow on the listed surfaces (checked with computed styles, not by eye)
+  - `--glass-top/bottom/border`: grep usages first; remove only if unused (many uses today, so likely stay)
+- [x] 3. Keep: coloured left bars + odd/even bar rule; Roadmap `#timeline` and `#careers` keep their hues; `/me` untouched (ask first)
+- [x] 4. Readability: `--w60` lift in both themes; `.ph-label` colour in light. Fix the three light-theme contrast misses: home "01 / 04", home "system time", about "currently enrolled"
+- [x] 5. Docs: CLAUDE.md "Design layers" table (and stale `--bg` tokens), CONTEXT.md
+- [x] 6. Tests: update specs that assert old surfaces (do not delete); add: outer cards have backdrop blur on all four pages, `#gl-bg` is outside every `.page`
+- [~] 7. Perf: count blurred elements (expect ~79 Projects, ~65 Roadmap); if scroll stutters keep blur only on outermost containers there and report
+- [x] 8. Verify: `npm run lint:html`, `npm test`; screenshots desktop / tablet / 390px, dark + light, compared against the preview; contrast scan of text at the top of each page
+- [x] 9. DEVLOG entry, `git add -p`, commit `style(portfolio): glassmorphism surfaces`, push, PR against `dev`. No merge, no deploy without go-ahead
+
+Not covered by the mockup, to check: tablet widths, scrolled content, search palette, modals, progress widget. `/me`: ask before changing.
+
+**Results:** 117/117 + 6 new/updated pass, lint clean. Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done (needs Vishal). Contrast: the 3 named light misses fixed; 2 pre-existing misses remain (roadmap "learning path overview", about "Education").
+
 ## One accent colour per page (2026-12-04)
 
 Goal: graphite + one accent per page. Home `--sand`, Projects `--lime`, About `--orange`; Roadmap unchanged; nav links in page colours, Roadmap link grey `#888780`.

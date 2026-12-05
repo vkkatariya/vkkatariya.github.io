@@ -169,16 +169,6 @@ body::before {
 }
 
 /* subtle radial glow top */
-body::after {
-  content: '';
-  position: fixed;
-  top: -200px; left: 50%;
-  transform: translateX(-50%);
-  width: 900px; height: 500px;
-  background: radial-gradient(ellipse, rgba(93,161,246,.055) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
 html.light body::before {
   background-image: radial-gradient(circle, rgba(0,0,0,.05) 1px, transparent 1px);
 }
@@ -201,9 +191,7 @@ html.light body::before {
   pointer-events: auto;
   height: 54px; box-sizing: border-box; border-radius: 999px;
   display: flex; align-items: center;
-  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-  backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6);
-  border: 1px solid var(--glass-border); box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border); /* fill, blur and shadow: GLASSMORPHISM block at the end of the stylesheet */
 }
 
 /* brand: V/K wordmark (kept), swaps to the logo mark once scrolled and on small screens */
@@ -430,10 +418,8 @@ main {
   padding: 20px;
   overflow: hidden;
   cursor: default;
-  /* Widget zone: bg2 surface, system shadow + inset highlight. No glass, no blur. */
-  background: var(--bg2);
+  /* Widget zone: glass surface (fill, blur, shadow from the GLASSMORPHISM block at the end of the stylesheet) */
   border: 1px solid var(--w12);
-  box-shadow: var(--shadow), inset 0 1px 0 var(--w06);
   /* the one overshoot spring on the site; shadow uses the standard curve */
   transition: transform .24s cubic-bezier(.34,1.46,.64,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
 }
@@ -1764,7 +1750,7 @@ footer {
   box-shadow: var(--shadow);
   transition:border-color .24s cubic-bezier(.2,.7,.2,1), background .24s cubic-bezier(.2,.7,.2,1);
 }
-.contact-card:hover{border-color:var(--w12);background:var(--bg3)}
+.contact-card:hover{border-color:var(--w12)}
 .cc-icon{
   width:38px;height:38px;border-radius:10px;
   background:var(--bg3);border:1px solid var(--w06);
@@ -2397,7 +2383,7 @@ html.light #pg-home .pcard-num { color: var(--w80); }
   border-radius: 14px; text-decoration: none;
   transition: border-color .24s cubic-bezier(.2,.7,.2,1), background .24s cubic-bezier(.2,.7,.2,1);
 }
-.resource-item:hover { border-color: var(--w12); background: rgba(255,255,255,.02); }
+.resource-item:hover { border-color: var(--w12); }
 .resource-name {
   font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--w);
   line-height: 1.3;
@@ -2768,20 +2754,18 @@ html.light footer.roadmap-footer a { color: var(--w); }
   transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
 }
 
-/* --- Homepage: Widget zone (neumorphic dashboard tiles) ---
-   The 12 .w tiles use the Widget surface: bg2 fill, dual shadow (--shadow + inset highlight), 28px radius.
-   No glass, no blur (Widget card: never mix glass and widget on one tile). Project cards + timeline are GlassCards on the glass tokens. --- */
+/* --- Homepage: Widget zone (glass dashboard tiles) ---
+   The 12 .w tiles, .about-contact and the .pcard project cards are glass surfaces: fill, blur and shadow come from the
+   GLASSMORPHISM block at the end of the stylesheet (one recipe for every outer surface). 28px radius stays here. --- */
 #pg-home .w,
 #pg-home .about-contact {
-  background: var(--bg2);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   border: 1px solid var(--w12);
   border-radius: 28px;
-  box-shadow: var(--shadow), inset 0 1px 0 var(--w06);
 }
 
-#pg-home .pcard,
+#pg-home .pcard {
+  border: 1px solid var(--glass-border);
+}
 #pg-home .timeline {
   background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
   backdrop-filter: blur(28px) saturate(1.6);
@@ -2794,7 +2778,7 @@ html.light footer.roadmap-footer a { color: var(--w); }
    `.w:hover { ... !important }` rule is out-ranked here by the #pg-home id. */
 #pg-home .w:hover {
   transform: translateY(-3px) scale(1.015) !important;
-  box-shadow: var(--shadow), inset 0 1px 0 var(--w12) !important;
+  box-shadow: inset 0 0 0 1px var(--gl-line), inset 0 1px 0 var(--gl-hi), var(--gl-drop) !important;
   border-color: var(--w12) !important;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2807,7 +2791,6 @@ html.light footer.roadmap-footer a { color: var(--w); }
 #pg-home .pcard:hover,
 #pg-home .timeline:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow), 0 0 0 1px var(--w12);
   border-color: var(--glass-border);
 }
 
@@ -3012,8 +2995,7 @@ html.light #pg-projects .donut-wrap .donut-legend .dl-dot {
   box-shadow: var(--shadow); backdrop-filter: none; -webkit-backdrop-filter: none;
   transition: transform .24s cubic-bezier(.34,1.46,.64,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), background .24s cubic-bezier(.2,.7,.2,1);
 }
-#pg-projects .pi:hover { transform: translateY(-3px) scale(1.015); background: var(--bg2); box-shadow: 8px 14px 36px rgba(0,0,0,.5), 0 0 0 1px color-mix(in srgb, var(--h) 30%, transparent); border-left-color: var(--h); }
-html.light #pg-projects .pi:hover { box-shadow: 8px 14px 36px rgba(13,13,15,.2), 0 0 0 1px color-mix(in srgb, var(--h) 30%, transparent); }
+#pg-projects .pi:hover { transform: translateY(-3px) scale(1.015); border-left-color: var(--h); }
 @media (prefers-reduced-motion: reduce) { #pg-projects .pi:hover { transform: none; } }
 #pg-projects .pi-num { font-family: var(--data); font-size: 12px; letter-spacing: .06em; color: var(--w60); margin-bottom: 12px; }
 #pg-projects .pi-title { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 700; font-size: 19px;
@@ -3213,7 +3195,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   background: var(--bg2); border: 1px solid var(--w12); border-left: 4px solid var(--h); border-radius: 20px; padding-left: 19px;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-#pg-roadmap .phase-card:hover { transform: translateY(-3px); background: var(--bg3); }
+#pg-roadmap .phase-card:hover { transform: translateY(-3px); }
 #pg-roadmap .phase-num { font-family: var(--data); font-weight: 500; color: var(--h); }
 #pg-roadmap .phase-title { display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-weight: 700; font-size: 18px; color: var(--w); }
 #pg-roadmap .phase-title svg.ico { width: 20px; height: 20px; }
@@ -3244,7 +3226,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-roadmap .tl-dot { left: -33px; top: 22px; width: 10px; height: 10px; z-index: 1; background: var(--bg); border: 2px solid var(--h); }
 #pg-roadmap .tl-item.open .tl-dot { background: var(--h); border-color: var(--h); }
 #pg-roadmap .tl-header { padding: 14px 18px; min-height: 52px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--w12); box-sizing: border-box; }
-#pg-roadmap .tl-header:hover { background: var(--bg3); border-color: color-mix(in srgb, var(--h) 42%, transparent); }
+#pg-roadmap .tl-header:hover { border-color: color-mix(in srgb, var(--h) 42%, transparent); }
 #pg-roadmap .tl-item.open .tl-header { border-color: color-mix(in srgb, var(--h) 42%, transparent); border-radius: 14px 14px 0 0; background: var(--bg3); }
 #pg-roadmap .tl-month { font-family: var(--data); font-size: 12.5px; letter-spacing: .04em; color: var(--h); min-width: 84px; }
 #pg-roadmap .tl-title { display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-weight: 700; font-size: 16px; color: var(--w); line-height: 1.3; }
@@ -3274,7 +3256,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   padding: 18px; background: var(--bg2); border: 1px solid var(--w12); border-left: 4px solid var(--h); border-radius: 14px;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; min-width: 0;
 }
-#pg-roadmap .topic-card:hover { transform: translateY(-3px); background: var(--bg3); box-shadow: none; border-color: var(--w12); border-left-color: var(--h); }
+#pg-roadmap .topic-card:hover { transform: translateY(-3px); border-color: var(--w12); border-left-color: var(--h); }
 #pg-roadmap .topic-num { font-family: var(--data); font-size: 12.5px; letter-spacing: .06em; color: var(--w60); }
 #pg-roadmap .topic-name { display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-weight: 700; font-size: 17px; line-height: 1.25; color: var(--w); }
 #pg-roadmap .topic-desc { font-family: var(--read); font-size: 15px; letter-spacing: 0; line-height: 1.55; color: var(--w80); }
@@ -3295,7 +3277,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 /* careers (10): panel + hue left edge; % + bar in the hue */
 #pg-roadmap .career-card { background: var(--bg2); border: 1px solid var(--w12); border-left: 4px solid var(--h); border-radius: 20px; padding: 22px 22px 22px 19px;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; min-width: 0; }
-#pg-roadmap .career-card:hover { transform: translateY(-3px); background: var(--bg3); box-shadow: none; border-color: var(--w12); border-left-color: var(--h); }
+#pg-roadmap .career-card:hover { transform: translateY(-3px); border-color: var(--w12); border-left-color: var(--h); }
 /* alternating accent bars: balanceBars() tags every other visible card; its 4px hue edge turns transparent (same width, so nothing
    shifts). !important beats the per-card :hover edge rules. Roadmap + About only. */
 [data-nobar] { border-left-color: transparent !important; }
@@ -3314,7 +3296,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-roadmap .resource-group h3 { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: none; font-weight: 500; color: var(--h); }
 #pg-roadmap .resource-item { padding: 14px 16px; background: var(--bg2); border: 1px solid var(--w12); border-left: 4px solid var(--h); border-radius: 14px;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-#pg-roadmap .resource-item:hover { transform: translateY(-2px); background: var(--bg3); box-shadow: none; border-color: var(--w12); border-left-color: var(--h); }
+#pg-roadmap .resource-item:hover { transform: translateY(-2px); border-color: var(--w12); border-left-color: var(--h); }
 #pg-roadmap .resource-name { display: flex; align-items: flex-start; gap: 8px; font-family: var(--sans); font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--w); }
 #pg-roadmap .resource-name svg.ico { margin-top: 3px; }
 #pg-roadmap .resource-level { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--w80); background: var(--bg2); border: 1px solid var(--w12); border-radius: 100px; padding: 2px 10px; }
@@ -3325,39 +3307,10 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   transition: transform .24s cubic-bezier(.34,1.46,.64,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1), background .24s cubic-bezier(.2,.7,.2,1);
 }
 /* the timeline header spans the whole column, so a 1.5% scale grows it ~15px: lift only (like the cards next to it); the card-sized resource tiles keep the small scale */
-#pg-roadmap .tl-header:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-#pg-roadmap .resource-item:hover { transform: translateY(-3px) scale(1.01); box-shadow: var(--shadow); }
+#pg-roadmap .tl-header:hover { transform: translateY(-3px); }
+#pg-roadmap .resource-item:hover { transform: translateY(-3px) scale(1.01); }
 @media (prefers-reduced-motion: reduce) { #pg-roadmap .tl-header:hover, #pg-roadmap .resource-item:hover { transform: none; } }
 
-/* mind map (reference .mapsec / .mapbox / .mapsvg / .mapcards): radial SVG >=900px, phase cards below */
-#pg-roadmap .mapsec { margin-top: 56px; }
-#pg-roadmap .mapsec-lead { font-family: var(--read); font-size: 18px; line-height: 1.6; color: var(--w80); max-width: 66ch; margin: 0 0 20px; }
-#pg-roadmap .mapbox { display: none; background: var(--bg2); border: 1px solid var(--w12); border-radius: 20px; padding: 12px; overflow: hidden; }
-#pg-roadmap .mapsvg { display: none; width: 100%; height: auto; }
-#pg-roadmap .mapsvg text { font-family: var(--sans); }
-#pg-roadmap .mm-link { fill: none; stroke: color-mix(in srgb, var(--h) 55%, transparent); stroke-width: 2; }
-#pg-roadmap .mm-center circle { fill: color-mix(in srgb, var(--acc) 14%, var(--bg3)); stroke: var(--acc); stroke-width: 2; }
-#pg-roadmap .mm-center text { fill: var(--w); font-weight: 700; font-size: 17px; text-anchor: middle; }
-#pg-roadmap .mm-phase rect { fill: color-mix(in srgb, var(--h) 22%, var(--bg3)); stroke: var(--h); stroke-width: 2; }
-#pg-roadmap .mm-phase text { fill: var(--w); font-weight: 700; font-size: 15px; text-anchor: middle; }
-#pg-roadmap .mm-leaf { cursor: pointer; }
-#pg-roadmap .mm-leaf:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
-#pg-roadmap .mm-leaf rect { fill: var(--bg3); stroke: color-mix(in srgb, var(--h) 55%, transparent); stroke-width: 2; transition: fill .24s cubic-bezier(.2,.7,.2,1), stroke .24s cubic-bezier(.2,.7,.2,1); }
-#pg-roadmap .mm-leaf:hover rect { fill: var(--bg4); stroke: var(--h); }
-#pg-roadmap .mm-leaf:focus-visible rect { stroke: var(--acc); stroke-width: 3; }
-#pg-roadmap .mm-leaf text { fill: var(--w); font-weight: 500; font-size: 13px; text-anchor: middle; pointer-events: none; }
-#pg-roadmap .mm-leaf .mm-num { fill: var(--h); font-family: var(--data); font-size: 10.5px; font-weight: 400; }
-#pg-roadmap .mapcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
-#pg-roadmap .mcard { background: var(--bg2); border: 1px solid var(--w12); border-left: 4px solid var(--h); border-radius: 14px; padding: 16px; min-width: 0; }
-#pg-roadmap .mcard h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-family: var(--sans); font-weight: 700; font-size: 17px; color: var(--w); }
-#pg-roadmap .mcard h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--h); flex: none; }
-#pg-roadmap .mcard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-#pg-roadmap .mcard button { width: 100%; text-align: left; cursor: pointer; padding: 8px 12px; border-radius: 10px;
-  font-family: var(--sans); font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--w);
-  background: color-mix(in srgb, var(--h) 13%, transparent); border: 1px solid color-mix(in srgb, var(--h) 42%, transparent);
-  transition: background .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1); }
-#pg-roadmap .mcard button:hover { background: color-mix(in srgb, var(--h) 22%, transparent); border-color: var(--h); }
-@media (min-width: 900px) { #pg-roadmap .mapbox { display: block; } #pg-roadmap .mapsvg { display: block; } #pg-roadmap .mapcards { display: none; } }
 
 /* tree inside the topic modal (reference .tree / .node) */
 .modal .tree, .modal .tree ul { list-style: none; margin: 0; padding: 0; }
@@ -3480,7 +3433,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-about .intro:hover { transform: none; box-shadow: none; border-color: transparent; }
 @media (max-width: 680px) { #pg-about .intro { padding: 0; gap: 24px; } }
 #pg-about .photo-frame { border: 1px solid var(--w12); border-radius: 20px; background: var(--bg2); box-shadow: var(--shadow); }
-#pg-about .photo-frame:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+#pg-about .photo-frame:hover { transform: translateY(-3px); }
 #pg-about .cv-dl { gap: 10px; padding: 10px 16px; background: var(--bg2); backdrop-filter: none; -webkit-backdrop-filter: none;
   border: 1px solid var(--w12); box-shadow: none; color: var(--w); }
 #pg-about .cv-dl:hover { transform: translateY(-2px); box-shadow: none; border-color: var(--h); background: var(--bg3); }
@@ -3524,7 +3477,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-about .skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 12px; }
 #pg-about .skill-group { padding: 20px; background: var(--bg2); border: 1px solid var(--w12); border-left: 4px solid var(--h); border-radius: 14px;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; min-width: 0; }
-#pg-about .skill-group:hover { transform: none; box-shadow: none; border-color: var(--w12); border-left-color: var(--h); }
+#pg-about .skill-group:hover { transform: none; border-color: var(--w12); border-left-color: var(--h); }
 #pg-about .sg-label { font-family: var(--sans); font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--w); margin-bottom: 14px; }
 #pg-about .sg-label::before { width: 6px; height: 6px; background: var(--h); }
 #pg-about .sk { background: var(--bg2); }
@@ -3625,10 +3578,6 @@ html.light #pg-home .tl-badge { border-color: color-mix(in srgb, var(--pc) 28%, 
 #pg-home .cc.l4 { background: var(--pc); }
 /* homelab LEDs */
 #pg-home .led-dot { fill: var(--pc); }
-/* top glow follows the active page; Roadmap keeps the original blue */
-body:has(#pg-home.active)::after { background: radial-gradient(ellipse, color-mix(in srgb, var(--c-home) 7%, transparent) 0%, transparent 70%); }
-body:has(#pg-projects.active)::after { background: radial-gradient(ellipse, color-mix(in srgb, var(--c-projects) 6%, transparent) 0%, transparent 70%); }
-body:has(#pg-about.active)::after { background: radial-gradient(ellipse, color-mix(in srgb, var(--c-about) 7%, transparent) 0%, transparent 70%); }
 /* shared nav: each link in its page colour; Roadmap is a neutral grey */
 #shared-nav a.hue-sand { --h: var(--c-home); } #shared-nav a.hue-lime { --h: var(--c-projects); } #shared-nav a.hue-orange { --h: var(--c-about); }
 #shared-nav a.hue-grey { --h: var(--c-roadmap-nav); }
@@ -3639,7 +3588,7 @@ body:has(#pg-about.active)::after { background: radial-gradient(ellipse, color-m
 :root { --c-roadmap: #888780; }
 html.light { --c-roadmap: #66655F; }
 :root[data-theme="light"] { --c-roadmap: #66655F; }
-#pg-roadmap section:not(#timeline):not(#careers), .modal, #progress-widget, #progress-bar, #roadmap-internal-nav .nav-links a:not([href="#careers"]) {
+#pg-roadmap section:not(#timeline):not(#careers), .modal, #progress-widget, #progress-bar, #roadmap-internal-nav .nav-links a {
   --pc: var(--c-roadmap);
   --blue: var(--pc); --teal: var(--pc); --cyan: var(--pc); --indigo: var(--pc); --purple: var(--pc); --pink: var(--pc);
   --orange: var(--pc); --lime: var(--pc); --sand: var(--pc); --green: var(--pc); --amber: var(--pc); --red: var(--pc);
@@ -3647,7 +3596,7 @@ html.light { --c-roadmap: #66655F; }
 }
 /* hue classes re-resolve against the remapped tokens; phase attributes too */
 #pg-roadmap section:not(#timeline):not(#careers) [class*="hue-"], #pg-roadmap section:not(#timeline):not(#careers) [data-phase],
-.modal[data-phase], #roadmap-internal-nav .nav-links a:not([href="#careers"]) { --h: var(--pc); }
+.modal[data-phase], #roadmap-internal-nav .nav-links a { --h: var(--pc); }
 /* tinted pills with hardcoded rgba() fills and borders */
 #pg-roadmap .badge, .modal .badge, #pg-roadmap .resource-level, .modal .resource-level, .modal .modal-daily {
   background: color-mix(in srgb, var(--pc) 12%, transparent); border-color: color-mix(in srgb, var(--pc) 28%, transparent); color: var(--pc);
@@ -3656,9 +3605,78 @@ html.light { --c-roadmap: #66655F; }
 #progress-bar { background: var(--pc); }
 /* resource cards are <a>: the level row inherited the browser's default link blue */
 #pg-roadmap .resource-item .resource-meta { color: var(--w60); }
+
+/* ── GLASSMORPHISM: soft glow behind, light strength (not liquid glass: no refraction, no moving highlights, saturate 1.2) ──
+   One recipe for every outer surface. Fill, blur and shadow are set ONLY here; the rules above keep border, radius and bars. */
+html:root{--gl-fill:rgba(255,255,255,.04);--gl-sub:rgba(255,255,255,.05);--gl-line:rgba(255,255,255,.14);
+  --gl-hi:rgba(255,255,255,.10);--gl-drop:0 10px 32px rgba(0,0,0,.30);--gl-blur:10px;--gl-glow:26%;--gl-a:var(--c-home)}
+html:root.light{--gl-fill:rgba(255,255,255,.38);--gl-sub:rgba(255,255,255,.45);--gl-line:rgba(255,255,255,.85);
+  --gl-hi:rgba(255,255,255,.9);--gl-drop:0 10px 30px rgba(30,32,36,.10);--gl-glow:34%}
+@media (max-width:560px){html:root{--gl-blur:8px}}
+
+/* background layer (#gl-bg, direct child of <body>, never inside a .page: L-015); colour follows the active page */
+html:has(#pg-projects.active){--gl-a:var(--c-projects)}
+html:has(#pg-about.active){--gl-a:var(--c-about)}
+html:has(#pg-roadmap.active){--gl-a:var(--c-roadmap)}
+body{isolation:isolate}
+#gl-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#gl-bg i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gl-a) var(--gl-glow),transparent) 0%,transparent 68%)}
+#gl-bg i:nth-child(1){width:560px;height:560px;left:calc(50% - 720px);top:-80px}
+#gl-bg i:nth-child(2){width:460px;height:460px;right:calc(50% - 640px);top:240px}
+#gl-bg i:nth-child(3){width:380px;height:380px;left:calc(50% - 300px);bottom:-110px}
+#gl-bg i:nth-child(4){width:200px;height:200px;left:calc(50% + 40px);top:90px}
+
+/* outer surfaces; the inset hairline leaves the coloured edge bars alone */
+:root .pill,
+:root #progress-widget,
+:root #pg-home :is(.w,.about-contact,.pcard),
+:root #pg-projects :is(.pi,.cs-stat,.feat,.vis-wrap,.cs-skills),
+:root #pg-roadmap :is(.phase-card,.guide-col,.tl-header,.tl-body-inner,.topic-card,.career-card,.resource-item),
+:root #pg-about :is(.photo-frame,.edu-card,.skill-group,.lang-card,.int-card,.contact-card),
+:root #pg-me .me-card{
+  background:var(--gl-fill);
+  -webkit-backdrop-filter:blur(var(--gl-blur)) saturate(1.2);backdrop-filter:blur(var(--gl-blur)) saturate(1.2);
+  box-shadow:inset 0 0 0 1px var(--gl-line),inset 0 1px 0 var(--gl-hi),var(--gl-drop)}
+
+/* pop-ups sit over text, so they stay mostly solid */
+:root .sx-panel,:root .modal{background:color-mix(in srgb,var(--bg2) 82%,transparent);box-shadow:inset 0 0 0 1px var(--gl-line),var(--gl-drop)}
+/* search window: glass too, but denser than the cards because results text sits on it */
+:root .sx-panel{-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(1.2);backdrop-filter:blur(var(--gl-blur)) saturate(1.2)}
+/* nested items: tint only, no second blur */
+:root :is(#pg-projects,#pg-roadmap,#pg-about) :is(.nd-node,.pipe-stage,.plat,.cs-tech,.pi-tag,.edu-mod,.edu-tag,.sk,.cc-icon,.chip){background:var(--gl-sub)}
+
+/* search window: one accent, the active page's (same rule as the pages): the overlay sits outside every .page, so it would
+   otherwise fall back to the root teal and each result would keep its own topic hue */
+.sx-ov{--acc:var(--gl-a);--h:var(--gl-a);--acc-dim:color-mix(in srgb,var(--gl-a) 14%,transparent)}
+/* every result, group heading and page filter belongs to a page and wears that page's colour (same tokens as the pages themselves);
+   this also overrides the per-topic hue-* class each result carries */
+.sx-ov [data-pg="home"]{--h:var(--c-home);--acc:var(--c-home);--acc-dim:color-mix(in srgb,var(--c-home) 14%,transparent)}
+.sx-ov [data-pg="projects"]{--h:var(--c-projects);--acc:var(--c-projects);--acc-dim:color-mix(in srgb,var(--c-projects) 14%,transparent)}
+.sx-ov [data-pg="about"]{--h:var(--c-about);--acc:var(--c-about);--acc-dim:color-mix(in srgb,var(--c-about) 14%,transparent)}
+.sx-ov [data-pg="roadmap"]{--h:var(--c-roadmap);--acc:var(--c-roadmap);--acc-dim:color-mix(in srgb,var(--c-roadmap) 14%,transparent)}
+.sx-ov .sx-grp[data-pg]{color:var(--acc)}
+.sx-ov .sx-item[data-pg] mark{background:color-mix(in srgb,var(--h) 32%,transparent)}
+.sx-ov .sx-item mark{background:color-mix(in srgb,var(--gl-a) 32%,transparent)}
+.sx-ov .sx-chip,.sx-ov .sx-in button,.sx-ov .sx-ft kbd{background:var(--gl-sub)}
+.sx-ov .sx-chip:hover{background:color-mix(in srgb,var(--gl-a) 10%,var(--gl-sub))}
+
+/* readability on glass */
+html:root:not(.light){--w60:#C2C5C9}
+html:root.light{--w60:#404347}
+:root.light :is(#pg-projects,#pg-roadmap,#pg-about) .ph-label{color:var(--w)}
+
+/* contrast on glass: "01 / 04" cleared the corner bar-chart icon it overlapped; two light labels sat just under 4.5:1 */
+#pg-home .proj-head{padding-right:54px}
+:root.light #pg-home .w[class*="hue-"] .wlbl-row{color:color-mix(in srgb,var(--h) 72%,#000)}
+:root.light #pg-about .edu-badge{color:color-mix(in srgb,var(--pc) 70%,#000)}
+
+/* solid fallback */
+@media (prefers-reduced-transparency:reduce){html:root,html:root.light{--gl-fill:var(--bg2);--gl-blur:0px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root,html:root.light{--gl-fill:var(--bg2)}}
 </style>
 </head>
 <body>
+<div id="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8 12 3l9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
   <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
@@ -3933,7 +3951,7 @@ html.light { --c-roadmap: #66655F; }
         </svg>
       </div>
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div class="proj-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <div class="wlbl-row" style="margin-bottom:0">
             <svg class="ico ico-throb" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x=".5" y="3" width="12" height="9" rx="2" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="rgba(255,255,255,.04)"/><line x1="3" y1="3" x2="3" y2="1.5" stroke="rgba(255,255,255,.3)" stroke-width="1" stroke-linecap="round"/><line x1="10" y1="3" x2="10" y2="1.5" stroke="rgba(255,255,255,.3)" stroke-width="1" stroke-linecap="round"/><rect x="2.5" y="6" width="3.5" height="2" rx=".5" fill="rgba(255,255,255,.25)"/><rect x="7" y="6" width="3.5" height="2" rx=".5" fill="rgba(255,255,255,.15)"/></svg>
             featured project
@@ -5626,15 +5644,6 @@ html.light { --c-roadmap: #66655F; }
     </div>
   </section>
 
-  <!-- ═══════════ MIND MAP ═══════════ -->
-  <section class="mapsec hue-sand" aria-labelledby="mindmap-heading">
-    <div class="sec-head">
-      <h2 id="mindmap-heading">mind map</h2>
-    </div>
-    <p class="mapsec-lead">The 11 core topics grouped into the four phases. Pick any topic to open its plan.</p>
-    <div id="mindmap-root"></div>
-  </section>
-
   <!-- ═══════════ 11 CORE TOPICS ═══════════ -->
   <section id="topics" class="hue-teal" aria-labelledby="topics-heading">
     <div class="sec-head">
@@ -6709,71 +6718,6 @@ function updateProgressWidget(saved) {
 
 
 // ═══════════════════════════════════════════
-// MIND MAP (radial SVG on wide screens, phase cards on narrow ones; built from TOPICS)
-// ═══════════════════════════════════════════
-const PHASES = [
-  { key: 'foundation', label: 'Foundation', hue: 'var(--blue)', angle: 205 },
-  { key: 'core', label: 'Core Skills', hue: 'var(--teal)', angle: -50 },
-  { key: 'system', label: 'System Core', hue: 'var(--indigo)', angle: 40, step: 30 },
-  { key: 'advanced', label: 'Advanced', hue: 'var(--purple)', angle: 145 }
-];
-function wrapLabel(name, max) {
-  const words = name.split(' '), lines = [''];
-  words.forEach(w => { const l = lines[lines.length - 1]; if (l && (l + ' ' + w).length > max) lines.push(w); else lines[lines.length - 1] = l ? l + ' ' + w : w; });
-  return lines;
-}
-function buildMindMap() {
-  const root = document.getElementById('mindmap-root');
-  if (!root) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const W = 1000, H = 640, cx = 500, cy = 320;
-  const pos = (deg, rx, ry) => [cx + rx * Math.cos(deg * Math.PI / 180), cy + ry * Math.sin(deg * Math.PI / 180)];
-  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v)); if (parent) parent.appendChild(n); return n; };
-  const svg = el('svg', { class: 'mapsvg', viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Mind map of the 11 topics grouped into four phases' });
-  const links = el('g', {}, svg), nodes = el('g', {}, svg);
-  const c = el('g', { class: 'mm-center' }, nodes);
-  el('circle', { cx, cy, r: 56 }, c);
-  el('text', { x: cx, y: cy - 2 }, c).textContent = 'CS';
-  el('text', { x: cx, y: cy + 18, style: 'font-size:13px;font-weight:500' }, c).textContent = 'roadmap';
-
-  PHASES.forEach(ph => {
-    const topics = TOPICS.filter(t => t.phase === ph.key);
-    const [px, py] = pos(ph.angle, 215, 120);
-    const g = el('g', { style: '--h:' + ph.hue }, links);
-    el('path', { class: 'mm-link', d: `M${cx},${cy} L${px},${py}` }, g);
-    const ng = el('g', { class: 'mm-phase', style: '--h:' + ph.hue }, nodes);
-    el('rect', { x: px - 62, y: py - 19, width: 124, height: 38, rx: 12 }, ng);
-    el('text', { x: px, y: py + 5 }, ng).textContent = ph.label;
-    topics.forEach((t, i) => {
-      const [lx, ly] = pos(ph.angle + (i - (topics.length - 1) / 2) * (ph.step || 30), 375, 255);
-      el('path', { class: 'mm-link', style: '--h:' + ph.hue, d: `M${px},${py} Q${(px + lx) / 2},${(py + ly) / 2 - 10} ${lx},${ly}` }, g);
-      const leaf = el('g', { class: 'mm-leaf', style: '--h:' + ph.hue, role: 'button', tabindex: '0', 'aria-label': `${t.name}, open topic ${t.id} of 11` }, nodes);
-      el('rect', { x: lx - 88, y: ly - 27, width: 176, height: 54, rx: 10 }, leaf);
-      el('text', { class: 'mm-num', x: lx, y: ly - 12 }, leaf).textContent = String(t.id).padStart(2, '0');
-      const lines = wrapLabel(t.name, 21).slice(0, 2);
-      lines.forEach((ln, k) => { el('text', { x: lx, y: ly + (lines.length === 1 ? 8 : 4) + k * 14 }, leaf).textContent = ln; });
-      leaf.addEventListener('click', () => openModal(t.id));
-      leaf.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(t.id); } });
-    });
-  });
-
-  const box = document.createElement('div'); box.className = 'mapbox'; box.appendChild(svg);
-  const cards = document.createElement('div'); cards.className = 'mapcards';
-  PHASES.forEach(ph => {
-    const card = document.createElement('div'); card.className = 'mcard'; card.style.setProperty('--h', ph.hue);
-    const h = document.createElement('h3'); h.textContent = ph.label; card.appendChild(h);
-    const ul = document.createElement('ul');
-    TOPICS.filter(t => t.phase === ph.key).forEach(t => {
-      const li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.textContent = String(t.id).padStart(2, '0') + ' · ' + t.name;
-      b.addEventListener('click', () => openModal(t.id)); li.appendChild(b); ul.appendChild(li);
-    });
-    card.appendChild(ul); cards.appendChild(card);
-  });
-  root.appendChild(box); root.appendChild(cards);
-}
-
-// ═══════════════════════════════════════════
 // MODAL
 // ═══════════════════════════════════════════
 let modalOpener = null;
@@ -6891,7 +6835,7 @@ document.addEventListener('keydown', (e) => {
 // Cards in a grid or list keep their 4px hue edge on a checkerboard of the *visible* cards; the others get [data-nobar] (transparent
 // edge, same width). Row and column come from the real layout, so it holds for auto-fit grids, breakpoints and the topic filter.
 // Without JS every card simply keeps its bar.
-const ALT_BAR_CARDS = '#pg-roadmap .phase-card, #pg-roadmap .topic-card, #pg-roadmap .career-card, #pg-roadmap .guide-col, #pg-roadmap .resource-item, #pg-roadmap .mcard, #pg-about .skill-group, #pg-about .int-card';
+const ALT_BAR_CARDS = '#pg-roadmap .phase-card, #pg-roadmap .topic-card, #pg-roadmap .career-card, #pg-roadmap .guide-col, #pg-roadmap .resource-item, #pg-about .skill-group, #pg-about .int-card';
 let barsRO = null; // watches every card parent; set below. Parents are registered inside balanceBars, so grids rendered later (topics, careers, mind map) are picked up too
 function balanceBars() {
   const cluster = vals => vals.sort((a, b) => a - b).reduce((out, v) => (out.length && v - out[out.length - 1] <= 4 ? out : out.concat(v)), []);
@@ -7038,7 +6982,6 @@ const barObserver = new IntersectionObserver((entries) => {
 // ═══════════════════════════════════════════
 renderTopics();
 renderCareers();
-buildMindMap();
 
 // observe career cards for bar animation
 document.querySelectorAll('.career-card').forEach(c => barObserver.observe(c));
@@ -7171,8 +7114,8 @@ function showPage(id, opts) {
   const TYPE = { page: 'Pages', project: 'Projects', topic: 'Roadmap topics', path: 'Roadmap', about: 'About', home: 'Home' };
   const LIMIT = { page: 4, project: 4, topic: 5, path: 6, about: 4, home: 4 };
   const MULT = { page: 1.25, project: 1.2, topic: 1.1, path: 1, about: 1, home: 1 };
+  const PG_OF = { project: 'projects', topic: 'roadmap', path: 'roadmap', about: 'about', home: 'home' };
   const FILTERS = [['all', 'all pages'], ['projects', 'projects'], ['roadmap', 'roadmap'], ['about', 'about'], ['home', 'home']];
-  const SUGGEST = ['C++', 'Docker', 'Finance Buddy', 'Hermes', 'roadmap', 'cricket'];
   const RK = 'pf-search-recent';
 
   const ov = document.getElementById('sxOv'), inp = document.getElementById('sxQ'), resEl = document.getElementById('sxRes');
@@ -7299,11 +7242,11 @@ function showPage(id, opts) {
   function addRecent(q) { q = q.trim(); if (q.length < 2) return; lsSet(RK, JSON.stringify([q].concat(recent().filter(x => x !== q)).slice(0, 5))); }
 
   // ── render ──
-  const chipBtn = (attr, val, label, pressed) => '<button class="sx-chip" type="button" ' + attr + '="' + esc(val) + '"' + (pressed === undefined ? '' : ' aria-pressed="' + pressed + '"') + '>' + esc(label) + '</button>';
+  const chipBtn = (attr, val, label, pressed) => '<button class="sx-chip" type="button"' + (attr === 'data-f' && val !== 'all' ? ' data-pg="' + esc(val) + '"' : '') + ' ' + attr + '="' + esc(val) + '"' + (pressed === undefined ? '' : ' aria-pressed="' + pressed + '"') + '>' + esc(label) + '</button>';
   function chips() { flEl.innerHTML = FILTERS.map(f => chipBtn('data-f', f[0], f[1], flt === f[0])).join(''); }
   function item(d, rx, idx) {
     const meta = ['<span>' + esc(TYPE[d.t].replace(/s$/, '')) + '</span>'].concat(d.meta.filter(Boolean).map(m => '<span>' + esc(m) + '</span>')).join('');
-    return '<div class="sx-item hue-' + esc(d.h) + '" role="option" id="sxo' + idx + '" data-i="' + idx + '" aria-selected="false">' +
+    return '<div class="sx-item hue-' + esc(d.h) + '" data-pg="' + esc(d.pg) + '" role="option" id="sxo' + idx + '" data-i="' + idx + '" aria-selected="false">' +
       '<span class="sx-ri"><svg aria-hidden="true"><use href="#' + d.ic + '"/></svg></span>' +
       '<span><div class="sx-rt">' + mark(d.ti, rx) + '</div>' + (d.tx ? '<div class="sx-rx">' + mark(snippet(d.tx, rx), rx) + '</div>' : '') + '<div class="sx-rm">' + meta + '</div></span></div>';
   }
@@ -7313,8 +7256,7 @@ function showPage(id, opts) {
       h += '<div class="sx-grp">Jump to a page</div>';
       DOCS.filter(d => d.t === 'page').forEach(d => { flat.push(d); h += item(d, null, flat.length - 1); });
       const r = recent();
-      h += '<div class="sx-empty"><div>Try a search, for example:</div><div class="sx-sug">' + SUGGEST.map(x => chipBtn('data-q', x, x)).join('') + '</div>' +
-        (r.length ? '<div style="margin-top:16px">Recent</div><div class="sx-sug">' + r.map(x => chipBtn('data-q', x, x)).join('') + '</div>' : '') + '</div>';
+      if (r.length) h += '<div class="sx-empty"><div>Recent</div><div class="sx-sug">' + r.map(x => chipBtn('data-q', x, x)).join('') + '</div></div>';
       cnt.textContent = DOCS.length + ' entries indexed';
     } else {
       const rs = search(q, flt), rx = rxFor(q), by = {};
@@ -7322,7 +7264,7 @@ function showPage(id, opts) {
       rs.forEach(r => { if (by[r.d.t].length < LIMIT[r.d.t]) by[r.d.t].push(r.d); });
       Object.keys(TYPE).forEach(t => {
         if (!by[t].length) return;
-        h += '<div class="sx-grp">' + TYPE[t] + '</div>';
+        h += '<div class="sx-grp"' + (PG_OF[t] ? ' data-pg="' + PG_OF[t] + '"' : '') + '>' + TYPE[t] + '</div>';
         by[t].forEach(d => { flat.push(d); h += item(d, rx, flat.length - 1); });
       });
       if (!flat.length) h = '<div class="sx-empty">No match for “' + esc(q) + '”' + (flt !== 'all' ? ' on this page' : '') + '. Try fewer words, or a topic name such as “C++” or “Docker”.</div>';
