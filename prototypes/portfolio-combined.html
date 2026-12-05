@@ -3674,6 +3674,14 @@ body{isolation:isolate}
 /* nested items: tint only, no second blur */
 :root :is(#pg-projects,#pg-roadmap,#pg-about) :is(.nd-node,.pipe-stage,.plat,.cs-tech,.pi-tag,.edu-mod,.edu-tag,.sk,.cc-icon,.chip){background:var(--gl-sub)}
 
+/* search window: one accent, the active page's (same rule as the pages): the overlay sits outside every .page, so it would
+   otherwise fall back to the root teal and each result would keep its own topic hue */
+.sx-ov{--acc:var(--gl-a);--h:var(--gl-a);--acc-dim:color-mix(in srgb,var(--gl-a) 14%,transparent)}
+.sx-ov .sx-item[class*="hue-"]{--h:var(--gl-a)}
+.sx-ov .sx-item mark{background:color-mix(in srgb,var(--gl-a) 32%,transparent)}
+.sx-ov .sx-chip,.sx-ov .sx-in button,.sx-ov .sx-ft kbd{background:var(--gl-sub)}
+.sx-ov .sx-chip:hover{background:color-mix(in srgb,var(--gl-a) 10%,var(--gl-sub))}
+
 /* readability on glass */
 html:root:not(.light){--w60:#C2C5C9}
 html:root.light{--w60:#404347}
