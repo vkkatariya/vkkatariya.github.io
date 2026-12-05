@@ -32,7 +32,7 @@ A personal portfolio web app at `vishal-katariya.com`.
 
 | Route | Public/Private | What it is | Host |
 |---|---|---|---|
-| `/` | public | Homepage — widget grid + career timeline + "now" status | Vercel |
+| `/` | public | Homepage — widget grid + career timeline + "try the glass" control (glass on/off, strength, backdrop; saved in `vk-glass`) | Vercel |
 | `/projects` | public | Cards linking to standalone project sites | Vercel |
 | `/roadmap` | public | Roadmap page in SPA | Vercel |
 | `/about` | public | Bio, h_da education, skills, 4 languages, contact | Vercel |
