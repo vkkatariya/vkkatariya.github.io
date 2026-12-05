@@ -5,6 +5,20 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-05] Claude Code (local) — feat/glass-widget · "Try the glass" homepage widget
+
+**Mode:** Builder
+**Did:**
+- `#home-glass` (2x1) replaces the "now" and "homelab" tiles. Buttons set `data-gl` / `data-gls` / `data-glb` on `<html>` (on/light/glow default); saved as `vk-glass`, restored by a head script before first paint, junk or blocked storage falls back to defaults. CSS variables only, no layout/type/palette changes.
+- Phone: Skills and Stack share a row (`grid-auto-flow:row dense` 381-560px), 32px buttons, full-width row labels. Fallbacks (`prefers-reduced-transparency`, no `backdrop-filter`) come last, disable the buttons and show "unavailable".
+- Readability measured on rendered pixels for 2 themes x 3 strengths x 3 backgrounds: only dark + shapes failed; lowered shape alpha 36%->20% and dark strong fill .10->.085. Default look untouched.
+- Tests: new `tests/e2e/glass-widget.spec.js` (13 behaviour + 12 layout/fallback + 18 readability); two older specs now expect 11 home widgets instead of 12.
+
+**State:** lint clean, `npm test --workers=1` 167/167. One splash timing spec failed once under parallel load, passes 5/5 alone and is unrelated. Screenshots viewed: desktop dark and phone light (strong + shapes). Not viewed: tablet and the other themes/combos beyond the pixel test. Real-phone scroll with `strong` NOT done.
+**Decided:** CSP already allows inline scripts, so `vercel.json` unchanged. Removed tiles are gone from the grid (Stack tile kept; first pass accidentally dropped it, caught by the layout map).
+**Blocked / Next:** Vishal review; real-phone scroll test on Projects and Roadmap with `strong`; no merge or deploy until go-ahead.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/glass-widget.spec.js`, `tests/e2e/spa.spec.js`, `README.md`, `CONTEXT.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-05] Claude Code (local) — docs/openwiki-setup · commit OpenWiki index, workflow and agent-doc blocks
 
 **Mode:** Execution
