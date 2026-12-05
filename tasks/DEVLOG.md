@@ -16,9 +16,11 @@
 - Computed-style parity check against `glass-preview.html` (rest + hover, dark + light, 4 pages): 1 diff, the light Projects `.pi` hover shadow, kept as the handover's recipe intends.
 - Follow-up at Vishal's request: `/me` `.me-card` and the search window (`.sx-panel`) are glass too (same recipe; panel keeps its 82% fill for legibility).
 - New tests: outer cards blur on all four pages; `#gl-bg` outside every `.page`; `/me` card + search panel blur. Docs: CLAUDE.md design-layers table, CONTEXT.md.
+- Search window migrated to the page accent: overlay sets `--acc`/`--h` from `--gl-a` and overrides each result's `hue-*` class, so icons, selection, highlight, chips and the input icon are one colour per page (dark + light). Pure CSS in the glass block; no JS change. New test per page (home, projects, about).
+- Headless frame time: Home on glass ~100ms/frame vs ~33ms on `dev` (software rendering on this ARM board; Projects/Roadmap/About idle at 17ms). Worth watching on a real phone.
 - Test race fixed: the roadmap scroll-progress spec scrolled before the page finished easing in (failed only in full runs with glass); added the 700ms settle other specs use.
 
-**State:** `npm test` 123/123, `lint:html` clean. Screenshots viewed for most pages/sizes plus `/me` and search (dark + light). Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done.
+**State:** `npm test` 126/126, `lint:html` clean. Screenshots viewed for most pages/sizes plus `/me` and search (dark + light). Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done.
 **Decided:** Keep `.timeline` and `.sx-panel`/modal as before (timeline keeps its own glass; pop-ups mostly solid per handover).
 **Blocked / Next:** Vishal review; real-phone scroll test (Projects ~79 and Roadmap ~65 blurred elements); no merge or deploy until go-ahead.
 **Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `CLAUDE.md`, `CONTEXT.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
