@@ -410,23 +410,14 @@ test.describe('final fixes', () => {
     expect(border).toBe('0px');
   });
 
-  test('roadmap mind map lists all 11 topics and opens the topic modal', async ({ page }) => {
+  test('roadmap topic card opens the topic modal; there is no mind map section', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     await page.locator('#shared-nav .links a[href="#roadmap"]').click();
-    await expect(page.locator('#mindmap-root .mm-leaf')).toHaveCount(11);
-    await page.locator('#mindmap-root .mm-leaf').first().click();
+    await expect(page.locator('#mindmap-root, .mapsec')).toHaveCount(0);
+    await page.locator('#pg-roadmap [data-expand]').first().click();
     await expect(page.locator('#modal-overlay')).toHaveClass(/open/);
     await expect(page.locator('#modal-body .tree .node.root')).toBeVisible();
-  });
-
-  test('mind map falls back to phase cards on narrow screens', async ({ page }) => {
-    await page.setViewportSize({ width: 600, height: 900 });
-    await page.goto(SPA);
-    await page.locator('#shared-nav .links a[href="#roadmap"]').click();
-    await expect(page.locator('#mindmap-root .mapcards')).toBeVisible();
-    await expect(page.locator('#mindmap-root .mapsvg')).toBeHidden();
-    await expect(page.locator('#mindmap-root .mapbox')).toBeHidden(); // no empty frame above the cards
   });
 });
 
@@ -451,10 +442,10 @@ test.describe('site search', () => {
     await expect(page.locator('#sxOv')).toBeHidden();
   });
 
-  test('empty query lists pages, suggestions and the index size', async ({ page }) => {
+  test('empty query lists pages and the index size, with no example-search suggestions', async ({ page }) => {
     await open(page);
     await expect(page.locator('.sx-item')).toHaveCount(4);
-    await expect(page.locator('.sx-sug .sx-chip').first()).toBeVisible();
+    await expect(page.locator('.sx-sug .sx-chip')).toHaveCount(0); // no recents yet in a fresh context, and no canned suggestions
     await expect(page.locator('#sxCount')).toContainText('entries indexed');
   });
 
@@ -670,7 +661,7 @@ test.describe('home project icons and /me logo', () => {
 // ─── Roadmap + About: accent bars alternate ──────────────────────────────────
 
 test.describe('roadmap and about accent bars', () => {
-  const ROADMAP = ['#pg-roadmap .phase-card', '#pg-roadmap .topic-card', '#pg-roadmap .career-card', '#pg-roadmap .guide-col', '#pg-roadmap .resource-item', '#pg-roadmap .mcard'];
+  const ROADMAP = ['#pg-roadmap .phase-card', '#pg-roadmap .topic-card', '#pg-roadmap .career-card', '#pg-roadmap .guide-col', '#pg-roadmap .resource-item'];
   const ABOUT = ['#pg-about .skill-group', '#pg-about .int-card'];
 
   // For every group of visible cards: count them, count the ones with a 4px hue edge, and list any two neighbours (next to each
@@ -842,7 +833,7 @@ test.describe('roadmap nav on phones and card surfaces', () => {
       const bg = sel => page.locator(sel).first().evaluate(e => getComputedStyle(e).backgroundColor);
       const widget = await bg('#pg-home .w.hue-blue');
       await page.evaluate(() => showPage('roadmap'));
-      for (const sel of ['.guide-col', '.topic-card', '.resource-item', '.career-card', '.mcard']) expect(await bg(`#pg-roadmap ${sel}`), `roadmap ${sel}`).toBe(widget);
+      for (const sel of ['.guide-col', '.topic-card', '.resource-item', '.career-card']) expect(await bg(`#pg-roadmap ${sel}`), `roadmap ${sel}`).toBe(widget);
       await page.evaluate(() => showPage('about'));
       for (const sel of ['.int-card', '.skill-group']) expect(await bg(`#pg-about ${sel}`), `about ${sel}`).toBe(widget);
     });
@@ -957,23 +948,35 @@ test.describe('glassmorphism', () => {
     expect(await page.locator('.sx-panel').evaluate(e => getComputedStyle(e).backdropFilter)).toMatch(/blur\(\d+px\)/);
   });
 
-  for (const pg of ['home', 'projects', 'about']) {
-    test(`search results use one accent (the ${pg} page colour), not per-topic hues`, async ({ page }) => {
-      await page.goto(SPA + '#' + pg);
-      await page.waitForTimeout(600);
-      await page.keyboard.press('Control+k');
-      await page.fill('#sxQ', 'fin');
-      await expect(page.locator('.sx-item').first()).toBeVisible();
-      const r = await page.evaluate(() => {
-        const col = e => getComputedStyle(e).color;
-        const probe = document.createElement('i'); probe.style.color = 'var(--gl-a)'; document.body.append(probe);
-        const accent = col(probe); probe.remove();
-        return { accent, icons: [...new Set([...document.querySelectorAll('.sx-ri')].map(col))], glass: col(document.querySelector('.sx-in > svg')) };
-      });
-      expect(r.icons).toEqual([r.accent]);
-      expect(r.glass).toBe(r.accent);
-    });
-  }
+  test('search window: no "Try a search" hint; results, headings and page filters wear their own page colour', async ({ page }) => {
+    await page.goto(SPA + '#projects');
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('#sxOv')).toBeVisible();
+    await expect(page.locator('#sxOv')).not.toContainText('Try a search');
+    await page.fill('#sxQ', 'fin');
+    await expect(page.locator('.sx-item').first()).toBeVisible();
+    const colour = (sel, v) => page.evaluate(([s, v]) => { const e = document.querySelector(s); const p = document.createElement('i'); p.style.color = `var(${v})`; document.body.append(p); const want = getComputedStyle(p).color; p.remove(); return [getComputedStyle(e).color, want]; }, [sel, v]);
+    for (const [pg, tok] of [['projects', '--c-projects'], ['roadmap', '--c-roadmap']]) {
+      const [got, want] = await colour(`.sx-item[data-pg="${pg}"] .sx-ri`, tok);
+      expect(got, `result icon for ${pg}`).toBe(want);
+      const [g2, w2] = await colour(`.sx-grp[data-pg="${pg}"]`, tok);
+      expect(g2, `group heading for ${pg}`).toBe(w2);
+    }
+    const [gc, wc] = await colour('.sx-chip[data-pg="about"]', '--w80'); // unpressed chips stay neutral
+    expect(gc).toBe(wc);
+    const [ic, iw] = await colour('.sx-in > svg', '--c-projects'); // the input icon follows the page you are on
+    expect(ic).toBe(iw);
+  });
+
+  test('roadmap top bar: every icon, Careers included, is the sand grey', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(SPA + '#roadmap');
+    await page.waitForTimeout(700);
+    const cols = await page.evaluate(() => [...document.querySelectorAll('#roadmap-internal-nav .nav-links a')].map(a => { const i = a.querySelector('svg'); return getComputedStyle(i).color; }));
+    expect(cols.length).toBe(4);
+    expect(new Set(cols).size).toBe(1);
+  });
 
   test('#gl-bg is a direct child of body, outside every .page', async ({ page }) => {
     await page.goto(SPA);

@@ -16,7 +16,7 @@ One SPA, five pages, switched in place with `showPage(slug)`:
 |---|---|
 | **Home** | Widget dashboard: live clock, identity, GitHub activity, skills, now, homelab, stack, featured project, career timeline, all projects |
 | **Projects** | Eight case studies, each with an architecture diagram, key stats and skill bars |
-| **Roadmap** | CS learning roadmap: 11 core topics with a mind map, timeline, resources and a modal per topic. Progress is saved in `localStorage` |
+| **Roadmap** | CS learning roadmap: 11 core topics, timeline, resources and a modal per topic. Progress is saved in `localStorage` |
 | **About** | Bio, education, skills, languages, interests, contact, CV download |
 | **Me** | Static placeholder for a private section. The real content is served only from a home server over Tailscale (see below) |
 
