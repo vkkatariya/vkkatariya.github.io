@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:83a30fdd0f05158da112db16a7278d4c5c251fe0238ec4873826467ef88fe668",
+  "claims": [
+    {
+      "id": "claim_11eaeed835534f1aa2fb5c4ac9f27d38",
+      "statement": "The repository has no compilation or bundling step; the build script is a placeholder and the static source files are served directly.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_886c32feeb5d460e9c5c091767d44f23",
+      "statement": "The HTML lint script runs HTMLHint over prototypes/*.html, prototypes/resume/*.html, and index.html using .htmlhintrc, so it checks selected markup sources but not runtime behavior or every repository file.",
+      "evidence": [
+        {
+          "resource": "repo://.htmlhintrc",
+          "version": "repo-file-v1:sha256:d6eab1390edccff69c5355dfc63324452be374aa5bbf419f62bdc933327fd0c9"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_54ccbbd492cf48adb1345cd1272c3183",
+      "statement": "The npm test and npm run test:e2e scripts both invoke the Playwright test runner, with the suite located under tests/e2e and limited to a Chromium project.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+        },
+        {
+          "resource": "repo://playwright.config.js",
+          "version": "repo-file-v1:sha256:1bcabfc79f9244c84274f030405aeeb8874b7771d5cf43bd776fd569af2c75ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dbc7034235d4294b34adfbde7abb812",
+      "statement": "Playwright launches a local http-server on 127.0.0.1:3000 with caching disabled, uses localhost as its base URL, reuses an existing server only outside CI, and supports a local Chromium executable when present.",
+      "evidence": [
+        {
+          "resource": "repo://playwright.config.js",
+          "version": "repo-file-v1:sha256:1bcabfc79f9244c84274f030405aeeb8874b7771d5cf43bd776fd569af2c75ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_de7df39db2b8494ea065b66161149e29",
+      "statement": "Playwright configures 30-second test and server timeouts, one retry with the GitHub reporter in CI and no retry with the list reporter locally, and records traces on the first retry.",
+      "evidence": [
+        {
+          "resource": "repo://playwright.config.js",
+          "version": "repo-file-v1:sha256:1bcabfc79f9244c84274f030405aeeb8874b7771d5cf43bd776fd569af2c75ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcaed67f5c0e4ccba4d4d55d44e693a5",
+      "statement": "The E2E suite has separate specs for the SPA, root index experience, and phone/legacy behavior, providing browser-level scenario coverage rather than universal browser or remote-host certification.",
+      "evidence": [
+        {
+          "resource": "repo://tests/e2e/index.spec.js",
+          "version": "repo-file-v1:sha256:afe48943ed54d2341a9c165ef70226d677474b8a7ecc3fbba4528c0f9cbc6f2d"
+        },
+        {
+          "resource": "repo://tests/e2e/phone-and-legacy.spec.js",
+          "version": "repo-file-v1:sha256:8fb08b467d5ce530b4765dfaeb66a2743350989ed4a21cfde31bd4b13485627e"
+        },
+        {
+          "resource": "repo://tests/e2e/spa.spec.js",
+          "version": "repo-file-v1:sha256:66a38c3efefdd8f630ef49eb77efb2139928f2b12acd78c6c73dc1afa2bfc97a"
+        }
+      ]
+    },
+    {
+      "id": "claim_72ff0fe27bd645da917f966a43c5da00",
+      "statement": "README documents CI running HTML lint and Playwright on pushes to main and dev and on pull requests to main, with the intended development path through dev and release into main.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        }
+      ]
+    },
+    {
+      "id": "claim_188938660420459082bf9134812f4e72",
+      "statement": "README describes GitHub Pages deployment as lint, deploy, and post-deploy smoke test, while Vercel deploys automatically from main; these host-level checks are distinct from local Playwright execution.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        },
+        {
+          "resource": "repo://vercel.json",
+          "version": "repo-file-v1:sha256:d0fd97c2462e03a04321f4feb3e123e7b37d789b71f7c2d9cb3d64bd363814de"
+        }
+      ]
+    },
+    {
+      "id": "claim_3886f0f759ab43cfa1115273ac839cdd",
+      "statement": "Vercel is configured for static output from the repository root with clean URLs and redirects for resume and legacy portfolio routes.",
+      "evidence": [
+        {
+          "resource": "repo://vercel.json",
+          "version": "repo-file-v1:sha256:d0fd97c2462e03a04321f4feb3e123e7b37d789b71f7c2d9cb3d64bd363814de"
+        }
+      ]
+    },
+    {
+      "id": "claim_4294e16c01a34846af4e63e2c169fd0e",
+      "statement": "The public site's tests do not establish privacy protection for /me; README specifies that private content is served outside the public deploy behind a Tailscale network-layer gate.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-12T14:54:45.447Z"
+  }
+}
