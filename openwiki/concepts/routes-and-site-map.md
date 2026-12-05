@@ -62,7 +62,7 @@ Redirects are compatibility mappings, not separate portfolio route implementatio
 
 ## Standalone project links
 
-The projects view links to separately operated applications rather than embedding them as portfolio routes. The documented destinations are the homelab dashboard at `studio.auxois-wyrm.ts.net` and Finance Buddy at `buddy.auxois-wyrm.ts.net`. These subdomains have their own hosting and security; the portfolio is a directory/link-out surface, not a monolith hosting those applications. Their actual access requirements are determined by their respective services, not by the portfolio SPA.
+The projects view links to separately operated applications rather than embedding them as portfolio routes. The documented destinations are the homelab dashboard and Finance Buddy, both on private tailnet addresses that are deliberately not named in the public repo. These subdomains have their own hosting and security; the portfolio is a directory/link-out surface, not a monolith hosting those applications. Their actual access requirements are determined by their respective services, not by the portfolio SPA.
 
 ## Private `/me` boundary
 
