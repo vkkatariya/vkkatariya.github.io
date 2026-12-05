@@ -5,6 +5,21 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-05] Antigravity — feat/splash-golden · golden accent and soft glow on index.html splash
+
+**Mode:** Execution
+**Did:**
+- Updated `index.html` tokens: set `--acc: #E0C08A` / `--glow: 26%` in `:root` and `--acc: #85601F` / `--glow: 34%` in `html.light`, and removed `--blue`, `--teal`, `--indigo`, and `--purple`.
+- Replaced `.bar i`'s four-hue gradient with `background: var(--acc)` and updated its comment.
+- Added `body { isolation: isolate }`, `#gl-bg` / `#gl-bg i` radial-gradient CSS before `.stage`, and `<div id="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>` as the first child of `<body>`.
+- Updated `tests/e2e/index.spec.js`: replaced the four-hue progress bar check with `background-image: none` and `background-color` assertions (`rgb(224, 192, 138)` dark, `rgb(133, 96, 31)` light) plus a `body > #gl-bg > i` count of 4.
+- Updated `CLAUDE.md` file-roles table (`index.html` row) from "four-hue progress hairline" to "golden progress hairline and soft glow".
+
+**State:** `npm run lint:html` clean (0 errors). Full Playwright suite passed 124/124 on isolated port 3005 (`index.spec.js` 13/13); direct `npm test` on port 3000 collided with a concurrent Playwright run in `portfolio-website-gw` holding port 3000 via `reuseExistingServer`. Visual check passed on `/index.html#stay` screenshots (dark, light, 390px).
+**Decided:** Kept timing, redirect/hash logic, layout, fonts, logo, and `tasks/todo.md` untouched per task scope.
+**Blocked / Next:** PR to `dev` open for Vishal's review (no merge or deploy).
+**Modified:** `index.html`, `tests/e2e/index.spec.js`, `CLAUDE.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-05] Claude Code (local) — docs/openwiki-setup · commit OpenWiki index, workflow and agent-doc blocks
 
 **Mode:** Execution
