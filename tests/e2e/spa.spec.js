@@ -544,20 +544,20 @@ test.describe('pop-up + project polish', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
   });
-  const hoverTransform = async (page, sel) => {
+  // hover, then poll: glass makes frames slow in headless software rendering, so the transition can start late
+  const hoverTransform = async (page, sel, expected) => {
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
     await page.mouse.move(0, 0);
     const bb = await el.boundingBox();
     await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
-    await page.waitForTimeout(500);
-    return el.evaluate(e => getComputedStyle(e).transform);
+    await expect.poll(() => el.evaluate(e => getComputedStyle(e).transform), { timeout: 10000 }).toBe(expected);
   };
 
   test('roadmap full-width timeline bar lifts without scaling', async ({ page }) => {
     await page.locator('#shared-nav .links a[href="#roadmap"]').click();
     await page.waitForTimeout(600);
-    expect(await hoverTransform(page, '#pg-roadmap .tl-header')).toBe('matrix(1, 0, 0, 1, 0, -3)');
+    await hoverTransform(page, '#pg-roadmap .tl-header', 'matrix(1, 0, 0, 1, 0, -3)');
   });
 
   test('project titles use Space Grotesk, not the display face', async ({ page }) => {
@@ -577,7 +577,7 @@ test.describe('pop-up + project polish', () => {
     expect(sec[2]).toBe('none');
     const w = await page.locator('#pg-projects .cs-stat').first().evaluate(e => { const c = getComputedStyle(e); return [c.borderTopWidth, c.borderLeftWidth]; });
     expect(w).toEqual(['0px', '4px']);
-    expect(await hoverTransform(page, '#pg-projects .cs-stat')).toBe('matrix(1.015, 0, 0, 1.015, 0, -3)');
+    await hoverTransform(page, '#pg-projects .cs-stat', 'matrix(1.015, 0, 0, 1.015, 0, -3)');
   });
 
   test('home timeline icons all carry the one home colour, not neutral white', async ({ page }) => {
@@ -956,6 +956,24 @@ test.describe('glassmorphism', () => {
     await expect(page.locator('#sxOv')).toBeVisible();
     expect(await page.locator('.sx-panel').evaluate(e => getComputedStyle(e).backdropFilter)).toMatch(/blur\(\d+px\)/);
   });
+
+  for (const pg of ['home', 'projects', 'about']) {
+    test(`search results use one accent (the ${pg} page colour), not per-topic hues`, async ({ page }) => {
+      await page.goto(SPA + '#' + pg);
+      await page.waitForTimeout(600);
+      await page.keyboard.press('Control+k');
+      await page.fill('#sxQ', 'fin');
+      await expect(page.locator('.sx-item').first()).toBeVisible();
+      const r = await page.evaluate(() => {
+        const col = e => getComputedStyle(e).color;
+        const probe = document.createElement('i'); probe.style.color = 'var(--gl-a)'; document.body.append(probe);
+        const accent = col(probe); probe.remove();
+        return { accent, icons: [...new Set([...document.querySelectorAll('.sx-ri')].map(col))], glass: col(document.querySelector('.sx-in > svg')) };
+      });
+      expect(r.icons).toEqual([r.accent]);
+      expect(r.glass).toBe(r.accent);
+    });
+  }
 
   test('#gl-bg is a direct child of body, outside every .page', async ({ page }) => {
     await page.goto(SPA);
