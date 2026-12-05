@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   # Pinned to ubuntu-24.04: `ubuntu-latest` now resolves to 26.04, which Playwright 1.56 cannot install
   # chromium on ("does not support chromium on ubuntu26.04-x64"). Unpin when Playwright is upgraded.

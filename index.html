@@ -119,7 +119,7 @@ body::before {
 <script>
 (function () {
   var TARGET = '/prototypes/portfolio-combined';
-  var PAGES = ['home', 'projects', 'roadmap', 'about'];
+  var PAGES = ['home', 'projects', 'roadmap', 'about', 'me'];
   var hash = location.hash.replace('#', '');
   if (hash === 'stay') return; // view this screen without redirecting (previews, screenshots, tests)
   var dest = TARGET + (PAGES.indexOf(hash) > -1 ? '#' + hash : ''); // vishal-katariya.com/#projects lands on Projects

@@ -17,8 +17,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: DEVLOG touched
+        env:
+          BASE: ${{ github.base_ref }}
         run: |
-          git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qx 'tasks/DEVLOG.md' || {
+          git diff --name-only "origin/$BASE...HEAD" | grep -qx 'tasks/DEVLOG.md' || {
             echo "::error::Add a DEVLOG entry at the top of tasks/DEVLOG.md (format: AGENTS-WORKFLOW section 7)."
             exit 1
           }
