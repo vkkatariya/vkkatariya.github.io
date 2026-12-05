@@ -76,7 +76,7 @@ The `/me` page in `portfolio-combined.html` is only an informational placeholder
 | Layer | Technology | Notes |
 |---|---|---|
 | Frontend | SvelteKit + TypeScript | Vercel deploy, `vishal-katariya.com` |
-| Styling | Vanilla CSS with shared tokens | NothingOS + Liquid Glass + Neomorphism + NeoPOP |
+| Styling | Vanilla CSS with shared tokens | NothingOS + light Glassmorphism + NeoPOP |
 | Fonts | Cormorant Garamond + Space Grotesk + Outfit + DM Mono | Google Fonts CDN |
 | Backend | None for portfolio itself | Vercel serverless functions for contact form + GitHub contribution grid proxy; private `/me` backend on athena |
 | DB | None planned | Project metadata hardcoded or fetched at build time; private data stays on athena |
@@ -126,8 +126,7 @@ The `/me` page in `portfolio-combined.html` is only an informational placeholder
 ```
 
 **Three design layers (zoned):**
-- **Liquid Glass** → navbar, widget frames, overlays (`backdrop-filter: blur(40px) saturate(180%)`)
-- **Neomorphism** → widget card surfaces (`box-shadow` dual dark + faint light)
+- **Glassmorphism (light)** → navbar pill and every outer card on all four pages: translucent fill, `blur(10px) saturate(1.2)`, inset hairline, soft glow layer `#gl-bg` behind (colour follows the active page). Not liquid glass (no refraction, no heavy saturation). Pop-ups stay mostly solid. Set in one block at the end of the stylesheet.
 - **NeoPOP** → CTAs, project cards (offset 3D shadow in vanilla CSS)
 
 **NothingOS elements:** DM Mono, dot-matrix background, dot widget labels, uppercase letter-spaced labels.
