@@ -3673,10 +3673,10 @@ html:root.light{--w60:#404347}
 
 /* ── Try-the-glass widget: three <html> attributes override the glass variables (defaults on / light / glow = the base look above) ── */
 html:root[data-gls="medium"]{--gl-fill:rgba(255,255,255,.065);--gl-blur:18px}
-html:root[data-gls="strong"]{--gl-fill:rgba(255,255,255,.10);--gl-blur:28px}
+html:root[data-gls="strong"]{--gl-fill:rgba(255,255,255,.085);--gl-blur:28px}
 html:root.light[data-gls="medium"]{--gl-fill:rgba(255,255,255,.52)}
 html:root.light[data-gls="strong"]{--gl-fill:rgba(255,255,255,.66)}
-html:root[data-glb="shapes"] #gl-bg i{background:linear-gradient(140deg,color-mix(in srgb,var(--gl-a) 36%,transparent),color-mix(in srgb,var(--gl-a) 6%,transparent));filter:blur(6px)}
+html:root[data-glb="shapes"] #gl-bg i{background:linear-gradient(140deg,color-mix(in srgb,var(--gl-a) 20%,transparent),color-mix(in srgb,var(--gl-a) 4%,transparent));filter:blur(6px)}
 html:root.light[data-glb="shapes"] #gl-bg i{background:linear-gradient(140deg,color-mix(in srgb,var(--gl-a) 30%,transparent),color-mix(in srgb,var(--gl-a) 6%,transparent))}
 html:root[data-glb="plain"] #gl-bg i{display:none}
 @media (max-width:560px){html:root[data-gls][data-glb]{--gl-blur:8px}}
@@ -3693,6 +3693,11 @@ html:root[data-gl="off"] #gl-bg{display:none}
 #home-glass button:focus-visible{outline:2px solid var(--c-home);outline-offset:2px}
 #home-glass button[aria-pressed="true"]{background:var(--w);border-color:var(--w);color:var(--bg)}
 #home-glass button:disabled{opacity:.4;cursor:default}
+@media (min-width:381px) and (max-width:560px){#pg-home .grid{grid-auto-flow:row dense}}
+@media (max-width:560px){#home-glass button{min-height:32px}#home-glass .gx-k{width:100%}#home-glass .gx{gap:8px}}
+/* fallbacks come last so no saved choice can override them */
+@media (prefers-reduced-transparency:reduce){html:root[data-gl][data-gls][data-glb],html:root.light[data-gl][data-gls][data-glb]{--gl-fill:var(--bg2);--gl-blur:0px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root[data-gl][data-gls][data-glb],html:root.light[data-gl][data-gls][data-glb]{--gl-fill:var(--bg2)}}
 </style>
 </head>
 <body>
