@@ -54,7 +54,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 /* design-system tokens (same values as prototypes/portfolio-combined.html, only those used here) */
 :root {
   --bg:#1B1C1D; --w:#F4F4F5; --w60:#A4A7AB; --w06:rgba(255,255,255,.06);
-  --acc:#2FD9BE; --blue:#5E9BFF; --teal:#2FD9BE; --indigo:#9A9DFF; --purple:#BC92FF;
+  --acc:#E0C08A; --glow:26%;
   --shadow:0 12px 32px rgba(0,0,0,.42);
   --display:'Syne','Space Grotesk',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
@@ -63,7 +63,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 }
 html.light {
   --bg:#ECECEC; --w:#0D0D0F; --w60:#54575B; --w06:rgba(13,13,15,.06);
-  --acc:#007860; --blue:#0C65DF; --teal:#007860; --indigo:#4A4DD1; --purple:#7338CC;
+  --acc:#85601F; --glow:34%;
   --shadow:0 12px 32px rgba(13,13,15,.16);
   color-scheme:light;
 }
@@ -76,6 +76,14 @@ body::before {
   content: ''; position: fixed; inset: 0; pointer-events: none;
   background-image: radial-gradient(circle, var(--w06) 1px, transparent 1px); background-size: 20px 20px;
 }
+
+body{isolation:isolate}
+#gl-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#gl-bg i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) var(--glow),transparent) 0%,transparent 68%)}
+#gl-bg i:nth-child(1){width:560px;height:560px;left:calc(50% - 720px);top:-80px}
+#gl-bg i:nth-child(2){width:460px;height:460px;right:calc(50% - 640px);top:240px}
+#gl-bg i:nth-child(3){width:380px;height:380px;left:calc(50% - 300px);bottom:-110px}
+#gl-bg i:nth-child(4){width:200px;height:200px;left:calc(50% + 40px);top:90px}
 
 .stage {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 20px;
@@ -101,14 +109,15 @@ body::before {
 
 .role { margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--w60); animation: fade .4s var(--ease) .3s both; }
 
-/* progress hairline in the four nav hues; fills while the intro plays, then the page changes */
+/* progress hairline in the golden accent; fills while the intro plays, then the page changes */
 .bar { width: min(200px, 60vw); height: 2px; margin-top: 30px; border-radius: 2px; background: var(--w06); overflow: hidden; }
-.bar i { display: block; height: 100%; transform-origin: left; background: linear-gradient(90deg, var(--blue), var(--teal), var(--indigo), var(--purple)); animation: sweep .6s cubic-bezier(.4,0,.2,1) .2s both; }
+.bar i { display: block; height: 100%; transform-origin: left; background: var(--acc); animation: sweep .6s cubic-bezier(.4,0,.2,1) .2s both; }
 
 @media (prefers-reduced-motion: reduce) { .stage, .mark, .mark::before, .wm span, .role, .bar i { animation: none !important; } }
 </style>
 </head>
 <body>
+<div id="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <main class="stage" id="stage">
   <a class="mark" id="enter" href="/prototypes/portfolio-combined" aria-label="Enter portfolio"><img src="prototypes/assets/logo-192.webp" alt="" width="76" height="76"></a>
   <h1 class="wm" aria-label="Vishal Katariya"><span class="hn-script w1" aria-hidden="true">V</span><span class="w2" aria-hidden="true">ishal</span> <span class="hn-script w3" aria-hidden="true">K</span><span class="w4" aria-hidden="true">atariya</span></h1>
