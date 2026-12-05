@@ -272,7 +272,7 @@ test.describe('final fixes', () => {
       const l = w.querySelector('.wlbl-row');
       return { label: l ? l.textContent.trim().toLowerCase() : '', color: l ? getComputedStyle(l).color : '', bar: getComputedStyle(w).borderLeftWidth };
     }).filter(r => r.label));
-    expect(rows.length).toBeGreaterThanOrEqual(12);
+    expect(rows.length).toBeGreaterThanOrEqual(11); // 11 home widgets since "now" + "homelab" became one glass widget
     for (const name of ['hermes oauth', 'about', 'contact']) {
       const r = rows.find(x => x.label.includes(name));
       expect(r, name).toBeTruthy();
@@ -298,7 +298,7 @@ test.describe('final fixes', () => {
     await page.goto(SPA);
     await page.waitForTimeout(600); // balanceHomeBars() runs on load; the edge colour then fades out over the .w transition
     const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== 'rgba(0, 0, 0, 0)' }; }));
-    expect(ws.length).toBeGreaterThanOrEqual(12);
+    expect(ws.length).toBeGreaterThanOrEqual(11);
     expect(ws.some(w => w.big)).toBe(true);
     let i = 0;
     for (const w of ws) {
