@@ -40,6 +40,26 @@
 **State:** `lint:html` clean; 114/114 e2e tests pass (+1 new `/#me` test after the follow-up). In this cloud container `npx playwright test` with the repo config fails to launch the browser, so I ran it with a scratch config pointing at `/opt/pw-browsers/chromium`.
 **Blocked / Next:** Vishal: restore the `/me` link if wanted; decide on #3 and on the tailnet names in the repo files; real MagicDNS name for the Caddy site address.
 **Modified:** `.github/workflows/{ci,devlog,pages}.yml`, `homelab-configs/me-tailscale-caddy.conf`, `CONTEXT.md`, `README.md`, `index.html`, `vercel.json`, `prototypes/portfolio-combined.html`, `prototypes/resume/*`, `tests/e2e/*`, `tasks/DEVLOG.md`
+## [2026-12-04] Claude Code (local) — feat/glassmorphism · light glassmorphism on all pages
+
+**Mode:** Builder
+**Did:**
+- Folded the handover block into `prototypes/portfolio-combined.html`: `#gl-bg` glow layer (direct child of `<body>`), one glass recipe (fill, blur 10px/8px phone, saturate 1.2, inset hairline, soft drop) for the pill, progress widget and outer cards on Home, Projects, Roadmap, About.
+- Removed what it replaces: `body::after` and the three `body:has(#pg-*.active)::after` rules, Widget-zone solid bg2/no-blur rules, `.pcard` gradient glass, `.pill` liquid glass, `!important` widget hover shadow and solid-background hovers. `--glass-*` tokens stay (still used by the timeline, search panel, roadmap nav).
+- Roadmap internal nav keeps its own glass styling to match the preview. Coloured bars and odd/even rule untouched; `/me` untouched.
+- Contrast: "01 / 04" moved clear of the bar-chart icon (`.proj-head` padding), light `system time` and `currently enrolled` darkened. Two pre-existing light/dark misses remain (roadmap "learning path overview", about "Education"), same as before.
+- Computed-style parity check against `glass-preview.html` (rest + hover, dark + light, 4 pages): 1 diff, the light Projects `.pi` hover shadow, kept as the handover's recipe intends.
+- Follow-up at Vishal's request: `/me` `.me-card` and the search window (`.sx-panel`) are glass too (same recipe; panel keeps its 82% fill for legibility).
+- New tests: outer cards blur on all four pages; `#gl-bg` outside every `.page`; `/me` card + search panel blur. Docs: CLAUDE.md design-layers table, CONTEXT.md.
+- Search window migrated to the design system: overlay and input icon follow the active page accent; each result, group heading and page filter wears the colour of the page it belongs to (home sand, projects lime, about orange, roadmap grey) via `data-pg` + `--c-*` tokens, overriding the per-topic `hue-*` class. Removed the "Try a search, for example" suggestions (Recent chips stay when there are any). Pure CSS plus 3 small JS attribute changes.
+- Roadmap: Careers nav icon now sand grey too (the Careers section itself keeps its hues); the mind map section is removed (HTML, CSS, `buildMindMap`, README, 2 specs; one replaced by a topic-popup spec). The "Mind map" tree inside the topic popup is a different feature and stays.
+- Headless frame time: Home on glass ~100ms/frame vs ~33ms on `dev` (software rendering on this ARM board; Projects/Roadmap/About idle at 17ms). Worth watching on a real phone.
+- Test race fixed: the roadmap scroll-progress spec scrolled before the page finished easing in (failed only in full runs with glass); added the 700ms settle other specs use.
+
+**State:** `npm test` 124/124, `lint:html` clean. Screenshots viewed for most pages/sizes plus `/me` and search (dark + light). Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done.
+**Decided:** Keep `.timeline` and `.sx-panel`/modal as before (timeline keeps its own glass; pop-ups mostly solid per handover).
+**Blocked / Next:** Vishal review; real-phone scroll test (Projects ~79 and Roadmap ~65 blurred elements); no merge or deploy until go-ahead.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `CLAUDE.md`, `CONTEXT.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
 
 ## [2026-12-04] Claude Code (local) — feat/roadmap-sand-grey · sand grey on the Roadmap page
 
