@@ -93,12 +93,12 @@ test.describe('glass widget: layout, fallbacks, readability', () => {
   const URL = '/prototypes/portfolio-combined.html#home';
   const preset = (page, v) => page.addInitScript(x => localStorage.setItem('vk-glass', JSON.stringify(x)), v);
 
-  test('phone rows are full: Skills and Stack share a row, no horizontal scroll', async ({ page }) => {
+  test('phone rows are full: Blocks and Pong share a row, no horizontal scroll', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(URL); await page.waitForTimeout(800);
     const r = await page.evaluate(() => {
       const top = t => [...document.querySelectorAll('#pg-home .w')].find(w => (w.querySelector('.wlbl-row')?.textContent || '').trim().toLowerCase().startsWith(t)).offsetTop;
-      return { skills: top('skills'), stack: top('stack'), over: document.documentElement.scrollWidth > innerWidth };
+      return { skills: top('blocks'), stack: top('pong'), over: document.documentElement.scrollWidth > innerWidth };
     });
     expect(r.stack).toBe(r.skills);
     expect(r.over).toBe(false);

@@ -860,7 +860,6 @@ main {
   .hero-role { font-size: 10px; letter-spacing: 1.5px; gap: 8px 10px; }
 
   /* ── Homepage: identity-first hero layout ── */
-  #home-clock { display: none !important; }
   #home-identity { order: -1 !important; grid-row: span 2 !important; }
   #home-identity .hn-name > div { font-size: 48px; }
   #home-identity .hn-name .hn-script { font-size: 1.2em; }
@@ -3698,6 +3697,42 @@ html:root[data-gl="off"] #gl-bg{display:none}
 /* fallbacks come last so no saved choice can override them */
 @media (prefers-reduced-transparency:reduce){html:root[data-gl][data-gls][data-glb],html:root.light[data-gl][data-gls][data-glb]{--gl-fill:var(--bg2);--gl-blur:0px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root[data-gl][data-gls][data-glb],html:root.light[data-gl][data-gls][data-glb]{--gl-fill:var(--bg2)}}
+/* ── PLAYFUL HOME WIDGETS ── */
+#pg-home .pz{display:flex;flex-direction:column;gap:8px;padding:16px 16px 14px;position:relative;overflow:hidden}
+#pg-home .pz .wlbl-row{margin-bottom:0}
+.pz-hit{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font:inherit;border-radius:12px}
+.pz-hit:focus-visible,#pz-pong canvas:focus-visible,.pz-go:focus-visible{outline:2px solid var(--c-home);outline-offset:2px}
+.pz-ft{font:11px var(--mono);color:var(--w60);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pz svg.dm{max-width:100%;max-height:100%;height:auto;display:block}
+/* flip board */
+.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto}
+.flap .r{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.flap i{position:relative;aspect-ratio:40/52;border-radius:7px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--w12);display:grid;place-items:center;font:500 clamp(18px,2.2vw,28px) var(--data);font-style:normal;color:var(--w)}
+.flap i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--bg);opacity:.9}
+.flap .r:last-child i{color:var(--c-home)}
+.flap i.go{animation:flip .12s linear}
+@keyframes flip{50%{transform:scaleY(.15)}}
+/* blocks */
+.tet-box{flex:1;min-height:0;position:relative}
+.tet-box canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--c-home);touch-action:pan-y;cursor:pointer;border-radius:12px}
+.tet-box canvas[data-state="playing"]{touch-action:none}
+.tet-ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.tet-ctl button{height:32px;display:grid;place-items:center;padding:0;border:1px solid var(--w12);border-radius:10px;background:transparent;color:var(--w);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tet-ctl button:active{background:var(--c-home);color:var(--bg)}
+.tet-ctl button:focus-visible,.tet-box canvas:focus-visible{outline:2px solid var(--c-home);outline-offset:2px}
+/* pong */
+#pz-pong{flex:1;min-height:0;position:relative}
+#pz-pong canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--c-home);touch-action:pan-y;cursor:pointer;border-radius:12px}
+/* dice */
+#pz-dice .pz-hit.roll svg{animation:roll .5s ease}
+@keyframes roll{to{transform:rotate(360deg)}}
+.pz-go{border:0;background:transparent;color:var(--c-home);font:11px var(--mono);cursor:pointer;padding:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:24px}
+.pz-go:disabled{color:var(--w60);cursor:default}
+@media (prefers-reduced-motion:reduce){.flap i.go,#pz-dice .pz-hit.roll svg{animation:none}}
+/* grid: fill holes, and give the games and the flip board room on small screens */
+#pg-home .grid{grid-auto-flow:row dense}
+@media (max-width:560px){#pg-home #home-clock{min-height:300px}.flap{gap:6px}.flap .r{gap:4px}.tet-ctl button{height:36px}}
+@media (max-width:380px){#pg-home #pz-pong-w,#pg-home #pz-tet{grid-row:span 2;min-height:340px}}
 </style>
 </head>
 <body>
@@ -3804,37 +3839,13 @@ html:root[data-gl="off"] #gl-bg{display:none}
   <div class="grid">
 
     <!-- 1 · CLOCK — NothingOS ndot · 2×2 -->
-    <div class="w s22 hue-blue" id="home-clock" style="display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
-      <!-- Animated background clock decoration -->
-      <div style="position:absolute;right:-10px;bottom:-10px;pointer-events:none;opacity:.06">
-        <svg class="ico-spin" width="140" height="140" viewBox="0 0 140 140" fill="none">
-          <circle cx="70" cy="70" r="65" stroke="white" stroke-width="2"/>
-          <line x1="70" y1="8" x2="70" y2="22" stroke="white" stroke-width="3" stroke-linecap="round"/>
-          <line x1="132" y1="70" x2="118" y2="70" stroke="white" stroke-width="3" stroke-linecap="round"/>
-          <line x1="70" y1="132" x2="70" y2="118" stroke="white" stroke-width="3" stroke-linecap="round"/>
-          <line x1="8" y1="70" x2="22" y2="70" stroke="white" stroke-width="3" stroke-linecap="round"/>
-          <line x1="35" y1="18" x2="42" y2="30" stroke="white" stroke-width="2" stroke-linecap="round"/>
-          <line x1="105" y1="18" x2="98" y2="30" stroke="white" stroke-width="2" stroke-linecap="round"/>
-          <line x1="70" y1="70" x2="70" y2="28" stroke="white" stroke-width="4" stroke-linecap="round"/>
-          <line x1="70" y1="70" x2="100" y2="70" stroke="white" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="70" cy="70" r="5" fill="white"/>
-        </svg>
-      </div>
+    <div class="w s22 hue-blue pz" id="home-clock">
       <div class="wlbl-row">
-        <svg class="ico ico-pulse" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="7" y1="7" x2="7" y2="3.2" stroke="rgba(255,255,255,.85)" stroke-width="1.4" stroke-linecap="round"/><line x1="7" y1="7" x2="10.5" y2="7" stroke="rgba(255,255,255,.45)" stroke-width="1.1" stroke-linecap="round"/><circle cx="7" cy="7" r=".9" fill="white"/></svg>
-        system time
+        <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2.5" stroke="rgba(255,255,255,.4)"/><line x1="1" y1="6.5" x2="12" y2="6.5" stroke="rgba(255,255,255,.4)"/></svg>
+        flip board
       </div>
-      <div>
-        <div class="clock-time">
-          <span class="clock-h" id="ch">00</span>
-          <span class="clock-colon">:</span>
-          <span class="clock-m" id="cm">00</span>
-        </div>
-        <div class="clock-date" id="cd">wed · 25 mar 2026</div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <span class="chip">AI · ML · SWE · DevOps</span>
-      </div>
+      <button type="button" class="pz-hit" id="pz-flip"><span class="flap" id="pz-flap" aria-hidden="true"></span></button>
+      <div class="pz-ft"><span>tap to flip</span><span><span id="ch">00</span>:<span id="cm">00</span> · <span id="cd"></span></span></div>
     </div>
 
     <!-- 2 · IDENTITY · 2×1 -->
@@ -3871,21 +3882,19 @@ html:root[data-gl="off"] #gl-bg{display:none}
     </div>
 
     <!-- 4 · SKILLS — neomorphic bars · 1×2 -->
-    <div class="w s12 hue-indigo" style="display:flex;flex-direction:column;">
+    <div class="w s12 hue-indigo pz" id="pz-tet">
       <div class="wlbl-row">
-        <svg class="ico ico-pulse" width="14" height="14" viewBox="0 0 14 14" fill="none"><polyline points="4.5,2.5 1,7 4.5,11.5" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="9.5,2.5 13,7 9.5,11.5" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="8" y1="1.5" x2="6" y2="12.5" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-linecap="round"/></svg>
-        skills
+        <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 4.5h3.500v-3h3v3h3.500v3.500h-10z" stroke="rgba(255,255,255,.4)"/></svg>
+        blocks
       </div>
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
-        <div class="skill-row pct-high"><span class="skill-n">Python</span><div class="skill-track"><div class="skill-fill" style="width:90%;animation-delay:.2s"></div></div><span class="skill-pct">90</span></div>
-        <div class="skill-row pct-high"><span class="skill-n">ML / AI</span><div class="skill-track"><div class="skill-fill" style="width:82%;animation-delay:.3s"></div></div><span class="skill-pct">82</span></div>
-        <div class="skill-row pct-low"><span class="skill-n">TypeScript</span><div class="skill-track"><div class="skill-fill" style="width:68%;animation-delay:.4s"></div></div><span class="skill-pct">68</span></div>
-        <div class="skill-row pct-mid"><span class="skill-n">Docker</span><div class="skill-track"><div class="skill-fill" style="width:76%;animation-delay:.5s"></div></div><span class="skill-pct">76</span></div>
-        <div class="skill-row pct-high"><span class="skill-n">Linux</span><div class="skill-track"><div class="skill-fill" style="width:80%;animation-delay:.6s"></div></div><span class="skill-pct">80</span></div>
-        <div class="skill-row pct-low"><span class="skill-n">SvelteKit</span><div class="skill-track"><div class="skill-fill" style="width:55%;animation-delay:.7s"></div></div><span class="skill-pct">55</span></div>
+      <div class="tet-box"><canvas id="pz-tet-cv" tabindex="0" role="img" aria-label="Falling blocks game. Enter plays or pauses. Arrow keys move, rotate and step down, space drops."></canvas></div>
+      <div class="tet-ctl">
+        <button type="button" data-act="left" aria-label="Move left"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 5 7l4 4"/></svg></button>
+        <button type="button" data-act="rot" aria-label="Rotate"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7a4 4 0 1 1-1.5-3.1M10 1.5v2.600H7.400"/></svg></button>
+        <button type="button" data-act="right" aria-label="Move right"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l4 4-4 4"/></svg></button>
+        <button type="button" data-act="down" aria-label="Step down"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg></button>
       </div>
-      <div class="nd"><div class="line"></div><i></i><i></i><i></i><div class="line"></div></div>
-      <span class="sub">6 core · always building</span>
+      <div class="pz-ft"><span id="pz-lines">lines 0</span><span id="pz-best">best 0</span></div>
     </div>
 
     <!-- 5 · TRY THE GLASS · 2×1 -->
@@ -3899,20 +3908,13 @@ html:root[data-gl="off"] #gl-bg{display:none}
     </div>
 
     <!-- 8 · TECH STACK · 1×2 -->
-    <div class="w s12 hue-orange">
+    <div class="w s12 hue-orange pz" id="pz-pong-w">
       <div class="wlbl-row">
-        <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1 L12 3.8 L6.5 6.5 L1 3.8Z" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-linejoin="round" fill="rgba(255,255,255,.07)"/><path d="M1 7 L6.5 9.7 L12 7" stroke="rgba(255,255,255,.3)" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M1 10 L6.5 12.7 L12 10" stroke="rgba(255,255,255,.18)" stroke-width="1" stroke-linecap="round" fill="none"/></svg>
-        stack
+        <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><line x1="3" y1="2" x2="8" y2="2" stroke="rgba(255,255,255,.4)"/><line x1="5" y1="11" x2="10" y2="11" stroke="rgba(255,255,255,.4)"/><circle cx="7" cy="6.5" r="1.4" fill="rgba(255,255,255,.4)"/></svg>
+        pong
       </div>
-      <div style="margin-top:6px;">
-        <div class="si"><span class="si-dot"></span><span class="si-name">SvelteKit</span><span class="si-tag">FE</span></div>
-        <div class="si"><span class="si-dot"></span><span class="si-name">Fastify</span><span class="si-tag">API</span></div>
-        <div class="si"><span class="si-dot"></span><span class="si-name">Python</span><span class="si-tag">ML</span></div>
-        <div class="si"><span class="si-dot"></span><span class="si-name">Docker</span><span class="si-tag">OPS</span></div>
-        <div class="si"><span class="si-dot"></span><span class="si-name">Tailscale</span><span class="si-tag">NET</span></div>
-        <div class="si"><span class="si-dot"></span><span class="si-name">Radxa 5T</span><span class="si-tag">HW</span></div>
-        <div class="si"><span class="si-dot"></span><span class="si-name">SQLite</span><span class="si-tag">DB</span></div>
-      </div>
+      <div id="pz-pong"><canvas id="pz-canvas" tabindex="0" role="img" aria-label="Pong. Enter plays or pauses, left and right arrows move."></canvas></div>
+      <div class="pz-ft"><span id="pz-score"></span><span>first to 5</span></div>
     </div>
 
     <!-- 7 · FEATURED PROJECT — Finance Buddy NeoPOP · 2×2 -->
@@ -3961,44 +3963,23 @@ html:root[data-gl="off"] #gl-bg{display:none}
     </div>
 
     <!-- 10 · PROJECTS STAT · 1×1 -->
-    <div class="w s11 hue-sand" data-nobar data-barless style="display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+    <div class="w s11 hue-sand pz" data-nobar data-barless id="pz-eyes">
       <div class="wlbl-row">
-        <svg class="ico ico-pulse" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x=".5" y=".5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x="7.5" y=".5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x=".5" y="7.5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/><rect x="7.5" y="7.5" width="5" height="5" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.08)"/></svg>
-        projects
+        <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="3.500" cy="6.500" r="2.500" stroke="rgba(255,255,255,.4)"/><circle cx="9.500" cy="6.500" r="2.500" stroke="rgba(255,255,255,.4)"/></svg>
+        hi there
       </div>
-      <div style="font-family:var(--data);font-size:58px;font-weight:400;line-height:1;letter-spacing:-3px;">8</div>
-      <div class="sub">shipped</div>
+      <button type="button" class="pz-hit" id="pz-eyes-hit" aria-label="Blink"><span id="pz-eyes-art" style="display:flex;justify-content:center;width:100%"></span></button>
+      <div class="pz-ft"><span>8 projects shipped</span></div>
     </div>
 
     <!-- 12 · HERMES OAUTH FORK · 1×1 — auto-placed at col4 row5 -->
-    <div class="w s11 hue-pink" style="display:flex;flex-direction:column;justify-content:space-between;padding:16px 16px 16px 13px;overflow:hidden;position:relative">
-      <!-- header -->
-      <div class="wlbl-row" style="margin-bottom:0;gap:5px">
-        <svg class="ico" width="11" height="11" viewBox="0 0 13 13" fill="none"><rect x="3" y="5.5" width="7" height="6" rx="1.2" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.04)"/><path d="M4.5 5.5V4a2 2 0 0 1 4 0v1.5" stroke="rgba(255,255,255,.4)" stroke-width="1" stroke-linecap="round" fill="none"/><circle cx="6.5" cy="8.5" r=".7" fill="rgba(255,255,255,.5)"/></svg>
-        featured · hermes oauth
+    <div class="w s11 hue-pink pz" id="pz-dice">
+      <div class="wlbl-row">
+        <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2.5" stroke="rgba(255,255,255,.4)"/><circle cx="4" cy="4" r="1" fill="rgba(255,255,255,.4)"/><circle cx="9" cy="9" r="1" fill="rgba(255,255,255,.4)"/></svg>
+        dice
       </div>
-      <!-- dot-matrix title -->
-      <div style="font-family:var(--data);font-size:17px;font-weight:500;color:var(--green);line-height:1.15;letter-spacing:.3px;text-shadow:0 0 10px rgba(52,199,123,.35)">HERMES ONE<br>OAUTH FORK</div>
-      <!-- stats -->
-      <div style="display:flex;gap:10px;align-items:flex-end">
-        <div>
-          <div style="font-family:var(--data);font-size:16px;font-weight:500;color:var(--blue);line-height:1">13</div>
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.2px;color:var(--w60);text-transform:uppercase;margin-top:2px">PRS MERGED</div>
-        </div>
-        <div>
-          <div style="font-family:var(--data);font-size:16px;font-weight:500;color:var(--w60);line-height:1">4</div>
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.2px;color:var(--w60);text-transform:uppercase;margin-top:2px">PHASES</div>
-        </div>
-        <div>
-          <div style="font-family:var(--data);font-size:16px;font-weight:500;color:var(--green);line-height:1">38/38</div>
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.2px;color:var(--w60);text-transform:uppercase;margin-top:2px">TESTS PASS</div>
-        </div>
-      </div>
-      <!-- buttons -->
-      <div style="display:flex;gap:7px;align-items:center">
-        <a class="np" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('hermes-desktop-oauth')?.scrollIntoView({behavior:'smooth'}),500);return false;" style="text-decoration:none;padding:5px 11px;font-size:10px;letter-spacing:1.5px;white-space:nowrap">VIEW →</a>
-        <a class="np-ghost" href="https://github.com/vkkatariya/hermes-desktop-oauth" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:5px 11px;font-size:10px;letter-spacing:1.5px;white-space:nowrap">GITHUB →</a>
-      </div>
+      <button type="button" class="pz-hit" id="pz-roll" aria-label="Roll for a random project"><span id="pz-die"></span></button>
+      <div class="pz-ft"><button type="button" class="pz-go" id="pz-open" disabled aria-live="polite">tap the die</button></div>
     </div>
 
     <!-- 9 · ABOUT — liquid glass · 2×2 -->
@@ -7333,5 +7314,131 @@ b.disabled=na||(k!=='gl'&&root.getAttribute('data-gl')==='off')})}
 w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;root.setAttribute('data-'+b.dataset.key,b.dataset.val);sync();
 try{localStorage.setItem('vk-glass',JSON.stringify({gl:root.getAttribute('data-gl'),gls:root.getAttribute('data-gls'),glb:root.getAttribute('data-glb')}))}catch(err){}});
 if(mq.addEventListener)mq.addEventListener('change',sync);sync()})();</script>
+<script id="pz-js">
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(id){return document.getElementById(id)};
+function dots(cols,rows,step,fn){var o='<svg class="dm" viewBox="0 0 '+cols*step+' '+rows*step+'" width="'+cols*step+'" height="'+rows*step+'" aria-hidden="true">';
+for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var c=fn(x,y);if(c)o+='<circle cx="'+(x+.5)*step+'" cy="'+(y+.5)*step+'" r="'+step*.38+'" style="fill:'+c+'"/>'}return o+'</svg>'}
+var L='var(--c-home)',W='var(--w)',D='var(--w12)';
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* 1 · flip board */
+(function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
+var box=$('pz-flap'),n=0,timers=[],html='';
+for(var r=0;r<4;r++){html+='<span class="r">';for(var c=0;c<8;c++)html+='<i></i>';html+='</span>'}box.innerHTML=html;
+var cells=[].slice.call(box.querySelectorAll('i'));
+function target(m){var a=[];m.forEach(function(w){var p=Math.floor((8-w.length)/2),s=Array(p+1).join(' ')+w;while(s.length<8)s+=' ';a=a.concat(s.slice(0,8).split(''))});return a}
+function show(anim){var t=target(msgs[n]);timers.forEach(clearTimeout);timers=[];
+$('pz-flip').setAttribute('aria-label','Flip board: '+msgs[n].join(' ').trim()+'. Press for the next message.');
+cells.forEach(function(el,i){if(!anim||reduce){el.textContent=t[i].trim();return}
+var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}.bind(null,s===steps),s*65))})}
+$('pz-flip').addEventListener('click',function(){n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){show(true)},600)})();
+
+/* 2 · falling blocks */
+(function(){var cv=$('pz-tet-cv'),g=cv.getContext('2d'),C=8,R=14,
+S=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]],
+board=null,p=null,lines=0,best=parseInt(store('vk-tetris'),10)||0,state='idle',timer=0,W0=0,H=0,cell=0,ox=0,oy=0,touch=null;
+function fits(m,x,y){return m.every(function(row,r){return row.every(function(v,c){return !v||(x+c>=0&&x+c<C&&y+r<R&&!board[y+r][x+c])})})}
+function footer(){$('pz-lines').textContent='lines '+lines;$('pz-best').textContent='best '+best}
+function set(s){state=s;cv.dataset.state=s;if(s!=='playing')clearTimeout(timer);draw()}
+function spawn(){var m=S[Math.random()*S.length|0];p={m:m,x:(C-m[0].length)>>1,y:0};if(!fits(p.m,p.x,p.y)){p=null;set('over')}}
+function lock(){p.m.forEach(function(row,r){row.forEach(function(v,c){if(v)board[p.y+r][p.x+c]=1})});
+board=board.filter(function(row){return !row.every(Boolean)});var n=R-board.length;while(board.length<R)board.unshift(Array(C).fill(0));
+if(n){lines+=n;if(lines>best){best=lines;store('vk-tetris',String(best))}footer()}spawn()}
+function move(dx){if(fits(p.m,p.x+dx,p.y)){p.x+=dx;draw()}}
+function rotate(){var m=p.m[0].map(function(_,i){return p.m.map(function(row){return row[i]}).reverse()});
+[0,-1,1,-2,2].some(function(k){if(!fits(m,p.x+k,p.y))return false;p.m=m;p.x+=k;return true});draw()}
+function down(){if(fits(p.m,p.x,p.y+1))p.y++;else lock();draw()}
+function drop(){while(fits(p.m,p.x,p.y+1))p.y++;lock();draw()}
+function tick(){clearTimeout(timer);if(state!=='playing')return;timer=setTimeout(function(){down();tick()},Math.max(160,600-40*Math.floor(lines/5)))}
+function start(){if(state==='playing')return;if(!board||state==='over'){board=[];while(board.length<R)board.push(Array(C).fill(0));lines=0;footer();state='idle';spawn()}
+document.dispatchEvent(new CustomEvent('pz-play',{detail:'blocks'}));set('playing');tick()}
+function pause(){if(state==='playing')set('paused')}
+function act(a){if(state!=='playing'){start();return false}if(a==='left')move(-1);else if(a==='right')move(1);else if(a==='rot')rotate();else if(a==='down')down();else drop();return true}
+function size(){var r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!cv.offsetWidth)return;W0=cv.offsetWidth;H=cv.offsetHeight;cv.width=W0*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+cell=Math.floor(Math.min(W0/C,H/R));ox=(W0-cell*C)/2;oy=(H-cell*R)/2;draw()}
+function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(ox+(x+.5)*cell,oy+(y+.5)*cell,cell*.38,0,7);g.fill()}
+function draw(){if(p){cv.dataset.piece=p.x+','+p.y+','+p.m[0].length}if(!W0)return;var s=getComputedStyle(cv),acc=s.color,fg=s.getPropertyValue('--w').trim(),dim=s.getPropertyValue('--w12').trim();g.clearRect(0,0,W0,H);
+for(var y=0;y<R;y++)for(var x=0;x<C;x++)dot(x,y,board&&board[y][x]?fg:dim);
+if(p)p.m.forEach(function(row,r){row.forEach(function(v,c){if(v)dot(p.x+c,p.y+r,acc)})});
+if(state!=='playing'){var t=state==='over'?'game over · tap':state==='paused'?'paused · tap':'tap to play';g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.textBaseline='middle';
+var w=g.measureText(t).width+16;g.fillStyle=s.getPropertyValue('--bg').trim();g.fillRect((W0-w)/2,H/2-12,w,24);g.fillStyle=fg;g.fillText(t,W0/2,H/2)}}
+/* board gestures: tap rotates, drag moves, swipe down drops */
+cv.addEventListener('pointerdown',function(e){touch={x:e.clientX,y:e.clientY,last:e.clientX,moved:false,fresh:state!=='playing'};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!touch||state!=='playing'||!cell)return;while(Math.abs(e.clientX-touch.last)>=cell){var d=e.clientX>touch.last?1:-1;move(d);touch.last+=d*cell;touch.moved=true}});
+cv.addEventListener('pointerup',function(e){if(!touch)return;var dx=e.clientX-touch.x,dy=e.clientY-touch.y,t=touch;touch=null;
+if(t.fresh){if(Math.abs(dx)<10&&Math.abs(dy)<10)start();return}
+if(state!=='playing')return;if(dy>Math.max(30,cell*2.5)&&dy>Math.abs(dx))drop();else if(!t.moved&&Math.abs(dx)<8&&Math.abs(dy)<8)rotate()});
+cv.addEventListener('pointercancel',function(){touch=null});
+cv.addEventListener('keydown',function(e){var k=e.key,a={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rot',ArrowDown:'down',' ':'drop'}[k];
+if(k==='Enter'||k==='p'){e.preventDefault();e.stopPropagation();state==='playing'?pause():start();return}
+if(!a||(state!=='playing'&&k!==' '))return;e.preventDefault();e.stopPropagation();act(a)});
+/* buttons: hold left, right or down to repeat; click with detail 0 is a keyboard press */
+[].forEach.call(document.querySelectorAll('#pz-tet [data-act]'),function(b){var a=b.dataset.act,wait=0,rep=0;
+function stop(){clearTimeout(wait);clearInterval(rep)}
+b.addEventListener('pointerdown',function(e){if(e.button)return;stop();if(act(a)&&a!=='rot')wait=setTimeout(function(){rep=setInterval(function(){if(state==='playing')act(a);else stop()},100)},250)});
+['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,stop)});
+b.addEventListener('click',function(e){if(e.detail===0)act(a)});b.addEventListener('contextmenu',function(e){e.preventDefault()})});
+document.addEventListener('pz-play',function(e){if(e.detail!=='blocks')pause()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
+if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)pause();else size()}).observe(cv);
+if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
+new MutationObserver(function(){setTimeout(draw,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+cv.dataset.state=state;footer();size()})();
+
+/* 3 · pong */
+(function(){var cv=$('pz-canvas'),g=cv.getContext('2d'),W0=0,H=0,me=.5,cpu=.5,b,sc=[0,0],on=false,raf=0,last=0,seen=true,msg='tap to play';
+function size(){if(!cv.offsetWidth)return;var d=devicePixelRatio||1;W0=cv.offsetWidth;H=cv.offsetHeight;cv.width=W0*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw()}
+function serve(dir){var a=(Math.random()*.8-.4);b={x:.5,y:.5,vx:a*.9,vy:dir*.55}}
+function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
+function draw(){if(!W0)return;var s=getComputedStyle(cv),acc=s.color,fg=s.getPropertyValue('--w').trim(),dim=s.getPropertyValue('--w30').trim();g.clearRect(0,0,W0,H);
+for(var x=6;x<W0;x+=14)dot(x,H/2,dim);
+for(var i=-2;i<=2;i++){dot(cpu*W0+i*8,8,fg);dot(me*W0+i*8,H-8,acc)}
+if(b)[[0,0],[7,0],[0,7],[7,7]].forEach(function(o){dot(b.x*W0+o[0]-3.5,b.y*H+o[1]-3.5,acc)});
+if(!on){g.fillStyle=fg;g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.fillText(msg,W0/2,H/2-14)}}
+function score(){$('pz-score').textContent='you '+sc[1]+' : '+sc[0]+' cpu'}
+function clamp(v){return Math.min(1-20/W0,Math.max(20/W0,v))}
+function step(t){if(!on)return;var dt=Math.min(.033,(t-last)/1000||.016);last=t;
+cpu=clamp(cpu+Math.max(-.42*dt,Math.min(.42*dt,b.x-cpu)));b.x+=b.vx*dt;b.y+=b.vy*dt;
+if(b.x<6/W0){b.x=6/W0;b.vx=Math.abs(b.vx)}if(b.x>1-6/W0){b.x=1-6/W0;b.vx=-Math.abs(b.vx)}
+var top=18/H,bot=1-18/H;
+if(b.vy<0&&b.y<=top&&b.y>top-.05&&Math.abs(b.x-cpu)<24/W0){b.vy=-b.vy;b.vx+=(b.x-cpu)*1.6}
+if(b.vy>0&&b.y>=bot&&b.y<bot+.05&&Math.abs(b.x-me)<26/W0){b.vy=-b.vy*1.05;b.vx+=(b.x-me)*2.4}
+if(b.y<0||b.y>1){var mine=b.y<0;sc[mine?1:0]++;score();if(sc[0]>=5||sc[1]>=5){on=false;cv.dataset.state='over';msg=sc[1]>=5?'you win · again?':'cpu wins · again?';b=null;draw();return}serve(mine?1:-1)}
+draw();raf=requestAnimationFrame(step)}
+function start(){if(on)return;document.dispatchEvent(new CustomEvent('pz-play',{detail:'pong'}));cv.dataset.state='playing';if(sc[0]>=5||sc[1]>=5||!b){if(sc[0]>=5||sc[1]>=5)sc=[0,0];score();serve(1)}on=true;last=performance.now();raf=requestAnimationFrame(step)}
+function pause(){if(!on)return;on=false;cv.dataset.state='paused';msg='paused · tap';cancelAnimationFrame(raf);draw()}
+function move(e){var r=cv.getBoundingClientRect();me=clamp((e.clientX-r.left)/r.width);if(!on)draw()}
+cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',function(e){move(e);start()});
+cv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();me=clamp(me+(e.key==='ArrowLeft'?-.12:.12));if(!on)draw()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();on?pause():start()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
+document.addEventListener('pz-play',function(e){if(e.detail!=='pong')pause()});
+if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)pause();else size()}).observe(cv);
+if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
+new MutationObserver(function(){setTimeout(draw,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+cv.dataset.state='idle';score();size()})();
+
+/* 4 · eyes */
+(function(){var host=$('pz-eyes-art'),px=0,py=0,blink=false,key='';
+function draw(){var k=px+','+py+','+blink;if(k===key)return;key=k;
+host.innerHTML=dots(19,9,8.6,function(x,y){var c=x<9.5?4:14,d=Math.hypot(x-c,y-4);if(d>4.4)return null;if(blink)return y===4?W:null;return Math.hypot(x-c-px,y-4-py)<=1.6?L:W})}
+function look(x,y){var r=host.getBoundingClientRect();if(!r.width)return;var dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),m=Math.hypot(dx,dy)||1,s=Math.min(1,m/160);px=Math.round(dx/m*s*2);py=Math.round(dy/m*s*2);draw()}
+addEventListener('pointermove',function(e){look(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointerdown',function(e){look(e.clientX,e.clientY)},{passive:true});
+function wink(){blink=true;draw();setTimeout(function(){blink=false;draw()},150)}
+$('pz-eyes-hit').addEventListener('click',wink);
+if(!reduce)setInterval(function(){if(!document.hidden&&Math.random()<.5)wink()},2600);draw()})();
+
+/* 5 · project dice */
+(function(){var spots={1:[[5,5]],2:[[2,2],[8,8]],3:[[2,2],[5,5],[8,8]],4:[[2,2],[8,2],[2,8],[8,8]],5:[[2,2],[8,2],[5,5],[2,8],[8,8]],6:[[2,2],[8,2],[2,5],[8,5],[2,8],[8,8]]},pick=null,prev=-1,busy=false;
+function face(n){$('pz-die').innerHTML=dots(11,11,6,function(x,y){if(spots[n].some(function(p){return Math.abs(x-p[0])+Math.abs(y-p[1])<=1}))return L;if((x===0||x===10||y===0||y===10)&&!((x===0||x===10)&&(y===0||y===10)))return W;return null})}
+var go=$('pz-open');
+$('pz-roll').addEventListener('click',function(){if(busy)return;var cards=[].slice.call(document.querySelectorAll('#pg-projects a.pi'));if(!cards.length)return;
+var i;do{i=Math.random()*cards.length|0}while(cards.length>1&&i===prev);prev=i;busy=true;go.disabled=true;go.textContent='rolling…';
+var b=this;b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll');
+setTimeout(function(){face(1+(Math.random()*6|0));pick=cards[i];var t=pick.querySelector('.pi-title');go.textContent=(t?t.textContent.trim():'project')+' →';go.disabled=false;busy=false},reduce?0:500)});
+go.addEventListener('click',function(){if(!pick)return;showPage('projects');pick.click()});face(5)})();
+})();</script>
 </body>
 </html>
