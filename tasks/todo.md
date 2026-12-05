@@ -4,6 +4,16 @@
 
 ---
 
+## Playful home widgets (2026-12-05)
+
+Source: `tasks/handover-playful-widgets.md` + `tasks/playful/` (local, untracked). Branch `feat/playful-widgets` off `dev` (PR #59 `#home-glass` already merged).
+Goal: swap System Time, Skills, Stack, Projects count, and Hermes OAuth on the home grid for Flip board (`#home-clock`), Blocks (`#pz-tet`), Pong (`#pz-pong-w`), Eyes (`#pz-eyes`), and Project dice (`#pz-dice`).
+
+- [x] 1. Run `python3 tasks/playful/apply.py` (5 tiles swapped, CSS/JS appended, specs updated)
+- [x] 2. Verify `npm run lint:html` and full Playwright suite (180 tests)
+- [x] 3. Visual & interactive QA at 1440, 800, 390px (dark + light): flip board, blocks, pong, eyes, dice, and glass toggle
+- [x] 4. Write DEVLOG entry, commit allowed files, push `feat/playful-widgets`, and open PR to `dev` (no merge or deploy)
+
 ## "Try the glass" widget (2026-12-05)
 
 Source: `tasks/handover-glass-widget.md` (local, untracked). Branch `feat/glass-widget` from `origin/dev` (glass work is merged: `#gl-bg` and `--gl-fill/blur/line/hi/sub/a` exist under the expected names; CSP already allows inline scripts, so `vercel.json` is untouched).

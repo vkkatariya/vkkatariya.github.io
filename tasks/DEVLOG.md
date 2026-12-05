@@ -5,6 +5,20 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-05] Antigravity — feat/playful-widgets · swap 5 home tiles for playful widgets
+
+**Mode:** Execution
+**Did:**
+- Ran `python3 tasks/playful/apply.py` on `feat/playful-widgets` off `dev` (`1755fc2`, with `#home-glass` present): swapped System Time (`#home-clock` -> flip board), Skills (`#pz-tet` blocks), Stack (`#pz-pong-w` pong), Projects count (`#pz-eyes` eyes, keeping `[data-nobar]`/`[data-barless]`), and Hermes OAuth (`#pz-dice` project dice).
+- Removed the phone `#home-clock { display: none !important; }` rule so the flip board is visible on phones, and appended the playful widget CSS/JS to `prototypes/portfolio-combined.html`.
+- Updated `tests/e2e/spa.spec.js` (`dice` label and `>= 11` home widgets), `tests/e2e/glass-widget.spec.js` (`blocks` and `pong` phone row check), and added `tests/e2e/playful-widgets.spec.js` (13 new tests).
+- Verified `npm run lint:html` (0 errors across 7 files), `npx playwright test` (180/180 passed in 3.2m), and visual/interactive checks at 1440, 800, 390, and 360 px (dark + light, touch swipe-drop without scroll, game mutual pause, dice roll, glass toggle).
+
+**State:** `lint:html` clean; 180/180 Playwright tests pass; 0 overflow across 1440/800/390/360 px. `tasks/playful/`, handovers, and preview HTML files remain untracked locally.
+**Decided:** Applied `tasks/playful/apply.py` verbatim without modifying widget code or running adaptations (every anchor matched on the first pass).
+**Blocked / Next:** PR to `dev` open for Vishal's review (no merge or deploy).
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tests/e2e/glass-widget.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-05] Claude Code (local) — feat/glass-widget · "Try the glass" homepage widget
 
 **Mode:** Builder
