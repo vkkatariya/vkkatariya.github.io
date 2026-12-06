@@ -12,7 +12,13 @@ async function open(page) {
   return errors;
 }
 const prop = (page, name) => page.evaluate(n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
-const sfxLog = page => page.evaluate(() => window.vkSfx.log.slice());
+// Sound is observed through a recording synth the page is told to use (window.VKSynth), not through
+// hooks inside the production code.
+const recordSounds = page => page.addInitScript(() => {
+  window.__played = [];
+  window.VKSynth = { ready: () => true, unlock() {}, play(name) { window.__played.push(name); } };
+});
+const sfxLog = page => page.evaluate(() => window.__played.slice());
 const fab = page => page.locator('.sfx-fab');
 
 test.describe('logo look (subtle)', () => {
@@ -89,18 +95,39 @@ test.describe('logo look (subtle)', () => {
 });
 
 test.describe('game sounds', () => {
-  test('sound is off by default: nothing plays and no audio engine starts', async ({ page }) => {
+  test('sound is off by default: nothing plays', async ({ page }) => {
+    await recordSounds(page);
     await open(page);
-    expect(await page.evaluate(() => window.vkSfx.isOn())).toBe(false);
     await expect(fab(page)).toHaveAttribute('aria-pressed', 'false');
     await page.locator('#pz-tet-cv').scrollIntoViewIfNeeded();
     await page.locator('#pz-tet-cv').click();
     await expect(page.locator('#pz-tet-cv')).toHaveAttribute('data-state', 'playing');
     expect(await sfxLog(page)).toEqual([]);
-    expect(await page.evaluate(() => window.vkSfx.debug().ac)).toBeNull();
+  });
+
+  test('no audio engine starts until sound is turned on', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__engines = 0;
+      window.AudioContext = window.webkitAudioContext = class {
+        constructor() { window.__engines++; this.state = 'running'; this.currentTime = 0; this.sampleRate = 8000; this.destination = {}; }
+        createGain() { return { gain: { value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
+        createBiquadFilter() { return { frequency: { value: 0 }, Q: { value: 0 }, connect() {} }; }
+        createBuffer() { return { getChannelData: () => new Float32Array(8000) }; }
+        createOscillator() { return { type: '', frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {}, start() {}, stop() {} }; }
+        createBufferSource() { return { connect() {}, start() {}, stop() {} }; }
+        resume() {}
+      };
+    });
+    await open(page);
+    await page.locator('#pz-tet-cv').scrollIntoViewIfNeeded();
+    await page.locator('#pz-tet-cv').click();
+    expect(await page.evaluate(() => window.__engines)).toBe(0);
+    await fab(page).click();
+    expect(await page.evaluate(() => window.__engines)).toBe(1);
   });
 
   test('the button turns sound on and off, and the choice survives a reload', async ({ page }) => {
+    await recordSounds(page);
     await open(page);
     await fab(page).click();
     await expect(fab(page)).toHaveAttribute('aria-pressed', 'true');
@@ -114,9 +141,10 @@ test.describe('game sounds', () => {
   });
 
   test('flipboard, blocks, pong, eyes and dice each make their sound once sound is on', async ({ page }) => {
+    await recordSounds(page);
     await open(page);
     await fab(page).click();
-    await page.evaluate(() => { window.vkSfx.log.length = 0; });
+    await page.evaluate(() => { window.__played.length = 0; });
     await page.locator('#pz-flip').scrollIntoViewIfNeeded();
     await page.locator('#pz-flip').click();
     await expect.poll(() => sfxLog(page)).toContain('flip');
@@ -140,9 +168,10 @@ test.describe('game sounds', () => {
   });
 
   test('the automatic blink of the eyes stays silent', async ({ page }) => {
+    await recordSounds(page);
     await open(page);
     await fab(page).click();
-    await page.evaluate(() => { window.vkSfx.log.length = 0; });
+    await page.evaluate(() => { window.__played.length = 0; });
     await page.waitForTimeout(4500);
     expect(await sfxLog(page)).not.toContain('wink');
   });
