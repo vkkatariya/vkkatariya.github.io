@@ -15,7 +15,7 @@ Branch `refactor/architecture-pass-2` (PR #65 into `dev`). Source: `improve-code
 - [x] 5. Sound board: policy in vk-core, WebAudio adapter, no test hooks in production
 - [x] 6. Shared e2e support module, settle-based waits after navigation
 - [x] README rewritten, GLOSSARY refreshed
-- [ ] Regenerate `openwiki/` (stale after this pass) via the OpenWiki workflow
+- [x] Regenerate `openwiki/` (done through the OpenWiki MCP integration, `docs/openwiki-refresh`; new `core-modules` page, 12 pages, all stale claims reconciled)
 - [ ] Optional: remove the remaining `!important`s in lg-css with the pixel harness; move the topic modal and Site Search UI out of the main script
 
 **Results:** `lint:html` clean; `test:unit` 50 tests; Playwright 200 of 201 before the review fixes (the failure is the intro-splash timing test, which passes 13/13 alone); seeded screenshot diff identical across 38 views. Each candidate is its own commit.

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e01340204277427ce2fa007ca2f1213240581050ddaeb6326dc32615aef720fb",
+  "pageVersion": "sha256:73e23c44533d5e010126a687166721ac1f5b5634e1fb3dab7398850db0d3f296",
   "claims": [
     {
       "id": "claim_a983fefce64a40e2a4389808ea95ff36",
-      "statement": "Portfolio styling is implemented as embedded, page-local CSS: the entry splash and combined portfolio duplicate overlapping design tokens rather than importing a shared stylesheet, so token changes must be coordinated manually.",
+      "statement": "Styling is embedded, page-local CSS: the intro splash, the combined portfolio and the resume pages each declare their own tokens, so changing a token in one file does not update the others.",
       "evidence": [
         {
-          "resource": "repo://index.html#L50-L68",
-          "version": "repo-lines-v1:sha256:67afef33ddc2d2b82ec43beba545e0eb84f8436246b2263a5bf7baeb3e26b5e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNGZhMWRiOGE4OWFkNGFmMDI0ZWYxZDRiZWRkMGMwZDhiZjQwODRiNTQ2NDQwNDBmMjE2MWJjOWE5YjNjMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMGFjYzBlNDU0Yjg4NjA1MWQyZGMwMmUxZGNjOTU0YjU3ZmY4ZmVhYzhjNmM1MDBhYWYwM2Q3OWRiMmE3YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMDYzODNhNzgxYzc0YmIzOGQ3MDI2ZThlYzNhNjZlNWQ2NGVmMDE5MWJjNDg0NjY2OGViYTI1MGUzYmViMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NWMyZWM0OGRiMDEzYTY1MjIwMzM3OWMyMWVjZTYyYzYzNTM2NjhhMjA4OGM0MjBmNDRkMjM5ZjhiZTNkYWEifQ"
+          "resource": "repo://index.html#L51-L70",
+          "version": "repo-lines-v1:sha256:0c642966d4eef47a52df69d25509fab7a7b7845a6650f7da0d18f59aba85e0e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZGZiZDM2ODk4ZjRiY2NmYjkwOGZkNTlhZjUzMTZiMjYyZTU3MDY0YzI5ZmRiNmE4YWRhYWY3OTllNDA3NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxNmY3NTk1OTY4ZWM5YjFmNTI3NjBhZjVhMzk4MGE2YzQ2MzgzNTY3MTdlOWM3ZmQxZjU0MTg4MzVlY2IwYjAifQ"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L47-L115",
-          "version": "repo-lines-v1:sha256:e7bd5e4b86948bd3815a6c385b065313ad7fd87fa92ee3b74ab1b7c57b75a379:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOGNjOTFjYTE4MzJlMGY0YjEzM2I2MzIwZDYzYWZiNmVmOWE1YWRkOWRkMTVmNTcxOTYxNzVjNzQ2MWQ5ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YWM1MjNhMTc0ZjFiNzM4MDliNTllNjA2MGE2M2FhZWQ0MmM4NDViYzc0Y2ViN2I5YTQ0YzVkMDJhYWFhZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMTEyYTk5MDlmZTU4Y2JhYjRjZDZjZmE5ZWM0YTRlMzI2OWIyNmU3NDdiYmY3N2ZiYTlhNjQ1NjYzOTkyNzkifQ"
+          "resource": "repo://prototypes/portfolio-combined.html#L166-L200",
+          "version": "repo-lines-v1:sha256:a0442c6a58906414da529ea28b8554fde6a43f39119abe4d275eb9696ef91e11:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZWJhNzZiNjBlNDUyMzBhZGVjODEyZjAyMTdlZDM4NTM0ODMwZTYwNzQ5NzY1ZGUzYTZkZjdlZDVlYzcwMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YWM1MjNhMTc0ZjFiNzM4MDliNTllNjA2MGE2M2FhZWQ0MmM4NDViYzc0Y2ViN2I5YTQ0YzVkMDJhYWFhZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMTU1MjQyOGM0NGQ0ZjczZTdiMGJlMDcwZjcwOWRlMjM4NjU0MGQxNThlZGVkMmVlYTZiNTBkNmNiZTQxMzUifQ"
         }
       ]
     },
@@ -21,7 +21,7 @@
       "statement": "The combined portfolio defaults to a dark token palette, supports explicit light and dark selection through class/data attributes, and supports system-driven light colors only when data-theme is set to auto; its palette updates surfaces, text, accents, semantic colors, glass effects, shadows, and color-scheme together.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L47-L115",
+          "resource": "repo://prototypes/portfolio-combined.html#L166-L234",
           "version": "repo-lines-v1:sha256:e7bd5e4b86948bd3815a6c385b065313ad7fd87fa92ee3b74ab1b7c57b75a379:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOGNjOTFjYTE4MzJlMGY0YjEzM2I2MzIwZDYzYWZiNmVmOWE1YWRkOWRkMTVmNTcxOTYxNzVjNzQ2MWQ5ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YWM1MjNhMTc0ZjFiNzM4MDliNTllNjA2MGE2M2FhZWQ0MmM4NDViYzc0Y2ViN2I5YTQ0YzVkMDJhYWFhZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMTEyYTk5MDlmZTU4Y2JhYjRjZDZjZmE5ZWM0YTRlMzI2OWIyNmU3NDdiYmY3N2ZiYTlhNjQ1NjYzOTkyNzkifQ"
         }
       ]
@@ -38,37 +38,29 @@
     },
     {
       "id": "claim_a9ecabe6b6c74155a7523376667ee72f",
-      "statement": "The combined portfolio's typography tokens distinguish display, sans, reading, monospace, and data roles, while the splash uses a reduced font subset for its wordmark, script initials, and monospace role label.",
+      "statement": "The combined portfolio distinguishes display (Syne), sans (Space Grotesk), reading (Outfit), monospace (JetBrains Mono) and data (DM Mono) font roles, while the splash loads only Cormorant Garamond, JetBrains Mono and Syne for its initials, role label and wordmark.",
       "evidence": [
         {
-          "resource": "repo://index.html#L46-L62",
-          "version": "repo-lines-v1:sha256:762f820a62ca942462ba44311852eed7070924d5ee7c85478cb20233d1b70133:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMjQyY2M2YWJkMGI3NjQxYjU0ODlmZjEyMzQ3YTI4OGVhY2E4NzZmZDdiNWU2ODQ1NmQ2YzNkYjE3MTZhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZjY3YTFiODIyOGZjNDcwYTBlNmI0YWIwMzM3ZjBmYTQ1Nzc0MmIwNmY1YjZkMWJjMWQ1NDZjYmIzMWI1OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNjJiZTY0NjhmYmIyMzg1MWQ0ZjNiMjJkOWE2ZjRmNzEwMGIzMmFjYzk1ZDJlNTI3MzNhYWY5MmY2ZDgyNGIifQ"
+          "resource": "repo://index.html#L50-L50",
+          "version": "repo-lines-v1:sha256:6d4fa1db8a89ad4af024ef1d4bedd0c0d8bf4084b54644040f2161bc9a9b3c1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ0ZmExZGI4YTg5YWQ0YWYwMjRlZjFkNGJlZGQwYzBkOGJmNDA4NGI1NDY0NDA0MGYyMTYxYmM5YTliM2MxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ0ZmExZGI4YTg5YWQ0YWYwMjRlZjFkNGJlZGQwYzBkOGJmNDA4NGI1NDY0NDA0MGYyMTYxYmM5YTliM2MxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2EwNjM4M2E3ODFjNzRiYjM4ZDcwMjZlOGVjM2E2NmU1ZDY0ZWYwMTkxYmM0ODQ2NjY4ZWJhMjUwZTNiZWIwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgxYmQ5OWNhOGE4Y2IxYzRkZDY1OTAyNmJjY2UwMWVlY2UyZDUxODM5OWRlNTU0MTA5ZDM3ZThiNGNhYjJhZSJ9"
         },
         {
-          "resource": "repo://index.html#L87-L91",
-          "version": "repo-lines-v1:sha256:0de285aec7cff3776a2323b629d5cec9be8e943f52021e41860011393ae1f5ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYwMzMwYjU2NGYwNjFiZWU3Njk4NzIyYzQ4OTEyZGQ1N2I5OGIwYzUzZWM2NGUyMWYxYjgxNmRiYjgwODFkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTgzNTZmYzIwMjFiZjM1YTczZGRiNjMyYmI4M2E1MjU2Yjk5NTIzNWI0MTE0NWFmNzA5YmEzODQ4OTJlNjkxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGZkODg1OTc1YmJhNTNlNDk4YzE2Yjk3NmIwOTVhYzk4MGU2ZjI2NDNiYzNmMDgzZDcwYjA5ZTIxNDdlOWI4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI0YWM3Y2M5MjNiM2ZjZDgwZDllZjM1MGQ2OWYyZjBjNDlhYmQ2ZjFlNDA5NWIxZGFjNDdiMWI4ZTg5MjYwZSJ9"
-        },
-        {
-          "resource": "repo://prototypes/portfolio-combined.html#L41-L43",
-          "version": "repo-lines-v1:sha256:05ad23e43b58416169660e3b1e1111191d8ecc5b957f1646b8208e6485750b7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMyYWIzMzRlMjUwYWNlYjAxODgwZTZjY2IyMmI5MDUwZjE4YjE4MWU5YmExNDc0NTlhYzE4ZjIzZTgzY2JlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2Zjg0NTNkZWE2NjllY2Q5ZmIwOWVlZGZlMDc0NzJiMDUzMjYwYWJhY2ZhZWEyMWU3ZTcwYWZjOGQ4ZmEzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk4NmYxMTcyNmUwMzIwNDIwMjg5YWIyNmRhMTFkZmY4NjFjNmRhNzMxMzhjMDFlMmFjNDVhY2QyZDEyOWM5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhhYzUyM2ExNzRmMWI3MzgwOWI1OWU2MDYwYTYzYWFlZDQyYzg0NWJjNzRjZWI3YjlhNDRjNWQwMmFhYWFkMCJ9"
-        },
-        {
-          "resource": "repo://prototypes/portfolio-combined.html#L62-L67",
-          "version": "repo-lines-v1:sha256:e36dba39d24ef4ba269c82602ac99830829c8a91ee354f7ffab302f114f5b471:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgxMjk4ODM1MDc5YWViODllZjM5MTU0OTNkMTdiN2IwZWYxOTJkZDhmNzk4YzViYjQwZDNlYzkxZmEyOTY1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1MGY0ZTEzYjJkZmIyMzBjMGRkMGQ0ZDIxMTI3ZGZhNmFhYzU5M2JiYmUzYWU4NWU5MTE3MmJlMDNhMDUxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTU5YWJiMDAyYTEwOTlhZmEzNDEyZDBjZWYyODA3ZTkxMTgzZDAzNTZlM2NjMmIwZmM0NDQyZTZiZWQ0YjZiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM1YWYzNWM1YTA3YjEzYWJhZmVmNzlhNjUxNzU0ZGJiZGFmMmVmYTgwMGM0NDk3MzNjNzkzNzY4YWM3YmE2MCJ9"
+          "resource": "repo://prototypes/portfolio-combined.html#L190-L195",
+          "version": "repo-lines-v1:sha256:f0a0f5640fbe1e1a05790bf7b3474d409954fb07efc5a037a1a8087829caa4c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMyNDJjYzZhYmQwYjc2NDFiNTQ4OWZmMTIzNDdhMjg4ZWFjYTg3NmZkN2I1ZTY4NDU2ZDZjM2RiMTcxNmEzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFjNjNmY2M4OGJjMjBlZGIzZGJlZTJlNmQ2YmViYTY4ZDRmYTIwNGFlNDU4MmQ1MjhhZmM0OWZiMWNlOGQxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM1YWYzNWM1YTA3YjEzYWJhZmVmNzlhNjUxNzU0ZGJiZGFmMmVmYTgwMGM0NDk3MzNjNzkzNzY4YWM3YmE2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTAzMDc0NTRhN2U1NzBiZjE0OGEyY2YyMDZjOWFkMmEwYTdlYmE4MjFkOGJkNTIxZTRhNzVhOWIxMDUxZjMyYyJ9"
         }
       ]
     },
     {
       "id": "claim_4c8b99e0928b44b29345dd853876657c",
-      "statement": "The entry splash uses a centered viewport-sized stage with a dotted fixed background and animated identity/progress elements, while the combined portfolio uses a long-form scrolling layout with body typography and locally retained line-height exceptions.",
+      "statement": "The splash is a centred viewport-sized stage over a dotted fixed background with an animated logo, wordmark, role line and progress hairline, while the combined portfolio is a long-form responsive page.",
       "evidence": [
         {
-          "resource": "repo://index.html#L69-L89",
-          "version": "repo-lines-v1:sha256:368101a3ed30295842d69da2eff9eb16a689b50a790ff3c786e53d8f450f5e1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MmMwMGQ3Y2Y2ZDcyODJlZjg3ZDEyOWUxMGQ0OTAxNjE3OGRlYzk0YjRhMTYwYjc5YjBhMWQ5ZjI3YmVhOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NGU3YzlhMmY0ZDJhYzA1ZDkzMmJhZjU5NmUyZDk2MDY3MWQ5MDc2YWEwMWZkYTc3Nzg0NDcyMjhiMmVhYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YWY1MDZhOTE2MTIzYTVhZDBhNGI3MmIxMmI3ZGFlNzc3YjkxMzk3YjAwNzY1M2VhNDQ1NjljZWUxZjFhZGEifQ"
+          "resource": "repo://index.html#L51-L126",
+          "version": "repo-lines-v1:sha256:2897aacfe393c21d8383951d7e108064f7300d708ccf8b2e82495c81b2c21e2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MjlhODIxYmE0ODhiMDhkNzk2ODgwN2UzOTVmMjJmODIwYWY5OWQ0MWY4MmZmZTc3ZGUxODIwMGQyMDA3YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZGZiZDM2ODk4ZjRiY2NmYjkwOGZkNTlhZjUzMTZiMjYyZTU3MDY0YzI5ZmRiNmE4YWRhYWY3OTllNDA3NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZDFkYWZkMmYwZTU5ZmRiODBmNTZiNTA2MWM5MWQ0NWM5YzI5YTdlMTQ1MjliYmY3NGIyMzA5ZThiM2E0NzQifQ"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L119-L139",
-          "version": "repo-lines-v1:sha256:27d0a10e4e2e8a455699a325f9be04c4ce897177ba7a2260524ef838f1a3838e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1M2IxNzUxZWUxMWU3MjJjYjVkMzYxZDhhY2ZkMzUwYjEyMzViZjczOWZmYmViY2Y1OWJjYzA5OTc2MjNiODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGQyZThlNmRkZTg2YWMxMGZiMDYxNjRhYzNkNzhhNjQ4OWRmYmJhYmQyMWFhZWQzMDY5NjhmM2I4YWRjYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMTEyYTk5MDlmZTU4Y2JhYjRjZDZjZmE5ZWM0YTRlMzI2OWIyNmU3NDdiYmY3N2ZiYTlhNjQ1NjYzOTkyNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZDExNzY0ZjYxZTYwZmM1MWZlM2RiZWQ2ZmI5YjU2YmI5MzRhMTdhNjRhYTllMzkxMzVjYmE1YTllYzZhYzcifQ"
+          "resource": "repo://prototypes/portfolio-combined.html#L166-L200",
+          "version": "repo-lines-v1:sha256:a0442c6a58906414da529ea28b8554fde6a43f39119abe4d275eb9696ef91e11:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZWJhNzZiNjBlNDUyMzBhZGVjODEyZjAyMTdlZDM4NTM0ODMwZTYwNzQ5NzY1ZGUzYTZkZjdlZDVlYzcwMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YWM1MjNhMTc0ZjFiNzM4MDliNTllNjA2MGE2M2FhZWQ0MmM4NDViYzc0Y2ViN2I5YTQ0YzVkMDJhYWFhZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMTU1MjQyOGM0NGQ0ZjczZTdiMGJlMDcwZjcwOWRlMjM4NjU0MGQxNThlZGVkMmVlYTZiNTBkNmNiZTQxMzUifQ"
         }
       ]
     },
@@ -77,28 +69,80 @@
       "statement": "The combined portfolio maps hue utility classes through a component-level --h custom property, allowing component styling to consume palette hues consistently.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L117-L118",
+          "resource": "repo://prototypes/portfolio-combined.html#L236-L237",
           "version": "repo-lines-v1:sha256:78def993fbf8d472022962ef1e45113b06047791e6429fe256fdcca8e715b46f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI4NDhlMjc4OGU3MDdhODNlYTJiOTMzZTBlMTZmOGE4YTVkMjdhZWEzYzA1OGViYzJiZjc4NjFmZjE3ZDJjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUxMmRmMjg2OThlNWQyOGYyNzBhZTQ4NjJkYmMzYmFiM2ZmNzRmODU3YWExZTdiMzZkNTBmNmZiN2M5YzY2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUwYjJmODJkNGM4ZmE1OTBjYjkzZjFlMDlmMTU1MjhmNjE3ZDIyZjhjMTVmOGFjY2Q1MmJkZjNlNjQwOGVhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUwOTlmNTc4ZjRhZmVkZDM3Mzg5MmMxZWZmMzZmZWJiNDBjYmU1YjJkMzdlYTRkYzc3OGRiN2FhZjE5YmZmNCJ9"
         }
       ]
     },
     {
       "id": "claim_e25a56aba41740f780374073ca77adc7",
-      "statement": "Resume HTML variants have independent embedded styles and can diverge from the portfolio palette; resume.html and resume-v1.html use a warm light palette, and resume-v1.html also provides dark colors through a system dark-preference media query.",
+      "statement": "The two resume pages are standalone A4 documents with their own embedded palettes (a warm light palette in resume.html, a dark one in resume-dark.html) and print rules, and do not consume the portfolio tokens.",
       "evidence": [
         {
-          "resource": "repo://prototypes/resume/resume-v1.html#L25-L60",
-          "version": "repo-lines-v1:sha256:c6fb6d6f7992a2fa3530c656f20cad7ebae464621338ac36aa5d7720206ce753:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNWExNDViYzk0YWE2ZTVkZTJmNWJmZTFiNzgwYWE3ZDFiMTY0MDU4MTFmN2I0NjgzMmM0OTFlMzAzZjM5MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYzQzNzQ2MjM5YTk3OThmZGM4OTU4OGU2NzE5ZGY3YWQyOWM1MWJhNGRmNzRlODIyZDg0YjVmZWJmY2E4OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNmQ4MzI3NGUzNGRhYmQ3MjBjODkxODNiMjFhOWQ0MzA4MDE3M2JiNWMxYjc3MjY1NWRmNmVmYTQ2ZjU4MTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlNmVhYzg3MTVjMjg2MjYwZTlmNjUxYmRiZDUzNzAxMjc1MmYyMWNjMGEyYjEzYWZjNmM4N2FmYjk5MmRjNzYifQ"
+          "resource": "repo://prototypes/resume/resume-dark.html#L25-L45",
+          "version": "repo-lines-v1:sha256:1a99451bb0aa643db3f478b91db00a68b365fb32c84b419ff9701a6da8dec723:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDgxYzlkYTE5YTc0NTdjZTgyNzljYTcwOWQ3YzFlZjg4ZGFkNGFkY2M5NTVmYzQ3OWIwYzg4MmI1NGVjYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4OTg2ZjYwMTZlZTI3MDBkNmYzNGRjMTljZTJjYmUxNTZjMjcyZjY5Mzk4ZTU1OWMxYjMwZDlhYjRiY2ViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMjE0ZWViMTkwZWY1MjNhMzFjNjZhNDg4MmNjM2NmNWMxMDFkYjZjODc1OGUzODExNDg2YTA5ZDhkZDQ3MDUifQ"
         },
         {
-          "resource": "repo://prototypes/resume/resume.html#L25-L40",
-          "version": "repo-lines-v1:sha256:d2a7b4bd3ada63dabafbfa75effca6718be811c67c4da9b317bb25f3dd607747:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNWExNDViYzk0YWE2ZTVkZTJmNWJmZTFiNzgwYWE3ZDFiMTY0MDU4MTFmN2I0NjgzMmM0OTFlMzAzZjM5MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOTUxZWEyNDk3ZmFiZjcwOGRkY2Y5MTgxOTFiMmVkMjg2MDVjNTFiNWVjNDZhM2I1MzBlOWQ4MWFkNjM1MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNmQ4MzI3NGUzNGRhYmQ3MjBjODkxODNiMjFhOWQ0MzA4MDE3M2JiNWMxYjc3MjY1NWRmNmVmYTQ2ZjU4MTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMGEyMmYyZTg2MGY0OWE4ZjU3MzEyNTI4OTlmMmNhMjFlMWNkMGQxZmVlMjMzMjMyZTMxZjIxN2NkYmQ5NjgifQ"
+          "resource": "repo://prototypes/resume/resume.html#L26-L48",
+          "version": "repo-lines-v1:sha256:3df65050309e2540bb22dce2aeb33cb25caf156191c61e42ed2016c3417e3d31:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4OTg2ZjYwMTZlZTI3MDBkNmYzNGRjMTljZTJjYmUxNTZjMjcyZjY5Mzk4ZTU1OWMxYjMwZDlhYjRiY2ViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNThkNjljYWYwNTU0M2VlNGFlN2VlOWQyMjQyMmI1YzZkYTBlN2IyYTg0MzBlZDhlN2RiMWU3MDQyOWJiYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91f66d2220ea4d7bb4e183bda899892a",
+      "statement": "Dark is the default theme; light applies through the light class or data-theme=light, and the OS-driven light block is opt-in via data-theme=auto so visitors whose OS prefers light still get dark by default.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L170-L231",
+          "version": "repo-lines-v1:sha256:42aeb311b41d2532b8983b8d47cec9f54a1245bfab59209f861deed46ba9e206:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NWIwYzU3NWU3MDFhYmI4ZjM3ZDQwY2UxYjUyYzRmNjZhMDE5NTcyMjEwY2Q0YzhmNDYyZDkyMTk5YWEyMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMzlkMmI4MDEzMTZiM2I5MWFhMDVjYTZhZDc1YmNkNTVmNjBjZjRjYTFlNzM3YjVhYTJkYzVkYTNmMzAyZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YmFlZjY5YWQzYTg3NzRkZGMyN2M0MGM5MjFlYjc0MWFmMjRmNzEyZWY5NWNiNmE0ZTdhOTMyNGI2MTliNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4YjBlM2M1NDQ0NTY0YWJiZTNjMmE3ZTQ4MzI4ZWNlY2JiNTg4NTJlZDUyNDc5MjExMjhmNzYyOTZlYmZiZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9939038a23e64af185d6c9b698314f63",
+      "statement": "Each page is graphite plus one accent token (--c-home, --c-projects, --c-about, --c-roadmap); a page remaps every hue token to its own colour, the logo look overrides Home's accent with steel blue, and the search overlay recolours itself from the active page's accent.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L3531-L3572",
+          "version": "repo-lines-v1:sha256:63989d7c245a82976cbefce2a3747ff07f77bb3760264249cfc1adf0d3c0c77f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1OGIyNTc0YzhlZjk1NDk0MmNjMjk5MWE5ZWE2MTkyN2U2YTc1NWExYjUzMzczNTU5M2FjYTg1MjhkNGZjM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2M2RjNDQxOGVkNmI2MWM1ZjY0ZDAwN2E5ZDY4YmNhNGFlZjJjOTg4ZDY3MmUxOWFjMDVhY2RjNTg2MDczNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMWU2MjRjZmU3MjM3ZmU4ZjlhZmFhZWZmZTU0ZWIxYzAyYmE4ZTQ1ZmI3MmZmY2QwN2M2NjBhOGU3NjM5ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YTA1MmZhOWE1NDI3N2MxMzhlMjEyMjczZWNiODJhZTgzMDA3YzdjMTAxZmUwMzA1YTczYWQwOThhMDQ0NDIifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L3627-L3640",
+          "version": "repo-lines-v1:sha256:1a6e84924399453c8323fa8226f41235492d42e582d3777704515ea5327953d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NjQ4ODNiZGUwZDhiMTkyODhjOTE3NzdlYjM5NzNkOGQwOGUxMTQ2MjA3YTgyNGU2ZDY0MmY2ZDMxNWViYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMTJlNzM4NDRmMzc0OWVlMGU5YzkwMGI5MTQ4ZWYwMjlkYTI3NDA3Nzk4ODQzNWNjOTcxYWZhOGU2MWE5MGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZmVhMTdiZTJiMmYzY2RhZmY1YTVkYTQxOTI2MTcxOTY1MjVkYWViMzUxYTI1MmYyOGM3Njc2MDNmM2MyNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZjVkNmRkM2E0ZGUwM2UyMDQwNTAxMjMyNGRlMjZmZThlYWQ3NWI4OGIwNDhhNTkwYjBhMDc2MmFkMDZkYWMifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L3718-L3722",
+          "version": "repo-lines-v1:sha256:04fc79a378cec7696f499fb8f59d29e28205b272104dfbee14c2d34285c2f6b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVlZDk5ZjMxYzY0MDU4NGEzNTMxNzAwZDQzYjE4NDU1OWJhNTg2ZjY2ZWYzYTFjYzMyNjg3OTJmYjI1YjQ1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU5NTIyNzBiNGU2Y2YzMDFlNTNlMWMyOTE2OTA0ZmFiMWE4ODg0NWY4YjRlNmZkYWUzZDRlODExYjczMDM1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjIyZGU1MGVkMDk2ZmJlMzM4ZDFhYzE4MTJhZmEzOTM3ZGY0NmYxMjA0N2MyMTI3ZGMyMGJiODc2YjAzNWQyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc3YTA2MTA4MGYwNzA5YmU1Y2NiM2YyMjdlZmE3OTJhNDFiYTc5NzY0NWI4YjBiZWVjYTA1MGM1MTZhNzg3OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6c7136de0ab49a88699193265e38064",
+      "statement": "All outer glass surfaces take fill, blur and shadow from one GLASSMORPHISM block using --gl-* variables, with nested items tinted only, and the fixed #gl-bg backdrop layer sits outside every page because fixed elements inside transformed pages break.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L3591-L3625",
+          "version": "repo-lines-v1:sha256:2d7d8e919ce47aaa88d2f1c7d217e5e768857626da3939f900082048f36e1dd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMzk0MDI3NDcxYWY0ZGNjOGIzNGVlZmVlMWY5NzcxYmFjZmNhZjE4MmQ3ZGFlODVlMmY1MDgzZTFlOTRmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYTgwZTA0YmMwN2Y5ZmIzZDZhZWEwNTg5ZjcxZGUxY2NkMTU3M2Y2ZjFjZjA4NDkzZWFhM2UwMmNlOTdlYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2NDg1N2FkYjE3MGZhOGVjZWQzNmI1OGFmNjQzN2EzODAwNTQ1NzBmMDAxZDRkYjlhMTU4Y2M1ZDliMzc2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjZWFiNmRkMDkzYzc3ZjIxMzU5OWY1NjY5NDZmMDBhMGY3MjU3OTY0NTAyNjAxMzY4NWFkM2ViOWY4ZGZhZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f298f1472e2642b4bf34666000a88df9",
+      "statement": "Glass strength and backdrop are visitor-controlled through data-gl, data-gls and data-glb on the root, and the glass falls back to a solid surface when switched off, under prefers-reduced-transparency, or without backdrop-filter support.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L3656-L3680",
+          "version": "repo-lines-v1:sha256:a304402cd9e60f9d5cf24f50e155e3263612096cf86e6c2596507e0686bcf97f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYWY0MDE3NTY5MGE0M2VmNGMyN2Q2YzczNjBhY2QzOWFmNjM4NmVkYmM3YmMxMDNmMWE1Mjc1ZDAzMDUwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZGU1MjQxYzNhN2JjOTYxOWVmODEzZTE0ODdlOGY3NmJmMGM2NTBlZDNlNzUwYzIxZmVmNWE3YTA1ZWRhMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTZjYzE5YjI5MmZjYTUzYjA5ZTlmNjJlNDhmNzQ2OGRlYTVhYjdlNGNmNzdhOTQwMzQ5NjY2NjA2N2YwYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNGFkY2Q1MGUzMDZiNjk1NmJlN2QwNjVjNTIxMWRiODYwNmE2MTE4MDhiN2NjMmUwODQ1ZTEzODlhZGVhMmIifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7911-L7916",
+          "version": "repo-lines-v1:sha256:c30b15b4cd6ee95c3c77e929aea88c5a4b8d11bf562e17d7120b93ffb93896e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGViNTBhMDMzYzJhY2I4YzRlZmFiNmQ2YTUxYWE3NDUxNmQzNDg2ODA2MzA5OGRhMzBmYWMzOThjZTlhMTUwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk3ZTAxOWM2ZDA4M2EzZmZlOWZjYTFjMjUzY2ZhNmEzYTYzM2Y1YWNiM2JiYzY0ZjYwNGYxYTkwMmFlMjhiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMyMzQ4NTMyMGQwNzkxZGY1MWY4NzljNTlmODUwZjU4ZWYzZGE0OWEzZDc2Y2I3MTNkMDk3OTM5NjAyZjcxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjViZjRjNTA2YTZmYjljYWU5MmQ5NmU3MTVhMDkwNTBjNWVkMmFhZDdiMGUxOGNhYTZkYjJkODZiNjUzMDhjYiJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T14:54:45.447Z"
+    "at": "2026-12-06T20:47:10.280Z"
   }
 }
