@@ -4,6 +4,22 @@
 
 ---
 
+## Architecture pass 2 (2026-12-06)
+
+Branch `claude/pensive-bohr-xusqs3`. Source: `improve-codebase-architecture` report, candidates 1 to 6.
+
+- [x] 1. Delete what the always-on logo look left dead; drop the `lg` class (`html:root`, same specificity); one source for pill glide factors; activity-cell colour at creation
+- [x] 2. Roadmap module: topics, careers and progress in vk-core; total derived; one paint path
+- [x] 3. Navigation: `navigate(id, opts, then)`, `subscribe`, `VKCore.settle`; onRoute split into subscribers
+- [x] 4. Appearance: one writer of theme and glass onto the root, state held in the module
+- [x] 5. Sound board: policy in vk-core, WebAudio adapter, no test hooks in production
+- [x] 6. Shared e2e support module, settle-based waits after navigation
+- [x] README rewritten, GLOSSARY refreshed
+- [ ] Regenerate `openwiki/` (stale after this pass) via the OpenWiki workflow
+- [ ] Optional: remove the remaining `!important`s in lg-css with the pixel harness; move the topic modal and Site Search UI out of the main script
+
+**Results:** see the final numbers in the DEVLOG entry of the same date; each candidate is its own commit.
+
 ## Pre-release review fixes: `dev` -> `main` (2026-12-06)
 
 Branch `claude/pensive-bohr-xusqs3`. Goal: refactor + code + security review of the whole codebase before the `main` release; apply what is safe.
