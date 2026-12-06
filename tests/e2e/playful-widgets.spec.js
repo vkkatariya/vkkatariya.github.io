@@ -14,7 +14,7 @@ async function open(page) {
 const tet = page => page.locator('#pz-tet-cv');
 const pieceX = async page => Number((await tet(page).getAttribute('data-piece'))?.split(',')[0]);
 async function startBlocks(page) {
-  await tet(page).scrollIntoViewIfNeeded();
+  await page.locator('#pz-tet').evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'center' }));
   await tet(page).click();
   await expect(tet(page)).toHaveAttribute('data-state', 'playing');
 }

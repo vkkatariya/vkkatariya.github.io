@@ -4,6 +4,22 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Antigravity — feat/fix-flipboard-backdrop · fix BackdropFilter detach on Flip Board & bottom 3 project cards
+
+**Mode:** Execution
+**Did:**
+- Audited all 14 `#pg-home` glass widgets (`11` `.w` tiles + `3` bottom `.pcard`s) after screenshot evidence (`Pasted 06-12-2026 at 16.38.11.png`) and Vishal's report of the same blur-mask detach bug on the bottom three project cards:
+  - Removed `transform: translateZ(0); backface-visibility: hidden` from `.flap` and changed `@keyframes flip` from `transform: scaleY(.15)` to `clip-path: inset(-12px -12px round 7px)` / `inset(42% 0 round 7px)`, adding `animationcancel` + explicit `setTimeout(..., steps*65 + 150)` `.go` cleanup (`0` compositor child layers mid-flip, post-flip, or during scroll).
+  - Changed `.w` (`L705`) and `.pcard` (`L769`) `animation-fill-mode` from `both` to `backwards`, dropping permanent `ActiveTransformAnimation` + `ActiveOpacityAnimation` flags from all 14 Home cards after entrance settles.
+  - Stopped infinite SVG transform animations inside Home glass cards (`#pg-home :is(.ico-float,.ico-float2,.ico-throb){animation:none}`) so `Featured Project` and the bottom 3 `.pcard`s (`Homelab Dashboard`, `TypeShift`, `orlon-bot`) run 0 animated child layers inside `BackdropFilter`.
+  - Cleaned `.roll` after the 500ms dice spin (`#pz-dice`) and observed `cv.closest('.pz') || cv` in `mountCanvasHost` `IntersectionObserver` so tapping bottom Blocks buttons at `1280×720` doesn't false-pause the game; centered `#pz-tet` in `startBlocks` ([tests/e2e/playful-widgets.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/playful-widgets.spec.js)) to avoid smooth-scroll race during button clicks.
+- Verified: CDP audit across all 14 Home cards confirmed `0` active/infinite animations and `0` child compositor layers; `npm run lint:html` 0 errors (6 files), `npm run test:unit` 16/16, targeted Playwright (`playful-widgets.spec.js`, `logo-subtle.spec.js`, `spa.spec.js` `final fixes`/`card surfaces`/`glassmorphism`) `62/62` passed (`3.1m`), plus top-scroll and bottom `.proj-row` screenshots inspected cleanly.
+
+**State:** Clean on `feat/fix-flipboard-backdrop`; PR open to `dev` (not merged or deployed).
+**Decided:** Eliminated all `transform`/`opacity` child compositing layers and persistent animation fills inside `#pg-home`'s `backdrop-filter` surfaces rather than removing `backdrop-filter` or `.pcard` styling; kept `overflow: hidden` on `#pg-home .pz` after confirming `overflow: clip` was unnecessary once child transform layers were gone.
+**Blocked / Next:** PR ready for Vishal's review & merge to `dev` (then verify on the Vercel `dev` preview URL on macOS Helium).
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Antigravity — feat/home-card-depth · card-style flat 20px Home tiles, light warmth & flipboard scroll fix
 
 **Mode:** Execution
