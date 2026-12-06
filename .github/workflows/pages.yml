@@ -34,6 +34,9 @@ jobs:
       - name: Lint HTML prototypes
         run: npm run lint:html
 
+      - name: Unit tests
+        run: npm run test:unit
+
   deploy:
     needs: validate
     environment:

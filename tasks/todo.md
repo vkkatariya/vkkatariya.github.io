@@ -4,6 +4,38 @@
 
 ---
 
+## Architecture pass 2 (2026-12-06)
+
+Branch `refactor/architecture-pass-2` (PR #65 into `dev`). Source: `improve-codebase-architecture` report, candidates 1 to 6.
+
+- [x] 1. Delete what the always-on logo look left dead; drop the `lg` class (`html:root`, same specificity); one source for pill glide factors; activity-cell colour at creation
+- [x] 2. Roadmap module: topics, careers and progress in vk-core; total derived; one paint path
+- [x] 3. Navigation: `navigate(id, opts, then)`, `subscribe`, `VKCore.settle`; onRoute split into subscribers
+- [x] 4. Appearance: one writer of theme and glass onto the root, state held in the module
+- [x] 5. Sound board: policy in vk-core, WebAudio adapter, no test hooks in production
+- [x] 6. Shared e2e support module, settle-based waits after navigation
+- [x] README rewritten, GLOSSARY refreshed
+- [ ] Regenerate `openwiki/` (stale after this pass) via the OpenWiki workflow
+- [ ] Optional: remove the remaining `!important`s in lg-css with the pixel harness; move the topic modal and Site Search UI out of the main script
+
+**Results:** `lint:html` clean; `test:unit` 50 tests; Playwright 200 of 201 before the review fixes (the failure is the intro-splash timing test, which passes 13/13 alone); seeded screenshot diff identical across 38 views. Each candidate is its own commit.
+
+**Review of PR #65 (code + security agent):** fixed `settled()` (it waited a flat 3 s), roadmap progress with blocked storage, `toggleTheme` relying on `this`, CI now runs on PRs into `dev`, `.vercelignore` covers gitignored private paths, doc corrections, a test for the lg-js scroll fallback. Left as is: `window.VKSynth` override and `createRecordingSynth` shipping (needed by tests), `pages.yml` permissions scoping and `devlog.yml` comment (pre-existing).
+
+## Pre-release review fixes: `dev` -> `main` (2026-12-06)
+
+Branch `refactor/architecture-pass-2` (renamed from an agent-named branch). Goal: refactor + code + security review of the whole codebase before the `main` release; apply what is safe.
+
+- [x] Security review of the release delta: no findings at >=80% confidence
+- [x] Nav links keep the URL on the visible page (Back / Forward / reload)
+- [x] Restore the five `resume-v*` redirects in `vercel.json`
+- [x] CI: `unit` job, `pages.yml` runs unit tests, DEVLOG check skips the OpenWiki bot branch, stray `openwiki/.run 2.json` removed
+- [x] Pong `dt` clamp, `esc()` escapes `'`, `playwright.config.js` `launchOptions`, deploy exclusions (`new-logos`, dotfiles)
+- [ ] Owner decision: OpenWiki workflow credential (daily red run) or drop the `schedule`
+- [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
+- [ ] Optional: hash-based CSP, self-host fonts, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
+- [ ] Real-phone scroll test of the glass tiles, then release `dev` -> `main`
+
 ## Subtle logo look + game sounds (2026-12-06)
 
 Source: `tasks/handover-logo-subtle.md` + `tasks/logo-subtle/` (local, untracked). Branch `feat/logo-subtle` off `dev`.
