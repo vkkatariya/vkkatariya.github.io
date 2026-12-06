@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Claude Code (cloud) — fix/phone-nav-overflow-flake · deflake the phone roadmap-nav spec
+
+**Mode:** Execution
+**Did:**
+- Investigated the red E2E check on the dev→main PR: only `roadmap nav on phones … phone <w>px` failed, on its first attempt, at the horizontal-overflow assertion; retries passed (5 flaky, 1 failed after a second miss). The same commit passes on the push run and on a local run, and earlier push runs (14:28, 16:03) failed the same way, so it is a timing flake, not a product regression.
+- `tests/e2e/spa.spec.js`: the helper waited a fixed 450 ms after navigating; it now uses `settled(page)` (page visible, no finite animation running) as the rest of the suite does, and the overflow check polls instead of reading once.
+- Verified: the spec passes 39/39 with `--repeat-each=3`, `lint:html` clean.
+
+**State:** test-only change; no app code touched.
+**Decided:** fix the wait rather than add retries or skip the test.
+**Blocked / Next:** the `blocks: buttons and gestures work` spec in `playful-widgets.spec.js` also went flaky once in the same run (passed on retry); watch it, deflake the same way if it recurs.
+**Modified:** `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Claude Code (cloud) — chore/ci-hygiene · OpenWiki schedule off, dev dependency advisories
 
 **Mode:** Execution
