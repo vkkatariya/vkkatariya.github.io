@@ -31,7 +31,7 @@ Branch `refactor/architecture-pass-2` (renamed from an agent-named branch). Goal
 - [x] Restore the five `resume-v*` redirects in `vercel.json`
 - [x] CI: `unit` job, `pages.yml` runs unit tests, DEVLOG check skips the OpenWiki bot branch, stray `openwiki/.run 2.json` removed
 - [x] Pong `dt` clamp, `esc()` escapes `'`, `playwright.config.js` `launchOptions`, deploy exclusions (`new-logos`, dotfiles)
-- [ ] Owner decision: OpenWiki workflow credential (daily red run) or drop the `schedule`
+- [x] OpenWiki workflow: `schedule` dropped, manual dispatch only (`chore/ci-hygiene`); restore the cron once CI credentials exist
 - [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
 - [ ] Optional: hash-based CSP, self-host fonts, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
 - [ ] Real-phone scroll test of the glass tiles, then release `dev` -> `main`
