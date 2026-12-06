@@ -50,7 +50,7 @@ jobs:
 
       - name: Remove transient OpenWiki run state
         if: ${{ !cancelled() }}
-        run: rm -f -- openwiki/.run.json
+        run: rm -f -- openwiki/.run*.json
 
       - name: List OpenWiki update paths
         id: paths

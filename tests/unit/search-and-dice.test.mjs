@@ -44,6 +44,11 @@ describe('Catalog, SearchEngine, and ProjectDice (Candidate 3)', () => {
     assert.ok(SearchEngine.search(docs, 'pointers', 'roadmap').length > 0);
   });
 
+  it('esc() neutralises every HTML metacharacter, including single quotes', () => {
+    const { esc } = loadInlineScript('vk-core');
+    assert.equal(esc(`<a href="x" onclick='y'>&</a>`), '&lt;a href=&quot;x&quot; onclick=&#39;y&#39;&gt;&amp;&lt;/a&gt;');
+  });
+
   it('ProjectDice avoids repeating prevIndex and picks from Catalog.PROJECTS', () => {
     assert.equal(Catalog.PROJECTS.length, 8);
     const seq = [0.0, 0.25];

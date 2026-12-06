@@ -12,7 +12,9 @@ module.exports = defineConfig({
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
-    ...(existsSync(localChromium) ? { executablePath: localChromium } : {}),
+    // launchOptions, not a top-level `executablePath`: Playwright ignores that key, so local and cloud runs
+    // silently asked for a headless shell that is not installed. CI has no localChromium and downloads its own.
+    ...(existsSync(localChromium) ? { launchOptions: { executablePath: localChromium, args: ['--no-sandbox'] } } : {}),
   },
   projects: [
     {

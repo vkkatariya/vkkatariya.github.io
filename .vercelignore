@@ -15,3 +15,13 @@
 /playwright.config.js
 /openwiki
 /GLOSSARY.md
+/prototypes/assets/new-logos
+/.gitignore
+/.htmlhintrc
+/.agents
+/skills-lock.json
+/prototypes/me
+/AGENTS-WORKFLOW.md
+/.env
+/test-results
+/playwright-report

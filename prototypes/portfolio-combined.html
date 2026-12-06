@@ -75,8 +75,42 @@
     };
   }
 
+  var THEME_COLOR = { light: '#ECECEC', dark: '#1B1C1D' };
+
+  // Appearance: the one writer of theme and glass onto the root element. Preferences come in through
+  // the Preference Store (the only thing that touches storage); root classes, data-gl* attributes and the
+  // theme-color metas go out. The state is held here, so controls render from state() instead of reading
+  // the DOM back, and a blocked storage still lets the page change look.
+  // env (all optional): metas() -> theme-color metas; glassSupported() -> bool; watchGlass(fn) -> calls fn when that changes.
+  function createAppearance(prefs, root, env) {
+    var cfg = env || {};
+    var theme = prefs.getTheme(), glass = prefs.getGlass();
+    function paintTheme() {
+      if (theme === 'light') root.classList.add('light'); else root.classList.remove('light');
+      var metas = cfg.metas ? cfg.metas() : [];
+      for (var i = 0; i < metas.length; i++) metas[i].content = THEME_COLOR[theme];
+    }
+    function paintGlass() { for (var k in glass) root.setAttribute('data-' + k, glass[k]); }
+    var api = {
+      restore: function () { paintTheme(); paintGlass(); },
+      syncMeta: paintTheme,
+      state: function () {
+        return { theme: theme, glass: Object.assign({}, glass), glassAvailable: cfg.glassSupported ? !!cfg.glassSupported() : true };
+      },
+      setTheme: function (v) { theme = prefs.setTheme(v); paintTheme(); return theme; },
+      toggleTheme: function () { return api.setTheme(theme === 'light' ? 'dark' : 'light'); },
+      setGlass: function (patch) {
+        glass = prefs.setGlass(Object.assign({}, glass, patch && typeof patch === 'object' ? patch : {}));
+        paintGlass();
+        return Object.assign({}, glass);
+      },
+      watchGlass: function (fn) { if (cfg.watchGlass) cfg.watchGlass(fn); }
+    };
+    return api;
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { createPreferenceStore: createPreferenceStore };
+    module.exports = { createPreferenceStore: createPreferenceStore, createAppearance: createAppearance };
     return;
   }
 
@@ -85,14 +119,17 @@
   var prefs = createPreferenceStore(store);
   rootScope.VKPrefs = prefs;
 
-  var docEl = document.documentElement;
-  var isLight = prefs.getTheme() === 'light';
-  if (isLight) docEl.classList.add('light');
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
+  // Browser adapter: where metas live, and whether the glass look can be drawn at all.
+  var reducedTransparency = window.matchMedia ? window.matchMedia('(prefers-reduced-transparency: reduce)') : null;
+  var canBlur = !!(window.CSS && CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
+  var appearance = createAppearance(prefs, document.documentElement, {
+    metas: function () { return document.querySelectorAll('meta[name="theme-color"]'); },
+    glassSupported: function () { return canBlur && !(reducedTransparency && reducedTransparency.matches); },
+    watchGlass: function (fn) { if (reducedTransparency && reducedTransparency.addEventListener) reducedTransparency.addEventListener('change', fn); }
   });
-  var glass = prefs.getGlass();
-  for (var k in glass) docEl.setAttribute('data-' + k, glass[k]);
+  rootScope.VKAppearance = appearance;
+  appearance.restore();
+  document.addEventListener('DOMContentLoaded', appearance.syncMeta); // the metas below this script did not exist yet
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
@@ -3566,8 +3603,8 @@ html:has(#pg-roadmap.active){--gl-a:var(--c-roadmap)}
 body{isolation:isolate}
 #gl-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #gl-bg i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gl-a) var(--gl-glow),transparent) 0%,transparent 68%)}
-#gl-bg i:nth-child(1){width:560px;height:560px;left:calc(50% - 720px);top:-80px}
-#gl-bg i:nth-child(2){width:460px;height:460px;right:calc(50% - 640px);top:240px}
+#gl-bg i:nth-child(1){--fx:.035;--fy:-.07;--fr:.006;width:560px;height:560px;left:calc(50% - 720px);top:-80px}
+#gl-bg i:nth-child(2){--fx:-.045;--fy:-.13;--fr:-.007;width:460px;height:460px;right:calc(50% - 640px);top:240px}
 #gl-bg i:nth-child(3){width:380px;height:380px;left:calc(50% - 300px);bottom:-110px}
 #gl-bg i:nth-child(4){width:200px;height:200px;left:calc(50% + 40px);top:90px}
 
@@ -3678,126 +3715,119 @@ html:root[data-gl="off"] #gl-bg{display:none}
 @media (max-width:560px){#pg-home #home-clock{min-height:300px}.flap{gap:6px}.flap .r{gap:4px}.tet-ctl button{height:36px}}
 @media (max-width:380px){#pg-home #pz-pong-w,#pg-home #pz-tet{grid-row:span 2;min-height:340px}}
 </style>
-<script>document.documentElement.classList.add("lg")</script>
 <style id="lg-css">
-/* ══ LOGO LOOK (subtle): the V and K logo's steel blue and champagne, in tiles, pills, buttons, name and toys. Class "lg" is set on <html>. ══ */
-html.lg:root{--c-home:#B4CBE3;--lg-steel:#A9BFD5;--lg-warm:#F2D2AE}
-html.lg:root.light{--c-home:#2F5272;--lg-steel:#4E6F8E;--lg-warm:#8C5E30}
+/* ══ LOGO LOOK (subtle): the V and K logo's steel blue and champagne, in tiles, pills, buttons, name and toys. Selectors start with html:root (same weight the old html.lg flag had). ══ */
+html:root:root{--c-home:#B4CBE3;--lg-steel:#A9BFD5;--lg-warm:#F2D2AE}
+html:root:root.light{--c-home:#2F5272;--lg-steel:#4E6F8E;--lg-warm:#8C5E30}
 /* tile outline: the same edge the project cards use (1px border plus a 1px inner ring) */
-html.lg:root{--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14)}
-html.lg:root.light{--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85)}
+html:root:root{--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14)}
+html:root:root.light{--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85)}
 /* strengths */
-html.lg{--k:.36;--a1:.34;--a2:.40;--a3:.48;--b1:48,53,60;--b2:35,37,41;--b3:29,29,31;--pill:.40;--corner-c:.17;--corner-w:.11}
-html.lg[data-gls="medium"]{--a1:.26;--a2:.30;--a3:.36}html.lg[data-gls="strong"]{--a1:.18;--a2:.20;--a3:.24}
-html.lg.light{--k:.55;--a1:.66;--a2:.52;--a3:.60;--pill:.55}
-html.lg.light[data-gls="medium"]{--a1:.52;--a2:.38;--a3:.44}html.lg.light[data-gls="strong"]{--a1:.40;--a2:.26;--a3:.30}
+html:root{--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
+html:root.light{--k:.55;--pill:.55}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
-html.lg:has(#pg-home.active) #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
-html.lg.light:has(#pg-home.active) #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
+html:root:has(#pg-home.active) #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
+html:root.light:has(#pg-home.active) #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
 
 /* the two tilted glass pills, gliding with scroll */
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
+html:root:has(#pg-home.active) #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
   transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(calc(var(--rot) + var(--dr,0deg)))}
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(1){--rot:-21deg;width:min(860px,112vw);height:min(330px,52vw);left:calc(50% - min(610px,66vw));top:100px;
+html:root:has(#pg-home.active) #gl-bg i:nth-child(1){--rot:-21deg;width:min(860px,112vw);height:min(330px,52vw);left:calc(50% - min(610px,66vw));top:100px;
   background:linear-gradient(112deg,rgba(150,188,222,.40),rgba(60,92,120,.30) 34%,rgba(40,50,62,.06) 76%,rgba(169,191,213,.14));
   box-shadow:inset 2px 2px 2px -1px rgba(222,234,245,.60),inset 0 0 46px rgba(120,160,198,.24),inset -2px -2px 3px -2px rgba(242,213,182,.35),0 0 70px rgba(94,123,148,.20)}
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,116vw);height:min(360px,58vw);left:calc(50% - min(280px,42vw));top:min(480px,56vh);
+html:root:has(#pg-home.active) #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,116vw);height:min(360px,58vw);left:calc(50% - min(280px,42vw));top:min(480px,56vh);
   background:linear-gradient(292deg,rgba(242,205,165,.36),rgba(140,112,90,.18) 30%,rgba(50,56,64,.10) 70%,rgba(120,150,178,.24));
   box-shadow:inset -2px -2px 2px -1px rgba(250,232,202,.62),inset 0 0 46px rgba(220,180,140,.18),inset 2px 2px 3px -2px rgba(169,191,213,.45),0 0 80px rgba(210,165,125,.16)}
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
-html.lg[data-glb="shapes"]:has(#pg-home.active) #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
-html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
-html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
+html:root:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
+html:root:has(#pg-home.active) #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
+html:root[data-glb="shapes"]:has(#pg-home.active) #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
+html:root.light:has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
+html:root.light:has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
 
 /* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
-html.lg #pg-home .grid > :is(.w,.about-contact){--cool:.6;--warm:.4;--hx:16%;--hy:-6%}
-html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
+html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
   border-radius:20px!important;border:1px solid var(--ol)!important;
   background:var(--gl-fill)!important;
   box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.10),0 10px 32px rgba(0,0,0,.30)!important}
-html.lg.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
+html:root.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
   background:var(--gl-fill)!important;
   box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.90),0 10px 30px rgba(30,32,36,.10)!important}
 
 /* no left colour bars */
-html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{border-left-width:1px!important;padding-left:20px!important}
-html.lg[data-gl="off"] #pg-home .grid > .w[class*="hue-"]{border-left-color:var(--w12)!important}
-html.lg #pg-home .grid{overflow:visible}
-html.lg:not(.light) #pg-home .grid .wlbl-row{color:#E3EEF9!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-html.lg:not(.light) #pg-home .grid .wlbl-row svg.ico [stroke]{stroke:#CFE0F1!important}
-html.lg.light #pg-home .grid .wlbl-row svg.ico [stroke]{stroke:#2F5272!important}
+html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{border-left-width:1px!important;padding-left:20px!important}
+html:root[data-gl="off"] #pg-home .grid > .w[class*="hue-"]{border-left-color:var(--w12)!important}
+html:root #pg-home .grid{overflow:visible}
+html:root:not(.light) #pg-home .grid .wlbl-row{color:#E3EEF9!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+html:root:not(.light) #pg-home .grid .wlbl-row svg.ico [stroke]{stroke:#CFE0F1!important}
+html:root.light #pg-home .grid .wlbl-row svg.ico [stroke]{stroke:#2F5272!important}
 
 /* nav: same two lights on the pill edges, home page only */
-html.lg body:has(#pg-home.active) .top .pill{border-top-color:rgba(190,218,244,.34)!important;border-left-color:rgba(190,218,244,.22)!important;border-bottom-color:rgba(242,210,174,.34)!important;border-right-color:rgba(242,210,174,.22)!important}
-html.lg.light body:has(#pg-home.active) .top .pill{border-top-color:rgba(70,112,150,.30)!important;border-left-color:rgba(70,112,150,.20)!important;border-bottom-color:rgba(196,142,94,.36)!important;border-right-color:rgba(196,142,94,.24)!important}
+html:root body:has(#pg-home.active) .top .pill{border-top-color:rgba(190,218,244,.34)!important;border-left-color:rgba(190,218,244,.22)!important;border-bottom-color:rgba(242,210,174,.34)!important;border-right-color:rgba(242,210,174,.22)!important}
+html:root.light body:has(#pg-home.active) .top .pill{border-top-color:rgba(70,112,150,.30)!important;border-left-color:rgba(70,112,150,.20)!important;border-bottom-color:rgba(196,142,94,.36)!important;border-right-color:rgba(196,142,94,.24)!important}
 
 /* frosted flip keys, softened */
-html.lg .flap i{background:linear-gradient(166deg,rgba(228,240,250,calc(.08 + var(--k)*.34)),rgba(100,122,144,.18) 48%,rgba(70,80,92,.30) 64%,rgba(242,213,182,calc(.06 + var(--k)*.34)));
+html:root .flap i{background:linear-gradient(166deg,rgba(228,240,250,calc(.08 + var(--k)*.34)),rgba(100,122,144,.18) 48%,rgba(70,80,92,.30) 64%,rgba(242,213,182,calc(.06 + var(--k)*.34)));
   color:#fff;text-shadow:0 1px 2px rgba(6,10,15,.65);
   box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(252,232,206,calc(.12 + var(--k)*.50)),0 7px 14px -7px rgba(0,0,0,.7),0 0 13px -5px rgba(150,190,225,var(--k))}
-html.lg .flap .r:last-child i{color:#FFF0DC;background:linear-gradient(166deg,rgba(252,240,225,calc(.08 + var(--k)*.38)),rgba(160,134,112,.22) 48%,rgba(96,78,66,.32) 64%,rgba(250,214,172,calc(.10 + var(--k)*.46)));
+html:root .flap .r:last-child i{color:#FFF0DC;background:linear-gradient(166deg,rgba(252,240,225,calc(.08 + var(--k)*.38)),rgba(160,134,112,.22) 48%,rgba(96,78,66,.32) 64%,rgba(250,214,172,calc(.10 + var(--k)*.46)));
   box-shadow:inset 0 1px 0 rgba(255,250,242,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(255,226,192,calc(.14 + var(--k)*.62)),0 7px 14px -7px rgba(0,0,0,.7),0 0 15px -4px rgba(240,195,150,var(--k))}
-html.lg .flap i::after{background:rgba(6,10,15,.38)}
-html.lg.light .flap i{background:linear-gradient(166deg,#fff,rgba(226,236,246,.85) 55%,rgba(246,230,214,.92));color:#14202C;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(70,105,140,.13),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(205,150,100,.26),0 7px 13px -8px rgba(34,56,82,.38)!important}
-html.lg.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(166deg,#fff,rgba(247,232,217,.92) 55%,rgba(236,205,175,.92))}
-html.lg.light .flap i::after{background:rgba(255,255,255,.8)}
+html:root .flap i::after{background:rgba(6,10,15,.38)}
+html:root.light .flap i{background:linear-gradient(166deg,#fff,rgba(226,236,246,.85) 55%,rgba(246,230,214,.92));color:#14202C;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(70,105,140,.13),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(205,150,100,.26),0 7px 13px -8px rgba(34,56,82,.38)!important}
+html:root.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(166deg,#fff,rgba(247,232,217,.92) 55%,rgba(236,205,175,.92))}
+html:root.light .flap i::after{background:rgba(255,255,255,.8)}
 
 /* selected pills and main button: the V and K gradient */
-html.lg :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2)!important;color:#0B121A!important;border-color:transparent!important;
+html:root :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2)!important;color:#0B121A!important;border-color:transparent!important;
   box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(190,135,90,.28),-5px -3px 15px -9px rgba(130,180,225,.7),7px 7px 17px -9px rgba(240,190,140,.6),0 9px 16px -11px #000!important}
-html.lg.light :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#FFFFFF,#F7E3C6 46%,#E8BC84)!important;color:#1A2430!important;border-color:rgba(170,120,66,.55)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(196,142,92,.30),-4px -2px 12px -8px rgba(120,165,208,.55),6px 6px 14px -8px rgba(214,158,98,.65),0 8px 14px -10px rgba(70,50,30,.45)!important}
-html.lg :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(228,240,250,.10),rgba(120,140,160,.04) 55%,rgba(242,213,182,.10));border-color:rgba(222,234,245,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 12px -9px rgba(0,0,0,.7)}
-html.lg.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(244,242,240,.62) 55%,rgba(246,226,204,.85));border-color:rgba(150,112,76,.30);box-shadow:inset 0 1px 0 #fff,0 6px 12px -9px rgba(70,50,30,.40)}
-html.lg .tet-ctl button:active{background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A}
-html.lg.light .tet-ctl button:active{background:linear-gradient(170deg,#fff,#F7E3C6 46%,#E8BC84)}
+html:root.light :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#FFFFFF,#F7E3C6 46%,#E8BC84)!important;color:#1A2430!important;border-color:rgba(170,120,66,.55)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(196,142,92,.30),-4px -2px 12px -8px rgba(120,165,208,.55),6px 6px 14px -8px rgba(214,158,98,.65),0 8px 14px -10px rgba(70,50,30,.45)!important}
+html:root :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(228,240,250,.10),rgba(120,140,160,.04) 55%,rgba(242,213,182,.10));border-color:rgba(222,234,245,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 12px -9px rgba(0,0,0,.7)}
+html:root.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(244,242,240,.62) 55%,rgba(246,226,204,.85));border-color:rgba(150,112,76,.30);box-shadow:inset 0 1px 0 #fff,0 6px 12px -9px rgba(70,50,30,.40)}
+html:root .tet-ctl button:active{background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A}
+html:root.light .tet-ctl button:active{background:linear-gradient(170deg,#fff,#F7E3C6 46%,#E8BC84)}
 
 /* name and logo */
-html.lg #home-identity .hn-name{filter:drop-shadow(0 6px 13px rgba(104,156,202,calc(var(--k)*.55)))}
-html.lg #home-identity .hn-name > div{background:linear-gradient(168deg,#FFFFFF 22%,#BDD1E4 56%,#F4D8BA 92%);-webkit-background-clip:text;background-clip:text;color:#EAF1F8;-webkit-text-fill-color:transparent}
-html.lg #home-identity .hn-name > div *{color:inherit!important;-webkit-text-fill-color:transparent}
-html.lg.light #home-identity .hn-name{filter:drop-shadow(0 4px 8px rgba(80,132,182,.18))}
-html.lg.light #home-identity .hn-name > div{background-image:linear-gradient(168deg,#0F1A25 28%,#2F5272 64%,#8C6038 96%);color:#14202C}
-html.lg #home-identity .home-identity-mark{opacity:1;width:54px;height:54px;border-radius:15px;filter:drop-shadow(-4px -3px 10px rgba(120,170,215,.30)) drop-shadow(5px 5px 11px rgba(240,190,140,.26))}
+html:root #home-identity .hn-name{filter:drop-shadow(0 6px 13px rgba(104,156,202,calc(var(--k)*.55)))}
+html:root #home-identity .hn-name > div{background:linear-gradient(168deg,#FFFFFF 22%,#BDD1E4 56%,#F4D8BA 92%);-webkit-background-clip:text;background-clip:text;color:#EAF1F8;-webkit-text-fill-color:transparent}
+html:root #home-identity .hn-name > div *{color:inherit!important;-webkit-text-fill-color:transparent}
+html:root.light #home-identity .hn-name{filter:drop-shadow(0 4px 8px rgba(80,132,182,.18))}
+html:root.light #home-identity .hn-name > div{background-image:linear-gradient(168deg,#0F1A25 28%,#2F5272 64%,#8C6038 96%);color:#14202C}
+html:root #home-identity .home-identity-mark{opacity:1;width:54px;height:54px;border-radius:15px;filter:drop-shadow(-4px -3px 10px rgba(120,170,215,.30)) drop-shadow(5px 5px 11px rgba(240,190,140,.26))}
 
 /* toys and activity squares */
-html.lg :is(#pz-tet-cv,#pz-canvas),html.lg #pz-pong-w canvas{color:var(--lg-warm)!important;filter:drop-shadow(0 0 4px rgba(242,205,165,.28))}
-html.lg #pz-dice{--c-home:var(--lg-warm)}
-html.lg #pz-eyes{--c-home:#8FBBE2}
-html.lg.light #pz-eyes{--c-home:#5B8DBA}
-html.lg :is(#pz-eyes,#pz-dice) svg.dm{filter:drop-shadow(-2px -2px 4px rgba(140,190,235,.32)) drop-shadow(3px 3px 6px rgba(240,190,140,.28))}
-html.lg.light :is(#pz-tet-cv,#pz-canvas,#pz-eyes svg.dm,#pz-dice svg.dm),html.lg.light #pz-pong-w canvas{filter:drop-shadow(0 3px 3px rgba(40,60,85,.14))}
-html.lg #pg-home .cc{box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-html.lg #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px -2px var(--pc)}
+html:root :is(#pz-tet-cv,#pz-canvas),html:root #pz-pong-w canvas{color:var(--lg-warm)!important;filter:drop-shadow(0 0 4px rgba(242,205,165,.28))}
+html:root #pz-dice{--c-home:var(--lg-warm)}
+html:root #pz-eyes{--c-home:#8FBBE2}
+html:root.light #pz-eyes{--c-home:#5B8DBA}
+html:root :is(#pz-eyes,#pz-dice) svg.dm{filter:drop-shadow(-2px -2px 4px rgba(140,190,235,.32)) drop-shadow(3px 3px 6px rgba(240,190,140,.28))}
+html:root.light :is(#pz-tet-cv,#pz-canvas,#pz-eyes svg.dm,#pz-dice svg.dm),html:root.light #pz-pong-w canvas{filter:drop-shadow(0 3px 3px rgba(40,60,85,.14))}
+html:root #pg-home .cc{box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+html:root #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px -2px var(--pc)}
 
-html.lg:not(.light) #pg-home .grid .chip{color:#E6EDF5!important}
-html.lg:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
-html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .9)}
-html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-glow:20%}
-html.lg.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
+html:root:not(.light) #pg-home .grid .chip{color:#E6EDF5!important}
+html:root:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
+html:root.light:has(#pg-home.active) #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .9)}
+html:root.light:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-glow:20%}
+html:root.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
 @media (max-width:560px){
-  html.lg:not(.light){--pill:.66;--a1:.28;--a2:.36;--a3:.46}
-  html.lg.light{--pill:.8;--a1:.52;--a2:.40;--a3:.50}
-  html.lg[data-gls="medium"]:not(.light){--a1:.22;--a2:.26;--a3:.34}
-  html.lg[data-gls="strong"]:not(.light){--a1:.14;--a2:.18;--a3:.24}
-  html.lg:has(#pg-home.active) #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
-  html.lg:has(#pg-home.active) #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
-  html.lg:not(.light):has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
-  html.lg:not(.light):has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
-  html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:16px!important}
-  html.lg #pg-home #home-identity{display:none}
+  html:root:not(.light){--pill:.66}
+  html:root.light{--pill:.8}
+  html:root:has(#pg-home.active) #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
+  html:root:has(#pg-home.active) #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
+  html:root:not(.light):has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
+  html:root:not(.light):has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
+  html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:16px!important}
+  html:root #pg-home #home-identity{display:none}
   #pg-home .grid > .about-contact{width:auto;grid-column:1/-1;grid-row:auto;justify-self:stretch}
 }
-@media (max-width:380px){html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:14px!important}}
-@media (prefers-reduced-transparency:reduce){html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)!important}html.lg #gl-bg{display:none}}
+@media (max-width:380px){html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:14px!important}}
+@media (prefers-reduced-transparency:reduce){html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)!important}html:root #gl-bg{display:none}}
 /* pills glide with scroll on the compositor (no script runs per scroll frame); --sp is the scrollable distance in px, set by the script. Browsers without scroll-driven animation use the script fallback. */
 @supports (animation-timeline:scroll()){
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(1){animation:lg-p1 linear both;animation-timeline:scroll(root block)}
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(2){animation:lg-p2 linear both;animation-timeline:scroll(root block)}
-@keyframes lg-p1{to{transform:translate3d(calc(var(--sp,0)*.035px),calc(var(--sp,0)*-.07px),0) rotate(calc(var(--rot) + var(--sp,0)*.006deg))}}
-@keyframes lg-p2{to{transform:translate3d(calc(var(--sp,0)*-.045px),calc(var(--sp,0)*-.13px),0) rotate(calc(var(--rot) + var(--sp,0)*-.007deg))}}
-@media (prefers-reduced-motion:reduce){html.lg:has(#pg-home.active) #gl-bg i:nth-child(-n+2){animation:none}}
+html:root:has(#pg-home.active) #gl-bg i:nth-child(1){animation:lg-pill linear both;animation-timeline:scroll(root block)}
+html:root:has(#pg-home.active) #gl-bg i:nth-child(2){animation:lg-pill linear both;animation-timeline:scroll(root block)}
+@keyframes lg-pill{to{transform:translate3d(calc(var(--sp,0)*var(--fx)*1px),calc(var(--sp,0)*var(--fy)*1px),0) rotate(calc(var(--rot) + var(--sp,0)*var(--fr)*1deg))}}
+@media (prefers-reduced-motion:reduce){html:root:has(#pg-home.active) #gl-bg i:nth-child(-n+2){animation:none}}
 }
 
 /* sound button: bottom right, home page only; hidden while the search dialog is open */
@@ -3808,28 +3838,18 @@ html:has(#pg-home:not(.active)) .sfx-fab,html:has(.sx-ov:not([hidden])) .sfx-fab
 @media (max-width:560px){.sfx-fab{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 58px);width:48px;height:48px;padding:0;justify-content:center}.sfx-fab span{display:none}}
 </style>
 <script id="sfx-js">
-/* 8-bit sounds, synthesised in the browser: no audio files. Off until the visitor turns it on. */
-(function(){
-var prefs=window.VKPrefs;
-var on=prefs?prefs.getSound():false,ac=null,out=null,nb=null,last={};
-function unlock(){if(!on)return;if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();out=ac.createGain();out.gain.value=.055;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;lp.Q.value=.4;out.connect(lp);lp.connect(ac.destination);
+/* The WebAudio adapter: 8-bit voices synthesised in the browser, no audio files. It only makes noise when
+   asked; when to ask (on/off, throttle, hidden page) is the Sound board's job in vk-core. */
+(function(root){
+function createWebAudioSynth(env){
+var cfg=env||{},ac=null,out=null,nb=null;
+function unlock(){if(!ac){var C=cfg.AudioContext||root.AudioContext||root.webkitAudioContext;if(!C)return;ac=new C();out=ac.createGain();out.gain.value=.055;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;lp.Q.value=.4;out.connect(lp);lp.connect(ac.destination);
 nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var d=nb.getChannelData(0),h=0;for(var i=0;i<d.length;i++){if(i%6===0)h=Math.random()*2-1;d[i]=h}}if(ac.state!=='running')ac.resume()}
-['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){addEventListener(n,unlock,true)});
 function tone(f,t,d,v,type,to){var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type==='sine'?'sine':'triangle';o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(.001,s);g.gain.linearRampToValueAtTime(v,s+Math.min(.012,d/3));g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(out);o.start(s);o.stop(s+d+.02)}
 function hiss(t,d,v,f,q){var n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),s=ac.currentTime+t;n.buffer=nb;b.type='bandpass';b.frequency.value=f*.7;b.Q.value=q||.8;g.gain.setValueAtTime(v*.4,s);g.gain.exponentialRampToValueAtTime(.001,s+d);n.connect(b);b.connect(g);g.connect(out);n.start(s,Math.random()*.5);n.stop(s+d+.02)}
 function run(notes,step,d,v,type){notes.forEach(function(f,i){tone(f,i*step,d,v,type)})}
 var S={
 soundon:function(){run([523,659,784,1047],.07,.09,.5)},
-bark:function(){tone(520,0,.09,.7,'square',250);tone(660,.15,.12,.7,'square',300);hiss(0,.05,.4,900);hiss(.15,.07,.4,1100)},
-boot:function(){tone(70,0,.45,.5,'sawtooth',900);hiss(0,.25,.35,3000)},
-static:function(){hiss(0,.24,.7,2400,.4)},
-knob:function(){tone(180,0,.03,.8);hiss(0,.025,.6,4000)},
-key:function(){tone(820+Math.random()*160,0,.02,.07,'sine')},
-chip:function(){tone(660,0,.05,.4);tone(990,.05,.06,.4)},
-open:function(){run([392,523,784],.05,.07,.4)},
-close:function(){run([784,523,392],.05,.07,.4)},
-send:function(){tone(500,0,.09,.4,'square',1200)},
-reply:function(){run([880,1175],.08,.09,.35)},
 tstart:function(){run([330,440,554,659],.08,.09,.45)},
 tmove:function(){tone(220,0,.035,.35)},
 trot:function(){tone(440,0,.04,.35);tone(660,.035,.05,.35)},
@@ -3851,18 +3871,10 @@ rollend:function(){run([988,1319],.09,.2,.45)},
 go:function(){run([659,988],.06,.08,.4)},
 wink:function(){tone(700,0,.07,.4,'triangle',1500);tone(1500,.09,.09,.4,'triangle',850)},
 flip:function(){for(var i=0;i<10;i++){var t=i*.058+Math.random()*.012;hiss(t,.022,.45,2200+Math.random()*1400,2.2);tone(320+Math.random()*180,t,.024,.18,'triangle',140)}}};
-var GAP={tmove:70,tdown:100,pwall:90,phit:70,pcpu:70,trot:60};
-var api={log:[],isOn:function(){return on},
-play:function(n,a){if(!on||!ac||document.hidden||!S[n])return;var t=Date.now();if(t-(last[n]||0)<(GAP[n]||28))return;last[n]=t;api.log.push(n);if(api.log.length>200)api.log.shift();S[n](a)},
-set:function(v){on=Boolean(v);if(prefs)prefs.setSound(on);if(on){unlock();api.play('soundon')}paint();if(on)document.dispatchEvent(new Event('vk-sound-on'))},
-debug:function(){return {ac:ac,out:out}}};
-function icon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>'}
-function paint(){[].forEach.call(document.querySelectorAll('[data-sfx]'),function(b){b.innerHTML=icon()+(b.hasAttribute('data-label')?'<span>'+(on?'sound on':'sound off')+'</span>':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')})}
-api.paint=paint;
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sfx]');if(b)api.set(!on)});
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.type='button';b.className='sfx-fab';b.setAttribute('data-sfx','');b.setAttribute('data-label','');document.body.append(b);paint()});
-window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
-})();
+return {ready:function(){return !!ac},unlock:unlock,play:function(n,a){if(S[n])S[n](a)},voices:Object.keys(S)}}
+if(typeof module!=='undefined'&&module.exports){module.exports={createWebAudioSynth:createWebAudioSynth};return}
+root.VKWebAudio=createWebAudioSynth();
+})(typeof window!=='undefined'?window:globalThis);
 </script>
 </head>
 <body>
@@ -4093,7 +4105,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     </div>
 
     <!-- 10 · PROJECTS STAT · 1×1 -->
-    <div class="w s11 hue-sand pz" data-nobar data-barless id="pz-eyes">
+    <div class="w s11 hue-sand pz" data-nobar id="pz-eyes">
       <div class="wlbl-row">
         <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="3.500" cy="6.500" r="2.500" stroke="rgba(255,255,255,.4)"/><circle cx="9.500" cy="6.500" r="2.500" stroke="rgba(255,255,255,.4)"/></svg>
         hi there
@@ -5882,7 +5894,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
 <!-- Roadmap progress widget (supports #pg-roadmap topic checkboxes) -->
 <div id="progress-widget">
   <div class="pw-label">Progress</div>
-  <div class="pw-count" id="pw-count">0 <span>/ 11</span></div>
+  <div class="pw-count" id="pw-count"></div>
   <div class="pw-bar-track"><div class="pw-bar-fill" id="pw-bar"></div></div>
 </div>
 
@@ -6247,16 +6259,8 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       return (coordSlot(xs, r.left, tol) + coordSlot(ys, r.top, tol)) % 2 === 1;
     });
   }
-  function solveHomeBars(items) {
-    var smallIdx = 0;
-    return (items || []).map(function (item) {
-      if (item && (item.big || item.barless)) return false;
-      return (smallIdx++) % 2 === 1;
-    });
-  }
-
   function esc(str) {
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   var ROUTES = ['home', 'projects', 'roadmap', 'about', 'me'];
@@ -6395,7 +6399,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
         ic: 'i-box', h: p.hue, meta: [p.num || 'project']
       });
     });
-    (cfg.topics || []).forEach(function (t) {
+    (cfg.topics || TOPICS).forEach(function (t) {
       docs.push({
         t: 'topic', pg: 'roadmap', topicId: t.id, ti: t.name, ic: 'i-grad', h: 'teal',
         tx: [t.desc, t.what].concat(t.why || [], (t.learn || []).map(function (c) { return c.cat + ' ' + c.items.join(' '); }),
@@ -6403,7 +6407,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
         meta: [t.phase || 'topic', t.badge || '']
       });
     });
-    (cfg.careers || []).forEach(function (c) {
+    (cfg.careers || CAREERS).forEach(function (c) {
       docs.push({
         t: 'path', pg: 'roadmap', ti: c.title, ic: 'i-briefcase', h: 'indigo',
         tx: [c.title, c.tagline, c.pct + '% CS Fundamentals Required', (c.csReq || []).join(' '), (c.additional || []).join(' ')].join(' '),
@@ -6426,18 +6430,37 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
   }
   function rollFace(rng) { return 1 + Math.floor((rng || Math.random)() * 6); }
 
+  // Wait until the browser has painted the page that was just shown (two frames), so a follow-up
+  // step (scroll to an anchor, measure a layout) sees the final geometry.
+  function settle(fn) {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(fn); });
+    else setTimeout(fn, 0);
+  }
+
+  // Navigation: who is on which page, plus everything that should follow a change.
+  //   navigate(id, opts, then)  show page `id`; then (optional) runs once it has settled, or at once
+  //                             (without re-routing) when that page is already showing.
+  //   subscribe(fn)             fn(id, prev, opts) after every route change, in subscription order;
+  //                             returns the unsubscribe function.
   function createRouteCoordinator(opts) {
     var cfg = opts || {};
     var valid = cfg.routes || ROUTES;
     var active = valid.indexOf(cfg.initial) > -1 ? cfg.initial : valid[0];
-    var onRoute = cfg.onRoute || function () {};
+    var wait = cfg.settle || settle;
+    var subscribers = cfg.onRoute ? [cfg.onRoute] : [];
     return {
       getCurrent: function () { return active; },
-      navigate: function (id, navOpts) {
+      subscribe: function (fn) {
+        subscribers.push(fn);
+        return function () { subscribers = subscribers.filter(function (f) { return f !== fn; }); };
+      },
+      navigate: function (id, navOpts, then) {
         if (valid.indexOf(id) === -1) return false;
-        var prev = active;
+        var prev = active, same = prev === id;
+        if (same && typeof then === 'function') { then(); return true; }
         active = id;
-        onRoute(id, prev, navOpts || {});
+        subscribers.slice().forEach(function (fn) { fn(id, prev, navOpts || {}); });
+        if (typeof then === 'function') wait(then);
         return true;
       }
     };
@@ -6596,7 +6619,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       movePlayer: function (delta, width) { me = clampPos(me + delta, width); },
       step: function (dtRaw, width, height) {
         if (state !== 'playing' || !ball || !width || !height) return false;
-        var dt = Math.min(0.033, dtRaw || 0.016);
+        var dt = Math.max(0, Math.min(0.033, dtRaw || 0.016)); // a first rAF timestamp can precede the stored start time
         cpu = clampPos(cpu + Math.max(-0.42 * dt, Math.min(0.42 * dt, ball.x - cpu)), width);
         ball.x += ball.vx * dt; ball.y += ball.vy * dt;
         var padX = 6 / width;
@@ -6627,136 +6650,8 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     };
   }
 
-  var VKCore = {
-    esc: esc,
-    createBlocksGame: createBlocksGame,
-    createPongGame: createPongGame,
-    createRouteCoordinator: createRouteCoordinator,
-    createOverlayStack: createOverlayStack,
-    Catalog: {
-      ROUTES: ROUTES,
-      PUBLIC_PAGES: PUBLIC_PAGES,
-      PROJECTS: PROJECTS,
-      buildDocs: buildCatalogDocs
-    },
-    SearchEngine: {
-      TYPE: SEARCH_TYPE,
-      LIMIT: SEARCH_LIMIT,
-      PG_OF: SEARCH_PG_OF,
-      FILTERS: SEARCH_FILTERS,
-      clean: cleanText,
-      norm: normText,
-      tok: tokenize,
-      lev1: lev1,
-      prepareDocs: prepareDocs,
-      search: searchDocs,
-      rxFor: rxFor,
-      mark: markHtml,
-      snippet: snippet
-    },
-    ProjectDice: {
-      pickProject: pickProject,
-      rollFace: rollFace
-    },
-    GridAlternation: {
-      solveCheckerboard: solveCheckerboard,
-      solveHomeBars: solveHomeBars
-    }
-  };
-  if (typeof module !== 'undefined' && module.exports) module.exports = VKCore;
-  else rootScope.VKCore = VKCore;
-})(typeof window !== 'undefined' ? window : globalThis);
-</script>
-<script>
-/* === portfolio-v4 JS === */
-
-// ── Live Clock ──
-function tick() {
-  const n = new Date();
-  const h = String(n.getHours()).padStart(2,'0');
-  const m = String(n.getMinutes()).padStart(2,'0');
-  document.getElementById('ch').textContent = h;
-  document.getElementById('cm').textContent = m;
-  const D=['sun','mon','tue','wed','thu','fri','sat'];
-  const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-  document.getElementById('cd').textContent =
-    `${D[n.getDay()]} · ${String(n.getDate()).padStart(2,'0')} ${M[n.getMonth()]} ${n.getFullYear()}`;
-}
-tick(); setInterval(tick, 1000);
-
-const themeBtnEl = document.getElementById('themeBtn');
-if (themeBtnEl) themeBtnEl.addEventListener('click', toggleTheme);
-
-// ── Topbar scroll-swap (wordmark → logo mark past 80px) ──
-(function(){
-  const nav = document.getElementById('shared-nav');
-  let ticking = false;
-  window.addEventListener('scroll', function(){
-    if (!ticking) {
-      requestAnimationFrame(function(){
-        const was = nav.classList.contains('scrolled');
-        nav.classList.toggle('scrolled', window.scrollY > 80);
-        if (was !== nav.classList.contains('scrolled')) trackRoadmapNav();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-})();
-
-// The grouped topbar is centred as a whole, so the links slot is not at 50%: park the roadmap
-// internal nav over that slot (above 1000px the labelled pill, up to 559px the icons-only pill; 560-1000px it is a
-// bottom bar). The brand pill animates its width on scroll, so keep tracking for the length of that transition.
-function alignRoadmapNav() {
-  const rn = document.getElementById('roadmap-internal-nav');
-  const links = document.querySelector('#shared-nav .links');
-  if (!rn || !links) return;
-  if (window.innerWidth <= 1000 && window.innerWidth > 559) { rn.style.left = ''; return; }
-  const r = links.getBoundingClientRect();
-  rn.style.left = (r.left + r.width / 2) + 'px';
-}
-function trackRoadmapNav() {
-  const end = performance.now() + 450;
-  (function step() { alignRoadmapNav(); if (performance.now() < end) requestAnimationFrame(step); })();
-}
-window.addEventListener('resize', alignRoadmapNav);
-
-// ── Theme toggle
-function toggleTheme() {
-  const html = document.documentElement;
-  const isLight = html.classList.toggle('light');
-  window.VKPrefs.setTheme(isLight ? 'light' : 'dark');
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
-  const ico = document.getElementById('theme-ico');
-  if (ico) ico.setAttribute('href', isLight ? '#ic-sun' : '#ic-moon');
-}
-(function initThemeIcon(){
-  const ico = document.getElementById('theme-ico');
-  if (ico) ico.setAttribute('href', document.documentElement.classList.contains('light') ? '#ic-sun' : '#ic-moon');
-})();
-
-// ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
-const g = document.getElementById('cg');
-const L = ['','l1','l2','l3','l4'];
-const cols = window.innerWidth <= 560 ? 20 : 26;
-const cells = cols * 5;
-if (g) {
-  g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-  for (let i = 0; i < cells; i++) {
-    const r = Math.random();
-    const lv = r < .42 ? 0 : r < .62 ? 1 : r < .78 ? 2 : r < .92 ? 3 : 4;
-    const c = document.createElement('div');
-    c.className = 'cc' + (L[lv] ? ' '+L[lv] : '');
-    g.appendChild(c);
-  }
-}
-
-/* === cs-roadmap JS === */
-
-// ═══════════════════════════════════════════
-// DATA
-// ═══════════════════════════════════════════
-const TOPICS = [
+  // ── Roadmap: the topic list, and the learner's progress through it ──
+var TOPICS = [
   {
     id:1, phase:'foundation', name:'Programming Fundamentals', badge:'Essential', badgeType:'essential',
     desc:'Writing instructions for computers, problem-solving methodology. C++ recommended.',
@@ -6988,7 +6883,7 @@ const TOPICS = [
   }
 ];
 
-const CAREERS = [
+var CAREERS = [
   {id:1,title:'Frontend Developer',tagline:'Build the web users see',pct:40,
    csReq:['Programming','Basic DS&A','Design Patterns basics'],
    additional:['HTML/CSS mastery','JS frameworks (React/Vue)','Responsive design','API integration'],
@@ -7041,6 +6936,221 @@ const CAREERS = [
    url:'https://roadmap.sh/blockchain'}
 ];
 
+  // Progress is an interface over any Preference Store ({getProgress, setProgress}). The total is the
+  // length of the topic list, so adding a topic changes every "x / N" display without another edit.
+  function createRoadmapProgress(prefs, topics) {
+    var list = topics || TOPICS;
+    var saved = prefs.getProgress(); // held here too, so ticks still count when storage is blocked
+    function view() {
+      var done = {}, count = 0;
+      list.forEach(function (t) { if (saved[t.id] === true) { done[t.id] = true; count++; } }); // stale ids from older saves don't count
+      return { done: done, count: count, total: list.length, percent: list.length ? count / list.length * 100 : 0 };
+    }
+    return {
+      total: list.length,
+      read: view,
+      set: function (id, isDone) {
+        saved = Object.assign({}, prefs.getProgress(), saved); // pick up ticks another tab saved meanwhile
+        if (isDone) saved[id] = true; else delete saved[id];
+        prefs.setProgress(saved);
+        return view();
+      }
+    };
+  }
+
+  // ── Sound: when a sound may play. The engine behind it is an adapter (WebAudio in sfx-js, a recording
+  // synth in tests): { ready(), unlock(), play(name, arg) }. ──
+  var SOUND_EVENTS = ['soundon', 'tstart', 'tmove', 'trot', 'tdown', 'tdrop', 'tlock', 'tline', 'tover', 'pstart', 'pwall', 'phit', 'pcpu', 'ppoint', 'pmiss', 'pwin', 'plose', 'roll', 'rollend', 'go', 'wink', 'flip'];
+  var SOUND_GAP = { tmove: 70, tdown: 100, pwall: 90, phit: 70, pcpu: 70, trot: 60 }; // ms between repeats; others 28
+  function createSoundBoard(cfg) {
+    var prefs = cfg.prefs, synth = cfg.synth;
+    var now = cfg.now || Date.now, hidden = cfg.hidden || function () { return false; };
+    var on = prefs ? !!prefs.getSound() : false, last = {}, listeners = [];
+    var board = {
+      isOn: function () { return on; },
+      unlock: function () { if (on && synth) synth.unlock(); },
+      play: function (name, arg) {
+        if (!on || !synth || !synth.ready() || hidden() || SOUND_EVENTS.indexOf(name) === -1) return false;
+        var t = now();
+        if (t - (last[name] || 0) < (SOUND_GAP[name] || 28)) return false;
+        last[name] = t;
+        synth.play(name, arg);
+        return true;
+      },
+      set: function (v) {
+        on = Boolean(v);
+        if (prefs) prefs.setSound(on);
+        if (on && synth) { synth.unlock(); board.play('soundon'); }
+        listeners.slice().forEach(function (fn) { fn(on); });
+        return on;
+      },
+      toggle: function () { return board.set(!on); },
+      subscribe: function (fn) {
+        listeners.push(fn);
+        return function () { listeners = listeners.filter(function (f) { return f !== fn; }); };
+      }
+    };
+    return board;
+  }
+  function createRecordingSynth() {
+    var synth = { calls: [], unlocks: 0, ready: function () { return true; }, unlock: function () { synth.unlocks++; },
+      play: function (name, arg) { synth.calls.push(arg === undefined ? [name] : [name, arg]); } };
+    return synth;
+  }
+
+  var VKCore = {
+    esc: esc,
+    createBlocksGame: createBlocksGame,
+    createPongGame: createPongGame,
+    createRouteCoordinator: createRouteCoordinator,
+    settle: settle,
+    createSoundBoard: createSoundBoard,
+    createRecordingSynth: createRecordingSynth,
+    Sound: { EVENTS: SOUND_EVENTS, GAP: SOUND_GAP },
+    createOverlayStack: createOverlayStack,
+    Catalog: {
+      ROUTES: ROUTES,
+      PUBLIC_PAGES: PUBLIC_PAGES,
+      PROJECTS: PROJECTS,
+      buildDocs: buildCatalogDocs
+    },
+    Roadmap: {
+      TOPICS: TOPICS,
+      CAREERS: CAREERS,
+      createProgress: createRoadmapProgress
+    },
+    SearchEngine: {
+      TYPE: SEARCH_TYPE,
+      LIMIT: SEARCH_LIMIT,
+      PG_OF: SEARCH_PG_OF,
+      FILTERS: SEARCH_FILTERS,
+      clean: cleanText,
+      norm: normText,
+      tok: tokenize,
+      lev1: lev1,
+      prepareDocs: prepareDocs,
+      search: searchDocs,
+      rxFor: rxFor,
+      mark: markHtml,
+      snippet: snippet
+    },
+    ProjectDice: {
+      pickProject: pickProject,
+      rollFace: rollFace
+    },
+    GridAlternation: {
+      solveCheckerboard: solveCheckerboard
+    }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = VKCore;
+  else rootScope.VKCore = VKCore;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script id="sound-ui">
+/* The sound button and the page-wide gesture hook, around VKCore's Sound board. A test (or another host) can
+   put its own synth on window.VKSynth before this runs; otherwise the WebAudio adapter is used. */
+(function(){
+var board=window.VKCore.createSoundBoard({prefs:window.VKPrefs,synth:window.VKSynth||window.VKWebAudio,hidden:function(){return document.hidden}});
+window.VKSound=board;
+['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){addEventListener(n,board.unlock,true)});
+function icon(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>'}
+function paint(on){[].forEach.call(document.querySelectorAll('[data-sfx]'),function(b){b.innerHTML=icon(on)+(b.hasAttribute('data-label')?'<span>'+(on?'sound on':'sound off')+'</span>':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')})}
+board.subscribe(paint);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sfx]');if(b)board.toggle()});
+document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.type='button';b.className='sfx-fab';b.setAttribute('data-sfx','');b.setAttribute('data-label','');document.body.append(b);paint(board.isOn())});
+})();
+</script>
+<script>
+/* === portfolio-v4 JS === */
+
+// ── Live Clock ──
+function tick() {
+  const n = new Date();
+  const h = String(n.getHours()).padStart(2,'0');
+  const m = String(n.getMinutes()).padStart(2,'0');
+  document.getElementById('ch').textContent = h;
+  document.getElementById('cm').textContent = m;
+  const D=['sun','mon','tue','wed','thu','fri','sat'];
+  const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  document.getElementById('cd').textContent =
+    `${D[n.getDay()]} · ${String(n.getDate()).padStart(2,'0')} ${M[n.getMonth()]} ${n.getFullYear()}`;
+}
+tick(); setInterval(tick, 1000);
+
+const themeBtnEl = document.getElementById('themeBtn');
+if (themeBtnEl) themeBtnEl.addEventListener('click', toggleTheme);
+
+// ── Topbar scroll-swap (wordmark → logo mark past 80px) ──
+(function(){
+  const nav = document.getElementById('shared-nav');
+  let ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      requestAnimationFrame(function(){
+        const was = nav.classList.contains('scrolled');
+        nav.classList.toggle('scrolled', window.scrollY > 80);
+        if (was !== nav.classList.contains('scrolled')) trackRoadmapNav();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
+// The grouped topbar is centred as a whole, so the links slot is not at 50%: park the roadmap
+// internal nav over that slot (above 1000px the labelled pill, up to 559px the icons-only pill; 560-1000px it is a
+// bottom bar). The brand pill animates its width on scroll, so keep tracking for the length of that transition.
+function alignRoadmapNav() {
+  const rn = document.getElementById('roadmap-internal-nav');
+  const links = document.querySelector('#shared-nav .links');
+  if (!rn || !links) return;
+  if (window.innerWidth <= 1000 && window.innerWidth > 559) { rn.style.left = ''; return; }
+  const r = links.getBoundingClientRect();
+  rn.style.left = (r.left + r.width / 2) + 'px';
+}
+function trackRoadmapNav() {
+  const end = performance.now() + 450;
+  (function step() { alignRoadmapNav(); if (performance.now() < end) requestAnimationFrame(step); })();
+}
+window.addEventListener('resize', alignRoadmapNav);
+
+// ── Theme toggle
+function toggleTheme() {
+  paintThemeIcon(window.VKAppearance.toggleTheme());
+}
+function paintThemeIcon(theme) {
+  const ico = document.getElementById('theme-ico');
+  if (ico) ico.setAttribute('href', theme === 'light' ? '#ic-sun' : '#ic-moon');
+}
+paintThemeIcon(window.VKAppearance.state().theme);
+
+// ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
+const g = document.getElementById('cg');
+const L = ['','l1','l2','l3','l4'];
+const cols = window.innerWidth <= 560 ? 20 : 26;
+const cells = cols * 5;
+if (g) {
+  g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  for (let i = 0; i < cells; i++) {
+    const r = Math.random();
+    const lv = r < .42 ? 0 : r < .62 ? 1 : r < .78 ? 2 : r < .92 ? 3 : 4;
+    const c = document.createElement('div');
+    c.className = 'cc' + (L[lv] ? ' '+L[lv] : '');
+    // the squares run from the logo's steel blue (left) to its champagne (right)
+    c.style.setProperty('--pc', 'color-mix(in srgb,var(--lg-steel),var(--lg-warm) ' + Math.round((i % cols) / cols * 100) + '%)');
+    g.appendChild(c);
+  }
+}
+
+/* === cs-roadmap JS === */
+
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const TOPICS = window.VKCore.Roadmap.TOPICS;   // data lives in vk-core (Roadmap) so search, progress and render share one list
+const CAREERS = window.VKCore.Roadmap.CAREERS;
+const roadmap = window.VKCore.Roadmap.createProgress(window.VKPrefs);
+
 // ═══════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════
@@ -7067,13 +7177,12 @@ function esc(str) { return window.VKCore.esc(str); }
 
     function renderTopics() {
   const grid = document.getElementById('topics-grid');
-  const saved = window.VKPrefs.getProgress();
+  const { done } = roadmap.read();
   grid.innerHTML = '';
 
   TOPICS.forEach((t, idx) => {
-    const done = !!saved[t.id];
     const card = document.createElement('article');
-    card.className = 'pcard topic-card glass-card' + (done ? ' completed' : '');
+    card.className = 'pcard topic-card glass-card';
     card.dataset.phase = t.phase;
     card.dataset.id = t.id;
     card.setAttribute('data-anim', '');
@@ -7081,7 +7190,7 @@ function esc(str) { return window.VKCore.esc(str); }
 
     card.innerHTML = `
       <div class="topic-card-top">
-        <span class="topic-num">${String(t.id).padStart(2,'0')} / 11</span>
+        <span class="topic-num">${String(t.id).padStart(2,'0')} / ${roadmap.total}</span>
         <span class="badge badge-${t.badgeType}">${esc(t.badge)}</span>
       </div>
       <h3 class="topic-name">${TOPIC_ICONS[t.id] || ''}${esc(t.name)}</h3>
@@ -7089,13 +7198,14 @@ function esc(str) { return window.VKCore.esc(str); }
       <div class="nd"><i></i><i></i><div class="line"></div></div>
       <div class="topic-footer">
         <label class="topic-check-label">
-          <input type="checkbox" data-topic-id="${t.id}" ${done ? 'checked' : ''}>
-          <span class="checkmark">${done ? '✓' : ''}</span>
-          <span>${done ? 'done' : 'mark done'}</span>
+          <input type="checkbox" data-topic-id="${t.id}">
+          <span class="checkmark"></span>
+          <span></span>
         </label>
         <button class="np-ghost" data-expand="${t.id}">expand →</button>
       </div>
     `;
+    paintTopic(card, !!done[t.id]);
     grid.appendChild(card);
   });
 
@@ -7110,35 +7220,23 @@ function esc(str) { return window.VKCore.esc(str); }
   });
 }
 
-function handleCheckbox(e) {
-  const id = parseInt(e.target.dataset.topicId);
-  const saved = window.VKPrefs.getProgress();
-  if (e.target.checked) {
-    saved[id] = true;
-  } else {
-    delete saved[id];
-  }
-  window.VKPrefs.setProgress(saved);
-  updateProgressWidget(saved);
-  // update card style
-  const card = e.target.closest('.topic-card');
-  if (e.target.checked) {
-    card.classList.add('completed');
-    const cm = card.querySelector('.checkmark');
-    cm.textContent = '✓';
-    const lbl = card.querySelector('.topic-check-label span:last-child');
-    lbl.textContent = 'done';
-  } else {
-    card.classList.remove('completed');
-    const cm = card.querySelector('.checkmark');
-    cm.textContent = '';
-    const lbl = card.querySelector('.topic-check-label span:last-child');
-    lbl.textContent = 'mark done';
-  }
+// The one place a topic card shows its done state (first render and every tick).
+function paintTopic(card, done) {
+  card.classList.toggle('completed', done);
+  card.querySelector('input[type="checkbox"]').checked = done;
+  card.querySelector('.checkmark').textContent = done ? '✓' : '';
+  card.querySelector('.topic-check-label span:last-child').textContent = done ? 'done' : 'mark done';
 }
 
-function updateProgressWidget(saved) {
-  const count = TOPICS.filter(t => saved[t.id]).length; // ignore stale ids from older saves
+function handleCheckbox(e) {
+  const done = e.target.checked;
+  roadmap.set(parseInt(e.target.dataset.topicId), done);
+  paintTopic(e.target.closest('.topic-card'), done);
+  updateProgressWidget();
+}
+
+function updateProgressWidget() {
+  const { count, total, percent } = roadmap.read();
   const widget = document.getElementById('progress-widget');
   const countEl = document.getElementById('pw-count');
   const barEl = document.getElementById('pw-bar');
@@ -7146,8 +7244,8 @@ function updateProgressWidget(saved) {
   if (count > 0) {
     widget.classList.add('show');
     widget.style.display = onRoadmap ? 'block' : 'none';
-    countEl.innerHTML = count + ' <span>/ 11</span>';
-    barEl.style.width = ((count / 11) * 100) + '%';
+    countEl.innerHTML = count + ' <span>/ ' + total + '</span>';
+    barEl.style.width = percent + '%';
   } else {
     widget.classList.remove('show');
     widget.style.display = 'none';
@@ -7252,7 +7350,7 @@ function openModal(id) {
 
   document.getElementById('modal-body').innerHTML = `
     <div class="modal-header">
-      <div class="modal-num">${String(t.id).padStart(2,'0')} / 11 · ${esc(t.phase.toUpperCase())}</div>
+      <div class="modal-num">${String(t.id).padStart(2,'0')} / ${roadmap.total} · ${esc(t.phase.toUpperCase())}</div>
       <h3 class="modal-title" id="modal-title-text">${esc(t.name)}</h3>
       <span class="badge badge-${t.badgeType}">${esc(t.badge)}</span>
     </div>
@@ -7350,18 +7448,6 @@ function balanceBars() {
     cards.forEach(el => el.toggleAttribute('data-nobar', nobarSet.has(el)));
   });
 }
-function balanceHomeBars() {
-  if (document.documentElement.classList.contains('lg')) return;
-  const els = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')];
-  const flags = window.VKCore.GridAlternation.solveHomeBars(els.map(el => ({
-    big: el.matches('.s22, .s32, .s41'),
-    barless: el.matches('[data-barless]')
-  })));
-  els.forEach((el, i) => {
-    if (!el.matches('.s22, .s32, .s41, [data-barless]')) el.toggleAttribute('data-nobar', flags[i]);
-  });
-}
-balanceHomeBars();
 let barsQueued = false;
 function queueBars() {
   if (barsQueued) return;
@@ -7493,8 +7579,7 @@ renderCareers();
 document.querySelectorAll('.career-card').forEach(c => barObserver.observe(c));
 
 // restore progress
-const savedProgress = window.VKPrefs.getProgress();
-updateProgressWidget(savedProgress);
+updateProgressWidget();
 
 // observe anim elements (includes newly rendered ones)
 observeAnimElements();
@@ -7505,29 +7590,15 @@ observeAnimElements();
 
 
 /* === shared SPA helpers === */
-function afterRouteReady(fn) {
-  requestAnimationFrame(() => requestAnimationFrame(fn));
-}
-function scrollToAnchor(id) {
-  const alreadyOnProjects = routeCoordinator.getCurrent() === 'projects';
-  showPage('projects', { scrollTop: !alreadyOnProjects });
-  const run = () => {
+// Go to a page, then scroll an element into view once the page has settled (or at once if already there).
+function scrollToElementOn(pageId, id, block) {
+  showPage(pageId, undefined, () => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-  if (alreadyOnProjects) run();
-  else afterRouteReady(run);
+    if (el) el.scrollIntoView(block ? { behavior: 'smooth', block } : { behavior: 'smooth' });
+  });
 }
-function scrollInRoadmap(id) {
-  const alreadyOnRoadmap = routeCoordinator.getCurrent() === 'roadmap';
-  showPage('roadmap', { scrollTop: !alreadyOnRoadmap });
-  const run = () => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-  if (alreadyOnRoadmap) run();
-  else afterRouteReady(run);
-}
+const scrollToAnchor = id => scrollToElementOn('projects', id);
+const scrollInRoadmap = id => scrollToElementOn('roadmap', id, 'start');
 
 // ═══════════════════════════════════════════
 // PROJECTS — Finance spending chart
@@ -7572,53 +7643,69 @@ const financeChartWrap = document.getElementById('finance-buddy');
 if (financeChartWrap) chartObserver.observe(financeChartWrap);
 
 const ROUTES = window.VKCore.Catalog.ROUTES;
-const routeCoordinator = window.VKCore.createRouteCoordinator({
-  routes: ROUTES,
-  initial: 'home',
-  onRoute: (id, prev, options) => {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
-    const page = document.getElementById('pg-' + id);
-    if (page) {
-      page.classList.add('active');
-      void page.offsetWidth;
-      requestAnimationFrame(() => page.classList.add('page-visible'));
-    }
-    if (options.scrollTop !== false) {
-      window.scrollTo({ top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth' });
-    }
-    if (id === 'roadmap') {
-      afterRouteReady(() => {
-        observeAnimElements();
-        document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
-      });
-    }
-    const sharedNav = document.getElementById('shared-nav');
-    const roadmapNav = document.getElementById('roadmap-internal-nav');
-    if (id === 'roadmap') {
-      sharedNav.classList.add('nav-hidden');
-      roadmapNav.classList.add('nav-visible');
-      alignRoadmapNav();
-    } else {
-      sharedNav.classList.remove('nav-hidden');
-      roadmapNav.classList.remove('nav-visible');
-    }
-    document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
-    const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
-    if (navLink) {
-      navLink.setAttribute('aria-current', 'true');
-      const strip = navLink.parentElement;
-      strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
-    }
-    const progressBar = document.getElementById('progress-bar');
-    if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
-    updateProgressWidget(window.VKPrefs.getProgress());
-    if (typeof queueBars === 'function') queueBars();
-    window.dispatchEvent(new CustomEvent('vk-route', { detail: { id, prev } }));
+const routeCoordinator = window.VKCore.createRouteCoordinator({ routes: ROUTES, initial: 'home' });
+const settle = window.VKCore.settle;
+
+// Route effects, one small subscriber each, run in this order after every route change.
+routeCoordinator.subscribe(id => {   // show the page
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
+  const page = document.getElementById('pg-' + id);
+  if (page) {
+    page.classList.add('active');
+    void page.offsetWidth;
+    requestAnimationFrame(() => page.classList.add('page-visible'));
   }
 });
+routeCoordinator.subscribe((id, prev, options) => {   // scroll to the top unless the caller keeps the position
+  if (options.scrollTop !== false) {
+    window.scrollTo({ top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth' });
+  }
+});
+routeCoordinator.subscribe(id => {   // Roadmap's animated bits start once the page is laid out
+  if (id !== 'roadmap') return;
+  settle(() => {
+    observeAnimElements();
+    document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
+  });
+});
+routeCoordinator.subscribe(id => {   // navigation chrome: the Roadmap has its own top bar
+  const sharedNav = document.getElementById('shared-nav');
+  const roadmapNav = document.getElementById('roadmap-internal-nav');
+  if (id === 'roadmap') {
+    sharedNav.classList.add('nav-hidden');
+    roadmapNav.classList.add('nav-visible');
+    alignRoadmapNav();
+  } else {
+    sharedNav.classList.remove('nav-hidden');
+    roadmapNav.classList.remove('nav-visible');
+  }
+  document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
+  const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
+  if (navLink) {
+    navLink.setAttribute('aria-current', 'true');
+    const strip = navLink.parentElement;
+    strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
+  }
+});
+routeCoordinator.subscribe(id => {   // progress strips and bars
+  const progressBar = document.getElementById('progress-bar');
+  if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
+  updateProgressWidget();
+  if (typeof queueBars === 'function') queueBars();
+});
+routeCoordinator.subscribe((id, prev) => {   // for the other scripts (game pause, background pills)
+  window.dispatchEvent(new CustomEvent('vk-route', { detail: { id, prev } }));
+});
 
-function showPage(id, opts) {
-  return routeCoordinator.navigate(id, opts);
+function showPage(id, opts, then) {
+  return routeCoordinator.navigate(id, opts, then);
+}
+
+// Keep the URL on the visible page so Back/Forward and reload follow it. pushState does not fire
+// hashchange, so the page is not routed twice. Home with no hash is the default and needs no entry.
+function syncHash(id) {
+  if (location.hash === '#' + id || (!location.hash && id === 'home')) return;
+  try { history.pushState(null, '', '#' + id); } catch (err) { location.hash = id; }
 }
 
 // Declarative click delegation: replaces inline onclick handlers and prevents duplicate hashchange firing
@@ -7636,7 +7723,7 @@ document.addEventListener('click', (e) => {
   const scrollId = navEl.dataset.scroll;
   if (scrollId && pageId === 'roadmap') scrollInRoadmap(scrollId);
   else if (scrollId && pageId === 'projects') scrollToAnchor(scrollId);
-  else if (pageId) showPage(pageId);
+  else if (pageId && showPage(pageId)) syncHash(pageId);
 });
 // ── Site search (Ctrl/Cmd+K or "/"): backed by VKCore.Catalog + VKCore.SearchEngine.
 // #pg-me is the private gate page and is never indexed.
@@ -7659,8 +7746,6 @@ document.addEventListener('click', (e) => {
 
   function buildIndex() {
     const docs = CAT.buildDocs({
-      topics: typeof TOPICS !== 'undefined' ? TOPICS : [],
-      careers: typeof CAREERS !== 'undefined' ? CAREERS : [],
       readProject: p => {
         const el = document.getElementById(p.id);
         return { el, tx: el ? textOf(el) : (p.sub + ' ' + p.tags.join(' ')) };
@@ -7776,14 +7861,11 @@ document.addEventListener('click', (e) => {
   }
   function go(d) {
     addRecent(inp.value); closeDlg();
-    const same = routeCoordinator.getCurrent() === d.pg;
-    if (!same) showPage(d.pg, { scrollTop: false });
-    const run = () => {
+    showPage(d.pg, { scrollTop: false }, () => {
       if (d.open) d.open();
       else if (d.el) flash(d.el);
       else window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
-    };
-    if (same) run(); else afterRouteReady(run);
+    });
   }
 
   sbtn.addEventListener('click', openDlg);
@@ -7820,20 +7902,18 @@ function routeFromHash() {
     if (home) home.classList.add('active', 'page-visible');
   }
 }
-window.addEventListener('hashchange', () => showPage(location.hash.replace('#','')));
+// An empty hash (Back to the entry the visitor landed on) means Home; unknown hashes stay a no-op.
+window.addEventListener('hashchange', () => showPage(location.hash.replace('#','') || 'home'));
 window.addEventListener('DOMContentLoaded', routeFromHash);
 
 </script>
 
-<script id="glass-controls">(function(){var root=document.documentElement,w=document.getElementById('home-glass'),prefs=window.VKPrefs;
-var mq=window.matchMedia('(prefers-reduced-transparency: reduce)');
-var blur=window.CSS&&(CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'));
-function sync(){var na=mq.matches||!blur;w.querySelector('.gx-na').hidden=!na;
-w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(root.getAttribute('data-'+k)===b.dataset.val));
-b.disabled=na||(k!=='gl'&&root.getAttribute('data-gl')==='off')})}
-w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var patch={};patch[b.dataset.key]=b.dataset.val;
-var next=prefs.setGlass(patch);for(var k in next)root.setAttribute('data-'+k,next[k]);sync()});
-if(mq.addEventListener)mq.addEventListener('change',sync);sync()})();</script>
+<script id="glass-controls">(function(){var w=document.getElementById('home-glass'),A=window.VKAppearance;
+function sync(){var st=A.state(),na=!st.glassAvailable;w.querySelector('.gx-na').hidden=!na;
+w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(st.glass[k]===b.dataset.val));
+b.disabled=na||(k!=='gl'&&st.glass.gl==='off')})}
+w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var patch={};patch[b.dataset.key]=b.dataset.val;A.setGlass(patch);sync()});
+A.watchGlass(sync);sync()})();</script>
 <script id="pz-js">
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7841,7 +7921,7 @@ var $=function(id){return document.getElementById(id)};
 function dots(cols,rows,step,fn){var o='<svg class="dm" viewBox="0 0 '+cols*step+' '+rows*step+'" width="'+cols*step+'" height="'+rows*step+'" aria-hidden="true">';
 for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var c=fn(x,y);if(c)o+='<circle cx="'+(x+.5)*step+'" cy="'+(y+.5)*step+'" r="'+step*.38+'" style="fill:'+c+'"/>'}return o+'</svg>'}
 var L='var(--c-home)',W='var(--w)',D='var(--w12)';
-function sfx(n,a){if(window.SFX)window.SFX(n,a)}
+function sfx(n,a){if(window.VKSound)window.VKSound.play(n,a)}
 
 /* 1 · flip board */
 (function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
@@ -7951,27 +8031,17 @@ var b=this;sfx('roll');b.classList.remove('roll');void b.offsetWidth;b.classList
 setTimeout(function(){b.classList.remove('roll');face(DICE.rollFace(Math.random));sfx('rollend');pick=res.project;go.textContent=pick.indexTitle+' →';go.disabled=false;busy=false},reduce?0:500)});
 go.addEventListener('click',function(){if(!pick)return;sfx('go');scrollToAnchor(pick.id)});face(5)})();
 })();</script>
-<script id="lg-js">(function(){var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,qt=false,qp=false;
-var SEL='#pg-home .grid > .w,#pg-home .grid > .about-contact';
-function c(v){return Math.max(0,Math.min(1,v))}
-function setv(el,k,v){if(el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v)}
-/* tile light follows each tile's place in the grid. It is set on load, resize and page change only: nothing is written while scrolling, so scrolling repaints no tile */
-function tint(){qt=false;var g=document.querySelector('#pg-home .grid');if(!g)return;var gr=g.getBoundingClientRect();if(!gr.width)return;var span=Math.max(innerHeight*1.2,1);
-[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.width)return;
-var x=c((r.left+r.width/2-gr.left)/gr.width),y=c((r.top+r.height/2-gr.top)/span),d=x*.45+y*.55;setv(el,'--cool',(1-d*.85).toFixed(2));setv(el,'--warm',(.12+d*.88).toFixed(2));
-if(!el.matches(':hover')){setv(el,'--hx',(8+(1-x)*22).toFixed(0)+'%');setv(el,'--hy','-6%')}})}
+<script id="lg-js">(function(){var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,qp=false;
 /* pills glide and tilt a little with scroll (two small layers; still under reduced motion) */
 var native=window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
 function span(){root.style.setProperty('--sp',String(Math.max(0,Math.round(document.documentElement.scrollHeight-innerHeight))))}
-function pills(){qp=false;if(calm||native)return;var s=window.scrollY,p=document.querySelectorAll('#gl-bg i');[[-.07,.035,.006],[-.13,-.045,-.007]].forEach(function(f,n){if(!p[n])return;p[n].style.setProperty('--dy',(s*f[0]).toFixed(1)+'px');p[n].style.setProperty('--dx',(s*f[1]).toFixed(1)+'px');p[n].style.setProperty('--dr',(s*f[2]).toFixed(2)+'deg')})}
-function askTint(){if(!qt){qt=true;requestAnimationFrame(tint)}}
+var pf=null; /* the same factors the CSS keyframes use, read once from the custom properties */
+function factors(p){return pf||(pf=[0,1].map(function(n){var cs=p[n]&&getComputedStyle(p[n]);return cs?['--fy','--fx','--fr'].map(function(k){return parseFloat(cs.getPropertyValue(k))||0}):[0,0,0]}))}
+function pills(){qp=false;if(calm||native)return;var s=window.scrollY,p=document.querySelectorAll('#gl-bg i'),f=factors(p);f.forEach(function(k,n){if(!p[n])return;p[n].style.setProperty('--dy',(s*k[0]).toFixed(1)+'px');p[n].style.setProperty('--dx',(s*k[1]).toFixed(1)+'px');p[n].style.setProperty('--dr',(s*k[2]).toFixed(2)+'deg')})}
 function askPills(){if(!qp){qp=true;requestAnimationFrame(pills)}}
-/* activity squares run from the logo's blue to its champagne */
-function heat(){var g=document.getElementById('cg');if(!g)return;var b=g.getBoundingClientRect();if(!b.width)return;[].forEach.call(g.querySelectorAll('.cc'),function(k){var t=c((k.getBoundingClientRect().left-b.left)/b.width);k.style.setProperty('--pc','color-mix(in srgb,var(--lg-steel),var(--lg-warm) '+Math.round(t*100)+'%)')})}
 if(!native)addEventListener('scroll',askPills,{passive:true});else{span();if(window.ResizeObserver)new ResizeObserver(span).observe(document.body);addEventListener('load',span)}
-addEventListener('resize',function(){askTint();heat();if(native)span()});window.addEventListener('vk-route',function(){afterRouteReady(function(){askTint();if(native)span()})});
-document.addEventListener('pointermove',function(e){if(calm||e.pointerType==='touch')return;var el=e.target.closest&&e.target.closest(SEL);if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty('--hx',((e.clientX-r.left)/r.width*100).toFixed(0)+'%');el.style.setProperty('--hy',((e.clientY-r.top)/r.height*100).toFixed(0)+'%')},{passive:true});
-setTimeout(function(){tint();heat();pills()},60);setTimeout(function(){tint();heat();pills();if(native)span()},900)})();
+addEventListener('resize',function(){if(native)span()});window.addEventListener('vk-route',function(){VKCore.settle(function(){if(native)span()})});
+setTimeout(pills,60);setTimeout(function(){pills();if(native)span()},900)})();
 </script>
 </body>
 </html>

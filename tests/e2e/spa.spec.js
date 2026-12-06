@@ -1,8 +1,7 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
+import { SPA, goToPage, blockStorage, presetTheme, settled, resolveColour } from './support.js';
 import { readFileSync } from 'node:fs';
-
-const SPA = '/prototypes/portfolio-combined.html';
 
 // ─── SPA Navigation ──────────────────────────────────────────────────────────
 
@@ -50,14 +49,14 @@ test.describe('SPA navigation', () => {
 
   test('navigating away from roadmap restores shared nav', async ({ page }) => {
     // Reset to home first (test #44 may have left us on roadmap with nav-links hidden)
-    await page.evaluate(() => window.showPage('home'));
+    await goToPage(page, 'home');
     await expect(page.locator('#pg-home')).toHaveClass(/active/);
     // Use showPage directly — once on roadmap the nav links are visibility:hidden
     // and Playwright clicks on hidden links timeout inconsistently (test flake root cause)
-    await page.evaluate(() => window.showPage('roadmap'));
+    await goToPage(page, 'roadmap');
     await expect(page.locator('#shared-nav')).toHaveClass(/nav-hidden/);
     // nav-links are visibility:hidden while roadmap is active; call showPage directly
-    await page.evaluate(() => window.showPage('home'));
+    await goToPage(page, 'home');
     // Wait for the page transition to complete (pg-home gets .active + page-visible)
     await expect(page.locator('#pg-home')).toHaveClass(/active/);
     await expect(page.locator('#shared-nav')).not.toHaveClass(/nav-hidden/);
@@ -215,10 +214,42 @@ test.describe('robustness', () => {
     expect(errors).toEqual([]);
   });
 
+  test('roadmap: ticking topics updates the card, the "x / N" count and the bar, and survives a reload', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.goto(SPA + '#roadmap');
+    const total = await page.evaluate(() => TOPICS.length);
+    await expect(page.locator('#pg-roadmap .topic-card')).toHaveCount(total);
+    await expect(page.locator('#progress-widget')).toBeHidden(); // nothing done yet
+    const first = page.locator('#pg-roadmap .topic-card').first();
+    await first.locator('input[type=checkbox]').check({ force: true });
+    await expect(first).toHaveClass(/completed/);
+    await expect(first.locator('.checkmark')).toHaveText('✓');
+    await expect(first.locator('.topic-check-label span').last()).toHaveText('done');
+    await expect(page.locator('#pw-count')).toHaveText(`1 / ${total}`);
+    await expect.poll(() => page.locator('#pw-bar').evaluate(e => parseFloat(e.style.width))).toBeCloseTo(100 / total, 1);
+    await page.reload();
+    await expect(page.locator('#pg-roadmap .topic-card').first()).toHaveClass(/completed/);
+    await expect(page.locator('#pg-roadmap .topic-card').first().locator('input[type=checkbox]')).toBeChecked();
+    await expect(page.locator('#pw-count')).toHaveText(`1 / ${total}`);
+    await page.locator('#pg-roadmap .topic-card').first().locator('input[type=checkbox]').uncheck({ force: true });
+    await expect(page.locator('#progress-widget')).toBeHidden();
+    await expect(page.locator('#pg-roadmap .topic-card.completed')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('roadmap: with storage blocked, ticks still update the card and the "x / N" count', async ({ page }) => {
+    await blockStorage(page);
+    await page.goto(SPA + '#roadmap');
+    const boxes = page.locator('#pg-roadmap .topic-card input[type=checkbox]');
+    await boxes.nth(0).check({ force: true });
+    await boxes.nth(1).check({ force: true });
+    await expect(page.locator('#pw-count')).toHaveText(/^2 \/ \d+$/);
+    await expect(page.locator('#pg-roadmap .topic-card.completed')).toHaveCount(2);
+  });
+
   test('blocked localStorage does not break the page', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
-    });
+    await blockStorage(page);
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(SPA);
@@ -283,7 +314,7 @@ test.describe('final fixes', () => {
     }
   });
 
-  test('home widgets are neutral with a hue accent bar', async ({ page }) => {
+  test('home widgets share the flat project-card surface and a 1px outline (no hue bar)', async ({ page }) => {
     await page.goto(SPA);
     const cardBg = await page.locator('#pg-home .pcard').first().evaluate(e => getComputedStyle(e).backgroundColor);
     const bg = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => getComputedStyle(e).backgroundColor);
@@ -297,7 +328,7 @@ test.describe('final fixes', () => {
 
   test('home (logo look): no widget carries a hue bar, every edge is the same 1px outline', async ({ page }) => {
     await page.goto(SPA);
-    await page.waitForTimeout(600); // balanceHomeBars() runs on load; the edge colour then fades out over the .w transition
+    await settled(page);
     const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== c.borderTopColor }; })); // a hue bar = a left edge that differs from the outline
     expect(ws.length).toBeGreaterThanOrEqual(11);
     expect(ws.some(w => w.big)).toBe(true);
@@ -357,7 +388,7 @@ test.describe('final fixes', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     await page.locator('#shared-nav .links a[href="#projects"]').click();
-    await page.waitForTimeout(600);
+    await settled(page);
     const pis = page.locator('#pg-projects .pi');
     const pad = await pis.evaluateAll(els => els.slice(0, 2).map(e => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.paddingLeft]; }));
     expect(pad[1]).toEqual(pad[0]); // same border width + padding, so the text starts at the same offset
@@ -373,10 +404,10 @@ test.describe('final fixes', () => {
   test('roadmap scroll-progress strip is cleared when leaving the roadmap', async ({ page }) => {
     await page.goto(SPA);
     await page.locator('#shared-nav .links a[href="#roadmap"]').click();
-    await page.waitForTimeout(700); // the page eases in; scrolling before it has its full height can be clamped
+    await settled(page);
     await page.evaluate(() => window.scrollTo(0, 1200));
     await expect.poll(() => page.evaluate(() => document.getElementById('progress-bar').style.width)).not.toBe('0px');
-    await page.evaluate(() => showPage('about'));
+    await goToPage(page, 'about');
     await expect.poll(() => page.evaluate(() => Math.round(parseFloat(getComputedStyle(document.getElementById('progress-bar')).width)))).toBe(0); // width eases to 0
   });
 
@@ -525,7 +556,7 @@ test.describe('pop-up + project polish', () => {
 
   test('roadmap full-width timeline bar lifts without scaling', async ({ page }) => {
     await page.locator('#shared-nav .links a[href="#roadmap"]').click();
-    await page.waitForTimeout(600);
+    await settled(page);
     await hoverTransform(page, '#pg-roadmap .tl-header', 'matrix(1, 0, 0, 1, 0, -3)');
   });
 
@@ -539,7 +570,7 @@ test.describe('pop-up + project polish', () => {
 
   test('case studies have no outer card; their widgets float free and pop up', async ({ page }) => {
     await page.locator('#shared-nav .links a[href="#projects"]').click();
-    await page.waitForTimeout(600);
+    await settled(page);
     const sec = await page.locator('#pg-projects .cs-section').first().evaluate(e => { const c = getComputedStyle(e); return [c.borderTopWidth, c.backgroundColor, c.boxShadow]; });
     expect(sec[0]).toBe('0px');
     expect(sec[1]).toBe('rgba(0, 0, 0, 0)');
@@ -562,7 +593,7 @@ test.describe('two-tone pages', () => {
   const PAGES = { projects: '--lime', about: '--orange' }; // Home is owned by the logo look (steel and warm), see logo-subtle.spec.js
   for (const theme of ['dark', 'light']) {
     test(`${theme}: every hue token and --acc inside Home, Projects and About resolves to that page's single colour`, async ({ page }) => {
-      await page.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
+      await presetTheme(page, theme);
       await page.goto(SPA);
       const res = await page.evaluate(({ PAGES }) => {
         const root = getComputedStyle(document.documentElement), out = {};
@@ -594,9 +625,9 @@ test.describe('two-tone pages', () => {
 test.describe('roadmap sand grey', () => {
   for (const theme of ['dark', 'light']) {
     test(`${theme}: roadmap blocks use the sand grey, the month-by-month timeline and career paths keep their colours`, async ({ page }) => {
-      await page.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
+      await presetTheme(page, theme);
       await page.goto(SPA + '#roadmap');
-      await page.waitForTimeout(600);
+      await settled(page);
       const r = await page.evaluate(() => {
         const rgb = (el, name) => { const i = document.createElement('i'); i.style.color = getComputedStyle(el).getPropertyValue(name); document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
         const grey = rgb(document.documentElement, '--c-roadmap');
@@ -626,7 +657,7 @@ test.describe('home project icons and /me logo', () => {
     const reqs = [];
     page.on('request', r => { if (/assets\/logo[^/]*$/.test(r.url())) reqs.push(r.url().split('/').pop()); });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('me'));
+    await goToPage(page, 'me');
     const box = page.locator('#pg-me .me-logo');
     await expect(box.locator('img')).toHaveAttribute('src', 'assets/logo-192.webp');
     const s = await box.evaluate(e => { const c = getComputedStyle(e); return [c.backgroundImage, c.borderTopWidth]; });
@@ -667,7 +698,7 @@ test.describe('roadmap and about accent bars', () => {
     return res;
   }, selectors);
 
-  const settled = async (page, selectors) => {
+  const settledCards = async (page, selectors) => {
     await expect.poll(async () => { const r = await alternation(page, selectors); return r.cards > 0 && (r.cards === 1 || r.barred < r.cards) ? r.clashes.length : -1; }, { timeout: 8000 }).toBe(0); // -1 = not balanced yet (everything still barred)
     return alternation(page, selectors);
   };
@@ -676,8 +707,8 @@ test.describe('roadmap and about accent bars', () => {
     test(`roadmap: no two neighbouring cards share a bar state at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(SPA);
-      await page.evaluate(() => showPage('roadmap'));
-      const r = await settled(page, ROADMAP);
+      await goToPage(page, 'roadmap');
+      const r = await settledCards(page, ROADMAP);
       expect(r.cards).toBeGreaterThan(30);
       expect(r.barred).toBeGreaterThan(10); // not everything stripped either
     });
@@ -685,8 +716,8 @@ test.describe('roadmap and about accent bars', () => {
     test(`about: no two neighbouring cards share a bar state at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(SPA);
-      await page.evaluate(() => showPage('about'));
-      const r = await settled(page, ABOUT);
+      await goToPage(page, 'about');
+      const r = await settledCards(page, ABOUT);
       expect(r.cards).toBe(8);
       expect(r.barred).toBe(4);
     });
@@ -695,7 +726,7 @@ test.describe('roadmap and about accent bars', () => {
   test('roadmap phase and career cards carry the hue on the left edge, not the top', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('roadmap'));
+    await goToPage(page, 'roadmap');
     for (const sel of ['#pg-roadmap .phase-card', '#pg-roadmap .career-card']) {
       const edges = await page.locator(sel).evaluateAll(els => els.map(e => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.borderTopWidth]; }));
       expect(edges.length, sel).toBeGreaterThan(0);
@@ -706,50 +737,50 @@ test.describe('roadmap and about accent bars', () => {
   test('the topic filter keeps the visible cards alternating, and "all" restores the pattern', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('roadmap'));
-    await settled(page, ['#pg-roadmap .topic-card']);
+    await goToPage(page, 'roadmap');
+    await settledCards(page, ['#pg-roadmap .topic-card']);
     const filters = await page.locator('.filter-btn').evaluateAll(bs => bs.map(b => b.dataset.filter));
     expect(filters.length).toBeGreaterThan(2);
     for (const f of filters.filter(x => x !== 'all')) {
       await page.locator(`.filter-btn[data-filter="${f}"]`).click();
-      const r = await settled(page, ['#pg-roadmap .topic-card']);
+      const r = await settledCards(page, ['#pg-roadmap .topic-card']);
       expect(r.cards, `filter ${f}`).toBeGreaterThan(0);
       expect(r.cards, `filter ${f}`).toBeLessThan(11);
       expect(r.barred, `filter ${f}: the first visible card keeps its bar`).toBeGreaterThan(0);
     }
     await page.locator('.filter-btn[data-filter="all"]').click();
-    expect((await settled(page, ['#pg-roadmap .topic-card'])).cards).toBe(11);
+    expect((await settledCards(page, ['#pg-roadmap .topic-card'])).cards).toBe(11);
   });
 
   test('resizing from desktop to phone re-balances the bars', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('roadmap'));
-    await settled(page, ROADMAP);
+    await goToPage(page, 'roadmap');
+    await settledCards(page, ROADMAP);
     await page.setViewportSize({ width: 390, height: 900 });
-    await settled(page, ROADMAP);
+    await settledCards(page, ROADMAP);
   });
 
   test('a card grid that changes size on its own (no window resize) is re-balanced, including the JS-rendered grids', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('roadmap'));
-    await settled(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
+    await goToPage(page, 'roadmap');
+    await settledCards(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
     const cols = () => page.evaluate(() => new Set([...document.querySelectorAll('#pg-roadmap .career-card')].map(e => e.offsetLeft)).size);
     expect(await cols()).toBeGreaterThan(1);
     // the careers and topics grids are rendered by JS after the observer is created. Narrowing them to 2 columns needs a different
     // pattern (going 3 -> 1 column would keep the old one valid by luck, since an odd column count flattens to plain alternation)
     await page.addStyleTag({ content: '#pg-roadmap .careers-grid, #pg-roadmap .topics-grid { width: 640px !important; }' });
     await expect.poll(cols).toBe(2);
-    await settled(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
+    await settledCards(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
   });
 
   test('a page that is hidden keeps its bar pattern while the window resizes', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('about'));
-    await settled(page, ABOUT);
-    await page.evaluate(() => showPage('home'));
+    await goToPage(page, 'about');
+    await settledCards(page, ABOUT);
+    await goToPage(page, 'home');
     await page.setViewportSize({ width: 1100, height: 900 }); // triggers a rebalance pass while About is display:none
     await page.waitForTimeout(300);
     const kept = await page.evaluate(() => document.querySelectorAll('#pg-about [data-nobar]').length);
@@ -761,7 +792,7 @@ test.describe('roadmap and about accent bars', () => {
 
 test.describe('roadmap nav on phones and card surfaces', () => {
   const navBox = async page => {
-    await page.evaluate(() => showPage('roadmap'));
+    await goToPage(page, 'roadmap');
     await expect(page.locator('#roadmap-internal-nav')).toHaveClass(/nav-visible/);
     await expect.poll(async () => (await page.locator('#roadmap-internal-nav').boundingBox()).width, { message: 'nav finished scaling in' }).toBeGreaterThan(100);
     await page.waitForTimeout(450); // the pill eases in over ~.34s
@@ -805,14 +836,14 @@ test.describe('roadmap nav on phones and card surfaces', () => {
 
   for (const theme of ['dark', 'light']) {
     test(`${theme}: getting-started, topic, resource, mind-map, skill-group and interest cards use the same surface as the other widgets`, async ({ page }) => {
-      await page.addInitScript(t => { try { localStorage.setItem('vk-theme', t); } catch (e) { /* ignore */ } }, theme);
+      await presetTheme(page, theme);
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(SPA);
       const bg = sel => page.locator(sel).first().evaluate(e => getComputedStyle(e).backgroundColor);
       const widget = await bg('#pg-roadmap .guide-col'); // Home widgets are glass with the logo look; roadmap and about cards still share one surface
-      await page.evaluate(() => showPage('roadmap'));
+      await goToPage(page, 'roadmap');
       for (const sel of ['.guide-col', '.topic-card', '.resource-item', '.career-card']) expect(await bg(`#pg-roadmap ${sel}`), `roadmap ${sel}`).toBe(widget);
-      await page.evaluate(() => showPage('about'));
+      await goToPage(page, 'about');
       for (const sel of ['.int-card', '.skill-group']) expect(await bg(`#pg-about ${sel}`), `about ${sel}`).toBe(widget);
     });
   }
@@ -822,8 +853,8 @@ test.describe('roadmap nav on phones and card surfaces', () => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(SPA);
       const top = async pg => {
-        await page.evaluate(p => showPage(p), pg);
-        await page.waitForTimeout(700); // the page eases in
+        await goToPage(page, pg);
+        await settled(page);
         return Math.round((await page.locator(`#pg-${pg} .ph-label`).boundingBox()).y);
       };
       const projects = await top('projects');
@@ -835,7 +866,7 @@ test.describe('roadmap nav on phones and card surfaces', () => {
   test('a topic card is a glass surface and keeps it on hover (no solid fill swap)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('roadmap'));
+    await goToPage(page, 'roadmap');
     const card = page.locator('#pg-roadmap .topic-card').first();
     await card.scrollIntoViewIfNeeded();
     const token = name => page.evaluate(n => { const d = document.createElement('div'); d.style.background = `var(${n})`; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; }, name);
@@ -853,8 +884,8 @@ test.describe('roadmap hero has no dead space', () => {
     test(`${width}px: the overview heading follows the hero buttons without a viewport-tall gap`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(SPA);
-      await page.evaluate(() => showPage('roadmap'));
-      await page.waitForTimeout(800);
+      await goToPage(page, 'roadmap');
+      await settled(page);
       const hero = await page.locator('#pg-roadmap .hero').boundingBox();
       const buttons = await page.locator('#pg-roadmap .hero-cta').boundingBox();
       const heading = await page.locator('#roadmap-heading').boundingBox();
@@ -881,12 +912,32 @@ test.describe('review fixes', () => {
 
   test('project index cards open Projects and scroll to the case study without touching the URL hash', async ({ page }) => {
     await page.goto(SPA + '#home');
-    await page.evaluate(() => showPage('projects')); // like "view all" or a search jump: the page changes, the hash stays
+    await goToPage(page, 'projects'); // like "view all" or a search jump: the page changes, the hash stays
     const before = await page.evaluate(() => history.length);
     await page.locator('a.pi[data-scroll="finance-buddy"]').click();
     await expect(page.locator('#pg-projects')).toHaveClass(/active/);
     expect(await page.evaluate(() => location.hash)).toBe('#home');
     expect(await page.evaluate(() => history.length)).toBe(before);
+  });
+
+  test('nav links keep the URL on the visible page: Back, Forward and reload follow it', async ({ page }) => {
+    await page.goto(SPA); // lands with no hash
+    await page.locator('#shared-nav .links a[data-nav="projects"]').click();
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    expect(await page.evaluate(() => location.hash)).toBe('#projects');
+    await page.locator('#shared-nav .links a[data-nav="about"]').click();
+    await expect(page.locator('#pg-about')).toHaveClass(/active/);
+    expect(await page.evaluate(() => location.hash)).toBe('#about');
+
+    await page.goBack(); // About -> Projects
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    await page.goBack(); // Projects -> the entry with no hash = Home
+    await expect(page.locator('#pg-home')).toHaveClass(/active/);
+    await page.goForward();
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+
+    await page.reload(); // reload stays on the page the URL names
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
   });
 
   test('the Roadmap nav link uses the darker grey in light theme (AA contrast)', async ({ page }) => {
@@ -910,7 +961,7 @@ test.describe('review fixes', () => {
     expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
     const ignore = readFileSync('.vercelignore', 'utf8');
     const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
-    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki']) expect(ignore).toContain('/' + p);
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'prototypes/assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report']) expect(ignore).toContain('/' + p);
     expect(pages).toContain('.vercelignore'); // Pages deletes exactly what .vercelignore lists
     expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
   });
@@ -926,7 +977,7 @@ test.describe('glassmorphism', () => {
   for (const [pg, sel] of Object.entries(OUTER)) {
     test(`outer cards blur their backdrop on ${pg}`, async ({ page }) => {
       await page.goto(SPA + '#' + pg);
-      await page.waitForTimeout(600);
+      await settled(page);
       const f = await page.locator(sel).first().evaluate(e => getComputedStyle(e).backdropFilter);
       expect(f).toMatch(/blur\(\d+px\)/);
     });
@@ -934,8 +985,8 @@ test.describe('glassmorphism', () => {
 
   test('the /me card and the open search window are glass too', async ({ page }) => {
     await page.goto(SPA);
-    await page.evaluate(() => showPage('me'));
-    await page.waitForTimeout(600);
+    await goToPage(page, 'me');
+    await settled(page);
     expect(await page.locator('#pg-me .me-card').evaluate(e => getComputedStyle(e).backdropFilter)).toMatch(/blur\(\d+px\)/);
     await page.keyboard.press('Control+k');
     await expect(page.locator('#sxOv')).toBeVisible();
@@ -944,13 +995,13 @@ test.describe('glassmorphism', () => {
 
   test('search window: no "Try a search" hint; results, headings and page filters wear their own page colour', async ({ page }) => {
     await page.goto(SPA + '#projects');
-    await page.waitForTimeout(600);
+    await settled(page);
     await page.keyboard.press('Control+k');
     await expect(page.locator('#sxOv')).toBeVisible();
     await expect(page.locator('#sxOv')).not.toContainText('Try a search');
     await page.fill('#sxQ', 'fin');
     await expect(page.locator('.sx-item').first()).toBeVisible();
-    const colour = (sel, v) => page.evaluate(([s, v]) => { const e = document.querySelector(s); const p = document.createElement('i'); p.style.color = `var(${v})`; document.body.append(p); const want = getComputedStyle(p).color; p.remove(); return [getComputedStyle(e).color, want]; }, [sel, v]);
+    const colour = async (sel, v) => [await page.locator(sel).first().evaluate(e => getComputedStyle(e).color), await resolveColour(page, `var(${v})`)];
     for (const [pg, tok] of [['projects', '--c-projects'], ['roadmap', '--c-roadmap']]) {
       const [got, want] = await colour(`.sx-item[data-pg="${pg}"] .sx-ri`, tok);
       expect(got, `result icon for ${pg}`).toBe(want);
@@ -966,7 +1017,7 @@ test.describe('glassmorphism', () => {
   test('roadmap top bar: every icon, Careers included, is the sand grey', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA + '#roadmap');
-    await page.waitForTimeout(700);
+    await settled(page);
     const cols = await page.evaluate(() => [...document.querySelectorAll('#roadmap-internal-nav .nav-links a')].map(a => { const i = a.querySelector('svg'); return getComputedStyle(i).color; }));
     expect(cols.length).toBe(4);
     expect(new Set(cols).size).toBe(1);

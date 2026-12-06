@@ -42,6 +42,31 @@
       "source": "/prototypes/portfolio-prototypev.2",
       "destination": "/prototypes/portfolio-combined",
       "permanent": false
+    },
+    {
+      "source": "/prototypes/resume-v1",
+      "destination": "/prototypes/resume/resume",
+      "permanent": false
+    },
+    {
+      "source": "/prototypes/resume-v2",
+      "destination": "/prototypes/resume/resume",
+      "permanent": false
+    },
+    {
+      "source": "/prototypes/resume-v3",
+      "destination": "/prototypes/resume/resume",
+      "permanent": false
+    },
+    {
+      "source": "/prototypes/resume-v2-dark",
+      "destination": "/prototypes/resume/resume-dark",
+      "permanent": false
+    },
+    {
+      "source": "/prototypes/resume-v3-dark",
+      "destination": "/prototypes/resume/resume-dark",
+      "permanent": false
     }
   ],
   "headers": [

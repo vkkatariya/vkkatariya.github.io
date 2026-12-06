@@ -28,14 +28,7 @@ describe('GridAlternation (Candidate 4)', () => {
     );
   });
 
-  it('keeps big and barless home tiles exempt while alternating small tiles', () => {
-    const items = [
-      { big: true, barless: false },
-      { big: false, barless: false },
-      { big: false, barless: false },
-      { big: false, barless: true },
-      { big: false, barless: false },
-    ];
-    assert.deepEqual(GridAlternation.solveHomeBars(items), [false, false, true, false, false]);
+  it('no longer carries the Home bar solver (the logo look has no Home hue bars)', () => {
+    assert.equal(GridAlternation.solveHomeBars, undefined);
   });
 });
