@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { SPA, blockStorage, settled } from './support.js';
 
-const SPA = '/prototypes/portfolio-combined.html';
 const attrs = page => page.evaluate(() => ['gl', 'gls', 'glb'].map(k => document.documentElement.getAttribute('data-' + k)));
 const blur = (page, sel) => page.locator(sel).first().evaluate(e => getComputedStyle(e).backdropFilter);
 
@@ -112,7 +112,7 @@ test.describe('appearance: one writer for theme and glass', () => {
   });
 
   test('with storage blocked the theme and glass still change', async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+    await blockStorage(page);
     await page.goto(SPA + '#home');
     await page.locator('#themeBtn').click();
     await expect(page.locator('html')).toHaveClass(/\blight\b/);
@@ -123,12 +123,12 @@ test.describe('appearance: one writer for theme and glass', () => {
 });
 
 test.describe('glass widget: layout, fallbacks, readability', () => {
-  const URL = '/prototypes/portfolio-combined.html#home';
+  const URL = SPA + '#home';
   const preset = (page, v) => page.addInitScript(x => localStorage.setItem('vk-glass', JSON.stringify(x)), v);
 
   test('phone rows are full: Blocks and Pong share a row, no horizontal scroll', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(URL); await page.waitForTimeout(800);
+    await page.goto(URL); await settled(page);
     const r = await page.evaluate(() => {
       const top = t => [...document.querySelectorAll('#pg-home .w')].find(w => (w.querySelector('.wlbl-row')?.textContent || '').trim().toLowerCase().startsWith(t)).offsetTop;
       return { skills: top('blocks'), stack: top('pong'), over: document.documentElement.scrollWidth > innerWidth };
@@ -140,7 +140,7 @@ test.describe('glass widget: layout, fallbacks, readability', () => {
   for (const w of [1440, 1000, 800, 390, 360]) {
     test(`fits: every button lies inside the widget at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: 900 });
-      await page.goto(URL); await page.waitForTimeout(800);
+      await page.goto(URL); await settled(page);
       const bad = await page.evaluate(() => { const b = document.getElementById('home-glass').getBoundingClientRect(); return [...document.querySelectorAll('#home-glass button')].filter(x => { const r = x.getBoundingClientRect(); return r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || r.bottom > b.bottom + 1; }).length; });
       expect(bad).toBe(0);
     });
@@ -149,7 +149,7 @@ test.describe('glass widget: layout, fallbacks, readability', () => {
   for (const [w, min] of [[1440, 26], [800, 26], [390, 32]]) {
     test(`touch size: buttons are at least ${min}px tall at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: 900 });
-      await page.goto(URL); await page.waitForTimeout(800);
+      await page.goto(URL); await settled(page);
       const hs = await page.evaluate(() => [...document.querySelectorAll('#home-glass button')].map(b => b.offsetHeight));
       expect(Math.min(...hs)).toBeGreaterThanOrEqual(min);
     });
@@ -160,7 +160,7 @@ test.describe('glass widget: layout, fallbacks, readability', () => {
       if (saved) await preset(page, saved);
       const cdp = await page.context().newCDPSession(page);
       await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
-      await page.goto(URL); await page.waitForTimeout(800);
+      await page.goto(URL); await settled(page);
       expect(await page.locator('#pg-home .w').first().evaluate(e => getComputedStyle(e).backdropFilter)).not.toMatch(/blur\([1-9]/);
       expect(await page.locator('#home-glass button:disabled').count()).toBe(8);
       await expect(page.locator('#home-glass .gx-na')).toBeVisible();
@@ -169,7 +169,7 @@ test.describe('glass widget: layout, fallbacks, readability', () => {
 
   test('theme keeps the choice: strong survives two toggles; off stays flat on the theme surface', async ({ page }) => {
     await preset(page, { gl: 'on', gls: 'strong', glb: 'glow' });
-    await page.goto(URL); await page.waitForTimeout(800);
+    await page.goto(URL); await settled(page);
     const blur = () => page.locator('#pg-home .w').first().evaluate(e => getComputedStyle(e).backdropFilter);
     const toggle = async () => { await page.evaluate(() => document.documentElement.classList.toggle('light')); await page.waitForTimeout(300); };
     await toggle(); expect(await blur()).toContain('blur(28px)');

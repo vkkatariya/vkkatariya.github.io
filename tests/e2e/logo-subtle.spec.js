@@ -1,14 +1,13 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
-
-const SPA = '/prototypes/portfolio-combined.html';
+import { SPA, goToPage, blockStorage, presetTheme, settled } from './support.js';
 
 async function open(page) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(SPA);
   await expect(page.locator('#pg-home')).toHaveClass(/active/);
-  await page.waitForTimeout(700); // page transition + first light pass
+  await settled(page); // the page has eased in
   return errors;
 }
 const prop = (page, name) => page.evaluate(n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
@@ -177,10 +176,7 @@ test.describe('game sounds', () => {
   });
 
   test('blocked storage does not break the page or the sound button', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
-      Object.defineProperty(window, 'sessionStorage', { get() { throw new Error('blocked'); } });
-    });
+    await blockStorage(page, { session: true });
     const errors = await open(page);
     await expect(fab(page)).toBeVisible();
     await fab(page).click();
@@ -191,15 +187,15 @@ test.describe('game sounds', () => {
   test('the sound button shows only on the home page', async ({ page }) => {
     await open(page);
     await expect(fab(page)).toBeVisible();
-    await page.evaluate(() => window.showPage('projects'));
+    await goToPage(page, 'projects');
     await expect(fab(page)).toBeHidden();
-    await page.evaluate(() => window.showPage('home'));
+    await goToPage(page, 'home');
     await expect(fab(page)).toBeVisible();
   });
 
   for (const theme of ['dark', 'light']) {
     test(`${theme}: Home tiles carry the same 1px outline and inner ring as the project cards`, async ({ page }) => {
-      await page.addInitScript(th => { try { localStorage.setItem('vk-theme', th); } catch (e) { /* ignore */ } }, theme);
+      await presetTheme(page, theme);
       await page.setViewportSize({ width: 1440, height: 900 });
       await open(page);
       const edge = sel => page.locator(sel).first().evaluate(e => { const c = getComputedStyle(e); return { w: c.borderTopWidth, col: [c.borderTopColor, c.borderLeftColor, c.borderRightColor, c.borderBottomColor], ring: c.boxShadow.split(/,(?![^(]*\))/)[0].trim() }; });
@@ -214,7 +210,7 @@ test.describe('game sounds', () => {
   }
 
   test('light theme leans warm enough: champagne corner glow is as strong as the blue one', async ({ page }) => {
-    await page.addInitScript(() => { try { localStorage.setItem('vk-theme', 'light'); } catch (e) { /* ignore */ } });
+    await presetTheme(page, 'light');
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     const bg = await page.evaluate(() => getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage);
