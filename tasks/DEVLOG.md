@@ -11,6 +11,8 @@
 - The dev→main PR's E2E still fails on `roadmap nav on phones … <w>px` after the settle fix: the page keeps horizontal overflow for the full 5 s poll on the first attempt and passes on the retry. It passes on push runs and locally (full `spa.spec.js` in CI mode: 105/105; no overflowing element at 360 and 559 px), so the earlier "fixed sleep" diagnosis was incomplete. Pull-request runs fail on some heads (0db89c6, f6e02bd) and pass on others (fd11a2f); push runs passed.
 - `tests/e2e/spa.spec.js`: when the overflow check fails it now reports the overflow in px, the viewport, the fonts that did load and the first overflowing elements, so the next red run names the cause.
 
+- First red run with the diagnostics: 559 px, overflow 11 px, all fonts loaded on the runner, only an off-screen `<i>` listed (a clipped decoration, so not the cause). The probe now hides each element in turn and lists the ones whose removal ends the overflow, which also catches pseudo-elements.
+
 **State:** test-only; unchanged behaviour when green. Cause still unknown; leading suspect is runner-side font or network timing (Google Fonts) changing the topbar width.
 **Decided:** diagnose before changing any CSS or loosening the assertion.
 **Blocked / Next:** read the detail line from the next failing run, then fix the CSS or pin the fonts in the test.

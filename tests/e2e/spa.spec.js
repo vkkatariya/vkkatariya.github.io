@@ -821,8 +821,16 @@ test.describe('roadmap nav on phones and card surfaces', () => {
         const detail = await page.evaluate(() => ({
           over: document.documentElement.scrollWidth - document.documentElement.clientWidth, vw: innerWidth,
           fonts: [...document.fonts].filter(f => f.status !== 'unloaded').map(f => `${f.family}:${f.status}`),
-          wide: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 0.5)
-            .slice(0, 6).map(e => `${e.tagName}#${e.id}.${String(e.className).slice(0, 30)} right=${Math.round(e.getBoundingClientRect().right)}`),
+          // hide each element in turn: the ones whose removal ends the overflow own it (pseudo-elements included)
+          culprits: (() => {
+            const full = document.documentElement.scrollWidth, hit = [];
+            for (const e of document.querySelectorAll('body *')) {
+              const was = e.style.display; e.style.display = 'none';
+              if (document.documentElement.scrollWidth < full) { const cs = getComputedStyle(e); hit.push(`${e.tagName}#${e.id}.${String(e.className).slice(0, 30)} pos=${cs.position} tf=${cs.transform.slice(0, 30)}`); }
+              e.style.display = was;
+            }
+            return [...hit.slice(0, 3), ...hit.slice(-4)];
+          })(),
         }));
         throw new Error(`${err.message}\n${JSON.stringify(detail)}`);
       }
