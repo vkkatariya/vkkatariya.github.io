@@ -20,3 +20,8 @@
 /.htmlhintrc
 /.agents
 /skills-lock.json
+/prototypes/me
+/AGENTS-WORKFLOW.md
+/.env
+/test-results
+/playwright-report

@@ -4,7 +4,7 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
-## [2026-12-06] Claude Code (cloud) — claude/pensive-bohr-xusqs3 · architecture pass 2: all six candidates, README rewrite
+## [2026-12-06] Claude Code (cloud) — refactor/architecture-pass-2 · architecture pass 2: all six candidates, README rewrite
 
 **Mode:** Builder
 **Did:** (report: `improve-codebase-architecture`, pass 2; one commit per candidate)
@@ -16,7 +16,7 @@
 - **6 · E2E support module.** `tests/e2e/support.js` (`SPA`, `blockStorage`, `presetTheme`, `goToPage`, `settled`, `resolveColour`); the five specs use it, and fixed sleeps that waited for a page to ease in became `settled(page)`.
 - **Repo tidy:** README rewritten from scratch (accurate pages, modules, tests, deploys); GLOSSARY refreshed (Roadmap, Navigation, Appearance, Sound Board; the removed Accent-Bar Grid replaced by Checkerboard Grid).
 
-**State:** all on `claude/pensive-bohr-xusqs3`, not merged, no PR, no deploy. `lint:html` clean, `test:unit` and Playwright results in `tasks/todo.md`. `openwiki/` is generated and now stale (not hand-edited): regenerate with the OpenWiki workflow.
+**State:** on `refactor/architecture-pass-2`, PR #65 into `dev`, not merged, no deploy. Results (lint, 50 unit tests, Playwright, screenshot diff) and the review fixes are in `tasks/todo.md`. `openwiki/` is generated and now stale (not hand-edited): regenerate with the OpenWiki workflow.
 **Decided:** `html.lg` became `html:root` rather than a hand-merge into base rules: identical specificity makes the change provably pixel-neutral, and the 35 `!important`s can be removed rule by rule later with the pixel harness. The sound test seam is an injected synth (`window.VKSynth`), not a debug object. Same-page navigate-then-act skips a redundant re-route.
 **Blocked / Next:** owner items from the previous entry are unchanged (OpenWiki credential, branch protection, real-phone scroll test). Optional follow-ups: drop the remaining `!important`s in lg-css; move the topic modal and Site Search UI out of the main script.
 **Modified:** `prototypes/portfolio-combined.html`, `tests/unit/{roadmap,appearance,sound}.test.mjs` (new), `tests/unit/{coordinator,grid-alternation}.test.mjs`, `tests/e2e/support.js` (new), `tests/e2e/*.spec.js`, `README.md`, `GLOSSARY.md`, `tasks/{DEVLOG,todo}.md`.

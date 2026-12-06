@@ -238,6 +238,16 @@ test.describe('robustness', () => {
     expect(errors).toEqual([]);
   });
 
+  test('roadmap: with storage blocked, ticks still update the card and the "x / N" count', async ({ page }) => {
+    await blockStorage(page);
+    await page.goto(SPA + '#roadmap');
+    const boxes = page.locator('#pg-roadmap .topic-card input[type=checkbox]');
+    await boxes.nth(0).check({ force: true });
+    await boxes.nth(1).check({ force: true });
+    await expect(page.locator('#pw-count')).toHaveText(/^2 \/ \d+$/);
+    await expect(page.locator('#pg-roadmap .topic-card.completed')).toHaveCount(2);
+  });
+
   test('blocked localStorage does not break the page', async ({ page }) => {
     await blockStorage(page);
     const errors = [];
@@ -688,7 +698,7 @@ test.describe('roadmap and about accent bars', () => {
     return res;
   }, selectors);
 
-  const settled = async (page, selectors) => {
+  const settledCards = async (page, selectors) => {
     await expect.poll(async () => { const r = await alternation(page, selectors); return r.cards > 0 && (r.cards === 1 || r.barred < r.cards) ? r.clashes.length : -1; }, { timeout: 8000 }).toBe(0); // -1 = not balanced yet (everything still barred)
     return alternation(page, selectors);
   };
@@ -698,7 +708,7 @@ test.describe('roadmap and about accent bars', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(SPA);
       await goToPage(page, 'roadmap');
-      const r = await settled(page, ROADMAP);
+      const r = await settledCards(page, ROADMAP);
       expect(r.cards).toBeGreaterThan(30);
       expect(r.barred).toBeGreaterThan(10); // not everything stripped either
     });
@@ -707,7 +717,7 @@ test.describe('roadmap and about accent bars', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(SPA);
       await goToPage(page, 'about');
-      const r = await settled(page, ABOUT);
+      const r = await settledCards(page, ABOUT);
       expect(r.cards).toBe(8);
       expect(r.barred).toBe(4);
     });
@@ -728,48 +738,48 @@ test.describe('roadmap and about accent bars', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     await goToPage(page, 'roadmap');
-    await settled(page, ['#pg-roadmap .topic-card']);
+    await settledCards(page, ['#pg-roadmap .topic-card']);
     const filters = await page.locator('.filter-btn').evaluateAll(bs => bs.map(b => b.dataset.filter));
     expect(filters.length).toBeGreaterThan(2);
     for (const f of filters.filter(x => x !== 'all')) {
       await page.locator(`.filter-btn[data-filter="${f}"]`).click();
-      const r = await settled(page, ['#pg-roadmap .topic-card']);
+      const r = await settledCards(page, ['#pg-roadmap .topic-card']);
       expect(r.cards, `filter ${f}`).toBeGreaterThan(0);
       expect(r.cards, `filter ${f}`).toBeLessThan(11);
       expect(r.barred, `filter ${f}: the first visible card keeps its bar`).toBeGreaterThan(0);
     }
     await page.locator('.filter-btn[data-filter="all"]').click();
-    expect((await settled(page, ['#pg-roadmap .topic-card'])).cards).toBe(11);
+    expect((await settledCards(page, ['#pg-roadmap .topic-card'])).cards).toBe(11);
   });
 
   test('resizing from desktop to phone re-balances the bars', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     await goToPage(page, 'roadmap');
-    await settled(page, ROADMAP);
+    await settledCards(page, ROADMAP);
     await page.setViewportSize({ width: 390, height: 900 });
-    await settled(page, ROADMAP);
+    await settledCards(page, ROADMAP);
   });
 
   test('a card grid that changes size on its own (no window resize) is re-balanced, including the JS-rendered grids', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     await goToPage(page, 'roadmap');
-    await settled(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
+    await settledCards(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
     const cols = () => page.evaluate(() => new Set([...document.querySelectorAll('#pg-roadmap .career-card')].map(e => e.offsetLeft)).size);
     expect(await cols()).toBeGreaterThan(1);
     // the careers and topics grids are rendered by JS after the observer is created. Narrowing them to 2 columns needs a different
     // pattern (going 3 -> 1 column would keep the old one valid by luck, since an odd column count flattens to plain alternation)
     await page.addStyleTag({ content: '#pg-roadmap .careers-grid, #pg-roadmap .topics-grid { width: 640px !important; }' });
     await expect.poll(cols).toBe(2);
-    await settled(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
+    await settledCards(page, ['#pg-roadmap .career-card', '#pg-roadmap .topic-card']);
   });
 
   test('a page that is hidden keeps its bar pattern while the window resizes', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     await goToPage(page, 'about');
-    await settled(page, ABOUT);
+    await settledCards(page, ABOUT);
     await goToPage(page, 'home');
     await page.setViewportSize({ width: 1100, height: 900 }); // triggers a rebalance pass while About is display:none
     await page.waitForTimeout(300);
@@ -951,7 +961,7 @@ test.describe('review fixes', () => {
     expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
     const ignore = readFileSync('.vercelignore', 'utf8');
     const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
-    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'prototypes/assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json']) expect(ignore).toContain('/' + p);
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'prototypes/assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report']) expect(ignore).toContain('/' + p);
     expect(pages).toContain('.vercelignore'); // Pages deletes exactly what .vercelignore lists
     expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
   });

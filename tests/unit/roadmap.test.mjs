@@ -53,6 +53,23 @@ describe('Roadmap (topics, careers and progress)', () => {
     assert.equal(prefs.getProgress()[999], true);
   });
 
+  it('keeps counting ticks when storage is blocked (the store forgets everything)', () => {
+    const blocked = { getProgress: () => ({}), setProgress: m => m };
+    const p = createProgress(blocked);
+    p.set(TOPICS[0].id, true);
+    assert.equal(p.set(TOPICS[1].id, true).count, 2);
+    assert.equal(p.read().count, 2);
+    assert.equal(p.set(TOPICS[0].id, false).count, 1);
+  });
+
+  it('picks up a tick another tab saved in the meantime instead of overwriting it', () => {
+    const prefs = memoryPrefs();
+    const p = createProgress(prefs);
+    prefs.setProgress({ [TOPICS[2].id]: true }); // "another tab"
+    p.set(TOPICS[0].id, true);
+    assert.deepEqual(prefs.getProgress(), { [TOPICS[0].id]: true, [TOPICS[2].id]: true });
+  });
+
   it('completing every topic reads 100 percent', () => {
     const p = createProgress(memoryPrefs());
     let last;

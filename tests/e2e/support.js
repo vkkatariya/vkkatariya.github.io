@@ -30,22 +30,21 @@ export async function goToPage(page, id) {
  */
 export function settled(page) {
   return page.evaluate(async () => {
+    // Only animations that are still going on the page's own clock count: finished ones that keep their end
+    // state (fill: forwards) and scroll-driven ones (which never "finish") would otherwise wait forever.
     const running = () => document.getAnimations().filter(a => {
       const t = a.effect && a.effect.getComputedTiming();
-      return t && t.iterations !== Infinity && a.playState !== 'idle';
+      return a.timeline === document.timeline && t && t.iterations !== Infinity && (a.playState === 'running' || a.pending);
     });
     const frame = () => new Promise(r => requestAnimationFrame(() => r(undefined)));
     const until = Date.now() + 3000; // never hang a test on a stubborn animation
-    while (Date.now() < until) {
+    for (;;) {
+      await frame(); // always yield to the renderer, so animations can progress
       const shown = document.querySelector('.page.active');
-      if (shown && shown.classList.contains('page-visible')) {
-        const list = running();
-        if (!list.length) break;
-        const left = until - Date.now();
-        await Promise.race([Promise.allSettled(list.map(a => a.finished)), new Promise(r => setTimeout(r, left))]);
-      } else await frame();
+      if (shown && shown.classList.contains('page-visible') && !running().length) break;
+      if (Date.now() > until) break;
     }
-    await frame(); await frame();
+    await frame();
   });
 }
 
