@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Antigravity — dev · fix flipboard widget compositor flicker on scroll
+
+**Mode:** Execution
+**Did:**
+- Diagnosed flipboard scroll flicker via Chromium CDP `LayerTree`: all 32 `.flap i` cells kept `class="go"` (`@keyframes flip`) permanently after flipping, spawning 10 overlapping `ActiveTransformAnimation` / `Overlap` child compositor layers inside `#home-clock` (`backdrop-filter` + `overflow: hidden`), alongside unpinned `top: 50%` 1px `::after` hairlines over fractional `aspect-ratio` cells.
+- Cleaned `.go` on `animationend` and at `show()` start inside `#pz-js`, promoted `.flap` onto a single composited GPU layer (`transform: translateZ(0); backface-visibility: hidden`), and anchored `.flap i::after` at `top: calc(50% - .5px)` in [prototypes/portfolio-combined.html](prototypes/portfolio-combined.html).
+- Added `#pz-flap i.go` cleanup regression assertion to [tests/e2e/playful-widgets.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/playful-widgets.spec.js).
+
+**State:** Verified: CDP `flapSublayers: 0` / `goCount: 0` after flip settles, `npm run lint:html` 0 errors, `npm run test:unit` 16/16, targeted Playwright (`glass-widget.spec.js`, `logo-subtle.spec.js`, `playful-widgets.spec.js`) 68/68 passed. Merged earlier PRs #62 (`8287d82`) and #61 (`2b0ca1e`) into `dev` after parallel Standards, Spec, and Security reviews.
+**Decided:** Committed directly on `dev` ahead of branching `feat/home-card-depth` so PR diffs stay isolated.
+**Blocked / Next:** Branch `feat/home-card-depth` off `dev` and apply `home-card-depth.patch`.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Antigravity — feat/logo-subtle · merge 6 architecture fixes & add flipboard sound
 
 **Mode:** Mixed (Builder + Analytical + Execution)

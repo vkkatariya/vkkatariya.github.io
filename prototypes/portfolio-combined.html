@@ -3647,10 +3647,10 @@ html:root[data-gl="off"] #gl-bg{display:none}
 .pz-ft{font:11px var(--mono);color:var(--w60);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pz svg.dm{max-width:100%;max-height:100%;height:auto;display:block}
 /* flip board */
-.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto}
+.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto;transform:translateZ(0);backface-visibility:hidden}
 .flap .r{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .flap i{position:relative;aspect-ratio:40/52;border-radius:7px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--w12);display:grid;place-items:center;font:500 clamp(18px,2.2vw,28px) var(--data);font-style:normal;color:var(--w)}
-.flap i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--bg);opacity:.9}
+.flap i::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--bg);opacity:.9}
 .flap .r:last-child i{color:var(--c-home)}
 .flap i.go{animation:flip .12s linear}
 @keyframes flip{50%{transform:scaleY(.15)}}
@@ -7857,11 +7857,12 @@ function sfx(n,a){if(window.SFX)window.SFX(n,a)}
 (function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
 var box=$('pz-flap'),n=0,timers=[],html='';
 for(var r=0;r<4;r++){html+='<span class="r">';for(var c=0;c<8;c++)html+='<i></i>';html+='</span>'}box.innerHTML=html;
+box.addEventListener('animationend',function(e){if(e.target&&e.target.classList)e.target.classList.remove('go')});
 var cells=[].slice.call(box.querySelectorAll('i'));
 function target(m){var a=[];m.forEach(function(w){var p=Math.floor((8-w.length)/2),s=Array(p+1).join(' ')+w;while(s.length<8)s+=' ';a=a.concat(s.slice(0,8).split(''))});return a}
 function show(anim){var t=target(msgs[n]);timers.forEach(clearTimeout);timers=[];
 $('pz-flip').setAttribute('aria-label','Flip board: '+msgs[n].join(' ').trim()+'. Press for the next message.');
-cells.forEach(function(el,i){if(!anim||reduce){el.textContent=t[i].trim();return}
+cells.forEach(function(el,i){el.classList.remove('go');if(!anim||reduce){el.textContent=t[i].trim();return}
 var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}.bind(null,s===steps),s*65))})}
 $('pz-flip').addEventListener('click',function(){sfx('flip');n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){show(true)},600)})();
 
