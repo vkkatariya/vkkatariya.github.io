@@ -4,6 +4,16 @@
 
 ---
 
+## Subtle logo look + game sounds (2026-12-06)
+
+Source: `tasks/handover-logo-subtle.md` + `tasks/logo-subtle/` (local, untracked). Branch `feat/logo-subtle` off `dev`.
+Goal: V/K steel blue and champagne at subtle strength, scroll-gliding glass pills, 8-bit game sounds behind an off-by-default button, full-width Contact on phones, Identity hidden on phones.
+
+- [x] 1. Run `python3 tasks/logo-subtle/apply.py` (look, sounds, Contact fix, spec copy, spec updates)
+- [x] 2. Verify `npm run lint:html` and full Playwright suite (192 tests)
+- [x] 3. Visual QA at 1440/800/390/360, dark + light; sound on/off/reload; reduced motion
+- [ ] 4. DEVLOG entry, commit allowed files, push `feat/logo-subtle`, open PR to `dev` (no merge or deploy)
+
 ## Playful home widgets (2026-12-05)
 
 Source: `tasks/handover-playful-widgets.md` + `tasks/playful/` (local, untracked). Branch `feat/playful-widgets` off `dev` (PR #59 `#home-glass` already merged).

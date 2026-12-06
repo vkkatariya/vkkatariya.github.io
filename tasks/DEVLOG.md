@@ -5,6 +5,21 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-06] opencode — feat/logo-subtle · subtle V/K look, game sounds, phone Contact fix
+
+**Mode:** Execution
+**Did:**
+- Branched `feat/logo-subtle` off `dev` (`da6b121`) and ran `python3 tasks/logo-subtle/apply.py` verbatim; every anchor matched on the first pass, no manual game edits.
+- Applied the subtle steel-blue/champagne tile light (1px outline, no hue bar), the two scroll-gliding glass pills, the V/K gradient on selected pills/buttons/name, the phone rule (Identity hidden, Contact full width) and the off-by-default synthesised game sounds with the bottom-right button.
+- `npm run lint:html` clean. Full Playwright suite on the scratch port-3005 config: 191/192 serial; the one failure was the new repaint test racing the page's 900ms late light pass. Raised that test's pre-observer wait from 600ms to 1500ms (test-only; product JS unchanged) and re-ran `logo-subtle.spec.js` 12/12. Under default parallel load the splash timing and flip-board specs also missed once each; both pass alone and in the serial run, matching the handover's known load flakes.
+- Visual QA at 1440/800/390/360 px, dark and light: 0 horizontal overflow everywhere, Identity hidden at 390/360 and visible at 800/1440, Contact equals grid width on phones and 260px on desktop, tiles show the blue/champagne gradients with a 1px edge, pills move with scroll (CSS scroll timeline) and stay still under reduced motion, sound button home-only (hidden on Projects), sound on/off survives reload, blocked storage safe.
+- Committed both existing specs the apply script edits (`glass-widget.spec.js`, `spa.spec.js`) as well as the handover's listed files; the handover's `git add` line omitted them but leaving them out would break the branch.
+
+**State:** `lint:html` clean; `logo-subtle.spec.js` 12/12; serial full suite 191/192 with the flake now fixed and the spec re-verified. Look and sounds working at all four widths, both themes.
+**Decided:** The repaint-test wait bump is a race fix, not a weakened assertion — it still requires zero tile style writes during scroll. Splash and flip-board flakes are pre-existing timing sensitivity under parallel load; not changed.
+**Blocked / Next:** PR to `dev` open for Vishal's review (no merge or deploy). Full parallel suite may still flake on the known timing specs; use `--workers=1` for a deterministic run.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/glass-widget.spec.js`, `tests/e2e/spa.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-05] Antigravity — feat/playful-widgets · swap 5 home tiles for playful widgets
 
 **Mode:** Execution
