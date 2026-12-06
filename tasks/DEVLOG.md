@@ -4,6 +4,18 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Claude Code (cloud) — dev · diagnostics for the CI-only phone overflow failure
+
+**Mode:** Analytical
+**Did:**
+- The dev→main PR's E2E still fails on `roadmap nav on phones … <w>px` after the settle fix: the page keeps horizontal overflow for the full 5 s poll on the first attempt and passes on the retry. It passes on push runs and locally (full `spa.spec.js` in CI mode: 105/105; no overflowing element at 360 and 559 px), so the earlier "fixed sleep" diagnosis was incomplete. Pull-request runs fail on some heads (0db89c6, f6e02bd) and pass on others (fd11a2f); push runs passed.
+- `tests/e2e/spa.spec.js`: when the overflow check fails it now reports the overflow in px, the viewport, the fonts that did load and the first overflowing elements, so the next red run names the cause.
+
+**State:** test-only; unchanged behaviour when green. Cause still unknown; leading suspect is runner-side font or network timing (Google Fonts) changing the topbar width.
+**Decided:** diagnose before changing any CSS or loosening the assertion.
+**Blocked / Next:** read the detail line from the next failing run, then fix the CSS or pin the fonts in the test.
+**Modified:** `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Claude Code (cloud) — fix/phone-nav-overflow-flake · deflake the phone roadmap-nav spec
 
 **Mode:** Execution
