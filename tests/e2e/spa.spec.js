@@ -215,6 +215,30 @@ test.describe('robustness', () => {
     expect(errors).toEqual([]);
   });
 
+  test('roadmap: ticking topics updates the card, the "x / N" count and the bar, and survives a reload', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.goto(SPA + '#roadmap');
+    const total = await page.evaluate(() => TOPICS.length);
+    await expect(page.locator('#pg-roadmap .topic-card')).toHaveCount(total);
+    await expect(page.locator('#progress-widget')).toBeHidden(); // nothing done yet
+    const first = page.locator('#pg-roadmap .topic-card').first();
+    await first.locator('input[type=checkbox]').check({ force: true });
+    await expect(first).toHaveClass(/completed/);
+    await expect(first.locator('.checkmark')).toHaveText('✓');
+    await expect(first.locator('.topic-check-label span').last()).toHaveText('done');
+    await expect(page.locator('#pw-count')).toHaveText(`1 / ${total}`);
+    await expect.poll(() => page.locator('#pw-bar').evaluate(e => parseFloat(e.style.width))).toBeCloseTo(100 / total, 1);
+    await page.reload();
+    await expect(page.locator('#pg-roadmap .topic-card').first()).toHaveClass(/completed/);
+    await expect(page.locator('#pg-roadmap .topic-card').first().locator('input[type=checkbox]')).toBeChecked();
+    await expect(page.locator('#pw-count')).toHaveText(`1 / ${total}`);
+    await page.locator('#pg-roadmap .topic-card').first().locator('input[type=checkbox]').uncheck({ force: true });
+    await expect(page.locator('#progress-widget')).toBeHidden();
+    await expect(page.locator('#pg-roadmap .topic-card.completed')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
   test('blocked localStorage does not break the page', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
