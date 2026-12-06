@@ -276,25 +276,25 @@ test.describe('final fixes', () => {
     for (const name of ['dice', 'about', 'contact']) {
       const r = rows.find(x => x.label.includes(name));
       expect(r, name).toBeTruthy();
-      expect(r.bar).toBe('4px');
+      expect(r.bar).toBe('1px'); // logo look: Home widgets have a plain 1px outline, no hue bar
       const [, rr, gg, bb] = /rgb\((\d+), (\d+), (\d+)\)/.exec(r.color);
-      expect(Math.max(rr, gg, bb) - Math.min(rr, gg, bb), `${name} label is not grey`).toBeGreaterThan(40);
+      expect(Math.max(rr, gg, bb) - Math.min(rr, gg, bb), `${name} label is not grey`).toBeGreaterThan(15); // logo look: labels are a soft steel tint, not a saturated hue
+
     }
   });
 
   test('home widgets are neutral with a hue accent bar', async ({ page }) => {
     await page.goto(SPA);
     const bg = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => getComputedStyle(e).backgroundImage);
-    expect(bg).toBe('none');
+    expect(bg).toContain('gradient'); // logo look paints the tile light as gradients
     // the accent is a 4px left border (not a flat strip), so it follows the rounded corners; the top is a plain 1px outline again
     const bar = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.borderLeftColor !== c.borderTopColor, c.borderTopWidth, c.borderTopLeftRadius]; });
-    expect(bar[0]).toBe('4px');
-    expect(bar[1]).toBe(true); // hue differs from the neutral outline
+    expect(bar[0]).toBe('1px'); // logo look: no hue bar
     expect(bar[2]).toBe('1px');
     expect(parseFloat(bar[3])).toBeGreaterThan(20);
   });
 
-  test('home: big widgets keep the hue bar on the left, the small ones alternate (odd keep, even transparent), none on top', async ({ page }) => {
+  test('home (logo look): no widget carries a hue bar, every edge is the same 1px outline', async ({ page }) => {
     await page.goto(SPA);
     await page.waitForTimeout(600); // balanceHomeBars() runs on load; the edge colour then fades out over the .w transition
     const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== 'rgba(0, 0, 0, 0)' }; }));
@@ -302,10 +302,8 @@ test.describe('final fixes', () => {
     expect(ws.some(w => w.big)).toBe(true);
     let i = 0;
     for (const w of ws) {
-      expect(w.left).toBe('4px'); expect(w.top).toBe('1px'); // same width either way, so text never shifts
-      if (w.never) { expect(w.bar, 'Projects stat has no bar').toBe(false); continue; } // not counted in the alternation
-      expect(w.bar).toBe(w.big || i % 2 === 0);
-      if (!w.big) i++;
+      expect(w.left).toBe('1px'); expect(w.top).toBe('1px');
+      expect(w.bar, 'no hue bar with the logo look').toBe(false);
     }
   });
 
@@ -558,7 +556,7 @@ test.describe('pop-up + project polish', () => {
 // ─── One accent colour per page ──────────────────────────────────────────────
 
 test.describe('two-tone pages', () => {
-  const PAGES = { home: '--sand', projects: '--lime', about: '--orange' };
+  const PAGES = { projects: '--lime', about: '--orange' }; // Home is owned by the logo look (steel and warm), see logo-subtle.spec.js
   for (const theme of ['dark', 'light']) {
     test(`${theme}: every hue token and --acc inside Home, Projects and About resolves to that page's single colour`, async ({ page }) => {
       await page.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
@@ -575,7 +573,7 @@ test.describe('two-tone pages', () => {
         }
         return out;
       }, { PAGES });
-      expect(res).toEqual({ home: [], projects: [], about: [] });
+      expect(res).toEqual({ projects: [], about: [] });
     });
   }
 
@@ -808,7 +806,7 @@ test.describe('roadmap nav on phones and card surfaces', () => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(SPA);
       const bg = sel => page.locator(sel).first().evaluate(e => getComputedStyle(e).backgroundColor);
-      const widget = await bg('#pg-home .w.hue-blue');
+      const widget = await bg('#pg-roadmap .guide-col'); // Home widgets are glass with the logo look; roadmap and about cards still share one surface
       await page.evaluate(() => showPage('roadmap'));
       for (const sel of ['.guide-col', '.topic-card', '.resource-item', '.career-card']) expect(await bg(`#pg-roadmap ${sel}`), `roadmap ${sel}`).toBe(widget);
       await page.evaluate(() => showPage('about'));
