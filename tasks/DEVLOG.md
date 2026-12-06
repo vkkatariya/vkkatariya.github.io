@@ -4,6 +4,18 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Claude Code (cloud) — dev · stop tracking the third-party skills collection
+
+**Mode:** Execution
+**Did:**
+- Untracked the `mattpocock/skills` collection (40 skills: `.agents/skills/`, the `.claude/skills/` symlinks and `skills-lock.json`; 160 files) with `git rm --cached` and added the three paths to `.gitignore`. The files stay on disk, so local sessions keep the skills; a fresh clone no longer carries them.
+- `.vercelignore` entries for `/.agents` and `/skills-lock.json` are left in place as a harmless second guard.
+
+**State:** repo no longer ships the skills; nothing in the app, tests or CI referenced them.
+**Decided:** untrack and ignore rather than delete, so the skills keep working locally and can be reinstalled from the lock file; history still contains them until the planned history rewrite.
+**Blocked / Next:** `openwiki/operations/tooling-and-validation.md` still describes the skills collection as part of the repo; it will correct itself on the next OpenWiki refresh. Cloud sessions started from a fresh clone will not have these skills unless installed again.
+**Modified:** `.gitignore`, `tasks/DEVLOG.md`; removed from the index: `.agents/**`, `.claude/skills/**`, `skills-lock.json`
+
 ## [2026-12-06] Claude Code (cloud) — dev · diagnostics for the CI-only phone overflow failure
 
 **Mode:** Analytical
