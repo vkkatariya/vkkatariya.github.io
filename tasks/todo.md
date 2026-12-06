@@ -13,7 +13,7 @@ Branch: `fix/codebase-architecture-improvment` off `dev`. Goal: implement and ve
 - [x] Stage 3: `Catalog` + `SearchEngine` + `ProjectDice` pure `in-process` modules (remove DOM scraping) + unit tests
 - [x] Stage 4: `NavigationCoordinator` (declarative `data-nav`/`data-scroll`, unified `Overlay` stack, post-transition scroll, game/progress hooks, `window.showPage`/`openModal` aliases)
 - [x] Stage 5: `BlocksGame` + `PongGame` pure state machines behind shared `CanvasWidgetHost` adapter + unit tests
-- [ ] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills
+- [x] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills
 - [ ] Verify: `npm run lint:html`, `npm run test:unit`, full `npm test` (Playwright), and dark/light visual screenshots
 
 ## Playful home widgets (2026-12-05)

@@ -587,75 +587,9 @@ main {
   color: rgba(8,8,8,.45);
 }
 
-/* ══════════════════════════════════════════
-   CLOCK WIDGET — NothingOS ndot style
-══════════════════════════════════════════ */
-.clock-time {
-  display: flex; align-items: baseline; gap: 2px;
-}
-.clock-h {
-  font-family: var(--font-ndot);
-  font-size: 72px; font-weight: 400;
-  line-height: 1; letter-spacing: -4px;
-  color: var(--w);
-}
-.clock-colon {
-  font-family: var(--font-ndot);
-  font-size: 44px; font-weight: 300;
-  color: var(--w60); line-height: 1;
-  margin: 0 3px;
-  animation: colon-blink 1s step-end infinite;
-}
-@keyframes colon-blink { 50% { opacity: 0 } }
-.clock-m {
-  font-family: var(--font-ndot);
-  font-size: 72px; font-weight: 300;
-  line-height: 1; letter-spacing: -4px;
-  color: var(--w60);
-}
-.clock-date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 2px;
-  color: var(--w60);
-  text-transform: uppercase;
-  margin-top: 6px;
-}
-
-/* ══════════════════════════════════════════
-   SKILL BARS — neomorphic inset track
-══════════════════════════════════════════ */
-.skill-row {
-  display: flex; align-items: center; gap: 9px;
-  margin-bottom: 9px;
-}
-.skill-n {
-  font-family: var(--font-ndot);
-  font-size: 11px; letter-spacing: 0.4px; color: var(--w60);
-  width: 58px; flex-shrink: 0;
-  letter-spacing: .3px;
-}
-.skill-track {
-  flex: 1; height: 3px;
-  border-radius: 2px;
-  background: rgba(0,0,0,.5);
-  /* neomorphic inset */
-  box-shadow: inset 1px 1px 3px rgba(0,0,0,.7), inset -1px -1px 1px rgba(255,255,255,.025);
-  overflow: hidden;
-}
-.skill-fill {
-  height: 100%; border-radius: 2px;
-  background: var(--w);
-  animation: grow 1.4s cubic-bezier(.4,0,.2,1) both;
-  transform-origin: left;
-}
 @keyframes grow {
   from { transform: scaleX(0); opacity: 0 }
   to   { transform: scaleX(1); opacity: 1 }
-}
-.skill-pct {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 0.4px; color: var(--w12);
-  width: 26px; text-align: right;
 }
 
 /* ══════════════════════════════════════════
@@ -716,31 +650,6 @@ main {
 .cc.l2 { background: rgba(255,255,255,.30); }
 .cc.l3 { background: rgba(255,255,255,.55); }
 .cc.l4 { background: rgba(255,255,255,.88); }
-
-/* ══════════════════════════════════════════
-   STACK LIST
-══════════════════════════════════════════ */
-.si {
-  display: flex; align-items: center; gap: 9px;
-  padding: 7px 0;
-  border-bottom: 1px solid rgba(255,255,255,.04);
-}
-.si:last-child { border-bottom: none; padding-bottom: 0; }
-.si-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--w);
-  flex-shrink: 0;
-}
-.si-name {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 0.4px; color: var(--w60);
-  flex: 1; letter-spacing: .3px;
-}
-.si-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--w60);
-  letter-spacing: 1.5px;
-}
 
 /* ══════════════════════════════════════════
    NEO RING (neomorphic progress ring)
@@ -911,8 +820,6 @@ main {
   .s32 { grid-column: span 2; grid-row: span 2; }
   .s41 { grid-column: span 3; grid-row: span 1; }
 
-  .clock-h, .clock-m { font-size: 58px; letter-spacing: -3px; }
-  .clock-colon { font-size: 36px; }
   .proj-title { font-size: 19px; }
 
   .proj-row {
@@ -962,17 +869,8 @@ main {
   .s32 { grid-column: span 2; grid-row: span 2; }
   .s41 { grid-column: span 2; grid-row: span 1; }
 
-  /* Clock — shrink text for 2-col */
-  .clock-h, .clock-m { font-size: 52px; letter-spacing: -3px; }
-  .clock-colon { font-size: 32px; }
-  .clock-date { font-size: 10px; letter-spacing: 1px; }
-
   /* Identity widget — tighter */
   .w .proj-title { font-size: 16px; }
-
-  /* Skills label truncate */
-  .skill-n { width: 46px; font-size: 10px; }
-  .skill-pct { font-size: 10px; }
 
   /* Featured project */
   .proj-title { font-size: 18px; }
@@ -1011,7 +909,6 @@ main {
 @media (max-width: 380px) {
   .grid { grid-template-columns: 1fr; grid-auto-rows: minmax(148px, auto); gap: 9px; }
   .s22, .s21, .s12, .s11, .s32, .s41 { grid-column: span 1; grid-row: span 1; }
-  .clock-h, .clock-m { font-size: 46px; letter-spacing: -2px; }
   .w { padding: 14px; }
 }
 
@@ -2270,13 +2167,6 @@ footer {
 .tl-badge.collab { border-color: rgba(167,139,250,.25); background: rgba(167,139,250,.1); color: var(--purple); }
 .tl-badge.ai { border-color: rgba(52,199,123,.2); background: rgba(52,199,123,.08); color: var(--green); }
 .tl-badge.goal { border-color: rgba(0,212,170,.25); background: rgba(0,212,170,.1); color: var(--acc); }
-/* Skill fill/pct: ≥80 green, 70-79 blue, <70 amber */
-.skill-row.pct-high .skill-pct { color: var(--green); }
-.skill-row.pct-high .skill-fill { background: var(--green); }
-.skill-row.pct-mid .skill-pct { color: var(--blue); }
-.skill-row.pct-mid .skill-fill { background: var(--blue); }
-.skill-row.pct-low .skill-pct { color: var(--amber); }
-.skill-row.pct-low .skill-fill { background: var(--amber); }
 /* Project footer labels: app=blue, collab=purple, ai=green */
 .pfoot-type.app { color: var(--blue); }
 .pfoot-type.collab { color: var(--purple); }
@@ -2570,8 +2460,6 @@ html.light #pg-home .pcard-num { color: var(--w80); }
 #pg-home main { padding-top: 96px; } /* topbar bottom edge is 68px; leaves a 28px gap above the first widget row */
 #pg-projects main, #pg-about main { padding-top: 76px; }
 
-html.light .skill-track { background: rgba(0,0,0,.08); }
-html.light .skill-fill { background: var(--w30); }
 html.light .cc { background: rgba(0,0,0,.08); }
 html.light .cc.l1 { background: rgba(0,0,0,.15); }
 html.light .cc.l2 { background: rgba(0,0,0,.28); }
@@ -2602,19 +2490,6 @@ html.light .w [style*="color: rgba(240,240,240,.85)"] { color: var(--w) !importa
 html.light .w [style*="color:var(--w60)"],
 html.light .w [style*="color: var(--w60)"] { color: var(--w60) !important; }
 
-html.light .skill-track {
-  background: rgba(0,0,0,.08) !important;
-  box-shadow: inset 1px 1px 3px rgba(0,0,0,.12), inset -1px -1px 1px rgba(255,255,255,.5) !important;
-}
-html.light .skill-fill { background: var(--w30) !important; }
-html.light .skill-pct { color: var(--w60); }
-/* Light-mode overrides for home/projects tinted skill bars */
-html.light .skill-row.pct-high .skill-fill { background: var(--green) !important; }
-html.light .skill-row.pct-mid .skill-fill { background: var(--blue) !important; }
-html.light .skill-row.pct-low .skill-fill { background: var(--amber) !important; }
-html.light .skill-row.pct-high .skill-pct { color: var(--green); }
-html.light .skill-row.pct-mid .skill-pct { color: var(--blue); }
-html.light .skill-row.pct-low .skill-pct { color: var(--amber); }
 /* Light-mode overrides for home/projects tinted timeline badges */
 html.light .tl-badge.edu { background: rgba(91,156,246,.1); border-color: rgba(91,156,246,.25); color: var(--blue); }
 html.light .tl-badge.lab { background: rgba(245,181,95,.08); border-color: rgba(245,181,95,.2); color: var(--amber); }
@@ -2888,15 +2763,14 @@ html.light footer.roadmap-footer a { color: var(--w); }
 @media (max-width: 380px) { #pg-home .w[class*="hue-"] { padding-left: 11px; } }
 #pg-home .w[class*="hue-"] .wlbl-row { color: var(--h); }
 #pg-home .w[class*="hue-"] .wlbl-row svg * { stroke: var(--h); }
+#pg-home .w[class*="hue-"] .wlbl-row svg [fill="rgba(255,255,255,.4)"] { fill: var(--h); }
+html.light #pg-home .w[class*="hue-"] .wlbl-row svg [fill="rgba(255,255,255,.4)"] { fill: var(--h) !important; }
 
 /* --- Homepage: type roles. display = titles, mono = labels/chips, read = descriptions, data = numbers.
    w80 for reading text, w for headings, w60 (not w30) for any text that carries meaning. --- */
 #pg-home .wlbl-row, #pg-home .lbl { font-family: var(--mono); color: var(--w60); }
-#pg-home .sub, #pg-home .chip, #pg-home .tl-badge, #pg-home .clock-date { font-family: var(--mono); }
-#pg-home .sub, #pg-home .chip, #pg-home .tl-badge, #pg-home .clock-date, #pg-home .skill-n, #pg-home .si-tag, #pg-home .tl-year { color: var(--w60); }
-#pg-home .skill-n, #pg-home .si-name, #pg-home .si-tag { font-family: var(--mono); }
-#pg-home .skill-n { width: 68px; } /* fits "TypeScript" at 11px mono without touching the bar */
-#pg-home .clock-h, #pg-home .clock-colon, #pg-home .clock-m, #pg-home .skill-pct,
+#pg-home .sub, #pg-home .chip, #pg-home .tl-badge { font-family: var(--mono); }
+#pg-home .sub, #pg-home .chip, #pg-home .tl-badge, #pg-home .tl-year { color: var(--w60); }
 #pg-home .proj-num, #pg-home .pcard-num, #pg-home .tl-year { font-family: var(--data); }
 #pg-home .proj-title { font-family: var(--sans); font-weight: 700; color: var(--w); }
 #pg-home .pcard-title, #pg-home .tl-title { font-family: var(--sans); font-weight: 700; color: var(--w); }
@@ -3341,11 +3215,10 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-roadmap .career-title { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--w); }
 #pg-roadmap .career-title svg.ico { width: 22px; height: 22px; }
 #pg-roadmap .career-tagline { font-family: var(--read); font-size: 15px; letter-spacing: 0; color: var(--w80); margin-top: 4px; }
-/* JS writes an inline status colour on these two; the hue wins */
-#pg-roadmap .career-pct { font-family: var(--data); font-size: 44px; color: var(--h) !important; }
+#pg-roadmap .career-pct { font-family: var(--data); font-size: 44px; color: var(--h); }
 #pg-roadmap .career-pct-label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: none; color: var(--w60); max-width: 110px; }
 #pg-roadmap .career-bar-track { height: 10px; border-radius: 5px; background: var(--w12); box-shadow: none; }
-#pg-roadmap .career-bar-fill { border-radius: 0 5px 5px 0; background: var(--h) !important; }
+#pg-roadmap .career-bar-fill { border-radius: 0 5px 5px 0; background: var(--h); }
 #pg-roadmap .career-section-label { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: none; color: var(--w60); }
 #pg-roadmap .career-chips { gap: 6px; }
 
@@ -3722,10 +3595,6 @@ html:root.light{--w60:#404347}
 :root.light #pg-home .w[class*="hue-"] .wlbl-row{color:color-mix(in srgb,var(--h) 72%,#000)}
 :root.light #pg-about .edu-badge{color:color-mix(in srgb,var(--pc) 70%,#000)}
 
-/* solid fallback */
-@media (prefers-reduced-transparency:reduce){html:root,html:root.light{--gl-fill:var(--bg2);--gl-blur:0px}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root,html:root.light{--gl-fill:var(--bg2)}}
-
 /* ── Try-the-glass widget: three <html> attributes override the glass variables (defaults on / light / glow = the base look above) ── */
 html:root[data-gls="medium"]{--gl-fill:rgba(255,255,255,.065);--gl-blur:18px}
 html:root[data-gls="strong"]{--gl-fill:rgba(255,255,255,.085);--gl-blur:28px}
@@ -3748,7 +3617,6 @@ html:root[data-gl="off"] #gl-bg{display:none}
 #home-glass button:focus-visible{outline:2px solid var(--c-home);outline-offset:2px}
 #home-glass button[aria-pressed="true"]{background:var(--w);border-color:var(--w);color:var(--bg)}
 #home-glass button:disabled{opacity:.4;cursor:default}
-@media (min-width:381px) and (max-width:560px){#pg-home .grid{grid-auto-flow:row dense}}
 @media (max-width:560px){#home-glass button{min-height:32px}#home-glass .gx-k{width:100%}#home-glass .gx{gap:8px}}
 /* fallbacks come last so no saved choice can override them */
 @media (prefers-reduced-transparency:reduce){html:root[data-gl][data-gls][data-glb],html:root.light[data-gl][data-gls][data-glb]{--gl-fill:var(--bg2);--gl-blur:0px}}
@@ -6962,12 +6830,6 @@ const CAREERS = [
 // ═══════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════
-function pctColor(p) {
-  if (p <= 50) return 'var(--blue)';
-  if (p <= 69) return 'var(--amber)';
-  return 'var(--green)';
-}
-
 function esc(str) { return window.VKCore.esc(str); }
 
 // ═══════════════════════════════════════════
@@ -7101,7 +6963,6 @@ function updateProgressWidget(saved) {
   grid.innerHTML = '';
 
   CAREERS.forEach((c, idx) => {
-    const color = pctColor(c.pct);
     const card = document.createElement('article');
     card.className = 'pcard career-card glass-card';
     card.dataset.pct = c.pct;
@@ -7117,11 +6978,11 @@ function updateProgressWidget(saved) {
         <p class="career-tagline">${esc(c.tagline)}</p>
       </div>
       <div class="career-pct-row">
-        <span class="career-pct" style="color:${color}">${c.pct}%</span>
+        <span class="career-pct">${c.pct}%</span>
         <span class="career-pct-label">CS Fundamentals Required</span>
       </div>
       <div class="career-bar-track">
-        <div class="career-bar-fill" style="background:${color}" data-target="${c.pct}"></div>
+        <div class="career-bar-fill" data-target="${c.pct}"></div>
       </div>
       <div>
         <div class="career-section-label">CS Required</div>
