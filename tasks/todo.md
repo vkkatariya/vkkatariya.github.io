@@ -10,7 +10,7 @@ Branch: `fix/codebase-architecture-improvment` off `dev`. Goal: implement and ve
 
 - [x] Stage 1: `PreferenceStore` module (`vk-theme`, `vk-glass`, `vk-tetris` non-negative clamped, `cs-roadmap-progress`, `pf-search-recent`) + `node --test` unit tests
 - [x] Stage 2: `GridAlternation` pure solver unifying Home, Projects, Roadmap, and About (drop Projects `:nth-child` approximations) + unit tests
-- [ ] Stage 3: `Catalog` + `SearchEngine` + `ProjectDice` pure `in-process` modules (remove DOM scraping) + unit tests
+- [x] Stage 3: `Catalog` + `SearchEngine` + `ProjectDice` pure `in-process` modules (remove DOM scraping) + unit tests
 - [ ] Stage 4: `NavigationCoordinator` (declarative `data-nav`/`data-scroll`, unified `Overlay` stack, post-transition scroll, game/progress hooks, `window.showPage`/`openModal` aliases)
 - [ ] Stage 5: `BlocksGame` + `PongGame` pure state machines behind shared `CanvasWidgetHost` adapter + unit tests
 - [ ] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills

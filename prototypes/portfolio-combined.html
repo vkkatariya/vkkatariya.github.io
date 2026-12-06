@@ -4025,7 +4025,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
         hi there
       </div>
       <button type="button" class="pz-hit" id="pz-eyes-hit" aria-label="Blink"><span id="pz-eyes-art" style="display:flex;justify-content:center;width:100%"></span></button>
-      <div class="pz-ft"><span>8 projects shipped</span></div>
+      <div class="pz-ft"><span id="pz-proj-count">8 projects shipped</span></div>
     </div>
 
     <!-- 12 · HERMES OAUTH FORK · 1×1 — auto-placed at col4 row5 -->
@@ -6181,7 +6181,204 @@ html:root[data-gl="off"] #gl-bg{display:none}
     });
   }
 
+  function esc(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var ROUTES = ['home', 'projects', 'roadmap', 'about', 'me'];
+  var PUBLIC_PAGES = ['home', 'projects', 'roadmap', 'about'];
+  var PAGE_DOCS = [
+    { t: 'page', pg: 'home', ti: 'Home', tx: 'Landing page: identity, live widgets and highlights', ic: 'i-home', h: 'blue', meta: [] },
+    { t: 'page', pg: 'projects', ti: 'Projects', tx: 'Case studies and what each one is built with', ic: 'i-box', h: 'teal', meta: [] },
+    { t: 'page', pg: 'roadmap', ti: 'CS Roadmap', tx: 'Learning path, core topics, career paths and timeline', ic: 'i-map', h: 'indigo', meta: [] },
+    { t: 'page', pg: 'about', ti: 'About', tx: 'Education, interests and languages', ic: 'i-figure', h: 'purple', meta: [] }
+  ];
+  var PROJECTS = [
+    { id: 'finance-buddy', num: '01 / 08', title: 'Finance Buddy', indexTitle: 'Finance Buddy', hue: 'blue', sub: 'Personal finance tracker', tags: ['SvelteKit', 'PostgreSQL', 'Chart.js'] },
+    { id: 'homelab', num: '02 / 08', title: 'Homelab Dashboard', indexTitle: 'Homelab Dashboard', hue: 'teal', sub: 'Realtime ops · 2-node cluster', tags: ['Fastify', 'WebSocket', 'Docker'] },
+    { id: 'typeshift', num: '03 / 08', title: 'TypeShift', indexTitle: 'TypeShift', hue: 'cyan', sub: 'Cross-platform AI · collab', tags: ['Kotlin', 'Swift', 'C#'] },
+    { id: 'orlon-bot', num: '04 / 08', title: 'orlon-bot', indexTitle: 'orlon-bot', hue: 'indigo', sub: 'QLoRA fine-tune · Telegram', tags: ['Python', 'QLoRA', 'Unsloth'] },
+    { id: 'portfolio-website', num: '05 / 08', title: 'Portfolio Website', indexTitle: 'Portfolio Website', hue: 'purple', sub: 'This site · Vercel + Tailscale', tags: ['SvelteKit', 'Vercel', 'Tailscale', 'Liquid Glass'] },
+    { id: 'hermes-desktop-oauth', num: '06 / 08', title: 'Hermes One OAuth Fork', indexTitle: 'Hermes One (OAuth fork)', hue: 'pink', sub: 'Hermes One · OAuth for gated dashboards', tags: ['Electron', 'TypeScript', 'React 18', 'Vite', 'Tailwind', 'better-sqlite3'] },
+    { id: 'openclaw-dashboard', num: '07 / 08', title: 'OpenClaw Dashboard', indexTitle: 'OpenClaw Dashboard', hue: 'orange', sub: 'Control UI for OpenClaw gateway', tags: ['React', 'TypeScript', 'WebSocket', 'Neopop'] },
+    { id: 'unilox-fitness-ai', num: '08 / 08', title: 'UNILOX Fitness AI', indexTitle: 'UNILOX Fitness AI', hue: 'lime', sub: 'AI Gym & Fitness Assistant · 7 modules', tags: ['Next.js 14', 'FastAPI', 'MediaPipe', 'HuggingFace', 'PostgreSQL', 'MQTT'] }
+  ];
+
+  var SEARCH_TYPE = { page: 'Pages', project: 'Projects', topic: 'Roadmap topics', path: 'Roadmap', about: 'About', home: 'Home' };
+  var SEARCH_LIMIT = { page: 4, project: 4, topic: 5, path: 6, about: 4, home: 4 };
+  var SEARCH_MULT = { page: 1.25, project: 1.2, topic: 1.1, path: 1, about: 1, home: 1 };
+  var SEARCH_PG_OF = { project: 'projects', topic: 'roadmap', path: 'roadmap', about: 'about', home: 'home' };
+  var SEARCH_FILTERS = [['all', 'all pages'], ['projects', 'projects'], ['roadmap', 'roadmap'], ['about', 'about'], ['home', 'home']];
+
+  function cleanText(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function normText(s) { return String(s).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function tokenize(s) {
+    return normText(s).split(/[^a-z0-9%.+#]+/).map(function (t) { return t.replace(/^\.+|\.+$/g, ''); }).filter(Boolean);
+  }
+  function rxEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function lev1(a, b) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    if (la === lb) {
+      var k = 0;
+      while (k < la && a[k] === b[k]) k++;
+      if (k < la - 1 && a[k] === b[k + 1] && a[k + 1] === b[k] && a.slice(k + 2) === b.slice(k + 2)) return true;
+    }
+    var i = 0, j = 0, e = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++e > 1) return false;
+      if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+    }
+    return e + (la - i) + (lb - j) <= 1;
+  }
+  function pref(arr, t) { return t.length >= 2 && arr.some(function (a) { return a.indexOf(t) === 0; }); }
+  function fuzzy(arr, t) { return arr.some(function (a) { return a.length >= 4 && lev1(a, t); }); }
+  function tokScore(t, d) {
+    if (d.tT.indexOf(t) > -1) return 10;
+    if (pref(d.tT, t)) return 6;
+    if (d.xT.indexOf(t) > -1) return 4;
+    if (pref(d.xT, t)) return 3;
+    if (t.length >= 3 && d.nT.indexOf(t) > -1) return 2.5;
+    if (t.length >= 3 && d.nX.indexOf(t) > -1) return 1.5;
+    if (t.length >= 5 && (fuzzy(d.tT, t) || fuzzy(d.xT, t))) return 1;
+    return 0;
+  }
+  function prepareDocs(rawDocs) {
+    var docs = [];
+    (rawDocs || []).forEach(function (src) {
+      if (src.pg === 'me') return; // private page is never indexed
+      var ti = cleanText(src.ti);
+      if (!ti) return;
+      var tx = cleanText(src.tx).slice(0, 1500);
+      var d = {};
+      for (var k in src) d[k] = src[k];
+      d.ti = ti; d.tx = tx;
+      d.i = docs.length;
+      d.nT = normText(ti); d.nX = normText(tx);
+      d.tT = tokenize(ti); d.xT = tokenize(tx);
+      docs.push(d);
+    });
+    return docs;
+  }
+  function searchDocs(docs, q, filter) {
+    var qt = tokenize(q);
+    if (!qt.length) return [];
+    var f = filter || 'all';
+    var phrase = qt.join(' '), out = [];
+    (docs || []).forEach(function (d) {
+      if (f !== 'all' && d.pg !== f) return;
+      var sum = 0;
+      for (var idx = 0; idx < qt.length; idx++) {
+        var s = tokScore(qt[idx], d);
+        if (!s) return;
+        sum += s;
+      }
+      if (qt.length > 1) {
+        if (d.nT.indexOf(phrase) > -1) sum += 12;
+        else if (d.nX.indexOf(phrase) > -1) sum += 6;
+      }
+      out.push({ d: d, s: sum * (SEARCH_MULT[d.t] || 1) });
+    });
+    return out.sort(function (a, b) { return b.s - a.s || a.d.i - b.d.i; });
+  }
+  function rxFor(q) {
+    var parts = tokenize(q).filter(function (t) { return t.length >= 2; }).map(rxEsc);
+    return parts.length ? new RegExp('(' + parts.join('|') + ')', 'gi') : null;
+  }
+  function markHtml(raw, rx) {
+    if (!rx) return esc(raw);
+    var out = '', last = 0, m;
+    rx.lastIndex = 0;
+    while ((m = rx.exec(raw))) {
+      if (m[0] === '') break;
+      out += esc(raw.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(raw.slice(last));
+  }
+  function snippet(raw, rx) {
+    if (raw.length <= 150 || !rx) return raw.length > 150 ? raw.slice(0, 150).replace(/\s+\S*$/, '') + '…' : raw;
+    rx.lastIndex = 0;
+    var m = rx.exec(raw), at = m ? m.index : 0;
+    var a = Math.max(0, at - 50), b = Math.min(raw.length, a + 150);
+    var t = raw.slice(a, b);
+    if (a > 0) t = '…' + t.replace(/^\S*\s/, '');
+    if (b < raw.length) t = t.replace(/\s+\S*$/, '') + '…';
+    return t;
+  }
+
+  function buildCatalogDocs(opts) {
+    var cfg = opts || {};
+    var docs = PAGE_DOCS.slice();
+    var readProject = cfg.readProject || function (p) { return p.sub + ' ' + p.tags.join(' '); };
+    PROJECTS.forEach(function (p) {
+      var detail = readProject(p);
+      docs.push({
+        t: 'project', pg: 'projects', id: p.id, ti: p.title,
+        tx: typeof detail === 'string' ? detail : (detail && detail.tx) || '',
+        el: detail && detail.el ? detail.el : null,
+        ic: 'i-box', h: p.hue, meta: [p.num || 'project']
+      });
+    });
+    (cfg.topics || []).forEach(function (t) {
+      docs.push({
+        t: 'topic', pg: 'roadmap', topicId: t.id, ti: t.name, ic: 'i-grad', h: 'teal',
+        tx: [t.desc, t.what].concat(t.why || [], (t.learn || []).map(function (c) { return c.cat + ' ' + c.items.join(' '); }),
+          (t.projects || []).map(function (g) { return g.items.join(' '); }), (t.resources || []).map(function (r) { return r.name; })).join(' '),
+        meta: [t.phase || 'topic', t.badge || '']
+      });
+    });
+    (cfg.careers || []).forEach(function (c) {
+      docs.push({
+        t: 'path', pg: 'roadmap', ti: c.title, ic: 'i-briefcase', h: 'indigo',
+        tx: [c.title, c.tagline, c.pct + '% CS Fundamentals Required', (c.csReq || []).join(' '), (c.additional || []).join(' ')].join(' '),
+        careerTitle: c.title,
+        meta: ['career path']
+      });
+    });
+    if (typeof cfg.collectExtra === 'function') {
+      (cfg.collectExtra() || []).forEach(function (d) { docs.push(d); });
+    }
+    return prepareDocs(docs);
+  }
+
+  function pickProject(projects, rng, prevIndex) {
+    if (!projects || !projects.length) return null;
+    var rand = rng || Math.random;
+    var i;
+    do { i = Math.floor(rand() * projects.length); } while (projects.length > 1 && i === prevIndex);
+    return { index: i, project: projects[i] };
+  }
+  function rollFace(rng) { return 1 + Math.floor((rng || Math.random)() * 6); }
+
   var VKCore = {
+    esc: esc,
+    Catalog: {
+      ROUTES: ROUTES,
+      PUBLIC_PAGES: PUBLIC_PAGES,
+      PROJECTS: PROJECTS,
+      buildDocs: buildCatalogDocs
+    },
+    SearchEngine: {
+      TYPE: SEARCH_TYPE,
+      LIMIT: SEARCH_LIMIT,
+      PG_OF: SEARCH_PG_OF,
+      FILTERS: SEARCH_FILTERS,
+      clean: cleanText,
+      norm: normText,
+      tok: tokenize,
+      lev1: lev1,
+      prepareDocs: prepareDocs,
+      search: searchDocs,
+      rxFor: rxFor,
+      mark: markHtml,
+      snippet: snippet
+    },
+    ProjectDice: {
+      pickProject: pickProject,
+      rollFace: rollFace
+    },
     GridAlternation: {
       solveCheckerboard: solveCheckerboard,
       solveHomeBars: solveHomeBars
@@ -6571,9 +6768,7 @@ function pctColor(p) {
   return 'var(--green)';
 }
 
-function esc(str) {
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
+function esc(str) { return window.VKCore.esc(str); }
 
 // ═══════════════════════════════════════════
 // RENDER TOPICS
@@ -7090,7 +7285,7 @@ const chartObserver = new IntersectionObserver((entries) => {
 const financeChartWrap = document.getElementById('finance-buddy');
 if (financeChartWrap) chartObserver.observe(financeChartWrap);
 
-const ROUTES = ['home','projects','roadmap','about','me'];
+const ROUTES = window.VKCore.Catalog.ROUTES;
 function showPage(id, opts) {
   const options = opts || {};
   if (!ROUTES.includes(id)) return; // let in-page anchors work normally
@@ -7140,16 +7335,12 @@ function showPage(id, opts) {
   }
   if (typeof queueBars === 'function') queueBars();
 }
-// ── Site search (Ctrl/Cmd+K or "/"): index crawled from the live DOM + TOPICS, ranked client-side.
+// ── Site search (Ctrl/Cmd+K or "/"): backed by VKCore.Catalog + VKCore.SearchEngine.
 // #pg-me is the private gate page and is never indexed.
 (function () {
-  const PAGES = ROUTES.filter(p => p !== 'me');
-  const TYPE = { page: 'Pages', project: 'Projects', topic: 'Roadmap topics', path: 'Roadmap', about: 'About', home: 'Home' };
-  const LIMIT = { page: 4, project: 4, topic: 5, path: 6, about: 4, home: 4 };
-  const MULT = { page: 1.25, project: 1.2, topic: 1.1, path: 1, about: 1, home: 1 };
-  const PG_OF = { project: 'projects', topic: 'roadmap', path: 'roadmap', about: 'about', home: 'home' };
-  const FILTERS = [['all', 'all pages'], ['projects', 'projects'], ['roadmap', 'roadmap'], ['about', 'about'], ['home', 'home']];
-  const RK = 'pf-search-recent';
+  const SE = window.VKCore.SearchEngine, CAT = window.VKCore.Catalog;
+  const PAGES = CAT.PUBLIC_PAGES;
+  const TYPE = SE.TYPE, LIMIT = SE.LIMIT, PG_OF = SE.PG_OF, FILTERS = SE.FILTERS;
 
   const ov = document.getElementById('sxOv'), inp = document.getElementById('sxQ'), resEl = document.getElementById('sxRes');
   const flEl = document.getElementById('sxFl'), cnt = document.getElementById('sxCount');
@@ -7160,114 +7351,50 @@ function showPage(id, opts) {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   const kh = document.getElementById('sxKbd'); if (kh) kh.textContent = isMac ? '⌘K' : 'Ctrl K';
 
-  // ── text helpers ──
-  const clean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
-  const norm = s => String(s).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const tok = s => norm(s).split(/[^a-z0-9%.+#]+/).map(t => t.replace(/^\.+|\.+$/g, '')).filter(Boolean);
-  const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const hueOf = el => { const h = el && el.closest('[class*="hue-"]'); const m = h && /hue-(\w+)/.exec(h.className); return m ? m[1] : 'blue'; };
-  const textOf = el => clean(el ? el.textContent : '');
+  const textOf = el => SE.clean(el ? el.textContent : '');
 
-  // ── index ──
   function buildIndex() {
-    const docs = [];
-    const add = d => { d.tx = clean(d.tx).slice(0, 1500); d.ti = clean(d.ti); if (d.ti) docs.push(d); };
-
-    [['home', 'Home', 'Landing page: identity, live widgets and highlights', 'i-home', 'blue'],
-     ['projects', 'Projects', 'Case studies and what each one is built with', 'i-box', 'teal'],
-     ['roadmap', 'CS Roadmap', 'Learning path, core topics, career paths and timeline', 'i-map', 'indigo'],
-     ['about', 'About', 'Education, interests and languages', 'i-figure', 'purple']
-    ].forEach(p => add({ t: 'page', pg: p[0], ti: p[1], tx: p[2], ic: p[3], h: p[4], meta: [] }));
-
-    document.querySelectorAll('#pg-projects .cs-section').forEach(el => add({
-      t: 'project', pg: 'projects', ti: textOf(el.querySelector('.cs-title')), tx: textOf(el), ic: 'i-box', h: hueOf(el), el,
-      meta: [textOf(el.querySelector('.cs-number')) || 'project']
-    }));
-
-    (typeof TOPICS !== 'undefined' ? TOPICS : []).forEach(t => add({
-      t: 'topic', pg: 'roadmap', ti: t.name, ic: 'i-grad', h: 'teal', open: () => openTopic(t.id),
-      tx: [t.desc, t.what].concat(t.why || [], (t.learn || []).map(c => c.cat + ' ' + c.items.join(' ')),
-        (t.projects || []).map(g => g.items.join(' ')), (t.resources || []).map(r => r.name)).join(' '),
-      meta: [t.phase || 'topic', t.badge || '']
-    }));
-
-    document.querySelectorAll('#pg-roadmap .tl-item').forEach(el => {
-      const head = el.querySelector('.tl-header');
-      add({ t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.tl-title')), tx: textOf(el), ic: 'i-map', h: hueOf(el), el: head || el,
-        open: head && (() => openTimeline(el, head)), meta: [textOf(el.querySelector('.tl-month')) || 'timeline'] });
+    const docs = CAT.buildDocs({
+      topics: typeof TOPICS !== 'undefined' ? TOPICS : [],
+      careers: typeof CAREERS !== 'undefined' ? CAREERS : [],
+      readProject: p => {
+        const el = document.getElementById(p.id);
+        return { el, tx: el ? textOf(el) : (p.sub + ' ' + p.tags.join(' ')) };
+      },
+      collectExtra: () => {
+        const out = [];
+        document.querySelectorAll('#pg-roadmap .tl-item').forEach(el => {
+          const head = el.querySelector('.tl-header');
+          out.push({ t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.tl-title')), tx: textOf(el), ic: 'i-map', h: hueOf(el), el: head || el,
+            open: head && (() => openTimeline(el, head)), meta: [textOf(el.querySelector('.tl-month')) || 'timeline'] });
+        });
+        document.querySelectorAll('#pg-roadmap .resource-item').forEach(el => out.push({
+          t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.resource-name')) || textOf(el), tx: textOf(el), ic: 'i-book', h: 'purple', el, meta: ['resource']
+        }));
+        document.querySelectorAll('#pg-about .edu-card').forEach(el => out.push({
+          t: 'about', pg: 'about', ti: textOf(el.querySelector('.edu-degree')) + ' · ' + textOf(el.querySelector('.edu-inst')), tx: textOf(el), ic: 'i-grad', h: hueOf(el), el, meta: ['education']
+        }));
+        document.querySelectorAll('#pg-about .int-card').forEach(el => out.push({
+          t: 'about', pg: 'about', ti: textOf(el.querySelector('.int-title')), tx: textOf(el), ic: 'i-bulb', h: hueOf(el), el, meta: ['interest']
+        }));
+        document.querySelectorAll('#pg-about .lang-card').forEach(el => out.push({
+          t: 'about', pg: 'about', ti: textOf(el.querySelector('.lang-name')), tx: textOf(el), ic: 'i-globe', h: hueOf(el), el, meta: ['language']
+        }));
+        document.querySelectorAll('#pg-home .w').forEach(el => {
+          const lbl = textOf(el.querySelector('.wlbl-row, .wlbl'));
+          if (lbl) out.push({ t: 'home', pg: 'home', ti: lbl, tx: textOf(el), ic: 'i-layers', h: hueOf(el), el, meta: ['home widget'] });
+        });
+        return out;
+      }
     });
-    document.querySelectorAll('#careers-grid .career-card').forEach(el => add({
-      t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('h3, h4, .career-title')), tx: textOf(el), ic: 'i-briefcase', h: 'indigo', el, meta: ['career path']
-    }));
-    document.querySelectorAll('#pg-roadmap .resource-item').forEach(el => add({
-      t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.resource-name')) || textOf(el), tx: textOf(el), ic: 'i-book', h: 'purple', el, meta: ['resource']
-    }));
-
-    document.querySelectorAll('#pg-about .edu-card').forEach(el => add({
-      t: 'about', pg: 'about', ti: textOf(el.querySelector('.edu-degree')) + ' · ' + textOf(el.querySelector('.edu-inst')), tx: textOf(el), ic: 'i-grad', h: hueOf(el), el, meta: ['education']
-    }));
-    document.querySelectorAll('#pg-about .int-title').forEach(t => { const el = t.parentElement; add({
-      t: 'about', pg: 'about', ti: textOf(t), tx: textOf(el), ic: 'i-bulb', h: hueOf(el), el, meta: ['interest'] }); });
-    document.querySelectorAll('#pg-about .lang-name').forEach(t => { const el = t.parentElement; add({
-      t: 'about', pg: 'about', ti: textOf(t), tx: textOf(el), ic: 'i-globe', h: hueOf(el), el, meta: ['language'] }); });
-
-    document.querySelectorAll('#pg-home .w').forEach(el => {
-      const lbl = textOf(el.querySelector('.wlbl-row, .wlbl'));
-      if (lbl) add({ t: 'home', pg: 'home', ti: lbl, tx: textOf(el), ic: 'i-layers', h: hueOf(el), el, meta: ['home widget'] });
-    });
-
-    docs.forEach((d, i) => {
-      d.i = i; d.nT = norm(d.ti); d.nX = norm(d.tx); d.tT = tok(d.ti); d.xT = tok(d.tx);
+    docs.forEach(d => {
+      if (d.t === 'topic' && d.topicId != null) d.open = () => openTopic(d.topicId);
+      if (d.careerTitle && !d.el) {
+        d.el = [...document.querySelectorAll('#careers-grid .career-card')].find(c => textOf(c.querySelector('.career-title')) === d.careerTitle) || null;
+      }
     });
     return docs;
-  }
-
-  // ── ranking: exact title word > title prefix > text word > text prefix > substring > one-typo ──
-  const pref = (arr, t) => t.length >= 2 && arr.some(a => a.indexOf(t) === 0);
-  function lev1(a, b) {
-    const la = a.length, lb = b.length;
-    if (Math.abs(la - lb) > 1) return false;
-    if (la === lb) { let k = 0; while (k < la && a[k] === b[k]) k++; if (k < la - 1 && a[k] === b[k + 1] && a[k + 1] === b[k] && a.slice(k + 2) === b.slice(k + 2)) return true; }
-    let i = 0, j = 0, e = 0;
-    while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
-    return e + (la - i) + (lb - j) <= 1;
-  }
-  const fuzzy = (arr, t) => arr.some(a => a.length >= 4 && lev1(a, t));
-  function tokScore(t, d) {
-    if (d.tT.includes(t)) return 10; if (pref(d.tT, t)) return 6;
-    if (d.xT.includes(t)) return 4; if (pref(d.xT, t)) return 3;
-    if (t.length >= 3 && d.nT.includes(t)) return 2.5; if (t.length >= 3 && d.nX.includes(t)) return 1.5;
-    if (t.length >= 5 && (fuzzy(d.tT, t) || fuzzy(d.xT, t))) return 1;
-    return 0;
-  }
-  function search(q, f) {
-    const qt = tok(q); if (!qt.length) return [];
-    const phrase = qt.join(' '), out = [];
-    DOCS.forEach(d => {
-      if (f !== 'all' && d.pg !== f) return;
-      let sum = 0;
-      for (const t of qt) { const s = tokScore(t, d); if (!s) return; sum += s; }
-      if (qt.length > 1) { if (d.nT.includes(phrase)) sum += 12; else if (d.nX.includes(phrase)) sum += 6; }
-      out.push({ d, s: sum * MULT[d.t] });
-    });
-    return out.sort((a, b) => b.s - a.s || a.d.i - b.d.i);
-  }
-  function rxFor(q) {
-    const parts = tok(q).filter(t => t.length >= 2).map(rxEsc);
-    return parts.length ? new RegExp('(' + parts.join('|') + ')', 'gi') : null;
-  }
-  function mark(raw, rx) {
-    if (!rx) return esc(raw);
-    let out = '', last = 0, m; rx.lastIndex = 0;
-    while ((m = rx.exec(raw))) { if (m[0] === '') break; out += esc(raw.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>'; last = m.index + m[0].length; }
-    return out + esc(raw.slice(last));
-  }
-  function snippet(raw, rx) {
-    if (raw.length <= 150 || !rx) return raw.length > 150 ? raw.slice(0, 150).replace(/\s+\S*$/, '') + '…' : raw;
-    rx.lastIndex = 0; const m = rx.exec(raw), at = m ? m.index : 0;
-    const a = Math.max(0, at - 50), b = Math.min(raw.length, a + 150);
-    let t = raw.slice(a, b); if (a > 0) t = '…' + t.replace(/^\S*\s/, ''); if (b < raw.length) t = t.replace(/\s+\S*$/, '') + '…';
-    return t;
   }
 
   // ── recents (delegated to VKPrefs) ──
@@ -7281,18 +7408,18 @@ function showPage(id, opts) {
     const meta = ['<span>' + esc(TYPE[d.t].replace(/s$/, '')) + '</span>'].concat(d.meta.filter(Boolean).map(m => '<span>' + esc(m) + '</span>')).join('');
     return '<div class="sx-item hue-' + esc(d.h) + '" data-pg="' + esc(d.pg) + '" role="option" id="sxo' + idx + '" data-i="' + idx + '" aria-selected="false">' +
       '<span class="sx-ri"><svg aria-hidden="true"><use href="#' + d.ic + '"/></svg></span>' +
-      '<span><div class="sx-rt">' + mark(d.ti, rx) + '</div>' + (d.tx ? '<div class="sx-rx">' + mark(snippet(d.tx, rx), rx) + '</div>' : '') + '<div class="sx-rm">' + meta + '</div></span></div>';
+      '<span><div class="sx-rt">' + SE.mark(d.ti, rx) + '</div>' + (d.tx ? '<div class="sx-rx">' + SE.mark(SE.snippet(d.tx, rx), rx) + '</div>' : '') + '<div class="sx-rm">' + meta + '</div></span></div>';
   }
   function render() {
     const q = inp.value; let h = ''; flat = []; active = -1;
-    if (!tok(q).length) {
+    if (!SE.tok(q).length) {
       h += '<div class="sx-grp">Jump to a page</div>';
       DOCS.filter(d => d.t === 'page').forEach(d => { flat.push(d); h += item(d, null, flat.length - 1); });
       const r = recent();
       if (r.length) h += '<div class="sx-empty"><div>Recent</div><div class="sx-sug">' + r.map(x => chipBtn('data-q', x, x)).join('') + '</div></div>';
       cnt.textContent = DOCS.length + ' entries indexed';
     } else {
-      const rs = search(q, flt), rx = rxFor(q), by = {};
+      const rs = SE.search(DOCS, q, flt), rx = SE.rxFor(q), by = {};
       Object.keys(TYPE).forEach(t => { by[t] = []; });
       rs.forEach(r => { if (by[r.d.t].length < LIMIT[r.d.t]) by[r.d.t].push(r.d); });
       Object.keys(TYPE).forEach(t => {
@@ -7516,15 +7643,17 @@ function wink(){blink=true;draw();setTimeout(function(){blink=false;draw()},150)
 $('pz-eyes-hit').addEventListener('click',wink);
 if(!reduce)setInterval(function(){if(!document.hidden&&Math.random()<.5)wink()},2600);draw()})();
 
-/* 5 · project dice */
-(function(){var spots={1:[[5,5]],2:[[2,2],[8,8]],3:[[2,2],[5,5],[8,8]],4:[[2,2],[8,2],[2,8],[8,8]],5:[[2,2],[8,2],[5,5],[2,8],[8,8]],6:[[2,2],[8,2],[2,5],[8,5],[2,8],[8,8]]},pick=null,prev=-1,busy=false;
+/* 5 · project dice (backed by Catalog + ProjectDice) */
+(function(){var CAT=window.VKCore.Catalog,DICE=window.VKCore.ProjectDice;
+var spots={1:[[5,5]],2:[[2,2],[8,8]],3:[[2,2],[5,5],[8,8]],4:[[2,2],[8,2],[2,8],[8,8]],5:[[2,2],[8,2],[5,5],[2,8],[8,8]],6:[[2,2],[8,2],[2,5],[8,5],[2,8],[8,8]]},pick=null,prev=-1,busy=false;
+var cnt=$('pz-proj-count');if(cnt)cnt.textContent=CAT.PROJECTS.length+' projects shipped';
 function face(n){$('pz-die').innerHTML=dots(11,11,6,function(x,y){if(spots[n].some(function(p){return Math.abs(x-p[0])+Math.abs(y-p[1])<=1}))return L;if((x===0||x===10||y===0||y===10)&&!((x===0||x===10)&&(y===0||y===10)))return W;return null})}
 var go=$('pz-open');
-$('pz-roll').addEventListener('click',function(){if(busy)return;var cards=[].slice.call(document.querySelectorAll('#pg-projects a.pi'));if(!cards.length)return;
-var i;do{i=Math.random()*cards.length|0}while(cards.length>1&&i===prev);prev=i;busy=true;go.disabled=true;go.textContent='rolling…';
+$('pz-roll').addEventListener('click',function(){if(busy)return;var res=DICE.pickProject(CAT.PROJECTS,Math.random,prev);if(!res)return;
+prev=res.index;busy=true;go.disabled=true;go.textContent='rolling…';
 var b=this;b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll');
-setTimeout(function(){face(1+(Math.random()*6|0));pick=cards[i];var t=pick.querySelector('.pi-title');go.textContent=(t?t.textContent.trim():'project')+' →';go.disabled=false;busy=false},reduce?0:500)});
-go.addEventListener('click',function(){if(!pick)return;showPage('projects');pick.click()});face(5)})();
+setTimeout(function(){face(DICE.rollFace(Math.random));pick=res.project;go.textContent=pick.indexTitle+' →';go.disabled=false;busy=false},reduce?0:500)});
+go.addEventListener('click',function(){if(!pick)return;scrollToAnchor(pick.id)});face(5)})();
 })();</script>
 </body>
 </html>
