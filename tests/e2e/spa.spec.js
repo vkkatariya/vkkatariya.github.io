@@ -795,7 +795,7 @@ test.describe('roadmap nav on phones and card surfaces', () => {
     await goToPage(page, 'roadmap');
     await expect(page.locator('#roadmap-internal-nav')).toHaveClass(/nav-visible/);
     await expect.poll(async () => (await page.locator('#roadmap-internal-nav').boundingBox()).width, { message: 'nav finished scaling in' }).toBeGreaterThan(100);
-    await page.waitForTimeout(450); // the pill eases in over ~.34s
+    await settled(page); // the page and the pill ease in; a fixed sleep was too short on a loaded CI runner
     return page.locator('#roadmap-internal-nav').boundingBox();
   };
 
@@ -813,7 +813,7 @@ test.describe('roadmap nav on phones and card surfaces', () => {
       const links = await page.locator('#roadmap-internal-nav .nav-links a').evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), a.getAttribute('aria-label'), getComputedStyle(a.querySelector('span')).display]; }));
       expect(links.map(l => l[2])).toEqual(['overview', 'topics', 'careers', 'resources']);
       for (const [w, h, , span] of links) { expect(w).toBeGreaterThanOrEqual(30); expect(h).toBeGreaterThanOrEqual(30); expect(span).toBe('none'); }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { message: 'no horizontal overflow' }).toBe(0);
     });
   }
 
