@@ -5,6 +5,25 @@
 > Agents: append a new entry at the TOP for each session.
 
 
+## [2026-12-06] Antigravity — fix/codebase-architecture-improvment · deepen all 6 SPA architecture candidates
+
+**Mode:** Mixed (Analytical + Builder)
+**Did:**
+- Ran `/improve-codebase-architecture` review (report written to `/tmp/architecture-review-20261206-142015.html`) and aligned with Vishal on single-file Phase 0 self-containment + zero-dep `node --test` unit tests.
+- Created `GLOSSARY.md` (excluded from deploys in `.vercelignore`) and implemented all 6 deepening candidates in staged commits on `fix/codebase-architecture-improvment` off `dev` (`da6b121`):
+  - **Stage 1 (`935d924`):** Consolidated client persistence into `createPreferenceStore(storage)` inside `<script id="glass-restore">`, replacing 4 `try/catch` wrappers, clamping `vk-tetris` non-negative, and eliminating DOM attribute scraping in `#glass-controls`.
+  - **Stage 2 (`d62612b`):** Extracted pure `VKCore.GridAlternation` (`solveCheckerboard`, `solveHomeBars`), unifying Home, Projects, Roadmap, and About behind `balanceBars()` and removing Projects CSS `:nth-child` checkerboard approximations.
+  - **Stage 3 (`a30c973`):** Extracted `VKCore.Catalog`, `VKCore.SearchEngine`, and `VKCore.ProjectDice`; `#pz-dice` and `#pz-eyes` project count read `Catalog.PROJECTS` instead of scraping `#pg-projects a.pi`.
+  - **Stage 4 (`1f73e15`):** Extracted `VKCore.createRouteCoordinator` and `VKCore.createOverlayStack`, replaced all 33 inline `onclick` handlers with declarative `data-nav`/`data-scroll`/`data-action` delegation, unified scroll-lock/Escape/focus handling, and replaced magic `setTimeout` delays with `afterRouteReady()`.
+  - **Stage 5 (`62156c8`):** Extracted pure `VKCore.createBlocksGame` and `VKCore.createPongGame` behind one shared `mountCanvasHost` adapter (unifying all 5 observers, DPR, `vk-route` pause, and adding `touch-action: none` while Pong plays).
+  - **Stage 6 (`0cbe447`):** Removed ~140 lines of dead `.clock-*`/`.skill-row`/`.si-*` CSS and redundant fallback/grid rules, dropped inline career card colors and `!important` overrides, and fixed light-mode SVG dot fills in `#pz-pong-w`/`#pz-dice`.
+- Added zero-dependency `node --test` suite (`tests/unit/*.test.mjs`, `npm run test:unit`, 15/15 passing) loading `<script id="vk-core">` / `<script id="glass-restore">` directly from `prototypes/portfolio-combined.html`.
+
+**State:** `fix/codebase-architecture-improvment` verified cleanly in isolated worktree `/tmp/pw-arch-verify` (because another session switched the main checkout to `feat/logo-subtle` mid-run): `npm run lint:html` 0 errors, `npm run test:unit` 15/15, Playwright 180/180 (`--workers=1`, port `3006`). Branch is local-only (not pushed/PR'd).
+**Decided:** Preserved Phase 0 single-file self-containment (`file://` + `pages.yml` static markers) and backward-compatible `window.showPage`/`openModal` aliases; left `index.html` and `prototypes/resume/*.html` standalone.
+**Blocked / Next:** Vishal to review `fix/codebase-architecture-improvment` vs `feat/logo-subtle` when ready to push/PR.
+**Modified:** `.vercelignore`, `GLOSSARY.md`, `package.json`, `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tests/unit/_loader.mjs`, `tests/unit/{preference-store,grid-alternation,search-and-dice,coordinator,games}.test.mjs`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-05] Antigravity — feat/playful-widgets · swap 5 home tiles for playful widgets
 
 **Mode:** Execution
