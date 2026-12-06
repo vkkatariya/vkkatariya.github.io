@@ -4,6 +4,21 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Antigravity — feat/home-card-depth · Home tiles card-edge outline, depth, light warmth & buttons
+
+**Mode:** Execution
+**Did:**
+- Branched `feat/home-card-depth` off clean `dev` (`2547f7a`) and applied `home-card-depth.patch` via `git apply`:
+  - Added `--ol` / `--ol-in` tokens at the top of `#lg-css` so Home tiles share `.pcard`'s 1px outer border and 1px inner ring in dark and light themes (`prototypes/portfolio-combined.html`).
+  - Warmed light-theme corner champagne glow (`0.34` matching blue `0.34`), balanced tile `--wm` (`*1.4`) / `--cm` (`*.78`), increased lower light pill opacity (`* .9`), and updated light-mode selected/unselected pills, chips, and Blocks buttons to white/champagne gold & peach tones.
+  - Applied test updates in [tests/e2e/logo-subtle.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/logo-subtle.spec.js) (3 new outline/ring/warmth tests) and [tests/e2e/spa.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/spa.spec.js) (`borderLeftColor !== borderTopColor` check).
+- Verified cleanly: `npm run lint:html` 0 errors (5 files), `npm run test:unit` 16/16 across 5 suites, full Playwright suite `npx playwright test --workers=1` **195/195 passed (`8.2m`)**, and visual screenshot QA at 1440px, 800px, and 390px in both dark and light themes.
+
+**State:** Clean on `feat/home-card-depth`; PR open to `dev` (not merged or deployed).
+**Decided:** Applied the pasted patch verbatim with zero manual CSS edits beyond what checks forced (all checks passed untouched).
+**Blocked / Next:** PR ready for Vishal's review (do not merge or deploy without approval); cleanup of unused `#lg-js` `--cool`/`--warm`/`--hx`/`--hy` writes left for later cleanup pass.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Antigravity — dev · fix flipboard widget compositor flicker on scroll
 
 **Mode:** Execution

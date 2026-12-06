@@ -297,7 +297,7 @@ test.describe('final fixes', () => {
   test('home (logo look): no widget carries a hue bar, every edge is the same 1px outline', async ({ page }) => {
     await page.goto(SPA);
     await page.waitForTimeout(600); // balanceHomeBars() runs on load; the edge colour then fades out over the .w transition
-    const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== 'rgba(0, 0, 0, 0)' }; }));
+    const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== c.borderTopColor }; })); // a hue bar = a left edge that differs from the outline
     expect(ws.length).toBeGreaterThanOrEqual(11);
     expect(ws.some(w => w.big)).toBe(true);
     let i = 0;
@@ -310,13 +310,13 @@ test.describe('final fixes', () => {
   test('home: a widget without a bar stays without one on hover and click', async ({ page }) => {
     await page.goto(SPA);
     const w = page.locator('#pg-home .w[data-nobar]').first();
-    const edge = () => w.evaluate(e => getComputedStyle(e).borderLeftColor);
+    const edge = () => w.evaluate(e => { const c = getComputedStyle(e); return c.borderLeftColor === c.borderTopColor; }); // no bar = left edge is the same outline as the top
     await w.hover();
     await page.waitForTimeout(400); // past the .35s transition
-    expect(await edge()).toBe('rgba(0, 0, 0, 0)');
+    expect(await edge()).toBe(true);
     await w.click({ position: { x: 20, y: 20 } });
     await page.waitForTimeout(400);
-    expect(await edge()).toBe('rgba(0, 0, 0, 0)');
+    expect(await edge()).toBe(true);
   });
 
   // index of each item among its siblings -> does it carry the 4px hue edge?
