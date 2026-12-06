@@ -3841,7 +3841,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
 <!-- NavPill: sticky topbar, three glass pills (brand · links · tools) -->
 <header class="top" id="shared-nav">
   <div class="tb">
-    <a href="#home" class="pill brand" aria-label="Vishal Katariya, home" onclick="showPage('home')">
+    <a href="#home" class="pill brand" aria-label="Vishal Katariya, home" data-nav="home">
       <span class="nav-logo-name">
         <span class="hn-script">V</span><span class="hn-sans">ishal</span>&thinsp;<span class="hn-script">K</span><span class="hn-sans">atariya</span>
       </span>
@@ -3849,10 +3849,10 @@ html:root[data-gl="off"] #gl-bg{display:none}
     </a>
 
     <nav class="pill links" aria-label="Sections">
-      <a class="hue-sand" href="#home" aria-label="home" aria-current="true" onclick="showPage('home')"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>home</span></a>
-      <a class="hue-lime" href="#projects" aria-label="projects" onclick="showPage('projects')"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span>projects</span></a>
-      <a class="hue-grey" href="#roadmap" aria-label="roadmap" onclick="showPage('roadmap')"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>roadmap</span></a>
-      <a class="hue-orange" href="#about" aria-label="about" onclick="showPage('about')"><svg class="i" aria-hidden="true"><use href="#i-figure"/></svg><span>about</span></a>
+      <a class="hue-sand" href="#home" aria-label="home" aria-current="true" data-nav="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>home</span></a>
+      <a class="hue-lime" href="#projects" aria-label="projects" data-nav="projects"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span>projects</span></a>
+      <a class="hue-grey" href="#roadmap" aria-label="roadmap" data-nav="roadmap"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>roadmap</span></a>
+      <a class="hue-orange" href="#about" aria-label="about" data-nav="about"><svg class="i" aria-hidden="true"><use href="#i-figure"/></svg><span>about</span></a>
     </nav>
 
     <div class="pill tools">
@@ -3864,22 +3864,22 @@ html:root[data-gl="off"] #gl-bg{display:none}
         <span class="srch-label">search…</span>
         <kbd id="sxKbd" aria-hidden="true">Ctrl K</kbd>
       </button>
-      <button class="tbtn nav-theme" id="themeBtn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+      <button class="tbtn nav-theme" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">
         <svg width="16" height="16" aria-hidden="true"><use id="theme-ico" href="#ic-moon"></use></svg>
       </button>
-      <button class="tbtn nav-profile" onclick="showPage('me')" title="Private section" aria-label="Private section"><img class="nav-profile-mark" src="assets/logo-128.png" alt="" width="26" height="26"></button>
+      <button class="tbtn nav-profile" type="button" data-nav="me" title="Private section" aria-label="Private section"><img class="nav-profile-mark" src="assets/logo-128.png" alt="" width="26" height="26"></button>
     </div>
   </div>
 </header>
 
 <!-- Roadmap internal nav (slides in when roadmap page active) -->
 <nav id="roadmap-internal-nav">
-  <a href="#" class="nav-logo" onclick="showPage('home');return false;">CS<em>.</em></a>
+  <a href="#home" class="nav-logo" data-nav="home">CS<em>.</em></a>
   <ul class="nav-links">
-    <li><a href="#roadmap" aria-label="overview" class="hue-blue" onclick="scrollInRoadmap('roadmap');return false;"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>overview</span></a></li>
-    <li><a href="#topics" aria-label="topics" class="hue-teal" onclick="scrollInRoadmap('topics');return false;"><svg class="i" aria-hidden="true"><use href="#i-grad"/></svg><span>topics</span></a></li>
-    <li><a href="#careers" aria-label="careers" class="hue-indigo" onclick="scrollInRoadmap('careers');return false;"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>careers</span></a></li>
-    <li><a href="#resources" aria-label="resources" class="hue-purple" onclick="scrollInRoadmap('resources');return false;"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>resources</span></a></li>
+    <li><a href="#roadmap" aria-label="overview" class="hue-blue" data-nav="roadmap" data-scroll="roadmap"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>overview</span></a></li>
+    <li><a href="#topics" aria-label="topics" class="hue-teal" data-nav="roadmap" data-scroll="topics"><svg class="i" aria-hidden="true"><use href="#i-grad"/></svg><span>topics</span></a></li>
+    <li><a href="#careers" aria-label="careers" class="hue-indigo" data-nav="roadmap" data-scroll="careers"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>careers</span></a></li>
+    <li><a href="#resources" aria-label="resources" class="hue-purple" data-nav="roadmap" data-scroll="resources"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>resources</span></a></li>
   </ul>
 </nav>
 
@@ -3905,7 +3905,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
     </div>
 
     <!-- 2 · IDENTITY · 2×1 -->
-    <a class="w s21 hue-teal" id="home-identity" href="#about" onclick="showPage('about');return false;" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;">
+    <a class="w s21 hue-teal" id="home-identity" href="#about" data-nav="about" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;">
       <div class="wlbl-row">
         <svg class="ico" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.8" stroke="rgba(255,255,255,.4)" stroke-width="1"/><path d="M2 13 C2 10 4.5 8.5 7 8.5 C9.5 8.5 12 10 12 13" stroke="rgba(255,255,255,.4)" stroke-width="1" stroke-linecap="round" fill="none"/></svg>
         identity
@@ -4013,7 +4013,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
         </div>
       </div>
       <div style="display:flex;gap:10px;align-items:center;margin-top:16px;">
-        <a class="np" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('finance-buddy')?.scrollIntoView({behavior:'smooth'}),500);return false;" style="text-decoration:none">view →</a>
+        <a class="np" href="#projects" data-nav="projects" data-scroll="finance-buddy" style="text-decoration:none">view →</a>
         <a class="np-ghost" href="https://github.com/vkkatariya/finance-buddy" target="_blank" rel="noopener noreferrer" style="text-decoration:none">github</a>
       </div>
     </div>
@@ -4155,7 +4155,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
   ══════════════════════════════════════════ -->
   <div class="sec-head">
     <h2>all projects</h2>
-    <a class="np-ghost" href="#projects" onclick="showPage('projects');return false;" style="text-decoration:none;font-size:13px;padding:6px 14px;letter-spacing:2px">view all →</a>
+    <a class="np-ghost" href="#projects" data-nav="projects" style="text-decoration:none;font-size:13px;padding:6px 14px;letter-spacing:2px">view all →</a>
   </div>
 
   <div class="proj-row">
@@ -4175,7 +4175,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pcard-foot">
         <span class="pfoot-type app">App · private</span>
         <div style="display:flex;gap:6px;align-items:center">
-          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('homelab')?.scrollIntoView({behavior:'smooth'}),500);return false;">view →</a>
+          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" data-nav="projects" data-scroll="homelab">view →</a>
           <a class="np-ghost" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="https://github.com/vkkatariya/homelab-dashboard" target="_blank" rel="noopener noreferrer">github →</a>
         </div>
       </div>
@@ -4196,7 +4196,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pcard-foot">
         <span class="pfoot-type collab">Collab · open source</span>
         <div style="display:flex;gap:6px;align-items:center">
-          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('typeshift')?.scrollIntoView({behavior:'smooth'}),500);return false;">view →</a>
+          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" data-nav="projects" data-scroll="typeshift">view →</a>
           <a class="np-ghost" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="https://github.com/nayalambaliya/TypeShift" target="_blank" rel="noopener noreferrer">github →</a>
         </div>
       </div>
@@ -4217,7 +4217,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pcard-foot">
         <span class="pfoot-type ai">AI · ML · in progress</span>
         <div style="display:flex;gap:6px;align-items:center">
-          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('orlon-bot')?.scrollIntoView({behavior:'smooth'}),500);return false;">view →</a>
+          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" data-nav="projects" data-scroll="orlon-bot">view →</a>
           <a class="np-ghost" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="https://github.com/vkkatariya/orlon-bot" target="_blank" rel="noopener noreferrer">github →</a>
         </div>
       </div>
@@ -4238,7 +4238,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
 <!-- PROJECT INDEX GRID -->
 <section style="position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 80px">
   <div class="proj-index">
-    <a href="#projects" class="pi hue-blue p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('finance-buddy');return false">
+    <a href="#projects" class="pi hue-blue p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="finance-buddy">
       <div class="pi-num">01 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="8" width="2.5" height="4" fill="rgba(255,255,255,.5)"/><rect x="5.25" y="5" width="2.5" height="7" fill="rgba(255,255,255,.5)"/><rect x="9.5" y="2" width="2.5" height="10" fill="rgba(255,255,255,.5)"/></svg>Finance Buddy</div>
       <div class="pi-sub">Personal finance tracker</div>
@@ -4250,7 +4250,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Prototype complete</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-teal p-red" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('homelab');return false">
+    <a href="#projects" class="pi hue-teal p-red" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="homelab">
       <div class="pi-num">02 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="4.5" height="5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="1" width="4.5" height="3" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="1" y="8" width="4.5" height="4" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="6" width="4.5" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>Homelab Dashboard</div>
       <div class="pi-sub">Realtime ops · 2-node cluster</div>
@@ -4262,7 +4262,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Prototype complete</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-cyan" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('typeshift');return false">
+    <a href="#projects" class="pi hue-cyan" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="typeshift">
       <div class="pi-num">03 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="7" rx="1.5" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><line x1="3.5" y1="5.5" x2="5" y2="5.5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="8" y1="5.5" x2="9.5" y2="5.5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="4" y1="8" x2="9" y2="8" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>TypeShift</div>
       <div class="pi-sub">Cross-platform AI · collab</div>
@@ -4274,7 +4274,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>In progress</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-indigo" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('orlon-bot');return false">
+    <a href="#projects" class="pi hue-indigo" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="orlon-bot">
       <div class="pi-num">04 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="3" y="4" width="7" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><circle cx="5" cy="7" r=".8" fill="rgba(255,255,255,.5)"/><circle cx="8" cy="7" r=".8" fill="rgba(255,255,255,.5)"/><line x1="6.5" y1="1.5" x2="6.5" y2="4" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="6.5" cy="1.5" r=".8" fill="rgba(255,255,255,.5)"/></svg>orlon-bot</div>
       <div class="pi-sub">QLoRA fine-tune · Telegram</div>
@@ -4286,7 +4286,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>In progress</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-purple p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('portfolio-website');return false">
+    <a href="#projects" class="pi hue-purple p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="portfolio-website">
       <div class="pi-num">05 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="2" width="10" height="9" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><line x1="1.5" y1="5" x2="11.5" y2="5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="3.5" cy="3.5" r=".6" fill="rgba(255,255,255,.5)"/><circle cx="5.5" cy="3.5" r=".6" fill="rgba(255,255,255,.5)"/></svg>Portfolio Website</div>
       <div class="pi-sub">This site · Vercel + Tailscale</div>
@@ -4299,7 +4299,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Live</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-pink" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('hermes-desktop-oauth');return false">
+    <a href="#projects" class="pi hue-pink" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="hermes-desktop-oauth">
       <div class="pi-num">06 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="3" y="6" width="7" height="5.5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><path d="M4.5 6V4.5a2 2 0 0 1 4 0V6" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><circle cx="6.5" cy="9" r=".8" fill="rgba(255,255,255,.5)"/></svg>Hermes One (OAuth fork)</div>
       <div class="pi-sub">Hermes One · OAuth for gated dashboards</div>
@@ -4314,7 +4314,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>13 PRs merged</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-orange" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('openclaw-dashboard');return false">
+    <a href="#projects" class="pi hue-orange" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="openclaw-dashboard">
       <div class="pi-num">07 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="4.5" height="5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="1" width="4.5" height="3" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="1" y="8" width="4.5" height="4" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="6" width="4.5" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>OpenClaw Dashboard</div>
       <div class="pi-sub">Control UI for OpenClaw gateway</div>
@@ -4327,7 +4327,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>Active dev</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-lime" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('unilox-fitness-ai');return false">
+    <a href="#projects" class="pi hue-lime" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="unilox-fitness-ai">
       <div class="pi-num">08 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><path d="M1 6.5H3.5L5 3L6.5 10L8 4L9.5 6.5H12" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>UNILOX Fitness AI</div>
       <div class="pi-sub">AI Gym & Fitness Assistant · 7 modules</div>
@@ -5254,7 +5254,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
 
   <!-- Bottom nav for entire /projects page -->
   <div class="proj-nav">
-    <a href="#home" class="pnav-btn" onclick="showPage('home'); return false;">← home</a>
+    <a href="#home" class="pnav-btn" data-nav="home">← home</a>
     <a href="#finance-buddy" class="pnav-btn">↑ back to top</a>
   </div>
 
@@ -5280,8 +5280,8 @@ html:root[data-gl="off"] #gl-bg{display:none}
       <span class="stat-badge"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg>ML · Infra · Full-stack</span>
     </div>
     <div class="hero-cta">
-      <a class="np" href="#topics" onclick="scrollInRoadmap('topics');return false;">Start Your Journey →</a>
-      <a class="np-ghost" href="#home" onclick="showPage('home');return false;">← back to portfolio</a>
+      <a class="np" href="#topics" data-nav="roadmap" data-scroll="topics">Start Your Journey →</a>
+      <a class="np-ghost" href="#home" data-nav="home">← back to portfolio</a>
     </div>
   </section>
 
@@ -5790,7 +5790,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
   <span class="footer-logo">CS Roadmap 2025 · vkkatariya</span>
   <ul class="footer-links">
     <li><a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer">roadmap.sh ↗</a></li>
-    <li><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">back to top ↑</a></li>
+    <li><a href="#" data-action="scroll-top">back to top ↑</a></li>
   </ul>
 </footer>
 
@@ -5798,9 +5798,9 @@ html:root[data-gl="off"] #gl-bg{display:none}
 <!-- /pg-roadmap -->
 
 <!-- Roadmap modal (supports #pg-roadmap topic-expand cards) -->
-<div class="modal-overlay" id="modal-overlay" inert onclick="if(event.target===this)closeModal()">
+<div class="modal-overlay" id="modal-overlay" inert>
   <div class="modal" id="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
-    <button class="modal-close" id="modal-close" onclick="closeModal()">Close</button>
+    <button class="modal-close" id="modal-close" type="button">Close</button>
     <div id="modal-body"></div>
   </div>
 </div>
@@ -6134,7 +6134,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
     <div class="me-logo"><img src="assets/logo-192.webp" alt="VK" width="64" height="64" decoding="async"></div>
     <h2 class="me-title"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Private section</h2>
     <p class="me-text">/me is reachable only from the Tailnet. Connect to Tailscale and open it from your bookmarks.</p>
-    <button type="button" class="np" onclick="showPage('home')">Back home</button>
+    <button type="button" class="np" data-nav="home">Back home</button>
   </div>
 
 </div>
@@ -6352,8 +6352,59 @@ html:root[data-gl="off"] #gl-bg{display:none}
   }
   function rollFace(rng) { return 1 + Math.floor((rng || Math.random)() * 6); }
 
+  function createRouteCoordinator(opts) {
+    var cfg = opts || {};
+    var valid = cfg.routes || ROUTES;
+    var active = valid.indexOf(cfg.initial) > -1 ? cfg.initial : valid[0];
+    var onRoute = cfg.onRoute || function () {};
+    return {
+      getCurrent: function () { return active; },
+      navigate: function (id, navOpts) {
+        if (valid.indexOf(id) === -1) return false;
+        var prev = active;
+        active = id;
+        onRoute(id, prev, navOpts || {});
+        return true;
+      }
+    };
+  }
+
+  function createOverlayStack(opts) {
+    var cfg = opts || {};
+    var stack = [];
+    var onLockChange = cfg.onLockChange || function () {};
+    return {
+      open: function (id, opener, onClose) {
+        var wasEmpty = stack.length === 0;
+        stack = stack.filter(function (item) { return item.id !== id; });
+        stack.push({ id: id, opener: opener || null, onClose: onClose || null });
+        if (wasEmpty) onLockChange(true);
+      },
+      close: function (id) {
+        var idx = -1;
+        for (var i = stack.length - 1; i >= 0; i--) { if (stack[i].id === id) { idx = i; break; } }
+        if (idx === -1) return null;
+        var removed = stack.splice(idx, 1)[0];
+        if (stack.length === 0) onLockChange(false);
+        return removed.opener;
+      },
+      closeTop: function () {
+        if (!stack.length) return false;
+        var top = stack[stack.length - 1];
+        if (typeof top.onClose === 'function') top.onClose();
+        else this.close(top.id);
+        return true;
+      },
+      topId: function () { return stack.length ? stack[stack.length - 1].id : null; },
+      isOpen: function (id) { return stack.some(function (item) { return item.id === id; }); },
+      size: function () { return stack.length; }
+    };
+  }
+
   var VKCore = {
     esc: esc,
+    createRouteCoordinator: createRouteCoordinator,
+    createOverlayStack: createOverlayStack,
     Catalog: {
       ROUTES: ROUTES,
       PUBLIC_PAGES: PUBLIC_PAGES,
@@ -6404,6 +6455,9 @@ function tick() {
     `${D[n.getDay()]} · ${String(n.getDate()).padStart(2,'0')} ${M[n.getMonth()]} ${n.getFullYear()}`;
 }
 tick(); setInterval(tick, 1000);
+
+const themeBtnEl = document.getElementById('themeBtn');
+if (themeBtnEl) themeBtnEl.addEventListener('click', toggleTheme);
 
 // ── Topbar scroll-swap (wordmark → logo mark past 80px) ──
 (function(){
@@ -6941,13 +6995,16 @@ function updateProgressWidget(saved) {
 
 
 // ═══════════════════════════════════════════
-// MODAL
+// OVERLAY STACK & MODAL
 // ═══════════════════════════════════════════
-let modalOpener = null;
+const overlayStack = window.VKCore.createOverlayStack({
+  onLockChange: locked => { document.documentElement.style.overflow = locked ? 'hidden' : ''; }
+});
+
 function openModal(id) {
   const t = TOPICS.find(x => x.id === id);
   if (!t) return;
-  modalOpener = document.activeElement;
+  const opener = document.activeElement;
 
   const learnHTML = t.learn.map(cat => `
     <div class="modal-learn-cat">
@@ -7020,7 +7077,7 @@ function openModal(id) {
   const overlay = document.getElementById('modal-overlay');
   overlay.inert = false; // closed modal is inert: out of the tab order and the accessibility tree
   overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  overlayStack.open('modal', opener, closeModal);
   document.getElementById('modal-content').scrollTop = 0;
   document.getElementById('modal-close').focus();
 }
@@ -7030,10 +7087,8 @@ function closeModal() {
   const wasOpen = overlay.classList.contains('open');
   overlay.classList.remove('open');
   overlay.inert = true;
-  document.body.style.overflow = '';
-  // hand focus back to whatever opened the dialog
-  if (wasOpen && modalOpener && typeof modalOpener.focus === 'function' && document.contains(modalOpener)) modalOpener.focus();
-  modalOpener = null;
+  const opener = overlayStack.close('modal');
+  if (wasOpen && opener && typeof opener.focus === 'function' && document.contains(opener)) opener.focus();
 }
 
 document.getElementById('modal-overlay').addEventListener('click', (e) => {
@@ -7041,9 +7096,12 @@ document.getElementById('modal-overlay').addEventListener('click', (e) => {
 });
 document.getElementById('modal-close').addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
-  // keep Tab inside the open dialog
-  if (e.key === 'Tab' && document.getElementById('modal-overlay').classList.contains('open')) {
+  if (e.key === 'Escape' && overlayStack.topId() === 'modal') {
+    e.preventDefault();
+    overlayStack.closeTop();
+  }
+  // keep Tab inside the open modal when it is top-most
+  if (e.key === 'Tab' && overlayStack.topId() === 'modal') {
     const f = document.querySelectorAll('#modal-content a[href], #modal-content button');
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
@@ -7225,22 +7283,28 @@ observeAnimElements();
 
 
 /* === shared SPA helpers === */
-
+function afterRouteReady(fn) {
+  requestAnimationFrame(() => requestAnimationFrame(fn));
+}
 function scrollToAnchor(id) {
-  showPage('projects');
-  setTimeout(() => {
+  const alreadyOnProjects = routeCoordinator.getCurrent() === 'projects';
+  showPage('projects', { scrollTop: !alreadyOnProjects });
+  const run = () => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({behavior:'smooth'});
-  }, 50);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+  if (alreadyOnProjects) run();
+  else afterRouteReady(run);
 }
 function scrollInRoadmap(id) {
-  const alreadyOnRoadmap = document.getElementById('pg-roadmap')?.classList.contains('active');
+  const alreadyOnRoadmap = routeCoordinator.getCurrent() === 'roadmap';
   showPage('roadmap', { scrollTop: !alreadyOnRoadmap });
-  const delay = alreadyOnRoadmap ? 50 : 420;
-  setTimeout(() => {
+  const run = () => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
-  }, delay);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  if (alreadyOnRoadmap) run();
+  else afterRouteReady(run);
 }
 
 // ═══════════════════════════════════════════
@@ -7286,55 +7350,72 @@ const financeChartWrap = document.getElementById('finance-buddy');
 if (financeChartWrap) chartObserver.observe(financeChartWrap);
 
 const ROUTES = window.VKCore.Catalog.ROUTES;
+const routeCoordinator = window.VKCore.createRouteCoordinator({
+  routes: ROUTES,
+  initial: 'home',
+  onRoute: (id, prev, options) => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
+    const page = document.getElementById('pg-' + id);
+    if (page) {
+      page.classList.add('active');
+      void page.offsetWidth;
+      requestAnimationFrame(() => page.classList.add('page-visible'));
+    }
+    if (options.scrollTop !== false) {
+      window.scrollTo({ top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth' });
+    }
+    if (id === 'roadmap') {
+      afterRouteReady(() => {
+        observeAnimElements();
+        document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
+      });
+    }
+    const sharedNav = document.getElementById('shared-nav');
+    const roadmapNav = document.getElementById('roadmap-internal-nav');
+    if (id === 'roadmap') {
+      sharedNav.classList.add('nav-hidden');
+      roadmapNav.classList.add('nav-visible');
+      alignRoadmapNav();
+    } else {
+      sharedNav.classList.remove('nav-hidden');
+      roadmapNav.classList.remove('nav-visible');
+    }
+    document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
+    const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
+    if (navLink) {
+      navLink.setAttribute('aria-current', 'true');
+      const strip = navLink.parentElement;
+      strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
+    }
+    const progressBar = document.getElementById('progress-bar');
+    if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
+    updateProgressWidget(window.VKPrefs.getProgress());
+    if (typeof queueBars === 'function') queueBars();
+    window.dispatchEvent(new CustomEvent('vk-route', { detail: { id, prev } }));
+  }
+});
+
 function showPage(id, opts) {
-  const options = opts || {};
-  if (!ROUTES.includes(id)) return; // let in-page anchors work normally
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
-  const page = document.getElementById('pg-' + id);
-  if (page) {
-    page.classList.add('active');
-    void page.offsetWidth;
-    requestAnimationFrame(() => page.classList.add('page-visible'));
-  }
-  if (options.scrollTop !== false) {
-    window.scrollTo({top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth'});
-  }
-  // Re-observe animations for the now-visible page (elements were hidden at init)
-  if (id === 'roadmap') {
-    setTimeout(() => {
-      observeAnimElements();
-      document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
-    }, 100);
-  }
-  // Center-pill morph: fade/scale down shared center links, pop out roadmap nav
-  const sharedNav = document.getElementById('shared-nav');
-  const roadmapNav = document.getElementById('roadmap-internal-nav');
-  if (id === 'roadmap') {
-    sharedNav.classList.add('nav-hidden');
-    roadmapNav.classList.add('nav-visible');
-    alignRoadmapNav();
-  } else {
-    sharedNav.classList.remove('nav-hidden');
-    roadmapNav.classList.remove('nav-visible');
-  }
-  // Update shared nav active link
-  document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
-  const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
-  if (navLink) {
-    navLink.setAttribute('aria-current', 'true');
-    // the links pill scrolls sideways on small screens: keep the active page in view
-    const strip = navLink.parentElement;
-    strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
-  }
-  // the scroll-progress strip belongs to the roadmap: clear it when leaving, or it lingers on every other page
-  const progressBar = document.getElementById('progress-bar');
-  if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
-  const progressWidget = document.getElementById('progress-widget');
-  if (progressWidget) {
-    progressWidget.style.display = id === 'roadmap' && progressWidget.classList.contains('show') ? 'block' : 'none';
-  }
-  if (typeof queueBars === 'function') queueBars();
+  return routeCoordinator.navigate(id, opts);
 }
+
+// Declarative click delegation: replaces inline onclick handlers and prevents duplicate hashchange firing
+document.addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if (actionEl && actionEl.dataset.action === 'scroll-top') {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const navEl = e.target.closest('[data-nav], [data-scroll]');
+  if (!navEl) return;
+  if (navEl.tagName === 'A') e.preventDefault();
+  const pageId = navEl.dataset.nav;
+  const scrollId = navEl.dataset.scroll;
+  if (scrollId && pageId === 'roadmap') scrollInRoadmap(scrollId);
+  else if (scrollId && pageId === 'projects') scrollToAnchor(scrollId);
+  else if (pageId) showPage(pageId);
+});
 // ── Site search (Ctrl/Cmd+K or "/"): backed by VKCore.Catalog + VKCore.SearchEngine.
 // #pg-me is the private gate page and is never indexed.
 (function () {
@@ -7445,12 +7526,15 @@ function showPage(id, opts) {
   function openDlg() {
     if (!ov.hidden) return;
     if (!DOCS) DOCS = buildIndex();
-    opener = document.activeElement; ov.hidden = false; root.style.overflow = 'hidden';
+    const opener = document.activeElement;
+    ov.hidden = false;
+    overlayStack.open('search', opener, closeDlg);
     chips(); inp.value = ''; render(); setTimeout(() => inp.focus(), 0);
   }
   function closeDlg() {
     if (ov.hidden) return;
-    ov.hidden = true; root.style.overflow = '';
+    ov.hidden = true;
+    const opener = overlayStack.close('search');
     if (opener && opener.focus) opener.focus();
   }
   const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7470,14 +7554,14 @@ function showPage(id, opts) {
   }
   function go(d) {
     addRecent(inp.value); closeDlg();
-    const same = PAGES.some(p => document.getElementById('pg-' + p)?.classList.contains('active') && p === d.pg);
+    const same = routeCoordinator.getCurrent() === d.pg;
     if (!same) showPage(d.pg, { scrollTop: false });
     const run = () => {
       if (d.open) d.open();
       else if (d.el) flash(d.el);
       else window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
     };
-    if (same) run(); else setTimeout(run, 120);
+    if (same) run(); else afterRouteReady(run);
   }
 
   sbtn.addEventListener('click', openDlg);
@@ -7494,9 +7578,9 @@ function showPage(id, opts) {
   document.addEventListener('keydown', e => {
     const k = e.key;
     if ((k === 'k' || k === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (ov.hidden) openDlg(); else closeDlg(); return; }
-    if (k === '/' && ov.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && !document.querySelector('#modal-overlay.open')) { e.preventDefault(); openDlg(); return; }
-    if (ov.hidden) return;
-    if (k === 'Escape') { e.preventDefault(); closeDlg(); }
+    if (k === '/' && ov.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && !overlayStack.isOpen('modal')) { e.preventDefault(); openDlg(); return; }
+    if (overlayStack.topId() !== 'search') return;
+    if (k === 'Escape') { e.preventDefault(); overlayStack.closeTop(); }
     else if (k === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
     else if (k === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
     else if (k === 'Enter' && document.activeElement === inp && flat[active]) { e.preventDefault(); go(flat[active]); }
