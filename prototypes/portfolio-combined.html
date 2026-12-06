@@ -5867,7 +5867,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
 <!-- Roadmap progress widget (supports #pg-roadmap topic checkboxes) -->
 <div id="progress-widget">
   <div class="pw-label">Progress</div>
-  <div class="pw-count" id="pw-count">0 <span>/ 11</span></div>
+  <div class="pw-count" id="pw-count"></div>
   <div class="pw-bar-track"><div class="pw-bar-fill" id="pw-bar"></div></div>
 </div>
 
@@ -6372,7 +6372,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
         ic: 'i-box', h: p.hue, meta: [p.num || 'project']
       });
     });
-    (cfg.topics || []).forEach(function (t) {
+    (cfg.topics || TOPICS).forEach(function (t) {
       docs.push({
         t: 'topic', pg: 'roadmap', topicId: t.id, ti: t.name, ic: 'i-grad', h: 'teal',
         tx: [t.desc, t.what].concat(t.why || [], (t.learn || []).map(function (c) { return c.cat + ' ' + c.items.join(' '); }),
@@ -6380,7 +6380,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
         meta: [t.phase || 'topic', t.badge || '']
       });
     });
-    (cfg.careers || []).forEach(function (c) {
+    (cfg.careers || CAREERS).forEach(function (c) {
       docs.push({
         t: 'path', pg: 'roadmap', ti: c.title, ic: 'i-briefcase', h: 'indigo',
         tx: [c.title, c.tagline, c.pct + '% CS Fundamentals Required', (c.csReq || []).join(' '), (c.additional || []).join(' ')].join(' '),
@@ -6604,135 +6604,8 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     };
   }
 
-  var VKCore = {
-    esc: esc,
-    createBlocksGame: createBlocksGame,
-    createPongGame: createPongGame,
-    createRouteCoordinator: createRouteCoordinator,
-    createOverlayStack: createOverlayStack,
-    Catalog: {
-      ROUTES: ROUTES,
-      PUBLIC_PAGES: PUBLIC_PAGES,
-      PROJECTS: PROJECTS,
-      buildDocs: buildCatalogDocs
-    },
-    SearchEngine: {
-      TYPE: SEARCH_TYPE,
-      LIMIT: SEARCH_LIMIT,
-      PG_OF: SEARCH_PG_OF,
-      FILTERS: SEARCH_FILTERS,
-      clean: cleanText,
-      norm: normText,
-      tok: tokenize,
-      lev1: lev1,
-      prepareDocs: prepareDocs,
-      search: searchDocs,
-      rxFor: rxFor,
-      mark: markHtml,
-      snippet: snippet
-    },
-    ProjectDice: {
-      pickProject: pickProject,
-      rollFace: rollFace
-    },
-    GridAlternation: {
-      solveCheckerboard: solveCheckerboard
-    }
-  };
-  if (typeof module !== 'undefined' && module.exports) module.exports = VKCore;
-  else rootScope.VKCore = VKCore;
-})(typeof window !== 'undefined' ? window : globalThis);
-</script>
-<script>
-/* === portfolio-v4 JS === */
-
-// ── Live Clock ──
-function tick() {
-  const n = new Date();
-  const h = String(n.getHours()).padStart(2,'0');
-  const m = String(n.getMinutes()).padStart(2,'0');
-  document.getElementById('ch').textContent = h;
-  document.getElementById('cm').textContent = m;
-  const D=['sun','mon','tue','wed','thu','fri','sat'];
-  const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-  document.getElementById('cd').textContent =
-    `${D[n.getDay()]} · ${String(n.getDate()).padStart(2,'0')} ${M[n.getMonth()]} ${n.getFullYear()}`;
-}
-tick(); setInterval(tick, 1000);
-
-const themeBtnEl = document.getElementById('themeBtn');
-if (themeBtnEl) themeBtnEl.addEventListener('click', toggleTheme);
-
-// ── Topbar scroll-swap (wordmark → logo mark past 80px) ──
-(function(){
-  const nav = document.getElementById('shared-nav');
-  let ticking = false;
-  window.addEventListener('scroll', function(){
-    if (!ticking) {
-      requestAnimationFrame(function(){
-        const was = nav.classList.contains('scrolled');
-        nav.classList.toggle('scrolled', window.scrollY > 80);
-        if (was !== nav.classList.contains('scrolled')) trackRoadmapNav();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-})();
-
-// The grouped topbar is centred as a whole, so the links slot is not at 50%: park the roadmap
-// internal nav over that slot (above 1000px the labelled pill, up to 559px the icons-only pill; 560-1000px it is a
-// bottom bar). The brand pill animates its width on scroll, so keep tracking for the length of that transition.
-function alignRoadmapNav() {
-  const rn = document.getElementById('roadmap-internal-nav');
-  const links = document.querySelector('#shared-nav .links');
-  if (!rn || !links) return;
-  if (window.innerWidth <= 1000 && window.innerWidth > 559) { rn.style.left = ''; return; }
-  const r = links.getBoundingClientRect();
-  rn.style.left = (r.left + r.width / 2) + 'px';
-}
-function trackRoadmapNav() {
-  const end = performance.now() + 450;
-  (function step() { alignRoadmapNav(); if (performance.now() < end) requestAnimationFrame(step); })();
-}
-window.addEventListener('resize', alignRoadmapNav);
-
-// ── Theme toggle
-function toggleTheme() {
-  const html = document.documentElement;
-  const isLight = html.classList.toggle('light');
-  window.VKPrefs.setTheme(isLight ? 'light' : 'dark');
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
-  const ico = document.getElementById('theme-ico');
-  if (ico) ico.setAttribute('href', isLight ? '#ic-sun' : '#ic-moon');
-}
-(function initThemeIcon(){
-  const ico = document.getElementById('theme-ico');
-  if (ico) ico.setAttribute('href', document.documentElement.classList.contains('light') ? '#ic-sun' : '#ic-moon');
-})();
-
-// ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
-const g = document.getElementById('cg');
-const L = ['','l1','l2','l3','l4'];
-const cols = window.innerWidth <= 560 ? 20 : 26;
-const cells = cols * 5;
-if (g) {
-  g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-  for (let i = 0; i < cells; i++) {
-    const r = Math.random();
-    const lv = r < .42 ? 0 : r < .62 ? 1 : r < .78 ? 2 : r < .92 ? 3 : 4;
-    const c = document.createElement('div');
-    c.className = 'cc' + (L[lv] ? ' '+L[lv] : '');
-    g.appendChild(c);
-  }
-}
-
-/* === cs-roadmap JS === */
-
-// ═══════════════════════════════════════════
-// DATA
-// ═══════════════════════════════════════════
-const TOPICS = [
+  // ── Roadmap: the topic list, and the learner's progress through it ──
+var TOPICS = [
   {
     id:1, phase:'foundation', name:'Programming Fundamentals', badge:'Essential', badgeType:'essential',
     desc:'Writing instructions for computers, problem-solving methodology. C++ recommended.',
@@ -6964,7 +6837,7 @@ const TOPICS = [
   }
 ];
 
-const CAREERS = [
+var CAREERS = [
   {id:1,title:'Frontend Developer',tagline:'Build the web users see',pct:40,
    csReq:['Programming','Basic DS&A','Design Patterns basics'],
    additional:['HTML/CSS mastery','JS frameworks (React/Vue)','Responsive design','API integration'],
@@ -7017,6 +6890,164 @@ const CAREERS = [
    url:'https://roadmap.sh/blockchain'}
 ];
 
+  // Progress is an interface over any Preference Store ({getProgress, setProgress}). The total is the
+  // length of the topic list, so adding a topic changes every "x / N" display without another edit.
+  function createRoadmapProgress(prefs, topics) {
+    var list = topics || TOPICS;
+    function view(saved) {
+      var done = {}, count = 0;
+      list.forEach(function (t) { if (saved && saved[t.id] === true) { done[t.id] = true; count++; } }); // stale ids from older saves don't count
+      return { done: done, count: count, total: list.length, percent: list.length ? count / list.length * 100 : 0 };
+    }
+    return {
+      total: list.length,
+      read: function () { return view(prefs.getProgress()); },
+      set: function (id, isDone) {
+        var saved = prefs.getProgress();
+        if (isDone) saved[id] = true; else delete saved[id];
+        prefs.setProgress(saved);
+        return view(saved);
+      }
+    };
+  }
+
+  var VKCore = {
+    esc: esc,
+    createBlocksGame: createBlocksGame,
+    createPongGame: createPongGame,
+    createRouteCoordinator: createRouteCoordinator,
+    createOverlayStack: createOverlayStack,
+    Catalog: {
+      ROUTES: ROUTES,
+      PUBLIC_PAGES: PUBLIC_PAGES,
+      PROJECTS: PROJECTS,
+      buildDocs: buildCatalogDocs
+    },
+    Roadmap: {
+      TOPICS: TOPICS,
+      CAREERS: CAREERS,
+      createProgress: createRoadmapProgress
+    },
+    SearchEngine: {
+      TYPE: SEARCH_TYPE,
+      LIMIT: SEARCH_LIMIT,
+      PG_OF: SEARCH_PG_OF,
+      FILTERS: SEARCH_FILTERS,
+      clean: cleanText,
+      norm: normText,
+      tok: tokenize,
+      lev1: lev1,
+      prepareDocs: prepareDocs,
+      search: searchDocs,
+      rxFor: rxFor,
+      mark: markHtml,
+      snippet: snippet
+    },
+    ProjectDice: {
+      pickProject: pickProject,
+      rollFace: rollFace
+    },
+    GridAlternation: {
+      solveCheckerboard: solveCheckerboard
+    }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = VKCore;
+  else rootScope.VKCore = VKCore;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* === portfolio-v4 JS === */
+
+// ── Live Clock ──
+function tick() {
+  const n = new Date();
+  const h = String(n.getHours()).padStart(2,'0');
+  const m = String(n.getMinutes()).padStart(2,'0');
+  document.getElementById('ch').textContent = h;
+  document.getElementById('cm').textContent = m;
+  const D=['sun','mon','tue','wed','thu','fri','sat'];
+  const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  document.getElementById('cd').textContent =
+    `${D[n.getDay()]} · ${String(n.getDate()).padStart(2,'0')} ${M[n.getMonth()]} ${n.getFullYear()}`;
+}
+tick(); setInterval(tick, 1000);
+
+const themeBtnEl = document.getElementById('themeBtn');
+if (themeBtnEl) themeBtnEl.addEventListener('click', toggleTheme);
+
+// ── Topbar scroll-swap (wordmark → logo mark past 80px) ──
+(function(){
+  const nav = document.getElementById('shared-nav');
+  let ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      requestAnimationFrame(function(){
+        const was = nav.classList.contains('scrolled');
+        nav.classList.toggle('scrolled', window.scrollY > 80);
+        if (was !== nav.classList.contains('scrolled')) trackRoadmapNav();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
+// The grouped topbar is centred as a whole, so the links slot is not at 50%: park the roadmap
+// internal nav over that slot (above 1000px the labelled pill, up to 559px the icons-only pill; 560-1000px it is a
+// bottom bar). The brand pill animates its width on scroll, so keep tracking for the length of that transition.
+function alignRoadmapNav() {
+  const rn = document.getElementById('roadmap-internal-nav');
+  const links = document.querySelector('#shared-nav .links');
+  if (!rn || !links) return;
+  if (window.innerWidth <= 1000 && window.innerWidth > 559) { rn.style.left = ''; return; }
+  const r = links.getBoundingClientRect();
+  rn.style.left = (r.left + r.width / 2) + 'px';
+}
+function trackRoadmapNav() {
+  const end = performance.now() + 450;
+  (function step() { alignRoadmapNav(); if (performance.now() < end) requestAnimationFrame(step); })();
+}
+window.addEventListener('resize', alignRoadmapNav);
+
+// ── Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const isLight = html.classList.toggle('light');
+  window.VKPrefs.setTheme(isLight ? 'light' : 'dark');
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
+  const ico = document.getElementById('theme-ico');
+  if (ico) ico.setAttribute('href', isLight ? '#ic-sun' : '#ic-moon');
+}
+(function initThemeIcon(){
+  const ico = document.getElementById('theme-ico');
+  if (ico) ico.setAttribute('href', document.documentElement.classList.contains('light') ? '#ic-sun' : '#ic-moon');
+})();
+
+// ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
+const g = document.getElementById('cg');
+const L = ['','l1','l2','l3','l4'];
+const cols = window.innerWidth <= 560 ? 20 : 26;
+const cells = cols * 5;
+if (g) {
+  g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  for (let i = 0; i < cells; i++) {
+    const r = Math.random();
+    const lv = r < .42 ? 0 : r < .62 ? 1 : r < .78 ? 2 : r < .92 ? 3 : 4;
+    const c = document.createElement('div');
+    c.className = 'cc' + (L[lv] ? ' '+L[lv] : '');
+    g.appendChild(c);
+  }
+}
+
+/* === cs-roadmap JS === */
+
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const TOPICS = window.VKCore.Roadmap.TOPICS;   // data lives in vk-core (Roadmap) so search, progress and render share one list
+const CAREERS = window.VKCore.Roadmap.CAREERS;
+const roadmap = window.VKCore.Roadmap.createProgress(window.VKPrefs);
+
 // ═══════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════
@@ -7043,13 +7074,12 @@ function esc(str) { return window.VKCore.esc(str); }
 
     function renderTopics() {
   const grid = document.getElementById('topics-grid');
-  const saved = window.VKPrefs.getProgress();
+  const { done } = roadmap.read();
   grid.innerHTML = '';
 
   TOPICS.forEach((t, idx) => {
-    const done = !!saved[t.id];
     const card = document.createElement('article');
-    card.className = 'pcard topic-card glass-card' + (done ? ' completed' : '');
+    card.className = 'pcard topic-card glass-card';
     card.dataset.phase = t.phase;
     card.dataset.id = t.id;
     card.setAttribute('data-anim', '');
@@ -7057,7 +7087,7 @@ function esc(str) { return window.VKCore.esc(str); }
 
     card.innerHTML = `
       <div class="topic-card-top">
-        <span class="topic-num">${String(t.id).padStart(2,'0')} / 11</span>
+        <span class="topic-num">${String(t.id).padStart(2,'0')} / ${roadmap.total}</span>
         <span class="badge badge-${t.badgeType}">${esc(t.badge)}</span>
       </div>
       <h3 class="topic-name">${TOPIC_ICONS[t.id] || ''}${esc(t.name)}</h3>
@@ -7065,13 +7095,14 @@ function esc(str) { return window.VKCore.esc(str); }
       <div class="nd"><i></i><i></i><div class="line"></div></div>
       <div class="topic-footer">
         <label class="topic-check-label">
-          <input type="checkbox" data-topic-id="${t.id}" ${done ? 'checked' : ''}>
-          <span class="checkmark">${done ? '✓' : ''}</span>
-          <span>${done ? 'done' : 'mark done'}</span>
+          <input type="checkbox" data-topic-id="${t.id}">
+          <span class="checkmark"></span>
+          <span></span>
         </label>
         <button class="np-ghost" data-expand="${t.id}">expand →</button>
       </div>
     `;
+    paintTopic(card, !!done[t.id]);
     grid.appendChild(card);
   });
 
@@ -7086,35 +7117,23 @@ function esc(str) { return window.VKCore.esc(str); }
   });
 }
 
-function handleCheckbox(e) {
-  const id = parseInt(e.target.dataset.topicId);
-  const saved = window.VKPrefs.getProgress();
-  if (e.target.checked) {
-    saved[id] = true;
-  } else {
-    delete saved[id];
-  }
-  window.VKPrefs.setProgress(saved);
-  updateProgressWidget(saved);
-  // update card style
-  const card = e.target.closest('.topic-card');
-  if (e.target.checked) {
-    card.classList.add('completed');
-    const cm = card.querySelector('.checkmark');
-    cm.textContent = '✓';
-    const lbl = card.querySelector('.topic-check-label span:last-child');
-    lbl.textContent = 'done';
-  } else {
-    card.classList.remove('completed');
-    const cm = card.querySelector('.checkmark');
-    cm.textContent = '';
-    const lbl = card.querySelector('.topic-check-label span:last-child');
-    lbl.textContent = 'mark done';
-  }
+// The one place a topic card shows its done state (first render and every tick).
+function paintTopic(card, done) {
+  card.classList.toggle('completed', done);
+  card.querySelector('input[type="checkbox"]').checked = done;
+  card.querySelector('.checkmark').textContent = done ? '✓' : '';
+  card.querySelector('.topic-check-label span:last-child').textContent = done ? 'done' : 'mark done';
 }
 
-function updateProgressWidget(saved) {
-  const count = TOPICS.filter(t => saved[t.id]).length; // ignore stale ids from older saves
+function handleCheckbox(e) {
+  const done = e.target.checked;
+  roadmap.set(parseInt(e.target.dataset.topicId), done);
+  paintTopic(e.target.closest('.topic-card'), done);
+  updateProgressWidget();
+}
+
+function updateProgressWidget() {
+  const { count, total, percent } = roadmap.read();
   const widget = document.getElementById('progress-widget');
   const countEl = document.getElementById('pw-count');
   const barEl = document.getElementById('pw-bar');
@@ -7122,8 +7141,8 @@ function updateProgressWidget(saved) {
   if (count > 0) {
     widget.classList.add('show');
     widget.style.display = onRoadmap ? 'block' : 'none';
-    countEl.innerHTML = count + ' <span>/ 11</span>';
-    barEl.style.width = ((count / 11) * 100) + '%';
+    countEl.innerHTML = count + ' <span>/ ' + total + '</span>';
+    barEl.style.width = percent + '%';
   } else {
     widget.classList.remove('show');
     widget.style.display = 'none';
@@ -7228,7 +7247,7 @@ function openModal(id) {
 
   document.getElementById('modal-body').innerHTML = `
     <div class="modal-header">
-      <div class="modal-num">${String(t.id).padStart(2,'0')} / 11 · ${esc(t.phase.toUpperCase())}</div>
+      <div class="modal-num">${String(t.id).padStart(2,'0')} / ${roadmap.total} · ${esc(t.phase.toUpperCase())}</div>
       <h3 class="modal-title" id="modal-title-text">${esc(t.name)}</h3>
       <span class="badge badge-${t.badgeType}">${esc(t.badge)}</span>
     </div>
@@ -7457,8 +7476,7 @@ renderCareers();
 document.querySelectorAll('.career-card').forEach(c => barObserver.observe(c));
 
 // restore progress
-const savedProgress = window.VKPrefs.getProgress();
-updateProgressWidget(savedProgress);
+updateProgressWidget();
 
 // observe anim elements (includes newly rendered ones)
 observeAnimElements();
@@ -7575,7 +7593,7 @@ const routeCoordinator = window.VKCore.createRouteCoordinator({
     }
     const progressBar = document.getElementById('progress-bar');
     if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
-    updateProgressWidget(window.VKPrefs.getProgress());
+    updateProgressWidget();
     if (typeof queueBars === 'function') queueBars();
     window.dispatchEvent(new CustomEvent('vk-route', { detail: { id, prev } }));
   }
@@ -7630,8 +7648,6 @@ document.addEventListener('click', (e) => {
 
   function buildIndex() {
     const docs = CAT.buildDocs({
-      topics: typeof TOPICS !== 'undefined' ? TOPICS : [],
-      careers: typeof CAREERS !== 'undefined' ? CAREERS : [],
       readProject: p => {
         const el = document.getElementById(p.id);
         return { el, tx: el ? textOf(el) : (p.sub + ' ' + p.tags.join(' ')) };
