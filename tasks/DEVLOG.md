@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Claude Code (cloud) — chore/ci-hygiene · OpenWiki schedule off, dev dependency advisories
+
+**Mode:** Execution
+**Did:**
+- `.github/workflows/openwiki-update.yml`: removed the daily `schedule`, kept `workflow_dispatch`. Scheduled runs use the default branch, so the daily run would have started on `main` after the release and failed (no CI credentials for the provider login).
+- `npm audit fix`: `package-lock.json` only; brace-expansion 5.0.6 to 5.1.2 and follow-redirects 1.16.0 to 1.16.3 clear the two high advisories. No version ranges in `package.json` changed.
+- `tasks/todo.md`: owner-decision item closed.
+
+**State:** `npm ci`, `lint:html` and the 50 unit tests pass. Three moderate advisories remain, all `glob`/`minimatch` inside `htmlhint` (dev tooling only, never deployed); `npm audit fix` does not move them within the current range.
+**Decided:** drop the schedule rather than add credentials: the credential is the owner's to supply, and a manual run still regenerates `openwiki/` when wanted.
+**Blocked / Next:** restore the cron once OpenWiki credentials are repo secrets; consider an `htmlhint` upgrade for the last three advisories.
+**Modified:** `.github/workflows/openwiki-update.yml`, `package-lock.json`, `tasks/DEVLOG.md`, `tasks/todo.md`
+
 ## [2026-12-06] Claude Code (cloud) — refactor/architecture-pass-2 · architecture pass 2: all six candidates, README rewrite
 
 **Mode:** Builder
