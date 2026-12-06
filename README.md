@@ -27,7 +27,7 @@ extensionless URL `/prototypes/portfolio-combined`, which `http-server` resolves
 
 ## What's on the site
 
-One page, five sections, switched in place (`showPage(id)`), each with its own URL hash so Back, Forward and reload work.
+One page, five sections, switched in place (`showPage(id)`). Clicking a section link updates the URL hash, so Back, Forward and reload follow it; jumps that scroll to an item (search results, the dice, "view all") keep the current URL.
 
 | Section | What it is |
 |---|---|
@@ -54,7 +54,7 @@ Also:
 
 | Script | Owns |
 |---|---|
-| `glass-restore` (head) | The **Preference Store** (everything saved in `localStorage`, safe when storage is blocked or corrupt) and **Appearance**, the one writer of theme and glass onto `<html>` and the `theme-color` metas. |
+| `glass-restore` (head) | The **Preference Store** (everything the app saves in `localStorage`, safe when storage is blocked or corrupt; only the intro splash reads the theme and its own visit flags directly) and **Appearance**, the one writer of theme and glass onto `<html>` and the `theme-color` metas. |
 | `sfx-js` (head) | The **WebAudio adapter**: the sound voices. It makes noise only when asked. |
 | `vk-core` | The pure modules, no DOM needed: the **Catalog** (pages, projects), the **Roadmap** (topics, career paths, progress over the Preference Store), **SearchEngine**, **ProjectDice**, the **route coordinator** (navigate-then-act, route subscribers) and **overlay stack** (modals, scroll lock, focus return), the **Blocks** and **Pong** state machines, **GridAlternation** and the **Sound board** (on/off, throttle, hidden-page gating, the sound vocabulary). |
 | `sound-ui` | The sound button, wired to the Sound board. |

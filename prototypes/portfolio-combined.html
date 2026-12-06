@@ -91,14 +91,14 @@
       for (var i = 0; i < metas.length; i++) metas[i].content = THEME_COLOR[theme];
     }
     function paintGlass() { for (var k in glass) root.setAttribute('data-' + k, glass[k]); }
-    return {
+    var api = {
       restore: function () { paintTheme(); paintGlass(); },
       syncMeta: paintTheme,
       state: function () {
         return { theme: theme, glass: Object.assign({}, glass), glassAvailable: cfg.glassSupported ? !!cfg.glassSupported() : true };
       },
       setTheme: function (v) { theme = prefs.setTheme(v); paintTheme(); return theme; },
-      toggleTheme: function () { return this.setTheme(theme === 'light' ? 'dark' : 'light'); },
+      toggleTheme: function () { return api.setTheme(theme === 'light' ? 'dark' : 'light'); },
       setGlass: function (patch) {
         glass = prefs.setGlass(Object.assign({}, glass, patch && typeof patch === 'object' ? patch : {}));
         paintGlass();
@@ -106,6 +106,7 @@
       },
       watchGlass: function (fn) { if (cfg.watchGlass) cfg.watchGlass(fn); }
     };
+    return api;
   }
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -6939,19 +6940,20 @@ var CAREERS = [
   // length of the topic list, so adding a topic changes every "x / N" display without another edit.
   function createRoadmapProgress(prefs, topics) {
     var list = topics || TOPICS;
-    function view(saved) {
+    var saved = prefs.getProgress(); // held here too, so ticks still count when storage is blocked
+    function view() {
       var done = {}, count = 0;
-      list.forEach(function (t) { if (saved && saved[t.id] === true) { done[t.id] = true; count++; } }); // stale ids from older saves don't count
+      list.forEach(function (t) { if (saved[t.id] === true) { done[t.id] = true; count++; } }); // stale ids from older saves don't count
       return { done: done, count: count, total: list.length, percent: list.length ? count / list.length * 100 : 0 };
     }
     return {
       total: list.length,
-      read: function () { return view(prefs.getProgress()); },
+      read: view,
       set: function (id, isDone) {
-        var saved = prefs.getProgress();
+        saved = Object.assign({}, prefs.getProgress(), saved); // pick up ticks another tab saved meanwhile
         if (isDone) saved[id] = true; else delete saved[id];
         prefs.setProgress(saved);
-        return view(saved);
+        return view();
       }
     };
   }

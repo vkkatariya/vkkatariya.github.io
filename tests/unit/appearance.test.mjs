@@ -56,6 +56,14 @@ describe('Appearance (the one writer of theme and glass onto the root)', () => {
     assert.equal(storage.map.get('vk-theme'), 'dark');
   });
 
+  it('toggleTheme works as a detached callback (no reliance on `this`)', () => {
+    const { appearance } = build(memoryStorage());
+    appearance.restore();
+    const toggle = appearance.toggleTheme;
+    assert.equal(toggle(), 'light');
+    assert.equal(toggle(), 'dark');
+  });
+
   it('setGlass changes only what was named, writes root attributes and saves', () => {
     const storage = memoryStorage();
     const { root, appearance } = build(storage);

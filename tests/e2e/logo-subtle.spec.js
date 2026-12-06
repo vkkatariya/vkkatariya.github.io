@@ -65,9 +65,20 @@ test.describe('logo look (subtle)', () => {
     await calm.close();
   });
 
+  test('without scroll-driven animations the JS fallback glides the pills from the same CSS factors', async ({ page }) => {
+    await page.addInitScript(() => {
+      const supports = CSS.supports.bind(CSS);
+      CSS.supports = (...a) => (String(a[0]).includes('animation-timeline') ? false : supports(...a));
+    });
+    await open(page);
+    const dy = () => page.evaluate(() => [...document.querySelectorAll('#gl-bg i')].slice(0, 2).map(p => parseFloat(p.style.getPropertyValue('--dy'))));
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(dy).toEqual([-.07 * 600, -.13 * 600].map(v => Number(v.toFixed(1))));
+  });
+
   test('scrolling repaints no tile: tile styles are not written while scrolling, and no fixed-attachment body background', async ({ page }) => {
     await open(page);
-    await page.waitForTimeout(1500); // the one late light pass at 900ms is done, even under parallel load
+    await page.waitForTimeout(1500); // lg-js's delayed pass at 900ms (pills, scroll span) is done, even under parallel load
     await page.evaluate(() => {
       window.__writes = 0;
       const mo = new MutationObserver(l => { window.__writes += l.length; });

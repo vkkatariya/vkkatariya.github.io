@@ -6,7 +6,7 @@
 
 ## Architecture pass 2 (2026-12-06)
 
-Branch `claude/pensive-bohr-xusqs3`. Source: `improve-codebase-architecture` report, candidates 1 to 6.
+Branch `refactor/architecture-pass-2` (PR #65 into `dev`). Source: `improve-codebase-architecture` report, candidates 1 to 6.
 
 - [x] 1. Delete what the always-on logo look left dead; drop the `lg` class (`html:root`, same specificity); one source for pill glide factors; activity-cell colour at creation
 - [x] 2. Roadmap module: topics, careers and progress in vk-core; total derived; one paint path
@@ -18,11 +18,13 @@ Branch `claude/pensive-bohr-xusqs3`. Source: `improve-codebase-architecture` rep
 - [ ] Regenerate `openwiki/` (stale after this pass) via the OpenWiki workflow
 - [ ] Optional: remove the remaining `!important`s in lg-css with the pixel harness; move the topic modal and Site Search UI out of the main script
 
-**Results:** see the final numbers in the DEVLOG entry of the same date; each candidate is its own commit.
+**Results:** `lint:html` clean; `test:unit` 50 tests; Playwright 200 of 201 before the review fixes (the failure is the intro-splash timing test, which passes 13/13 alone); seeded screenshot diff identical across 38 views. Each candidate is its own commit.
+
+**Review of PR #65 (code + security agent):** fixed `settled()` (it waited a flat 3 s), roadmap progress with blocked storage, `toggleTheme` relying on `this`, CI now runs on PRs into `dev`, `.vercelignore` covers gitignored private paths, doc corrections, a test for the lg-js scroll fallback. Left as is: `window.VKSynth` override and `createRecordingSynth` shipping (needed by tests), `pages.yml` permissions scoping and `devlog.yml` comment (pre-existing).
 
 ## Pre-release review fixes: `dev` -> `main` (2026-12-06)
 
-Branch `claude/pensive-bohr-xusqs3`. Goal: refactor + code + security review of the whole codebase before the `main` release; apply what is safe.
+Branch `refactor/architecture-pass-2` (renamed from an agent-named branch). Goal: refactor + code + security review of the whole codebase before the `main` release; apply what is safe.
 
 - [x] Security review of the release delta: no findings at >=80% confidence
 - [x] Nav links keep the URL on the visible page (Back / Forward / reload)

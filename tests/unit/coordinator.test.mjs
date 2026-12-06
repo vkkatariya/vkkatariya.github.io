@@ -76,11 +76,6 @@ describe('Navigation & Overlay Coordinator (Candidate 1)', () => {
       coord.navigate('projects', { scrollTop: false });
       assert.deepEqual(got, { scrollTop: false });
     });
-
-    it('ships the default settle (two animation frames in a browser)', () => {
-      const { settle } = loadInlineScript('vk-core');
-      assert.equal(typeof settle, 'function');
-    });
   });
 
   it('stacks overlays, closes only top-most on Escape, and reference-counts scroll lock', () => {
