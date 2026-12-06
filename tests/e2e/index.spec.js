@@ -5,13 +5,15 @@ import { readFileSync } from 'node:fs';
 const STAY = '/index.html#stay'; // #stay: show the splash without redirecting
 
 test.describe('index.html splash (design system)', () => {
-  test('shows the logo (as the way in), the wordmark, the role line and a four-hue progress bar', async ({ page }) => {
+  test('shows the logo (as the way in), the wordmark, the role line, a golden progress bar and soft glow', async ({ page }) => {
     await page.goto(STAY);
     await expect(page.locator('h1')).toHaveAttribute('aria-label', 'Vishal Katariya');
     await expect(page.locator('.mark img')).toHaveAttribute('src', 'prototypes/assets/logo-192.webp');
     await expect(page.locator('#enter')).toHaveAttribute('href', '/prototypes/portfolio-combined');
     await expect(page.locator('.role')).toHaveText('ML · Infra · Full-stack');
-    expect(await page.locator('.bar i').evaluate(e => getComputedStyle(e).backgroundImage.match(/rgb\(/g).length)).toBe(4);
+    await expect(page.locator('.bar i')).toHaveCSS('background-image', 'none');
+    await expect(page.locator('.bar i')).toHaveCSS('background-color', 'rgb(224, 192, 138)');
+    await expect(page.locator('body > #gl-bg > i')).toHaveCount(4);
   });
 
   test('stays minimal: small file, no destination chips, no CTA, one font request', async () => {
@@ -32,6 +34,8 @@ test.describe('index.html splash (design system)', () => {
     await page.addInitScript(() => localStorage.setItem('vk-theme', 'light'));
     await page.goto(STAY);
     expect(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgb(236, 236, 236)'); // light --bg
+    await expect(page.locator('.bar i')).toHaveCSS('background-image', 'none');
+    await expect(page.locator('.bar i')).toHaveCSS('background-color', 'rgb(133, 96, 31)');
   });
 
   test('plays the intro, then redirects to the portfolio', async ({ page }) => {
@@ -81,6 +85,12 @@ test.describe('index.html splash (design system)', () => {
     await page.goto('/index.html#projects');
     await page.waitForURL(/portfolio-combined.*#projects/, { timeout: 6000 });
     await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+  });
+
+  test('the /#me hash is forwarded too', async ({ page }) => {
+    await page.goto('/index.html#me');
+    await page.waitForURL(/portfolio-combined.*#me/, { timeout: 6000 });
+    await expect(page.locator('#pg-me')).toHaveClass(/active/);
   });
 
   test('tapping the logo enters the portfolio immediately', async ({ page }) => {

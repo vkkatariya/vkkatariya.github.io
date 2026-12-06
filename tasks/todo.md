@@ -4,6 +4,124 @@
 
 ---
 
+## Architecture pass 2 (2026-12-06)
+
+Branch `refactor/architecture-pass-2` (PR #65 into `dev`). Source: `improve-codebase-architecture` report, candidates 1 to 6.
+
+- [x] 1. Delete what the always-on logo look left dead; drop the `lg` class (`html:root`, same specificity); one source for pill glide factors; activity-cell colour at creation
+- [x] 2. Roadmap module: topics, careers and progress in vk-core; total derived; one paint path
+- [x] 3. Navigation: `navigate(id, opts, then)`, `subscribe`, `VKCore.settle`; onRoute split into subscribers
+- [x] 4. Appearance: one writer of theme and glass onto the root, state held in the module
+- [x] 5. Sound board: policy in vk-core, WebAudio adapter, no test hooks in production
+- [x] 6. Shared e2e support module, settle-based waits after navigation
+- [x] README rewritten, GLOSSARY refreshed
+- [x] Regenerate `openwiki/` (done through the OpenWiki MCP integration, `docs/openwiki-refresh`; new `core-modules` page, 12 pages, all stale claims reconciled)
+- [ ] Optional: remove the remaining `!important`s in lg-css with the pixel harness; move the topic modal and Site Search UI out of the main script
+
+**Results:** `lint:html` clean; `test:unit` 50 tests; Playwright 200 of 201 before the review fixes (the failure is the intro-splash timing test, which passes 13/13 alone); seeded screenshot diff identical across 38 views. Each candidate is its own commit.
+
+**Review of PR #65 (code + security agent):** fixed `settled()` (it waited a flat 3 s), roadmap progress with blocked storage, `toggleTheme` relying on `this`, CI now runs on PRs into `dev`, `.vercelignore` covers gitignored private paths, doc corrections, a test for the lg-js scroll fallback. Left as is: `window.VKSynth` override and `createRecordingSynth` shipping (needed by tests), `pages.yml` permissions scoping and `devlog.yml` comment (pre-existing).
+
+## Pre-release review fixes: `dev` -> `main` (2026-12-06)
+
+Branch `refactor/architecture-pass-2` (renamed from an agent-named branch). Goal: refactor + code + security review of the whole codebase before the `main` release; apply what is safe.
+
+- [x] Security review of the release delta: no findings at >=80% confidence
+- [x] Nav links keep the URL on the visible page (Back / Forward / reload)
+- [x] Restore the five `resume-v*` redirects in `vercel.json`
+- [x] CI: `unit` job, `pages.yml` runs unit tests, DEVLOG check skips the OpenWiki bot branch, stray `openwiki/.run 2.json` removed
+- [x] Pong `dt` clamp, `esc()` escapes `'`, `playwright.config.js` `launchOptions`, deploy exclusions (`new-logos`, dotfiles)
+- [x] OpenWiki workflow: `schedule` dropped, manual dispatch only (`chore/ci-hygiene`); restore the cron once CI credentials exist
+- [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
+- [ ] Optional: hash-based CSP, self-host fonts, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
+- [ ] Real-phone scroll test of the glass tiles, then release `dev` -> `main`
+
+## Subtle logo look + game sounds (2026-12-06)
+
+Source: `tasks/handover-logo-subtle.md` + `tasks/logo-subtle/` (local, untracked). Branch `feat/logo-subtle` off `dev`.
+Goal: V/K steel blue and champagne at subtle strength, scroll-gliding glass pills, 8-bit game sounds behind an off-by-default button, full-width Contact on phones, Identity hidden on phones.
+
+- [x] 1. Run `python3 tasks/logo-subtle/apply.py` (look, sounds, Contact fix, spec copy, spec updates)
+- [x] 2. Verify `npm run lint:html` and full Playwright suite (192 tests)
+- [x] 3. Visual QA at 1440/800/390/360, dark + light; sound on/off/reload; reduced motion
+- [x] 4. Merge `fix/codebase-architecture-improvment` and conform `#sfx-js`, `#lg-css`, `#lg-js`, `.about-contact`, `#home-identity`, and game `onEvent` SFX hooks to all 6 deepening fixes
+- [x] 5. Add flipboard click sound (`sfx('flip')`), verify `npm run lint:html`, `npm run test:unit`, Playwright (`--workers=1`), DEVLOG update, and push updated `feat/logo-subtle` (no merge or deploy)
+
+**Results:** Merged `fix/codebase-architecture-improvment` (`611192e`) into `feat/logo-subtle` and added synthesized split-flap sound (`flip`) on `#pz-flip` click; `npm run lint:html` 0 errors (5 files); `npm run test:unit` 16/16 across 5 suites; `npx playwright test --workers=1` 192/192 passed (`7.9m`, including flipboard sound assertion in `logo-subtle.spec.js`); dark/light screenshots at `1440px` (`contactWidth: 260`, `idDisplay: flex`, `scrollOverflow: 0`) and `390px` (`contactWidth: 366 === gridWidth`, `idDisplay: none`, `scrollOverflow: 0`) visually verified cleanly.
+
+## Deepen SPA Architecture (2026-12-06)
+
+Branch: `fix/codebase-architecture-improvment` off `dev`. Goal: implement and verify all 6 deepening candidates from the architecture review while preserving Phase 0 single-file self-containment and zero external dependencies.
+
+- [x] Stage 1: `PreferenceStore` module (`vk-theme`, `vk-glass`, `vk-tetris` non-negative clamped, `cs-roadmap-progress`, `pf-search-recent`, `vk-sound`) + `node --test` unit tests
+- [x] Stage 2: `GridAlternation` pure solver unifying Home, Projects, Roadmap, and About (drop Projects `:nth-child` approximations) + unit tests
+- [x] Stage 3: `Catalog` + `SearchEngine` + `ProjectDice` pure `in-process` modules (remove DOM scraping) + unit tests
+- [x] Stage 4: `NavigationCoordinator` (declarative `data-nav`/`data-scroll`, unified `Overlay` stack, post-transition scroll, game/progress hooks, `window.showPage`/`openModal` aliases)
+- [x] Stage 5: `BlocksGame` + `PongGame` pure state machines behind shared `CanvasWidgetHost` adapter + unit tests
+- [x] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills
+- [x] Verify: `npm run lint:html`, `npm run test:unit`, full Playwright suite (`--workers=1`)
+
+**Results:** `npm run lint:html` 0 errors (4 files scanned); `npm run test:unit` 15/15 across 5 suites; Playwright 180/180 passed (`--workers=1`, isolated port `3006` in `/tmp/pw-arch-verify` after another session switched the main checkout to `feat/logo-subtle`). Note: `index.html` and `prototypes/resume/*.html` left standalone per Q1; dark/light visual contrast covered by the 18 automated pixel-contrast checks in `glass-widget.spec.js`.
+
+## Playful home widgets (2026-12-05)
+
+Source: `tasks/handover-playful-widgets.md` + `tasks/playful/` (local, untracked). Branch `feat/playful-widgets` off `dev` (PR #59 `#home-glass` already merged).
+Goal: swap System Time, Skills, Stack, Projects count, and Hermes OAuth on the home grid for Flip board (`#home-clock`), Blocks (`#pz-tet`), Pong (`#pz-pong-w`), Eyes (`#pz-eyes`), and Project dice (`#pz-dice`).
+
+- [x] 1. Run `python3 tasks/playful/apply.py` (5 tiles swapped, CSS/JS appended, specs updated)
+- [x] 2. Verify `npm run lint:html` and full Playwright suite (180 tests)
+- [x] 3. Visual & interactive QA at 1440, 800, 390px (dark + light): flip board, blocks, pong, eyes, dice, and glass toggle
+- [x] 4. Write DEVLOG entry, commit allowed files, push `feat/playful-widgets`, and open PR to `dev` (no merge or deploy)
+
+## "Try the glass" widget (2026-12-05)
+
+Source: `tasks/handover-glass-widget.md` (local, untracked). Branch `feat/glass-widget` from `origin/dev` (glass work is merged: `#gl-bg` and `--gl-fill/blur/line/hi/sub/a` exist under the expected names; CSP already allows inline scripts, so `vercel.json` is untouched).
+Goal: one homepage widget (`#home-glass`, 2x1) replaces the "now" and "homelab" tiles; it sets `data-gl`, `data-gls`, `data-glb` on `<html>` (defaults on / light / glow), saved as `vk-glass`.
+
+- [ ] T1.1 Failing tests in `tests/e2e/glass-widget.spec.js` (replace tiles, defaults, whole-site change, off, reload, head restore, junk storage, blocked storage)
+- [ ] T1.2 Markup: replace the two tiles; head restore script next to the theme restore; CSS after the glass block; body controls script
+- [ ] T1.3 Check the new icon in light mode (L-061); `lint:html` + `npm test`; commit `feat(homepage): add try-the-glass widget`
+- [ ] T2.1 Failing tests: phone rows, fits at 5 widths, touch size, reduced transparency, theme keeps choice, readable (pixel-measured, 2 themes x 3 x 3)
+- [ ] T2.2 Phone CSS, fallback CSS, contrast fixes (labels first, then shape alpha; stop and ask if a combination needs a redesign)
+- [ ] T2.3 Screenshots desktop / tablet / 390px, dark + light; CONTEXT/CLAUDE widget lists; DEVLOG; commit `style(homepage): widget layout, fallbacks and contrast`; push; PR against `dev`. No merge or deploy without go-ahead.
+
+Risks: removing 2 s11 tiles changes the home grid flow (check rows at all widths); odd/even bar rule must still work (widget gets no special bar); real-phone scroll test with `strong` needs a device.
+
+## Glassmorphism surfaces (2026-12-04)
+
+Source: `tasks/handover-glass.md` (local only, not committed). Reference: `prototypes/glass-preview.html` (throwaway, never committed). Branch `feat/glassmorphism` from `origin/dev` (has `--c-roadmap`).
+Goal: soft glow behind, light-strength glass on outer surfaces of `prototypes/portfolio-combined.html`. Not liquid glass. No layout, type or palette changes.
+
+- [x] 1. Markup: `<div id="gl-bg" aria-hidden="true">` as a direct child of `<body>` (outside every `.page`, L-015)
+- [x] 2. Fold the block in as one source of truth (L-023/L-024), replacing, not stacking on:
+  - `body::after` (L172) and the three `body:has(#pg-*.active)::after` rules from the two-tone block
+  - "Homepage: Widget zone" block (L2771) and the "No glass, no blur" comments (L433, L2773): bg2 fill + `backdrop-filter:none` on `.w`/`.about-contact`
+  - `#pg-home .pcard` gradient glass (blur 28px, saturate 1.6)
+  - `.pill` liquid-glass (blur 40/28px, saturate 180%/1.6); same for `#roadmap-internal-nav` if the preview treats it so
+  - `#pg-home .w:hover` `!important` shadow, and any other hover rule that sets a solid background or its own shadow on the listed surfaces (checked with computed styles, not by eye)
+  - `--glass-top/bottom/border`: grep usages first; remove only if unused (many uses today, so likely stay)
+- [x] 3. Keep: coloured left bars + odd/even bar rule; Roadmap `#timeline` and `#careers` keep their hues; `/me` untouched (ask first)
+- [x] 4. Readability: `--w60` lift in both themes; `.ph-label` colour in light. Fix the three light-theme contrast misses: home "01 / 04", home "system time", about "currently enrolled"
+- [x] 5. Docs: CLAUDE.md "Design layers" table (and stale `--bg` tokens), CONTEXT.md
+- [x] 6. Tests: update specs that assert old surfaces (do not delete); add: outer cards have backdrop blur on all four pages, `#gl-bg` is outside every `.page`
+- [~] 7. Perf: count blurred elements (expect ~79 Projects, ~65 Roadmap); if scroll stutters keep blur only on outermost containers there and report
+- [x] 8. Verify: `npm run lint:html`, `npm test`; screenshots desktop / tablet / 390px, dark + light, compared against the preview; contrast scan of text at the top of each page
+- [x] 9. DEVLOG entry, `git add -p`, commit `style(portfolio): glassmorphism surfaces`, push, PR against `dev`. No merge, no deploy without go-ahead
+
+Not covered by the mockup, to check: tablet widths, scrolled content, search palette, modals, progress widget. `/me`: ask before changing.
+
+**Results:** 117/117 + 6 new/updated pass, lint clean. Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done (needs Vishal). Contrast: the 3 named light misses fixed; 2 pre-existing misses remain (roadmap "learning path overview", about "Education").
+
+## One accent colour per page (2026-12-04)
+
+Goal: graphite + one accent per page. Home `--sand`, Projects `--lime`, About `--orange`; Roadmap unchanged; nav links in page colours, Roadmap link grey `#888780`.
+- [x] Scoped token remap (`#pg-home`, `#pg-projects`, `#pg-about`), via `--c-*` on `:root` so it follows the theme
+- [x] Hardcoded colours: timeline, badges, contribution grid, homelab LEDs, finance bars, top glow (per active page), `--nothing-red`
+- [x] Tests: two rewritten (timeline icons, project icons), new two-tone test (both themes) and nav test
+- [x] README Colour paragraph
+- [ ] Not checked: focus ring / search palette / pop-ups outside the pages, SVG icons with hardcoded `rgba()` strokes
+- [ ] Decision: status colours (`.skill-row.pct-low` amber, `.resource-level`) are now the page colour on Home/Projects/About
+
 ## Status legend
 - `[ ]` — queued
 - `[~]` — in progress
@@ -204,18 +322,28 @@
 - [ ] DE translation strings — choose tier: (a) Minimal, (b) Partial, (c) Full coverage
 - [x] Fix SVG icon visibility in light mode — added `html.light svg.ico` selectors for all 113+ icons
 
-### Brand assets (2026-06-30)
-**Favicon** (fix queued — prior work had visible black borders)
-- [ ] **Fix: re-derive favicon from cropped source** — crop to V/K content, add 5% padding, square to 1024×1024, composite on clean background, re-derive 9 assets, visual QA at 16/32/180/192/512. Kickoff: `tasks/kickoff-favicon-borders-fix.md`
+### Brand assets (2026-06-30 → updated 2026-11-07)
+- [x] Favicon derived from glass VK logo across all browsers + devices (PR #8 `fix/favicon-borders`)
+- [x] Topbar logo rollout across 6 sub-places: left brand pill scroll-swap, right profile icon, OG social banner (1200×630), homepage `#home-identity` mark, `index.html` splash mark, `/me` auth card (PR #9 `feat/logo-everywhere`, PR #33 `fix/home-bottom-me-logo`)
 
-**Topbar logo** (7 sub-places identified)
-- [ ] Sub-place 1: Topbar pill (left) — scroll-responsive logo swap (wordmark → mark)
-- [ ] Sub-place 2: Profile icon (top right) — replace "VK" initials with logo SVG
-- [ ] Sub-place 3: Open Graph image — 1200×630 with logo + name + tagline; add to all 7 HTML files
-- [ ] Sub-place 4: Hero identity widget — add logo mark alongside wordmark
-- [ ] Sub-place 5: About page photo block — add logo mark below photo
-- [ ] Sub-place 6: Resume page header — add logo mark
-- [ ] Sub-place 7: `/me` private page — add logo mark to heading
+### Logo Redesign Rollout (2026-11-07) — done, merged in #49 (`tasks/kickoff-redesign-logo-update.md`)
+**Branch:** `feat/redesign-logo-update` (off `dev`)
+**Source:** `prototypes/assets/new-logos/` (`logo.png` primary + `logo-blue.png`, `logo-brown.png`, `logo-mono.png` variants; 5016×5016 RGB PNGs with ~330px outer black margin around squircle bbox `x:329..4657, y:328..4715`)
+- [x] **Step 1: Tight-crop source master** — crop `new-logos/logo.png` to the squircle edges (1:1 square, removing the ~330px outer black border per L-068) and save canonical master to `prototypes/assets/logo.png` (1024×1024 optimized PNG)
+- [x] **Step 2: Regenerate site mark derivatives** in `prototypes/assets/`:
+  - [x] `logo-128.png` (128×128) — topbar `.nav-logo-mark` (28×28) & `.nav-profile-mark` (26×26)
+  - [x] `logo-192.webp` (192×192, <15KB) — `index.html` `.mark img` (76×76) & `#pg-me .me-logo img` (64×64)
+  - [x] `logo-256.png` (256×256) — homepage `#home-identity .home-identity-mark` (42×42)
+  - [x] `logo-512.png` & `logo-cropped.png` (512×512)
+- [x] **Step 3: Regenerate favicon & PWA icon suite** (apply contrast/brightness boost or tight inner crop so `VK` is crisp at 16×16 per L-068):
+  - [x] `prototypes/assets/favicon.ico` + repo root `/favicon.ico` (16+32+48 multi-size ICO)
+  - [x] `prototypes/assets/favicon.svg` (64×64 embedded PNG + dark/light media query)
+  - [x] `prototypes/assets/favicon-16x16.png` & `favicon-32x32.png`
+  - [x] `prototypes/assets/apple-touch-icon.png` (180×180)
+  - [x] `prototypes/assets/icon-192.png`, `icon-512.png`, `icon-mask.png` (PWA manifest icons)
+- [x] **Step 4: Regenerate Open Graph social banner** — render `prototypes/assets/_og-template.html` at 1200×630 via Playwright to update `prototypes/assets/og-image.png`
+- [x] **Step 5: Staging directory** — left out of #49, then committed on purpose as sources in #50 (`prototypes/assets/new-logos/`, 3.9MB, publicly served)
+- [x] **Step 6: Visual QA & E2E verification** — verify via Playwright screenshots (`index.html#stay`, homepage topbar at scroll=0 & scroll=200, `#home-identity`, `#pg-me`, `og-image.png`, favicons at 16×16 & 32×32 in dark + light themes); run `npm test` and `npm run lint:html`
 
 ### Resume redesign ✅ COMPLETE (2026-07-01)
 **Goal:** rebuild `prototypes/resume.html` using portfolio design system (Light Grey + Dark themes, widget-block glass, SVG icons, 4-font stack). A4 print stylesheet.

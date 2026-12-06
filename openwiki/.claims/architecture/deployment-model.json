@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5920210a6780146b7243355bfc4093f40bda6e96477a84b99876873bf2f39215",
+  "claims": [
+    {
+      "id": "claim_0a2b2388940043169532c208c61638e2",
+      "statement": "Public portfolio routes are served by Vercel and mirrored on GitHub Pages, while private /me services are served from the home server over Tailscale; the private boundary is enforced at the homelab edge, not in the page, and is a routing boundary rather than a Vercel-to-athena proxy.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L31-L70",
+          "version": "repo-lines-v1:sha256:fd5678c8bfd82af34a100e6a6299a07aa3ec063b879995e2be64d1c22ca338fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYzg0Zjk2NWNkZGI1MDFhMDI4NTZmYzgzOWUyNGMwMmNmZjU5YmYyZmVhNDBmZjViOGQ1ODQzNmUwNzFmYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTMxODFhZGQ5ZWY0ZDYzYzU2MGJiYzMxZTViODY5M2E0YWJiMTI2NjQ5YmM0NGJjYjVkNTJjNzA4YmRkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://README.md#L100-L113",
+          "version": "repo-lines-v1:sha256:bb638e24a73543433de4eb210b81960767fe5c1dc4cce265863f2e234a44a2ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3OGExNzRmNTM0N2E0YTZiNWU5N2FiMzJhZGNhYzg1MWRmMDg1MmI4NTdiNTNlNmIyYzkzZjY1YTcwMmI0ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODQzYWIwYjlkYzM1MWM5YjNjYjc1MGVlMWJiYzkzZDNlZmVhZjExMDQ4OTYzMzc2NmRhOTdhMDIwYWU4YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZGU2NzI3MTNlMTk3OWUxYmNlNTUxNGRlMjk4NzhjZmZjMThmNDU1ZjcyM2NjZDE5YjllNTA5MjQwYzAwMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNWRkZDljZTYyMmIxYjlhMmQ5ODhhNGE5Mjc4M2I5NzU1OTczY2M1MmNjZjk0ZDYwOTNkNWM2OTczNDg4YzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdbb7252f1844868a5980e30e7c65e38",
+      "statement": "The reference Caddy gate rejects requests whose remote IP is outside the Tailscale IPv4 range 100.64.0.0/10 and IPv6 range fd7a:115c:a1e0::/48 with HTTP 403 before proxying allowed requests to an upstream on 127.0.0.1:8900 that must stay loopback-bound.",
+      "evidence": [
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L6-L24",
+          "version": "repo-lines-v1:sha256:8d0c7416ead33e241e2626d9ea4c58041f79608cf358d51df454f0078f43d8f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YzMwNDMxYTZjYzExYjY2YmZlNjk0NzAyY2YwZjYzODM0NGRjMDU4Y2ZkNDA3OGY1YzQyMzYyZTJjZGQxNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YzE2NDJmMmNmMzZiODkxMzY5ZWM2MjMyMjM2MTg0M2RhMmFkOGNiYzk3MDZkYjhmZjc2NGQ2MGY2Y2UxMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTMyNzQxZGQ5NzcxYTA0YWI0OWZkMmQ3YzFkZWM4N2QzYmE0OGM4OWFiNDZjMmRiMmEzZTZmY2JmNzAzZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2c28b426742437c9a2088dd4f64b3dd",
+      "statement": "The Caddy reference provides an alternative to the remote-IP matcher: bind the upstream only to the Tailscale IP, avoid public or all-interface listeners, and reverse-proxy to that address; it recommends Caddy's reverse-proxy and automatic HTTPS path for production.",
+      "evidence": [
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L25-L34",
+          "version": "repo-lines-v1:sha256:80479e1150503c1457b04955cae3a6cd63dad779a87b9122d1de5f5f15b56ec3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWI5ZGZmNGNkNGU2MGE1MGE4NzU4ODMxZmY5NDMwZjc4N2Y5MTA3YWQ0NjQ4ZTViOGM5YWViYjhkNTNhNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxN2RmYjIzYmY0YWJmZGQ3MzVmOWQwMTc1MDA4Zjc5NGZmMmYzZjg5Y2IxMGZkOGQyZmVhM2E2ZmQ4ZDI3MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NTliZDNjNjE5NTgyYTA3ZjgzM2NlOTE3MDIwMTg5YmVjMzFhYjE0YWJlNGM1ZWNkYmY0NzFmMGZkM2Y2NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5da34b44fb440b78a6c5e4b6c438a4e",
+      "statement": "The repository's deployment and Caddy files describe intended configuration and do not establish live Caddy installation or runtime state, DNS or firewall reachability, upstream binding, the contents of a Vercel deployment, or the Tailscale access policy; the Caddy site address is still a placeholder with a TODO.",
+      "evidence": [
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L1-L24",
+          "version": "repo-lines-v1:sha256:d582790811f02f65ae638c5e7111aec159dbc55623e47dd4bf62449c3a04b3ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYzkzNGZmZTFhZjY3NTIwY2RkOWE3Y2E0Zjk2YjhkYzI4ZTgxMjA0MTk0YWVjMGQxNzMyOTIxYjc2MzU5NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTMyNzQxZGQ5NzcxYTA0YWI0OWZkMmQ3YzFkZWM4N2QzYmE0OGM4OWFiNDZjMmRiMmEzZTZmY2JmNzAzZTAifQ"
+        },
+        {
+          "resource": "repo://vercel.json#L1-L5",
+          "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I3YTk5ZjJiY2I1YTdlMzc4ZDFkNTViMDhkZTIxNGViYjkwMDBjZjc1MjBjZmQzN2NmZjVkYmVhMGNhMGEwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7bf42b8d9824c64b40a30ebc9adccb5",
+      "statement": "vercel.json sets framework null, serves the repository root with clean URLs, redirects moved pages, and adds a CSP, nosniff, a strict-origin-when-cross-origin referrer policy and a Permissions-Policy disabling camera, microphone and geolocation; it contains no /me route or private-host proxy rule.",
+      "evidence": [
+        {
+          "resource": "repo://vercel.json#L1-L5",
+          "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I3YTk5ZjJiY2I1YTdlMzc4ZDFkNTViMDhkZTIxNGViYjkwMDBjZjc1MjBjZmQzN2NmZjVkYmVhMGNhMGEwNSJ9"
+        },
+        {
+          "resource": "repo://vercel.json#L72-L94",
+          "version": "repo-lines-v1:sha256:f754732dca22ff55f12c09d4052d890659c1e8587901e997a29a6837ae83cee0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_658f620061db4364aeb2555bca221261",
+      "statement": "Public and private paths are separate serving paths, not a repository-established Vercel-to-athena proxy, so public-site availability does not verify private gating and a working Tailnet request does not prove the public deployment excludes private material.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L48-L70",
+          "version": "repo-lines-v1:sha256:ca60f4505ca8dde2555205fab92aad421b3f0fc945152a73703501f1b29c801d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWE4YTFkMDBmYmViOGFhOGE3MTYxNmZmYjY5NWE3ZTAxNjdkYTMwMmMxNjg3ZjAzZDg2MmFjY2Q3YTVhY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTMxODFhZGQ5ZWY0ZDYzYzU2MGJiYzMxZTViODY5M2E0YWJiMTI2NjQ5YmM0NGJjYjVkNTJjNzA4YmRkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4ODRkMzk4NWRjODljYTQ2ZDk0NWM1ZDUyNWQ3NTUwMmIzZjgzMzFlZGMyZjg5NDdiNGUyMjU1NDhmZTUwNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L1-L24",
+          "version": "repo-lines-v1:sha256:d582790811f02f65ae638c5e7111aec159dbc55623e47dd4bf62449c3a04b3ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYzkzNGZmZTFhZjY3NTIwY2RkOWE3Y2E0Zjk2YjhkYzI4ZTgxMjA0MTk0YWVjMGQxNzMyOTIxYjc2MzU5NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTMyNzQxZGQ5NzcxYTA0YWI0OWZkMmQ3YzFkZWM4N2QzYmE0OGM4OWFiNDZjMmRiMmEzZTZmY2JmNzAzZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2a35790dfe04274ac01d297a7ae5b20",
+      "statement": "Because vercel.json serves the whole tree, .vercelignore lists everything that is not the public site, and the Pages workflow removes those same paths before uploading its artifact since GitHub Pages ignores .vercelignore, so both hosts publish the same set.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/pages.yml#L53-L62",
+          "version": "repo-lines-v1:sha256:c5d4b35b9a30597e693e79dfe104bdfa89672fa4e65301f87ffef72b3f8a43cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ODM2NzlmYzY0MmIzZjQyZWVlOGI3NDUxYmI5Y2VkYzExYjE4MzJjM2RlYmQ2YWY1N2VhNzE4Nzg2NWZhN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOTc1NDRkMzkyZTBiYzc5MjYwM2U2ZGE0Mjg1NjhkZTFhZTdiYTNhYTI4YWUzY2ZhN2EzMmZiNjQ0ZWY2ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZTFmYzNhYTIzMzA1OThlNzE5ZjhjYjdjNTViY2RkMDgyOThlMGIzOWZiNzQyYjM3ZmU5MGEyNmZiYWRhYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZDhlYjZiY2E4YmU1MDJjY2Q4YTNiY2MwYjY3NmJhY2EyNmE0YzU4ZTY0ZDIxNzdkOWQzNzViNmExYWUzNWYifQ"
+        },
+        {
+          "resource": "repo://.vercelignore#L1-L27",
+          "version": "repo-lines-v1:sha256:5178549e241de0384c650374b0ff66fbfc1b69cbcfe988368c2299a5958bad7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMTM2OTgxOThmMGE2YmU2ZTJhMDA5M2MzMmFhNmRkNzkwODFlOTdiNzQ4MWU5YTA5NjM5NzFlYjBhMjE4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZWM0NmFmNjQzNDBlYzU1YzVkM2Q4N2QzMTIyNmFkNDU5MzIyYTc4ODI0ZWFkMTNkODczNjFiNjc1YWQ3YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://vercel.json#L1-L4",
+          "version": "repo-lines-v1:sha256:57eaf9f0f2682d63009257abab8b1df4edb0a1f5a26fc6990f6cf60861802cdf:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRlMDRiMzI0MDZhNmUzNzNlYzg0MmE0ZDIxZmIxZTAyMjA0MDUxNjFjNTE4ODBmMTkzYTczOGVkYjEzNzM2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU2NDI1MWViZmEwMGM5ZDM4NDU2OGI0ZjhhNDZjMzI4ZjM5MjNmNjAxZDlmMWZmZjQxY2JiMGI0MjJlMjQ4NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb90c77c8b454ca3941700820e496849",
+      "statement": "The Caddy file's alternative to the remote_ip matcher binds the upstream to the Tailscale IP only so no socket listens on 0.0.0.0 or the public interface, and its hard constraints forbid page-level passwords, client-side auth checks and /me content in the public build.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L55-L70",
+          "version": "repo-lines-v1:sha256:c793ed2a2784e67cf8b264200e1d2871e3f53642e2698045eada79cbd5263ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYTNmNGFmYjU4OTVlZjgyZjhkOGEyYjQ5ZTNlZTdhMWQyNTE5NGRhYWRhN2UzOWU2MWI3NzljOTJlZTc5MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTMxODFhZGQ5ZWY0ZDYzYzU2MGJiYzMxZTViODY5M2E0YWJiMTI2NjQ5YmM0NGJjYjVkNTJjNzA4YmRkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYzc5YWFhZDJkODk1NDFjOGU2ZjM1M2IwZjZmN2M2YjY2YjEzZDZiY2I4N2Q2Mzg4MTU5NTk0Yzk2YWVhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L26-L40",
+          "version": "repo-lines-v1:sha256:401554e8698e959fe03163549292bc09944777dc7dc0b234920d2273ed0eb42b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YmZiM2E0OGZlNWVkNGU0NGU1MWEwMGZlYzdiMWMyODQ1NjhmYjU2ZWM3YmUwYTY3ZmUxZDE3YTdhYzYwMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NTQ5MjFmZTZlMWVjN2Q2MzY3NjcxOGIzNjU0ZmQ4YTE4NzQ2MDgxNWZjNDM2YzZkNmUyZWVjZDVmN2U4NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOWY4MTI4NmE4NDVlMjI0YjJmNjRiMThjYzIyN2NiYjI2YjdlNmRkZWU0YWM0Mjk3NjA0NjdiMDBlZTcxNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T20:47:10.280Z"
+  }
+}

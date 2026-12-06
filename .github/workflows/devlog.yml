@@ -1,0 +1,28 @@
+# DEVLOG check: fails a pull request that does not change tasks/DEVLOG.md.
+# Backstop for --no-verify and cloud sessions (AGENTS-WORKFLOW section 7).
+# Kept separate from ci.yml so its branch and path filters do not skip this check.
+name: DEVLOG check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  devlog:
+    # The scheduled OpenWiki bot only touches openwiki/**, so it can never satisfy this check.
+    if: github.head_ref != 'openwiki/update'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: DEVLOG touched
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          git diff --name-only "origin/$BASE...HEAD" | grep -qx 'tasks/DEVLOG.md' || {
+            echo "::error::Add a DEVLOG entry at the top of tasks/DEVLOG.md (format: AGENTS-WORKFLOW section 7)."
+            exit 1
+          }

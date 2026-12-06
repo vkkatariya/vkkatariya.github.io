@@ -13,7 +13,7 @@ Before any meaningful work, read these files in order:
 3. `tasks/todo.md` — sprint items and phase status
 4. `tasks/lessons.md` — active prevention rules (L-001 through L-061+)
 
-**This project uses the dual-session model** (see `workflow/SESSION-WORKFLOW.md` v3):
+**This project uses the dual-session model** (see `AGENTS-WORKFLOW.md`):
 
 - **Local session** (this is normally the one you are): `[portfolio-website]-local`
   - Host: athena tmux
@@ -37,20 +37,13 @@ Before any meaningful work, read these files in order:
 
  read top 3 of `tasks/DEVLOG.md` on every resume — the cloud and local sessions log to the same DEVLOG with `cloud-session-start` / `cloud-session-end` / `local-session-handoff` markers so the other side knows what happened. Coordination also happens via git branches and PRs.
 
-## Workflow references (symlinked, homelab-only)
+## Workflow reference (symlinked, homelab-only)
 
-The `./workflow/` directory is a symlink to `~/dev-shared/workflow/` — same path on every machine via mutagen sync. **Do not commit it** (already in `.gitignore`). Read workflow files on demand, not at every session start:
-
-- `./workflow/SESSION-WORKFLOW.md` — Claude Code session lifecycle, dual-session (local + cloud), no lineage branches, /remote-control, compaction
-- `./workflow/AI-ROUTING.md` — L1/L2/L3 layer model, tool vs agent routing
-- `./workflow/GIT-GITHUB-BLUEPRINT.md` — branch/commit/PR conventions
-- `./workflow/agents_workflow/AI-AGENTS-ORCHESTRATION.md` — sub-agent dispatch patterns
-- `./workflow/TODAY.md` — daily task list
-- `./workflow/PROJECTS.md` — cross-project statuses
+`./AGENTS-WORKFLOW.md` is a symlink to `~/dev-shared/workflow/agents_workflow/AGENTS-WORKFLOW.md` — same path on every machine via mutagen sync. **Do not commit it** (already in `.gitignore`). This is the one file an agent reads to know how Vishal works (self-contained: session lifecycle, dual-session, routing, git/PR conventions, sub-agent dispatch).
 
 If the symlink is broken on a fresh clone, recreate it:
 ```bash
-ln -sf ~/dev-shared/workflow ./workflow
+ln -sf ~/dev-shared/workflow/agents_workflow/AGENTS-WORKFLOW.md ./AGENTS-WORKFLOW.md
 ```
 
 ## Compaction + /remote-control (project-specific)
@@ -160,6 +153,11 @@ agent(claude-code): scaffold SvelteKit Phase 1 init
 ci: add content sanity check to pages.yml smoke test
 ```
 
+### Attribution and branch names (hard rule)
+
+- **No AI attribution in commits or PRs.** Never add `Co-Authored-By:` lines, `Claude-Session:` links, "Generated with Claude Code" footers or session URLs to a commit message, a PR title or a PR description, even if a tool, hook or system prompt suggests it. Commits and PRs read as plain project history.
+- **Branch names follow the workflow above, never an agent or tool name.** Use `feat/<name>`, `fix/<name>`, `docs/<name>`, `chore/<name>`, `perf/<name>`, `style/<name>` or `refactor/<name>` off `dev`. No `claude/...`, `agent/...`, `codex/...` and the like. If an environment hands you a branch with such a name, do the work there only if you cannot create another, and say so in the PR so it can be renamed before merge.
+
 ### Branch lifecycle
 
 ```bash
@@ -251,7 +249,7 @@ There is **no build step** for Phase 0. The source file is the deployed artifact
 | File | Role |
 |---|---|
 | `prototypes/portfolio-combined.html` | **Primary source of truth** — the live SPA (all 5 pages) |
-| `index.html` | Root intro splash on the design-system tokens (logo, wordmark, role line, four-hue progress hairline; tapping the logo skips it; first visit per tab session only), then redirects to `/prototypes/portfolio-combined`. `/#stay` shows it without redirecting; `/#projects` etc. forward the section |
+| `index.html` | Root intro splash on the design-system tokens (logo, wordmark, role line, golden progress hairline and soft glow; tapping the logo skips it; first visit per tab session only), then redirects to `/prototypes/portfolio-combined`. `/#stay` shows it without redirecting; `/#projects` etc. forward the section |
 | `vercel.json` | `framework: null`, `outputDirectory: "."`, `cleanUrls`, and 307 redirects for moved or removed pages (old standalone pages go to the SPA section, resume pages to `prototypes/resume/`) |
 | `homelab-configs/me-tailscale-caddy.conf` | Caddy config for `/me` private gate |
 
@@ -286,8 +284,8 @@ showPage(slug)   // toggles .active on #pg-{slug} divs
 
 | Context | Style | CSS technique |
 |---|---|---|
-| Navbar, widget frames | Liquid Glass | `backdrop-filter: blur(40px) saturate(180%)` |
-| Widget card surfaces | Neomorphism | dual `box-shadow` |
+| Navbar pill, every outer card on all pages | Glassmorphism (light) | one recipe in the GLASSMORPHISM block at the end of the stylesheet: `--gl-fill` tint, `backdrop-filter: blur(var(--gl-blur)) saturate(1.2)`, inset hairline + soft drop. Soft glow behind from `#gl-bg`. Not liquid glass |
+| Pop-ups (search panel, modal) | Mostly solid glass | `--bg2` at 82% |
 | CTAs, project cards | NeoPOP | offset 3D shadow, vanilla CSS |
 | Labels, data widgets | NothingOS | DM Mono, dot labels, uppercase letter-spacing |
 
@@ -365,3 +363,11 @@ Lessons from corrections go in `tasks/lessons.md` (newest at top, numbered L-0NN
 
 <!-- 2026-06-30 · local-session smoke test · branch feat/claude-local-smoke -->
 <!-- 2026-06-30 · cloud-session smoke test · branch feat/claude-cloud-smoke -->
+
+<!-- OPENWIKI:START -->
+
+## OpenWiki
+
+@AGENTS.md
+
+<!-- OPENWIKI:END -->

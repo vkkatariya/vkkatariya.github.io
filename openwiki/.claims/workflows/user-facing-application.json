@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0a940a000a028fcc482d4206219e73d9e97d6173e7ee2f3c6bbe089bbe4b0faf",
+  "claims": [
+    {
+      "id": "claim_509aa06aceca411087e6ce2844a87f0d",
+      "statement": "The public site is a static single-file HTML application without a framework, bundler or build step, with the root index.html as an intro and prototypes/portfolio-combined.html as the application.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L8-L10",
+          "version": "repo-lines-v1:sha256:bc990a986bc99545224f1ff7fb03396ddd26be4520fb773f4a7a348d285960b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y0ZTY0OGRkMTk0MTE2NDJlY2ZhMTczZmYwMjNhZWY4NDQ0ZTdmMWQyNzVlNTNmMzI3MDM0MzUyNDg2NzUzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODc5ODQwOGU4YjE1ZmViMTkyNzAyZGY1YTc4MTIyZTlhZDI3MjU3ODhjODExMTlkOTBjODY4OTRiZGM5ZDY3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBlZGFjZjM0ODE2Y2VmOGY0OTdlZmRmOWIwY2RjMmViMDJkMTM1OTRiNjA2ZmExZDcwYzNhYTk4MjAzNDdjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwNDk0MTA5MzJhN2I5NzhhNDBkZmU2MWIzMWI0ZjQ2MWE4MWExNjFhZTI0NzdmZWEwMjUyYTkzYzkzNzE2ZCJ9"
+        },
+        {
+          "resource": "repo://index.html#L36-L39",
+          "version": "repo-lines-v1:sha256:247fdd38ff63c0cf324983cba8e69ffc82edb2f84977f39639d99f83ae3b2397:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU0NjNiZjBiNTQyMGY2ZDRlZDM5NDhiMmVhM2NmYzljM2UxNmJhYmIxYjRlN2JjN2RhMDU4NDFiMzY3NTA4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM1YmE2Zjk4MDQzMjgxZDNjN2Y0OTc5ZTk4YWM5ZDg1MjE1NjY5N2RiNTNkMTg3MDM1YmE4YzIxNzEzOGZjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2MyN2Q5Nzk4YzEwMDk1YTU5ZWEyMzFjNTgxMTAyMDQxOWFmZGZmZTdlYThlNjMwZTU0OGZjYmE3NTRhZDI4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JjZmY0YTY3NGYwMTU4NzBlZWQwNTFhZDgzM2Y1MTA2N2FmNGQ2MzBhOWUyYjA2ZDQ3NWI2OGM0M2M2MzZmMyJ9"
+        },
+        {
+          "resource": "repo://package.json#L6-L12",
+          "version": "repo-lines-v1:sha256:b3bbcc1ae019fc6dc2a8495ae1fc7a16ecf1bbb32bee18d466608e123a3bd99c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmNTYyZWNmODdlNThiMjc1NDdmZGM2ZjIzYjQ3YjJlMzU3ZDRhN2ZiNjc5ZmRiZWY4ZTQ1NTdmYjFkODIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVkZjViZTI4OGM3MGFjYTYwZGJkZmE3Y2NjNjc1NmI4NjBkNTRlM2MxNjQzNTVhYzAxMmYyZWNkN2RmMmJiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd6d8abfad7f4828aacb348be067da6c",
+      "statement": "The intro splash reads the saved theme itself and hands visitors to the app with a hash allowlist, except /#stay, which keeps the splash on screen.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L128-L147",
+          "version": "repo-lines-v1:sha256:fbc1b957759e34e2080aad93f8a4740d3c8cc2feba54814ce75ac6c04f31b28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTRhMzIxMjBjMDM0ZWFmYzc2ZDQxMzgxNjZiZWI4YzdhOTY4YTM2MzNhMDAwOGU3NGY0MDZkZDlkMjEyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxOTQ4MzUwMGE0ZGU1OTkzODBmNDgyNGZjZWYzMDcwOTdmN2QwOTkzZDJkMmEyOWJmZWE0NTllMWRmYTMwNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZWQ1NGVkYzQyZmJiYmMzNjk4OGIyYTE4NGI2N2U0OTU2OGJlNDgwNzgzMjUzOGJhOWI3ZWRkYTUzNzQ0ZDgifQ"
+        },
+        {
+          "resource": "repo://index.html#L51-L82",
+          "version": "repo-lines-v1:sha256:cc0b1ddf1ef30050697a162c41fdd73b7456bd7e7ad905344befa9cb2b52b987:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlOWE2NzA3ZjE3OGU2OTYwZDliM2YwOTIxMjhhZjZhYWM3MjA0OTI3NzIzZDdhMTBmNGM1NWNhMGZiNTE0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZGZiZDM2ODk4ZjRiY2NmYjkwOGZkNTlhZjUzMTZiMjYyZTU3MDY0YzI5ZmRiNmE4YWRhYWY3OTllNDA3NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNDUzY2M0NjJmOTJkNDgwYzE4MjllYjMxMTU5MDNhZjYwNjAxMzQ2MTA1OTk3NTUzMmRiYTYwMDhmNDAxMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5050d426405b44a09217ad4cb66c00bb",
+      "statement": "The intro uses the sessionStorage key vk-intro to skip repeat playback within a tab session, plays always if storage is blocked, and shortens its timing under reduced motion.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L128-L147",
+          "version": "repo-lines-v1:sha256:fbc1b957759e34e2080aad93f8a4740d3c8cc2feba54814ce75ac6c04f31b28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTRhMzIxMjBjMDM0ZWFmYzc2ZDQxMzgxNjZiZWI4YzdhOTY4YTM2MzNhMDAwOGU3NGY0MDZkZDlkMjEyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxOTQ4MzUwMGE0ZGU1OTkzODBmNDgyNGZjZWYzMDcwOTdmN2QwOTkzZDJkMmEyOWJmZWE0NTllMWRmYTMwNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZWQ1NGVkYzQyZmJiYmMzNjk4OGIyYTE4NGI2N2U0OTU2OGJlNDgwNzgzMjUzOGJhOWI3ZWRkYTUzNzQ0ZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d360bda8194546d78ef7acbaf2b54162",
+      "statement": "The app provides five in-place sections through showPage; the public Me section is only an information card, while private content is served separately behind a Tailscale-only gate.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L108-L113",
+          "version": "repo-lines-v1:sha256:bc3e4dd719495e977e28e25b69e7fa58a2d1cf6838deeee9007d76a703914b60:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZlN2MxNmViYzJkN2VlNWRlNWJjYWZhYjFjOWVhNTNhNDhlNWVmMWI3ZDc0ZGVjYTcxZDNjMmExNTg2M2RiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE4NDNhYjBiOWRjMzUxYzliM2NiNzUwZWUxYmJjOTNkM2VmZWFmMTEwNDg5NjMzNzY2ZGE5N2EwMjBhZThiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZhMmViNWFiZjI3OWIyOGZhMTQzYTQ2NmVmYzdkMDYwOTIyYjRhNzJlYTA0YjA1OTE4NGI3NTljNjhhNDEzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE1ZGRkOWNlNjIyYjFiOWEyZDk4OGE0YTkyNzgzYjk3NTU5NzNjYzUyY2NmOTRkNjA5M2Q1YzY5NzM0ODhjOCJ9"
+        },
+        {
+          "resource": "repo://README.md#L28-L38",
+          "version": "repo-lines-v1:sha256:6de65d077ed69d944afae541e32034228981ab567274efd0335c92085e5852a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNTY1ZDE4NzE2NTZiMzVmMzJkNmNiYjg0OWI5YmI1ZTdjYTkzZWQyYzIyYWI0MmY5YzE1YTU2YTc5ZTM0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNjEyZjM4NTUwZjNmZGYwY2UyZDYxM2E5ZWNkYjA3MzQ5NmNmNDRhNGNiODdkYmJkMmFmNzI0YTAxMmQ2OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkYjNlYjA0YjdjMjVjNWE4YjQ3NzA2Yjg0YWNhMTBiNDdhNWI3MmUwYzY3YmI0NWFkOWM2YzdmN2IxNWQ5ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MmY1NDU3OTAzZTMyMTVkM2ZjZWRmYWM2MTAzNmRmYjNiMjJhZGYwZmVhOWM0YjEwOTUxOGNkNDFlOGM3YWUifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7700-L7727",
+          "version": "repo-lines-v1:sha256:2bd1e4b09bf97880ba9d245891bdf1a7479a14a414e94148670e7472caa0ef87:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZmVhNDk3ODU4NjJmY2U4MDY2MDc1MzM5MjJlMTI5MDQ3NDBiNDg4MWVmYjk4YWQ0MmM2ZmZkNjgyYjE5NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNjYzZjQyYTQyMzc3YmQ5ZDc3MWIzYmRmODA4NzYzZGNjMzdiNDUzZTNkYTU0NTBiYmYzMjg0MTJkNjljYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMzE3MTdhNjYxY2FlYWViN2U4OTMxMmEyOWI5MGI1MjJhMzllNDdkMmQ5YTllNzgzMGJlYzUwODU4YjRkNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0935e6f3a8b74ef2a3778cb8b9e29d96",
+      "statement": "Theme, glass choice, sound, roadmap progress, recent searches and the Blocks best score are stored client-side in localStorage rather than as server-backed state.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L8-L10",
+          "version": "repo-lines-v1:sha256:bc990a986bc99545224f1ff7fb03396ddd26be4520fb773f4a7a348d285960b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y0ZTY0OGRkMTk0MTE2NDJlY2ZhMTczZmYwMjNhZWY4NDQ0ZTdmMWQyNzVlNTNmMzI3MDM0MzUyNDg2NzUzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODc5ODQwOGU4YjE1ZmViMTkyNzAyZGY1YTc4MTIyZTlhZDI3MjU3ODhjODExMTlkOTBjODY4OTRiZGM5ZDY3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBlZGFjZjM0ODE2Y2VmOGY0OTdlZmRmOWIwY2RjMmViMDJkMTM1OTRiNjA2ZmExZDcwYzNhYTk4MjAzNDdjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwNDk0MTA5MzJhN2I5NzhhNDBkZmU2MWIzMWI0ZjQ2MWE4MWExNjFhZTI0NzdmZWEwMjUyYTkzYzkzNzE2ZCJ9"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L6-L80",
+          "version": "repo-lines-v1:sha256:1b0bb013cdb38d84353129cc22bdea9551aa43f60904069a5fcd5f1a8269c22a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNWE0NjZjZGI2M2YxOGZkMzM1NmIyZjA2ZmM1OTRmZThmOGVhZjIzNjg2OTc2YmVlNTg3NDQ4ZTFhNjI0OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NmRhNDQ0YzAxYzk1OGRiYWQ0Njk5NjI0MjJkNGQ0M2UyYjZiMzk1YjQ5NzFjNDRmOTFjMjQ1OTE1ZjYwZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4YmMzNjM5NTU2Y2FiMGRlZjE1YzQ1ZmNjODMwZWU5MzdkZjAwY2ZjYTk3MDFhNDMzN2E5YmMyNzAyZDM0MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZDMwYjkwNzJkMWRkMmY2YzAzNGNiNzY4NWY2Njc4MWYxYjhmMTY3MWRlZDI2MDM4NzI3NTg5ZTAyNzBhNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0316e11cfe194b71b29a70698afe8b2b",
+      "statement": "The pages depend on external Google Fonts and, on Vercel deploys, deferred same-origin Vercel Speed Insights and Analytics scripts, while the application itself is served directly from repository files.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L48-L49",
+          "version": "repo-lines-v1:sha256:83eae8bbb7ed2f4000c5ab0361755aacfc8f7cc5674aac518083ed1bd01a384d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUyNGU4M2FhZTI1MTRmNTBiZGFhNzRkZGJhNzM2MTc5M2VjODBiYTQxYjJmMDllZjg0NzIwNGEzNzNiODY5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhhZmM1YTVlNTU4NTM5ZjIzN2E4OTM2NDI2N2M2MDVkM2U1ZWJhOTQ4NjcyMDI0MzVmNDRmNGExNzdjOTEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRhMmZlZTllNjhlMjNkMjJkZGZlY2JlYmI4NzhlYmUzZTExZGNhZWU1MjQ5ODdhZWJhMjk1ODRkZGRiMzc0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjcwZWY1YTNkZDRlY2QyNjMyYzlmOGUxMjQ5NmUyYjJmNzBjOTM1MjAxMTFiNmJkYzI0MzdlMzEyNzk3NjY5NSJ9"
+        },
+        {
+          "resource": "repo://index.html#L43-L50",
+          "version": "repo-lines-v1:sha256:512385e93c5d131cb6666bbd65336329e9fc7c183a6a56d9726527f4dc08ad4f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFlMTg4Y2ZlMTllZWNlYjRkMjJjZWY1YzQyMzlkNmRmNzQ5ODMzZDFkODJhY2IxYjQwZGM0ZDk4MzkzMWRhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ0ZmExZGI4YTg5YWQ0YWYwMjRlZjFkNGJlZGQwYzBkOGJmNDA4NGI1NDY0NDA0MGYyMTYxYmM5YTliM2MxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JjZmY0YTY3NGYwMTU4NzBlZWQwNTFhZDgzM2Y1MTA2N2FmNGQ2MzBhOWUyYjA2ZDQ3NWI2OGM0M2M2MzZmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgxYmQ5OWNhOGE4Y2IxYzRkZDY1OTAyNmJjY2UwMWVlY2UyZDUxODM5OWRlNTU0MTA5ZDM3ZThiNGNhYjJhZSJ9"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L138-L142",
+          "version": "repo-lines-v1:sha256:5a848ec883657a32c4a6b1f520fbea43da43e9b57935b550da28efa8875f72b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFlMTg4Y2ZlMTllZWNlYjRkMjJjZWY1YzQyMzlkNmRmNzQ5ODMzZDFkODJhY2IxYjQwZGM0ZDk4MzkzMWRhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBjYzc0MjUyOTlhOGE4ZGIxNTIyODhkODZkOGMzYTRkMzlmOTM2MDM3NDBkMGZmMmI4OTljNDgwZmEwNzhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JjZmY0YTY3NGYwMTU4NzBlZWQwNTFhZDgzM2Y1MTA2N2FmNGQ2MzBhOWUyYjA2ZDQ3NWI2OGM0M2M2MzZmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTExNTZkYjYxYTU4MTMxNThiNGYyOGExZjNlODczZWIxNWI1OTE0ODI0YmZlYmFjY2M3MjIyNGJkMGIyZWNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9838e30038534f6ca79cf6b4368d6020",
+      "statement": "Local development should use http-server because the extensionless app URL the intro redirects to is resolved there but not by direct file opening or Python's basic server.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L12-L26",
+          "version": "repo-lines-v1:sha256:9d67d3f9be3425ac5c3f7b8a4e35a02d21fe786730c41e1983a68fabccf159d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1M2ZiMjQ5MTZhYTk5ZDZkNTdiMTI2NzM1ZDVjZDNlNGJkOWVlNmQwNGU3YTFhYzViYTE5MjNhNGQxMTJhMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZjJiNDY0OTUwZjU2Mzg2NDYyZTk1MDNkMjExNTFmM2ZlZjViNTdhMDYxMjBkZWRmNzBkNTM4NzhmMmZmNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkY2E4OWM0NGM5ZDU1YmE3ZGEwNTk1YmI4MmNjNmZhMmFkMzY4Y2YyMTQ5ODQ1ZmE1MjU2MzNmOTRmYTgwMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1NjJmOTAwYTI0ZjI5ZDY1ZWFjY2VhMTJiYjBlNDg4MTA3NTc4NGFjZWYxODM3YjllNmU1NWM4N2Q5ZWI0NzEifQ"
+        },
+        {
+          "resource": "repo://package.json#L16-L20",
+          "version": "repo-lines-v1:sha256:6115445fe5432c02bd000f5f8858d6fc1cb7a03c6d2c15990c5a600206617515:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRjNGRlN2VkMzVhMjMzNjQ1Mzk4NjRkYWRiOTM4Yjg3MjMzMzc5MTc5ZDYyOTJiOWZmNWY2MTlhNmMxMzE2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVkZjViZTI4OGM3MGFjYTYwZGJkZmE3Y2NjNjc1NmI4NjBkNTRlM2MxNjQzNTVhYzAxMmYyZWNkN2RmMmJiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_67421805107c41a99f1fec4f3b6ac79a",
+      "statement": "The root document is an animated splash that hands visitors to the app using location.replace for the automatic handoff, a direct enter link on the logo, and a noscript meta-refresh fallback.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L122-L147",
+          "version": "repo-lines-v1:sha256:98472f095921832d8d4103312e238255707643837bf1509ed1625f4d31be9a82:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4Njc4YmRiZWY4MWFmNTJmMzVlNjQ4OWYzZTVmMTczY2RhZjM3YjVlZTE3OGQzZDM0ZTA0YWFlNDNmYjYxZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzMDQ0ZTljYWQxOWVlYTg5NWRiZWRhOWNmY2MxOTZkYjY5M2E5ZWIzYzM4Yjc5YTY3MWQzN2QyMTM0MDllZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZWQ1NGVkYzQyZmJiYmMzNjk4OGIyYTE4NGI2N2U0OTU2OGJlNDgwNzgzMjUzOGJhOWI3ZWRkYTUzNzQ0ZDgifQ"
+        },
+        {
+          "resource": "repo://index.html#L36-L39",
+          "version": "repo-lines-v1:sha256:247fdd38ff63c0cf324983cba8e69ffc82edb2f84977f39639d99f83ae3b2397:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU0NjNiZjBiNTQyMGY2ZDRlZDM5NDhiMmVhM2NmYzljM2UxNmJhYmIxYjRlN2JjN2RhMDU4NDFiMzY3NTA4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM1YmE2Zjk4MDQzMjgxZDNjN2Y0OTc5ZTk4YWM5ZDg1MjE1NjY5N2RiNTNkMTg3MDM1YmE4YzIxNzEzOGZjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2MyN2Q5Nzk4YzEwMDk1YTU5ZWEyMzFjNTgxMTAyMDQxOWFmZGZmZTdlYThlNjMwZTU0OGZjYmE3NTRhZDI4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JjZmY0YTY3NGYwMTU4NzBlZWQwNTFhZDgzM2Y1MTA2N2FmNGQ2MzBhOWUyYjA2ZDQ3NWI2OGM0M2M2MzZmMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_02b7b4e5911f44f5b7c4e16a17a3473f",
+      "statement": "The five main views are sections switched in the browser rather than separate server routes, while standalone project applications are linked from Projects and run on their own hosts.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L43-L46",
+          "version": "repo-lines-v1:sha256:488f2cf3db9e7a1e29d2981cdb6265388502663701ae15fab212e4442b1ace9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNkYjdhM2Y5NzExMjE3NDliYTU1MzcwYjFiMDg4ZDAwNTYwMGVlMjAyODY1M2EzNzdmZDcwOWI1Y2ZiMmI2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQwYmZiOWU0ZTYwYmNkZDQ3ZTNjYWYzM2U4NzY0N2M1MTY0MjM2MjMyMDdjNjdhOWI4YjI2ZGE1ZjQ0YTRiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U3ZTA2OWExZmFlOWIzNGMyNGY1OWFmMzY1NDlhMjI1MGI5ZGE0NGM5YzgyYWY5NGRmMGE2MTAxMTNhZjQ1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQ4ZDA1YzFkMGVmNWY3OTljNzMxZGFlZGVhYjQzMGNiOTM5MzQ1ODI5MTZlM2ZhMTRhODYyZjM0YTM2ZWM4ZCJ9"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L5-L17",
+          "version": "repo-lines-v1:sha256:3d36332f71e923cce1c3b1d60eb7ed9469b7aa93da97a62e5b9448e1d105a73d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxOWZiNTVkMDVkMjBlYjUxYmJiOTQ0NDVlNTRjMWJmMjA4ZTA3YWU2MTIzOTBmZDhjMzBiMmNlOTRhMmNjMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZDUzMjU5ZGMxMjBmZDQ4NzJhOTViYzAyMDMyNTFkYTRlY2ZmNGNiM2YzZDU5NjgzMzExNWM2NjkyN2ZkNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkN2U3YjJiMmMyNjgzYjYxZTFmN2E1NTgyODRkYjRiOTNmMjk1Y2Y5MjY5MDM3NTk2ZGVmYjhiNmVlNzVjOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L6266-L6267",
+          "version": "repo-lines-v1:sha256:05784133dcbfb8391b62f7f988f28cbb100b13dc7e55153254b9286f24b76e37:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1ODI0MzI0ODJmYTU3ODI0MDUyZDI1Yjc1N2Y1MjJiYjU2ZGQzZTlhYWUwYTQwMjE1ZGE2ZmU3NmQ0NzJmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNmNjQwNjE3ZTgwMDYzNDg3MDA4MjY2OTQyMDFhZTUwODk5ZmEyY2RjNDJkNTg3ZTFjYjg4MzNlMzRjZmVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjY2ZhNzFiMjY4NWZkZDBhMzE3MzI0NTIxNTJkMzkwY2QyMGEzOTZlNGRiMzA1YzVmYWUwMjE3ZjVmOWEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYyZWIxZTZkNDFjNTQ4NjliMDliNTY2ZmEzN2Q3NjUzMjE1ZDRlYzc4MjUwMDg2MjkzMmJiMDQ5MjgxMzUzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fc0a47ae881427296241ff40baff90a",
+      "statement": "Vercel's static configuration provides clean URLs and legacy prototype redirects, but the deployment notes caution that arbitrary section paths such as /projects are not dependable rewrites in the static framework:null setup.",
+      "evidence": [
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L161-L180",
+          "version": "repo-lines-v1:sha256:80e4c4cfc33a60139ce8e13aebcc7bf2e70b4024667b784c73742439d9a95510:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDFiZWUyNzk4MzA4MWNlNmIwMmJiMGZhNTk3NDYyOWI2Zjg0NWM0ZjQ5ODEwYmYyMjM4ODQzMjRiOTIxOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMGE0NDgwZjExZDEyN2U5Yjk2OWUzZjUzYjE1NWU2ZGM3ZGE0MTVkZGUzODQ5ZDQ5YjYxZDhjZDgyYWFkZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhM2ZiNWNlOWVhYjAyYTU3ZTNjMmI5ZmFjNWIyNGVjOGE1YWZjYjYxYzRmYTAwZWQ0ZTMzNThkZWJkZWU5NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMTc2MzY1YTQ4OWE3NTc2YThhYjIyNzllNDhlZDkyY2RkNmZkNmEyNTQ4YWE1ZDllNjYxNmE5YmNhZGM5YWUifQ"
+        },
+        {
+          "resource": "repo://docs/design-dual-deployment.md#L21-L29",
+          "version": "repo-lines-v1:sha256:b82e21d9f3a55b068583ecd5e28e7f7854633b6bd3d659c785a8ad7534d91cb0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlhNzY4Njk5MjZlMTllODkzMjY2YWJiMzYzZjNlNGNlMTFjNDc1Mjg1ZTdmMzU2ZDg5OGM5NTFjOGQ3NGM3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRkNTgyZjNjOWExNmU3ODFmYjBmYmI0N2Y2ZDE0ODE2MDc3ZGVjOWU2MmI1NmNkYjZkMTRjMjFjMjdjOTcxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNiYzQwMWY5ZjkxMjk5ZDQ4NWQ3ZjE4ZTYxMDA2NjFjODViNzlkYjNlODY2OWExMTNlNjA1YTBlMDJjYjQ4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRkNDE2MWJhN2U1MjZjMTQyZTQyNDczMzc4YWFhM2QyMmIzZTAxMGY5M2QzMTI3OTkzZDY5ZGNjMjljNmQxYiJ9"
+        },
+        {
+          "resource": "repo://vercel.json#L1-L18",
+          "version": "repo-lines-v1:sha256:40bacd577f80263c4e7de5477ac57f5bfcda8e334e99da80093ba8ffbdeb9c01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ODljYzE5ZTM5N2I2ZTI3NWEwZGExZjJiZDU2YzdkMTZiYmJkNDBhOWYyODE3Y2ViYTZjZDk2ZDhlMWYzOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOGRiNTM2ZDMzZmU0MmY5OGMwZmZkYzQxN2E3NWZjMGRmYTI2NmY3MTM5N2VkMDM2OGY1MTIwMzgxZTJjNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e29538ea7a9f486e8e42bb4f6a7078f9",
+      "statement": "The public Me section is only informational; private /me content is hosted separately, excluded from public deploys, and guarded by a Caddy gate that returns 403 to non-Tailscale clients before proxying.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L55-L70",
+          "version": "repo-lines-v1:sha256:c793ed2a2784e67cf8b264200e1d2871e3f53642e2698045eada79cbd5263ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYTNmNGFmYjU4OTVlZjgyZjhkOGEyYjQ5ZTNlZTdhMWQyNTE5NGRhYWRhN2UzOWU2MWI3NzljOTJlZTc5MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTMxODFhZGQ5ZWY0ZDYzYzU2MGJiYzMxZTViODY5M2E0YWJiMTI2NjQ5YmM0NGJjYjVkNTJjNzA4YmRkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYzc5YWFhZDJkODk1NDFjOGU2ZjM1M2IwZjZmN2M2YjY2YjEzZDZiY2I4N2Q2Mzg4MTU5NTk0Yzk2YWVhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L6-L24",
+          "version": "repo-lines-v1:sha256:8d0c7416ead33e241e2626d9ea4c58041f79608cf358d51df454f0078f43d8f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YzMwNDMxYTZjYzExYjY2YmZlNjk0NzAyY2YwZjYzODM0NGRjMDU4Y2ZkNDA3OGY1YzQyMzYyZTJjZGQxNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YzE2NDJmMmNmMzZiODkxMzY5ZWM2MjMyMjM2MTg0M2RhMmFkOGNiYzk3MDZkYjhmZjc2NGQ2MGY2Y2UxMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTMyNzQxZGQ5NzcxYTA0YWI0OWZkMmQ3YzFkZWM4N2QzYmE0OGM4OWFiNDZjMmRiMmEzZTZmY2JmNzAzZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5a9dc875fa341b6b30fa74270ccf323",
+      "statement": "Theme and roadmap interaction preferences are client-side storage rather than server-backed account state, so browser storage failure or clearing can discard them.",
+      "evidence": [
+        {
+          "resource": "repo://CONTEXT.md#L172-L184",
+          "version": "repo-lines-v1:sha256:db427bd23bf2eaf104c61918c8a5daaa5f0910f4d908661d78de9b13baeaef41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNzc4MjljMjcwZWEwYzk0NzYxZjgzOTRkZjNlZmY0Yjc1NzhkOTQ1ODRhYTM2ODY5YjMxNjc1NDQyNTgyZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYWFmZjU3YTU1NTlkYzZiZWJlZjQ3MmZiMGZmMTI4MTYyMjlhYjhlM2ZiZjI1YjJlNmM3ZGQwZjU5NjJiNmQifQ"
+        },
+        {
+          "resource": "repo://CONTEXT.md#L88-L91",
+          "version": "repo-lines-v1:sha256:ecf8b54f21cd17b7d554ec397217e165c27593a60684a286d48c709258515aff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE2OTc1N2UwNDU2Y2UzYmE2OTZmMzcxYTZlMzQ1ZDYwMmYxMDg4M2YxYzMyNjBkM2JiYmNjNTA5MzVmZWJjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY5MTY1ZDUyMGY1ZmEyNjAxMTMwNTIxMzMzNGFjYjc1YzI3ZWY3ZjkyYmY1N2E0MGE2N2Y2Y2RhYzM5ZWQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBmZTBiYmY4MzIxMzU4YzY1NjUzMDNhMTE5NGM0MjYyNzFmY2E5YTAyODQ2MjU2YTQ4NTU5MzgwYWJkM2NiYiJ9"
+        },
+        {
+          "resource": "repo://index.html#L4-L9",
+          "version": "repo-lines-v1:sha256:5567e757092a5b99b47d7ffa7feff9e3946bf2b1afa48c8d432aa5a33ddd4469:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxNGEzMjEyMGMwMzRlYWZjNzZkNDEzODE2NmJlYjhjN2E5NjhhMzYzM2EwMDA4ZTc0ZjQwNmRkOWQyMTI2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmYjA0OGVlYWJjMjhhZTAzZGIxNTNmMzlkM2IyZTg3Zjk4ZDc1NmM5ZDg4NjMxYzQ0YjgxZDgwMDlmODUzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg4ZjAxNzJjNzlmYTdmZWI5YjMyZWM5YWQ1YWI5YjM4NDhiMTY4MmVjMTRiZWMxZDZjZTgxZjFhNzYzM2VmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhkN2E4NTc3YWZiMmNiZjU5ZjljZGM0MjMyNjUzZDlhMDQ1MDY3N2M3YWIyODI1NTllMzJjMTNmYTY1MTY3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ef4428b18c34e76960b7bb5be8d8161",
+      "statement": "Site search opens with Ctrl or Cmd plus K or the slash key, supports page filters, recent searches, keyboard navigation and Escape to close, and opens a result by navigating to its page and then scrolling to the item once the page has settled.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L6435-L6467",
+          "version": "repo-lines-v1:sha256:656103aaade191d43fc423dc60784d109ed777c745638710cf006c70060a6d4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNjc4Njk4ZjdjOTE2NjY5NzhjOGU1NjZmOWNmZWNhMjhhMjE0NGQ3OGM2MjQ4YjkxYjhjOWIyMWIwMzRjYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OGRiOGUzYmFhZThmNDZhMjAzNjM4YzUwYWE0YjZlYzdiYWMzMDE4YTllZDNhZTdhODAwOWVkNjgxNjhlNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlN2RhM2UyODFhMzFmMTRmZDhkN2E4NzlhZGMxZmRiN2U4MmQ2ZGYyNTU1MGYwOGM1M2ViMmEyMTc4OWFjYTYifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7728-L7742",
+          "version": "repo-lines-v1:sha256:fcb4f745b5b1e2407843065a9bdd81de8b86c869a3c0432dd1b2eb6064176fa8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MzRiZWIzZDM5MjJhMjg0NzhlMGJlYzEyMTNlMmQyNWU3YmQwOGZjZWE2MTgzOWExMTJjZTVhZGIyMGRmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWZjMWYzZmE4NWVlNTgwOGExNzNkYzk3ZTdmYTVhMmM1NTg2YzJiZmVmYmMyMWJjYmU0N2I3YjZjMmFiZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNDI3YjcwMzE1Y2I3ZjJkMDM2OGFhNTkzNDc5ZDg0N2YyNmIxZDAzNjhhM2RhYTFjMTU4MGNiMDc5OTI5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYWQ1ZTY4NGMxOWE1NDAwNTA2MDFhY2NiZGY3MmU2MjFjODQzYTBhMDRlMjlmNTNmNGY2OGQzYTU2NDc4NWEifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7881-L7890",
+          "version": "repo-lines-v1:sha256:14a957f55d81d426156cfa58ee84adae6088bc4a016958c3ceecbaf10e5fac73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZjc1YjdkZThkNzcyYWQ4YjllZGQ5MWZmNmM5NzM3ODdkYjU3NDNmYjMyMjFhMWNmNDFmY2QxMDNmMWYwMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZGNjOTgzNjRlMWE2YTdmNDc4OWIzYzE5ZjIzZjVhNmJlMzdiYzVmMzYwN2FhMDgzYmYyOTU3Zjg0N2QwNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYjM3YzI0ZjU5ZDliMzdjZDk1YjJmNTE2NTY5NzcyMjczODgwMjk0ODBkN2ZlZWNjZTY5OTNmNGFlZTRkY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMjNhYmI3ZTdlNmM4MTY1NWI2NTU0MmMwOGRiNDllYzU3NDlhNzBlMGI4YjU2MDE3NmU5ODVkZTNhZDhhNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cf272d6c60e4f6a9a235b5af7f415dc",
+      "statement": "Roadmap topics open in a dialog managed by the overlay stack, ticking a topic updates count, percent and totals from the topic list and is saved, and ticks still count for the visit when storage is blocked.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7238-L7260",
+          "version": "repo-lines-v1:sha256:c2894a6fd25643c3996c68c2284bebc428228058cea22207ec2e2d93ee97a8b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2OTY2MmNiMjQzMjAxMjI0NzEyNzFlYmNmNWVkNjg5YWE5YjUwZDlkZmIwZTE3YTQ3OGM3ZGNlMTE4ODUxODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OGZhMTY1YWI1ZDNiZWQzNzNlM2Y3ODA4OTZiMzFiNmFiZTFmODg0M2ExNWRjN2JlMTRkMmI2NTNmMGRhMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3N2M4MThkZTc1ZjZhMDljNTdiZmMwNjgwMDUwMzVmOTRiMDNlMWEzZDIwMjVhM2ZmZDBkYjY0MTdjODE0YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNjZkY2Y1ZWI1ZjNlOWU5M2E5NjIyMGMwMDBkMDZhZDZlYTBiMGY0OWQ2NjQ3NGY3ZWMwMjM4Mzg4ODQxMDYifQ"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7319-L7330",
+          "version": "repo-lines-v1:sha256:3df9e8698aa887e5eef6de9ac79af07d545e7caaf7816f2f520d7371c2d2f09f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY4MGE0M2M1NjdlOTc1YjI3MzAwZmRmOGNhOTFhMjk5MTA1NDdiMDljNGMzMGJmNmQ0NjQ3YjE2NGI0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOTllM2E1YzEwNDczNDc0OGJlMzI5NjI4NDFhNzIwMWM0MmY1ZjA4YjBiZDQyOWVjN2M3NmQzZDkwYjM1OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MWM5ZTBiNTQ1YzA2M2I5M2IzZWU1MTFiN2Y4NmQ5Y2M0YzQ0YWUxOTMxMDQwYzhiMGJiZjU0OTg3YWQ2OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMWZlYzhjODdhMTgyNjc4ZjQzM2MwYjczNTUwMjA2NzAwOWM5NzZjZDAyZWEyZjZlNTk3NzUyNTU5ZmE4Y2MifQ"
+        },
+        {
+          "resource": "repo://tests/unit/roadmap.test.mjs#L35-L63",
+          "version": "repo-lines-v1:sha256:6d997a8a8f795354776393a472971c67e26584d1f43f0399885398d641ff770f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNTg2N2U3MmVkYjNiZGRiMTg3ZmFiZThkN2VhMGIwZTc1ZjYzNWE1NDE3ZDhiMWU3MDA4ZjU1MTA5NDY5ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjODNhMjZhNmEyNzA1YmZlMzY2ZjQzMTE4ZjJmOTlmZjQ5ODg0MmZlYjM4NDlmYWM3ZGE2YzJmM2YyZTRhMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkOTQzNzE1ZGJmZDFmYmViNDYzYzZmMzViNGVmZDJlODVhMWJlNDY1NTA5YjdkYmNhNzE4YmVhMDgxODlhNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af6d18bc419043888c9b3ad5f5b12377",
+      "statement": "The home games and widgets pause when the page or tab is hidden, when the visitor leaves Home, when the widget scrolls out of view, or when another game starts.",
+      "evidence": [
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7696-L7698",
+          "version": "repo-lines-v1:sha256:aa7668fc8d32c09a08579be984c0da81f99b6c3c7321c8a67ac42df3a9811dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFiMGI3Y2QyNTc5YTQ4ZWM1NzVkZjNmNWRkNjc2ZmViOTE2YmY0ZDA1NWQyM2ViZjcwZmY4MGRhMjEyMzQwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmNiOTVlOTRhNzU2NzBkZTc1ZmNmM2EyNGMxNDQ5NDZhZWQ2YzMxMDFhOTJmZjgxYjJmODEyZDliOWMxM2I1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDcxZDU0ZTkzNGZlOTlkNmMyOTk5NWQ1YTAyOWQxOGQ5NjY0MmMxYzM5NjBhNDZjYzNlYWRlNzNlY2ZjOWI5MiJ9"
+        },
+        {
+          "resource": "repo://prototypes/portfolio-combined.html#L7917-L7960",
+          "version": "repo-lines-v1:sha256:7c0a585beffdd99ced90922c3964861fdfa0cd4c6130321d7a3d4502f54ce0a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ODU5MTFkZmZlZDczY2UxNmQ3ZjMyM2UxMmJjMTE0Y2Q3M2VmZGY1ZjcwMTQ3ZDBkYjM4MTBmMTYzYzQzMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5OTRkY2MzYjdlNzA5OTFhM2E1MjA4ZGE1ODU5NWZhYTkzMTgwY2YxZDMxZDgwNGNlZmZmMGRlM2M2MDNiZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MWFiMTVmODczMTM5Y2FjOGM0ZWVlMmZhYzc5YmJmMzc4Nzc2NmNkNTkyOGMxMTU5Y2YwYWVjYTU0YWZjYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NmJjNGFlZmQ1NjA2ZDA0NmYzMTJjYjVmYzVjMTE5ZjkzZjc0OWMyNzhhNjhlNTE0YjdmODU0ODU1NTU4MzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T20:47:10.280Z"
+  }
+}

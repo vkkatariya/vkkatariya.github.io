@@ -4,8 +4,432 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Claude Code (cloud) — dev · stop tracking the third-party skills collection
+
+**Mode:** Execution
+**Did:**
+- Untracked the `mattpocock/skills` collection (40 skills: `.agents/skills/`, the `.claude/skills/` symlinks and `skills-lock.json`; 158 files) with `git rm --cached` and added the three paths to `.gitignore`. The files stay on disk, so local sessions keep the skills; a fresh clone no longer carries them.
+- `.vercelignore` entries for `/.agents` and `/skills-lock.json` are left in place as a harmless second guard.
+
+**State:** repo no longer ships the skills; nothing in the app, tests or CI referenced them.
+**Decided:** untrack and ignore rather than delete, so the skills keep working locally and can be reinstalled from the lock file; history still contains them until the planned history rewrite.
+**Blocked / Next:** `openwiki/operations/tooling-and-validation.md` still describes the skills collection as part of the repo; it will correct itself on the next OpenWiki refresh. Cloud sessions started from a fresh clone will not have these skills unless installed again.
+**Modified:** `.gitignore`, `tasks/DEVLOG.md`; removed from the index: `.agents/**`, `.claude/skills/**`, `skills-lock.json`
+
+## [2026-12-06] Claude Code (cloud) — dev · diagnostics for the CI-only phone overflow failure
+
+**Mode:** Analytical
+**Did:**
+- The dev→main PR's E2E still fails on `roadmap nav on phones … <w>px` after the settle fix: the page keeps horizontal overflow for the full 5 s poll on the first attempt and passes on the retry. It passes on push runs and locally (full `spa.spec.js` in CI mode: 105/105; no overflowing element at 360 and 559 px), so the earlier "fixed sleep" diagnosis was incomplete. Pull-request runs fail on some heads (0db89c6, f6e02bd) and pass on others (fd11a2f); push runs passed.
+- `tests/e2e/spa.spec.js`: when the overflow check fails it now reports the overflow in px, the viewport, the fonts that did load and the first overflowing elements, so the next red run names the cause.
+
+- First red run with the diagnostics: 559 px, overflow 11 px, all fonts loaded on the runner, only an off-screen `<i>` listed (a clipped decoration, so not the cause). The probe now hides each element in turn and lists the ones whose removal ends the overflow, which also catches pseudo-elements.
+
+**State:** test-only; unchanged behaviour when green. Cause still unknown; leading suspect is runner-side font or network timing (Google Fonts) changing the topbar width.
+**Decided:** diagnose before changing any CSS or loosening the assertion.
+**Blocked / Next:** read the detail line from the next failing run, then fix the CSS or pin the fonts in the test.
+**Modified:** `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-06] Claude Code (cloud) — fix/phone-nav-overflow-flake · deflake the phone roadmap-nav spec
+
+**Mode:** Execution
+**Did:**
+- Investigated the red E2E check on the dev→main PR: only `roadmap nav on phones … phone <w>px` failed, on its first attempt, at the horizontal-overflow assertion; retries passed (5 flaky, 1 failed after a second miss). The same commit passes on the push run and on a local run, and earlier push runs (14:28, 16:03) failed the same way, so it is a timing flake, not a product regression.
+- `tests/e2e/spa.spec.js`: the helper waited a fixed 450 ms after navigating; it now uses `settled(page)` (page visible, no finite animation running) as the rest of the suite does, and the overflow check polls instead of reading once.
+- Verified: the spec passes 39/39 with `--repeat-each=3`, `lint:html` clean.
+
+**State:** test-only change; no app code touched.
+**Decided:** fix the wait rather than add retries or skip the test.
+**Blocked / Next:** the `blocks: buttons and gestures work` spec in `playful-widgets.spec.js` also went flaky once in the same run (passed on retry); watch it, deflake the same way if it recurs.
+**Modified:** `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-06] Claude Code (cloud) — docs/openwiki-refresh · OpenWiki regenerated through its MCP integration
+
+**Mode:** Execution
+**Did:**
+- Installed `openwiki` 0.9.0 globally and its Claude Code integration (user level, nothing added to the repo), then ran the update lifecycle against the MCP server (`openwiki_begin`, `openwiki_submit_plan`, a page loop, `openwiki_finish`). The server only honours a run inside the process that began it, so a small local bridge held one connection for the whole run.
+- Rewrote all 11 existing pages from current source and added `openwiki/architecture/core-modules.md` (Preference Store, Appearance, Catalog, Search, Roadmap, route coordinator, overlay stack, games, Sound Board, how tests load them). 70 stale or unresolved claims were reconciled: revised against current line spans, one retracted (the `.env.local` claim; that file is git-ignored and not in the repo), new claims added.
+- Pages now match the current app: five sections, golden splash and per-page accents, one glass recipe with user controls, 13 redirects, only two resume pages, CSP and security headers, `.vercelignore` and the Pages exclusion step, unit and e2e structure, CI on pull requests into `main` and `dev`, manual-only OpenWiki workflow. No tailnet hostnames or private `/me` content.
+- `README.md`: CI line now says pull requests to `main` and `dev`; the Home accent is steel blue (the logo look overrides the sand token), not sand. Line counts unchanged.
+
+**State:** `openwiki/` regenerated and finished (`status: complete`, `.last-update.json` at `40c3e9a`); all seven Mermaid diagrams validated. Unit tests and lint unchanged.
+**Decided:** cited only source and docs files as evidence (OpenWiki refuses `openwiki/` and Git metadata as evidence); kept the wiki pages' structure so links stay stable.
+**Blocked / Next:** `CLAUDE.md` still mentions a PreCompact hook that `.claude/settings.json` does not define (only SessionStart); decide whether to add the hook or fix the doc. Restore the OpenWiki cron once CI credentials exist.
+**Modified:** `openwiki/**` (12 pages, indexes, claims, metadata), `README.md`, `tasks/DEVLOG.md`, `tasks/todo.md`
+
+## [2026-12-06] Claude Code (cloud) — chore/ci-hygiene · OpenWiki schedule off, dev dependency advisories
+
+**Mode:** Execution
+**Did:**
+- `.github/workflows/openwiki-update.yml`: removed the daily `schedule`, kept `workflow_dispatch`. Scheduled runs use the default branch, so the daily run would have started on `main` after the release and failed (no CI credentials for the provider login).
+- `npm audit fix`: `package-lock.json` only; brace-expansion 5.0.6 to 5.1.2 and follow-redirects 1.16.0 to 1.16.3 clear the two high advisories. No version ranges in `package.json` changed.
+- `tasks/todo.md`: owner-decision item closed.
+
+**State:** `npm ci`, `lint:html` and the 50 unit tests pass. Three moderate advisories remain, all `glob`/`minimatch` inside `htmlhint` (dev tooling only, never deployed); `npm audit fix` does not move them within the current range.
+**Decided:** drop the schedule rather than add credentials: the credential is the owner's to supply, and a manual run still regenerates `openwiki/` when wanted.
+**Blocked / Next:** restore the cron once OpenWiki credentials are repo secrets; consider an `htmlhint` upgrade for the last three advisories.
+**Modified:** `.github/workflows/openwiki-update.yml`, `package-lock.json`, `tasks/DEVLOG.md`, `tasks/todo.md`
+
+## [2026-12-06] Claude Code (cloud) — refactor/architecture-pass-2 · architecture pass 2: all six candidates, README rewrite
+
+**Mode:** Builder
+**Did:** (report: `improve-codebase-architecture`, pass 2; one commit per candidate)
+- **1 · The logo look is plain styling (`67ced9a`, `e0c0f74`).** Deleted what the always-on look left dead: unused hue-bar variables, `balanceHomeBars`/`solveHomeBars` and `data-barless`, the lg-js compare/colour code, ten unused sound voices. Then dropped the `lg` class and its head script: selectors start with `html:root` (same specificity as `html.lg`, so the cascade is unchanged), the pill glide factors live in CSS custom properties read by both the keyframes and the JS fallback, and activity squares get their colour when created (no `heat()` pass). Pixel diff against a seeded baseline: identical across 38 views (3 viewports x 2 themes x 5 pages, glass modes, ticked roadmap, modal); the only difference was the live clock.
+- **2 · Roadmap module (`c249d7f`).** `TOPICS`, `CAREERS` and `createProgress(prefs)` live in vk-core (`Roadmap`); progress reports `{done, count, total, percent}`, the "x / N" displays derive N from the list (the five hard-coded `11`s are gone), a topic card has one paint path, and `buildIndex` lost its `typeof` guards. New `roadmap.test.mjs` on the real data and an e2e test that ticks a topic and reloads.
+- **3 · Navigation (`efcdaf6`).** `navigate(id, opts, then)` runs the follow-up once the page has settled (or at once when already there) and `subscribe(fn)` is the fan-out; `onRoute`'s nine concerns are small subscribers; the three copies of the settle wait collapsed; lg-js uses `VKCore.settle` instead of a global from another script. Navigating to the page you are on with a follow-up no longer re-routes it.
+- **4 · Appearance (`b7e19dc`).** `createAppearance(prefs, root, env)` in the head script is the one writer of theme class, `data-gl*` attributes and `theme-color` metas; it holds state (controls render from `state()`, blocked storage still changes the look) and the glass-capability check. `toggleTheme` and the glass widget call it. New `appearance.test.mjs` with a stand-in root; two e2e tests (the theme button had no coverage).
+- **5 · Sound board (`40795c1`).** Policy (`createSoundBoard`: on/off, throttle, hidden-page gating, `Sound.EVENTS`) in vk-core behind a `{ready, unlock, play}` synth seam; `sfx-js` is only the WebAudio adapter; `sound-ui` is the button. `window.vkSfx` log/`debug()` removed from production: unit tests use `createRecordingSynth`, e2e tests inject `window.VKSynth` and a stub `AudioContext`. `sound.test.mjs` also checks every sound the page asks for is in the vocabulary and has a voice.
+- **6 · E2E support module.** `tests/e2e/support.js` (`SPA`, `blockStorage`, `presetTheme`, `goToPage`, `settled`, `resolveColour`); the five specs use it, and fixed sleeps that waited for a page to ease in became `settled(page)`.
+- **Repo tidy:** README rewritten from scratch (accurate pages, modules, tests, deploys); GLOSSARY refreshed (Roadmap, Navigation, Appearance, Sound Board; the removed Accent-Bar Grid replaced by Checkerboard Grid).
+
+**State:** on `refactor/architecture-pass-2`, PR #65 into `dev`, not merged, no deploy. Results (lint, 50 unit tests, Playwright, screenshot diff) and the review fixes are in `tasks/todo.md`. `openwiki/` is generated and now stale (not hand-edited): regenerate with the OpenWiki workflow.
+**Decided:** `html.lg` became `html:root` rather than a hand-merge into base rules: identical specificity makes the change provably pixel-neutral, and the 35 `!important`s can be removed rule by rule later with the pixel harness. The sound test seam is an injected synth (`window.VKSynth`), not a debug object. Same-page navigate-then-act skips a redundant re-route.
+**Blocked / Next:** owner items from the previous entry are unchanged (OpenWiki credential, branch protection, real-phone scroll test). Optional follow-ups: drop the remaining `!important`s in lg-css; move the topic modal and Site Search UI out of the main script.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/unit/{roadmap,appearance,sound}.test.mjs` (new), `tests/unit/{coordinator,grid-alternation}.test.mjs`, `tests/e2e/support.js` (new), `tests/e2e/*.spec.js`, `README.md`, `GLOSSARY.md`, `tasks/{DEVLOG,todo}.md`.
+
+## [2026-12-06] Claude Code (cloud) — claude/pensive-bohr-xusqs3 · pre-release review (code + security + refactor) and fixes
+
+**Mode:** Mixed (Analytical + Execution)
+**Did:**
+- Reviewed the full `main..dev` release delta (87 commits, ~5.4k lines): baseline `lint:html` clean, `test:unit` 16/16, Playwright 195/195, `npm audit --omit=dev` 0 vulnerabilities. Security review (`/security-review`) found nothing at >=80% confidence: no secrets in tree or history, every `innerHTML` sink fed by `esc()`d or static data, hash routing allowlisted twice, workflows have no untrusted-input trigger, Caddy gate only widened to Tailscale's own IPv6 ULA.
+- Applied the `/code-review` findings:
+  - **Nav history (Important):** the delegated `a[data-nav]` handler called `preventDefault()` and nothing updated the URL, so Back/reload ignored in-site navigation. Added `syncHash()` (`history.pushState`, no double hashchange) for plain page nav; `hashchange` with an empty hash now means Home. In-page `data-scroll` links still leave the hash alone.
+  - **Resume redirects (Important):** restored `/prototypes/resume-v1|v2|v3|v2-dark|v3-dark` in `vercel.json`, pointing at the surviving `resume` / `resume-dark` pages (the old targets were deleted).
+  - `devlog.yml` skips the `openwiki/update` bot branch; `ci.yml` gains a `unit` job and `pages.yml` runs `test:unit` before deploy; deleted stray `openwiki/.run 2.json`, added `openwiki/.run*.json` to `.gitignore` and to the workflow cleanup step; Pong `step()` clamps negative `dt`.
+- Refactor / hardening beyond the review: `esc()` now escapes `'`; `playwright.config.js` moves `executablePath` into `launchOptions` (the top-level key was ignored, so local and cloud runs could not launch a browser); `.vercelignore` now also excludes `prototypes/assets/new-logos` (4 MB of source PNGs), `.gitignore`, `.htmlhintrc`.
+- Installed `mattpocock/skills` (40 skills, `.agents/skills` + `.claude/skills` symlinks, `skills-lock.json`; excluded from deploys via `.vercelignore`). Side effect: the pack's `code-review` skill shares a name with the built-in `/code-review`. Ran `improve-codebase-architecture` for a second architecture pass (report in the session scratchpad, not the repo): 6 candidates, top recommendation = delete what the always-on `html.lg` look left dead (86 `html.lg` selectors, `--cool/--warm/--hx/--hy` written but never read, `balanceHomeBars` always returns early, 10 uncalled sfx voices), then a Roadmap module (topic total hard-coded in 5 places). Nothing from that report is implemented yet.
+- Tests added: back/forward/reload follows nav (`spa.spec.js`), old resume URLs redirect to existing pages (`phone-and-legacy.spec.js`), deploy-exclusion list extended, Pong negative-`dt` and `esc()` quote unit tests.
+
+**State:** all changes on `claude/pensive-bohr-xusqs3`, not merged, no PR opened, no deploy.
+**Decided:** kept the Phase 0 single-file SPA (no extraction of CSS/JS) and did not reformat the dense inline scripts: both are large, behaviour-neutral diffs better done on their own branch. Did not disable the OpenWiki schedule or enable Dependabot: both need the owner's call.
+**Blocked / Next:** owner decisions: (1) OpenWiki `openai-chatgpt` provider has no unattended credential, so the 08:00 UTC run fails daily; give it a repo secret or drop the `schedule` trigger. (2) Make `main` branch protection require the `HTML Lint`, `Unit Tests` and `E2E Tests` checks (currently none required). (3) Optional hardening: hash-based CSP instead of `'unsafe-inline'`, self-host Google Fonts (privacy), enable Dependabot, pin Actions by SHA. (4) Real-phone scroll check still outstanding from the glass work.
+**Modified:** `prototypes/portfolio-combined.html`, `vercel.json`, `.vercelignore`, `.gitignore`, `playwright.config.js`, `.github/workflows/{ci,devlog,pages,openwiki-update}.yml`, `openwiki/.run 2.json` (deleted), `tests/e2e/{spa,phone-and-legacy}.spec.js`, `tests/unit/{games,search-and-dice}.test.mjs`, `tasks/DEVLOG.md`, `tasks/lessons.md`
+
+## [2026-12-06] Antigravity — feat/fix-flipboard-backdrop · fix BackdropFilter detach on Flip Board & bottom 3 project cards
+
+**Mode:** Execution
+**Did:**
+- Audited all 14 `#pg-home` glass widgets (`11` `.w` tiles + `3` bottom `.pcard`s) after screenshot evidence (`Pasted 06-12-2026 at 16.38.11.png`) and Vishal's report of the same blur-mask detach bug on the bottom three project cards:
+  - Removed `transform: translateZ(0); backface-visibility: hidden` from `.flap` and changed `@keyframes flip` from `transform: scaleY(.15)` to `clip-path: inset(-12px -12px round 7px)` / `inset(42% 0 round 7px)`, adding `animationcancel` + explicit `setTimeout(..., steps*65 + 150)` `.go` cleanup (`0` compositor child layers mid-flip, post-flip, or during scroll).
+  - Changed `.w` (`L705`) and `.pcard` (`L769`) `animation-fill-mode` from `both` to `backwards`, dropping permanent `ActiveTransformAnimation` + `ActiveOpacityAnimation` flags from all 14 Home cards after entrance settles.
+  - Stopped infinite SVG transform animations inside Home glass cards (`#pg-home :is(.ico-float,.ico-float2,.ico-throb){animation:none}`) so `Featured Project` and the bottom 3 `.pcard`s (`Homelab Dashboard`, `TypeShift`, `orlon-bot`) run 0 animated child layers inside `BackdropFilter`.
+  - Cleaned `.roll` after the 500ms dice spin (`#pz-dice`) and observed `cv.closest('.pz') || cv` in `mountCanvasHost` `IntersectionObserver` so tapping bottom Blocks buttons at `1280×720` doesn't false-pause the game; centered `#pz-tet` in `startBlocks` ([tests/e2e/playful-widgets.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/playful-widgets.spec.js)) to avoid smooth-scroll race during button clicks.
+- Verified: CDP audit across all 14 Home cards confirmed `0` active/infinite animations and `0` child compositor layers; `npm run lint:html` 0 errors (6 files), `npm run test:unit` 16/16, targeted Playwright (`playful-widgets.spec.js`, `logo-subtle.spec.js`, `spa.spec.js` `final fixes`/`card surfaces`/`glassmorphism`) `62/62` passed (`3.1m`), plus top-scroll and bottom `.proj-row` screenshots inspected cleanly.
+
+**State:** Clean on `feat/fix-flipboard-backdrop`; PR open to `dev` (not merged or deployed).
+**Decided:** Eliminated all `transform`/`opacity` child compositing layers and persistent animation fills inside `#pg-home`'s `backdrop-filter` surfaces rather than removing `backdrop-filter` or `.pcard` styling; kept `overflow: hidden` on `#pg-home .pz` after confirming `overflow: clip` was unnecessary once child transform layers were gone.
+**Blocked / Next:** PR ready for Vishal's review & merge to `dev` (then verify on the Vercel `dev` preview URL on macOS Helium).
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-06] Antigravity — feat/home-card-depth · card-style flat 20px Home tiles, light warmth & flipboard scroll fix
+
+**Mode:** Execution
+**Did:**
+- Integrated `tile-outline-light-balance.patch` + `#pc-preview` flat-glass 20px-corner styling from `prototypes/home-card-style-preview.html` into `#lg-css` ([prototypes/portfolio-combined.html](prototypes/portfolio-combined.html)):
+  - Added `--ol` / `--ol-in` tokens so Home tiles match `.pcard`'s 1px outer outline, 1px inner ring, 20px corners, flat `var(--gl-fill)` surface (preserving `medium`/`strong` strength and `prefers-reduced-transparency` fallbacks), and soft ambient shadow.
+  - Warmed light-theme corner champagne glow (`0.34` = blue `0.34`), raised lower light pill opacity (`* .9`), and updated light-mode selected pills/CTAs to white-to-champagne gold and unselected pills/chips/Blocks controls to white-to-peach.
+  - Updated [tests/e2e/logo-subtle.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/logo-subtle.spec.js) (outline/ring/warmth tests) and [tests/e2e/spa.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/spa.spec.js) (flat `.pcard` background match + `>= 20px` radius + `borderLeftColor !== borderTopColor`).
+- Rolled `dev` / `origin/dev` back 1 commit to `2b0ca1e` (`--force-with-lease`, with Vishal's approval) so PR #63 also includes the flipboard scroll-flicker fix (`2547f7a`) for review before merging to `dev`.
+- Verified cleanly after final code edit: `npm run lint:html` 0 errors (6 files), `npm run test:unit` 16/16 across 5 suites; `npx playwright test tests/e2e/logo-subtle.spec.js tests/e2e/glass-widget.spec.js tests/e2e/spa.spec.js --workers=1` passed 159/160 (1 timing jitter on #48 `scrolling repaints no tile`, which passed `1/1` with `Probe hits: []` and full `tests/e2e/logo-subtle.spec.js` `15/15`); dark/light screenshots verified at `1440px` and `390px`.
+
+**State:** Clean on `feat/home-card-depth`; PR #63 open against `dev` (`2b0ca1e`), not merged or deployed.
+**Decided:** Used `var(--gl-fill)` instead of hardcoded `rgba(255,255,255,.04/.38)` inside `#lg-css` so `#pc-preview`'s default light look matches pixel-for-pixel while honoring "Try the Glass" strengths and reduced-transparency fallbacks; left untracked preview/patch files (`prototypes/home-card-style-preview.html`, `prototypes/tile-outline-light-balance.patch`) unstaged.
+**Blocked / Next:** PR #63 ready for Vishal's review (no merge/deploy); cleanup of unused `#lg-js` `--cool`/`--warm`/`--hx`/`--hy` writes left for follow-up cleanup.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/spa.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-06] Antigravity — dev · fix flipboard widget compositor flicker on scroll
+
+**Mode:** Execution
+**Did:**
+- Diagnosed flipboard scroll flicker via Chromium CDP `LayerTree`: all 32 `.flap i` cells kept `class="go"` (`@keyframes flip`) permanently after flipping, spawning 10 overlapping `ActiveTransformAnimation` / `Overlap` child compositor layers inside `#home-clock` (`backdrop-filter` + `overflow: hidden`), alongside unpinned `top: 50%` 1px `::after` hairlines over fractional `aspect-ratio` cells.
+- Cleaned `.go` on `animationend` and at `show()` start inside `#pz-js`, promoted `.flap` onto a single composited GPU layer (`transform: translateZ(0); backface-visibility: hidden`), and anchored `.flap i::after` at `top: calc(50% - .5px)` in [prototypes/portfolio-combined.html](prototypes/portfolio-combined.html).
+- Added `#pz-flap i.go` cleanup regression assertion to [tests/e2e/playful-widgets.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/playful-widgets.spec.js).
+
+**State:** Verified: CDP `flapSublayers: 0` / `goCount: 0` after flip settles, `npm run lint:html` 0 errors, `npm run test:unit` 16/16, targeted Playwright (`glass-widget.spec.js`, `logo-subtle.spec.js`, `playful-widgets.spec.js`) 68/68 passed. Merged earlier PRs #62 (`8287d82`) and #61 (`2b0ca1e`) into `dev` after parallel Standards, Spec, and Security reviews.
+**Decided:** Committed directly on `dev` ahead of branching `feat/home-card-depth` so PR diffs stay isolated.
+**Blocked / Next:** Branch `feat/home-card-depth` off `dev` and apply `home-card-depth.patch`.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-06] Antigravity — feat/logo-subtle · merge 6 architecture fixes & add flipboard sound
+
+**Mode:** Mixed (Builder + Analytical + Execution)
+**Did:**
+- Merged `fix/codebase-architecture-improvment` (`611192e`) into `feat/logo-subtle` (`6df1c06`) and refactored all `feat/logo-subtle` additions to conform to the 6 architectural deepening modules:
+  - **PreferenceStore (`vk-prefs`):** Added `getSound()` / `setSound(v)` for `vk-sound` inside `createPreferenceStore` (`<script id="glass-restore">`) and switched `#sfx-js` to read/write through `window.VKPrefs`.
+  - **Games (`createBlocksGame`, `createPongGame`):** Added optional `onEvent(name, arg)` hook so Blocks (`tstart`, `tmove`, `trot`, `tlock`, `tline`, `tover`, `tdrop`) and Pong (`pstart`, `pwall`, `pcpu`, `phit`, `pwin`, `plose`, `ppoint`, `pmiss`) stay pure state machines while `#pz-js` wires `onEvent: sfx` (keeping manual-down `sfx('tdown')`, interactive eye-wink `sfx('wink')`, and `Catalog`/`ProjectDice` + `scrollToAnchor` dice `roll`/`rollend`/`go` cues).
+  - **Flipboard sound (`flip`):** Added synthesized 10-flap split-flap sound cue `S.flip` in `#sfx-js` and triggered `sfx('flip')` on `#pz-flip` click (initial auto-flip timer stays silent); added `'flip'` check in `tests/e2e/logo-subtle.spec.js`.
+  - **Navigation & Layout:** Replaced `#lg-js`'s global `click` + `setTimeout(..., 500)` timer with `window.addEventListener('vk-route', () => afterRouteReady(...))`; skipped `balanceHomeBars()` when `html.lg` is active; moved desktop layout styles off `#home-identity` and `.about-contact` inline `style` attributes into CSS and collapsed `#lg-css`'s `@media (max-width:560px)` blocks without `!important` on mobile width/display rules.
+- Added unit tests for `vk-sound` (`tests/unit/preference-store.test.mjs`) and `onEvent` callbacks (`tests/unit/games.test.mjs`), plus lesson `L-072` in `tasks/lessons.md`.
+- Verified cleanly: `npm run lint:html` 0 errors (5 files), `npm run test:unit` 16/16 across 5 suites, `npx playwright test --workers=1` 192/192 passed (`7.9m`), and visual screenshot check at `1440px` (`contactWidth: 260`, `idDisplay: flex`) and `390px` (`contactWidth: 366 === gridWidth`, `idDisplay: none`, `scrollOverflow: 0`) in dark and light themes.
+
+**State:** Ready on `feat/logo-subtle` (PR #61 updated; clean merge of architecture fixes + logo-subtle + flipboard sound; no merge to `dev` or deploy performed).
+**Decided:** Merged `fix/codebase-architecture-improvment` into `feat/logo-subtle` so `feat/logo-subtle` conforms directly to all 6 deepening fixes; kept unused assistant sounds in `#sfx-js` per handover spec.
+**Blocked / Next:** Merge `fix/codebase-architecture-improvment` -> `dev` (regular merge commit, or merge PR #61 directly) per Vishal's review, then run final refactor/code/security review pass on `dev` before opening any `dev` -> `main` PR.
+**Modified:** `.vercelignore`, `GLOSSARY.md`, `package.json`, `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/spa.spec.js`, `tests/unit/_loader.mjs`, `tests/unit/{preference-store,grid-alternation,search-and-dice,coordinator,games}.test.mjs`, `tasks/todo.md`, `tasks/lessons.md`, `tasks/DEVLOG.md`
+
+## [2026-12-06] opencode — feat/logo-subtle · subtle V/K look, game sounds, phone Contact fix
+
+**Mode:** Execution
+**Did:**
+- Branched `feat/logo-subtle` off `dev` (`da6b121`) and ran `python3 tasks/logo-subtle/apply.py` verbatim; every anchor matched on the first pass, no manual game edits.
+- Applied the subtle steel-blue/champagne tile light (1px outline, no hue bar), the two scroll-gliding glass pills, the V/K gradient on selected pills/buttons/name, the phone rule (Identity hidden, Contact full width) and the off-by-default synthesised game sounds with the bottom-right button.
+- `npm run lint:html` clean. Full Playwright suite on the scratch port-3005 config: 191/192 serial; the one failure was the new repaint test racing the page's 900ms late light pass. Raised that test's pre-observer wait from 600ms to 1500ms (test-only; product JS unchanged) and re-ran `logo-subtle.spec.js` 12/12. Under default parallel load the splash timing and flip-board specs also missed once each; both pass alone and in the serial run, matching the handover's known load flakes.
+- Visual QA at 1440/800/390/360 px, dark and light: 0 horizontal overflow everywhere, Identity hidden at 390/360 and visible at 800/1440, Contact equals grid width on phones and 260px on desktop, tiles show the blue/champagne gradients with a 1px edge, pills move with scroll (CSS scroll timeline) and stay still under reduced motion, sound button home-only (hidden on Projects), sound on/off survives reload, blocked storage safe.
+- Committed both existing specs the apply script edits (`glass-widget.spec.js`, `spa.spec.js`) as well as the handover's listed files; the handover's `git add` line omitted them but leaving them out would break the branch.
+
+**State:** `lint:html` clean; `logo-subtle.spec.js` 12/12; serial full suite 191/192 with the flake now fixed and the spec re-verified. Look and sounds working at all four widths, both themes.
+**Decided:** The repaint-test wait bump is a race fix, not a weakened assertion — it still requires zero tile style writes during scroll. Splash and flip-board flakes are pre-existing timing sensitivity under parallel load; not changed.
+**Blocked / Next:** PR to `dev` open for Vishal's review (no merge or deploy). Full parallel suite may still flake on the known timing specs; use `--workers=1` for a deterministic run.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/glass-widget.spec.js`, `tests/e2e/spa.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+## [2026-12-06] Antigravity — fix/codebase-architecture-improvment · deepen all 6 SPA architecture candidates
+
+**Mode:** Mixed (Analytical + Builder)
+**Did:**
+- Ran `/improve-codebase-architecture` review (report written to `/tmp/architecture-review-20261206-142015.html`) and aligned with Vishal on single-file Phase 0 self-containment + zero-dep `node --test` unit tests.
+- Created `GLOSSARY.md` (excluded from deploys in `.vercelignore`) and implemented all 6 deepening candidates in staged commits on `fix/codebase-architecture-improvment` off `dev` (`da6b121`):
+  - **Stage 1 (`935d924`):** Consolidated client persistence into `createPreferenceStore(storage)` inside `<script id="glass-restore">`, replacing 4 `try/catch` wrappers, clamping `vk-tetris` non-negative, and eliminating DOM attribute scraping in `#glass-controls`.
+  - **Stage 2 (`d62612b`):** Extracted pure `VKCore.GridAlternation` (`solveCheckerboard`, `solveHomeBars`), unifying Home, Projects, Roadmap, and About behind `balanceBars()` and removing Projects CSS `:nth-child` checkerboard approximations.
+  - **Stage 3 (`a30c973`):** Extracted `VKCore.Catalog`, `VKCore.SearchEngine`, and `VKCore.ProjectDice`; `#pz-dice` and `#pz-eyes` project count read `Catalog.PROJECTS` instead of scraping `#pg-projects a.pi`.
+  - **Stage 4 (`1f73e15`):** Extracted `VKCore.createRouteCoordinator` and `VKCore.createOverlayStack`, replaced all 33 inline `onclick` handlers with declarative `data-nav`/`data-scroll`/`data-action` delegation, unified scroll-lock/Escape/focus handling, and replaced magic `setTimeout` delays with `afterRouteReady()`.
+  - **Stage 5 (`62156c8`):** Extracted pure `VKCore.createBlocksGame` and `VKCore.createPongGame` behind one shared `mountCanvasHost` adapter (unifying all 5 observers, DPR, `vk-route` pause, and adding `touch-action: none` while Pong plays).
+  - **Stage 6 (`0cbe447`):** Removed ~140 lines of dead `.clock-*`/`.skill-row`/`.si-*` CSS and redundant fallback/grid rules, dropped inline career card colors and `!important` overrides, and fixed light-mode SVG dot fills in `#pz-pong-w`/`#pz-dice`.
+- Added zero-dependency `node --test` suite (`tests/unit/*.test.mjs`, `npm run test:unit`, 15/15 passing) loading `<script id="vk-core">` / `<script id="glass-restore">` directly from `prototypes/portfolio-combined.html`.
+
+**State:** `fix/codebase-architecture-improvment` verified cleanly in isolated worktree `/tmp/pw-arch-verify` (because another session switched the main checkout to `feat/logo-subtle` mid-run): `npm run lint:html` 0 errors, `npm run test:unit` 15/15, Playwright 180/180 (`--workers=1`, port `3006`). Branch is local-only (not pushed/PR'd).
+**Decided:** Preserved Phase 0 single-file self-containment (`file://` + `pages.yml` static markers) and backward-compatible `window.showPage`/`openModal` aliases; left `index.html` and `prototypes/resume/*.html` standalone.
+**Blocked / Next:** Vishal to review `fix/codebase-architecture-improvment` vs `feat/logo-subtle` when ready to push/PR.
+**Modified:** `.vercelignore`, `GLOSSARY.md`, `package.json`, `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tests/unit/_loader.mjs`, `tests/unit/{preference-store,grid-alternation,search-and-dice,coordinator,games}.test.mjs`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-05] Antigravity — feat/playful-widgets · swap 5 home tiles for playful widgets
+
+**Mode:** Execution
+**Did:**
+- Ran `python3 tasks/playful/apply.py` on `feat/playful-widgets` off `dev` (`1755fc2`, with `#home-glass` present): swapped System Time (`#home-clock` -> flip board), Skills (`#pz-tet` blocks), Stack (`#pz-pong-w` pong), Projects count (`#pz-eyes` eyes, keeping `[data-nobar]`/`[data-barless]`), and Hermes OAuth (`#pz-dice` project dice).
+- Removed the phone `#home-clock { display: none !important; }` rule so the flip board is visible on phones, and appended the playful widget CSS/JS to `prototypes/portfolio-combined.html`.
+- Updated `tests/e2e/spa.spec.js` (`dice` label and `>= 11` home widgets), `tests/e2e/glass-widget.spec.js` (`blocks` and `pong` phone row check), and added `tests/e2e/playful-widgets.spec.js` (13 new tests).
+- Verified `npm run lint:html` (0 errors across 7 files), `npx playwright test` (180/180 passed in 3.2m), and visual/interactive checks at 1440, 800, 390, and 360 px (dark + light, touch swipe-drop without scroll, game mutual pause, dice roll, glass toggle).
+
+**State:** `lint:html` clean; 180/180 Playwright tests pass; 0 overflow across 1440/800/390/360 px. `tasks/playful/`, handovers, and preview HTML files remain untracked locally.
+**Decided:** Applied `tasks/playful/apply.py` verbatim without modifying widget code or running adaptations (every anchor matched on the first pass).
+**Blocked / Next:** PR to `dev` open for Vishal's review (no merge or deploy).
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tests/e2e/glass-widget.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-05] Claude Code (local) — feat/glass-widget · "Try the glass" homepage widget
+
+**Mode:** Builder
+**Did:**
+- `#home-glass` (2x1) replaces the "now" and "homelab" tiles. Buttons set `data-gl` / `data-gls` / `data-glb` on `<html>` (on/light/glow default); saved as `vk-glass`, restored by a head script before first paint, junk or blocked storage falls back to defaults. CSS variables only, no layout/type/palette changes.
+- Phone: Skills and Stack share a row (`grid-auto-flow:row dense` 381-560px), 32px buttons, full-width row labels. Fallbacks (`prefers-reduced-transparency`, no `backdrop-filter`) come last, disable the buttons and show "unavailable".
+- Readability measured on rendered pixels for 2 themes x 3 strengths x 3 backgrounds: only dark + shapes failed; lowered shape alpha 36%->20% and dark strong fill .10->.085. Default look untouched.
+- Tests: new `tests/e2e/glass-widget.spec.js` (13 behaviour + 12 layout/fallback + 18 readability); two older specs now expect 11 home widgets instead of 12.
+
+**State:** lint clean, `npm test --workers=1` 167/167. One splash timing spec failed once under parallel load, passes 5/5 alone and is unrelated. Screenshots viewed: desktop dark and phone light (strong + shapes). Not viewed: tablet and the other themes/combos beyond the pixel test. Real-phone scroll with `strong` NOT done.
+**Decided:** CSP already allows inline scripts, so `vercel.json` unchanged. Removed tiles are gone from the grid (Stack tile kept; first pass accidentally dropped it, caught by the layout map).
+**Blocked / Next:** Vishal review; real-phone scroll test on Projects and Roadmap with `strong`; no merge or deploy until go-ahead.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/glass-widget.spec.js`, `tests/e2e/spa.spec.js`, `README.md`, `CONTEXT.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+## [2026-12-05] Antigravity — feat/splash-golden · golden accent and soft glow on index.html splash
+
+**Mode:** Execution
+**Did:**
+- Updated `index.html` tokens: set `--acc: #E0C08A` / `--glow: 26%` in `:root` and `--acc: #85601F` / `--glow: 34%` in `html.light`, and removed `--blue`, `--teal`, `--indigo`, and `--purple`.
+- Replaced `.bar i`'s four-hue gradient with `background: var(--acc)` and updated its comment.
+- Added `body { isolation: isolate }`, `#gl-bg` / `#gl-bg i` radial-gradient CSS before `.stage`, and `<div id="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>` as the first child of `<body>`.
+- Updated `tests/e2e/index.spec.js`: replaced the four-hue progress bar check with `background-image: none` and `background-color` assertions (`rgb(224, 192, 138)` dark, `rgb(133, 96, 31)` light) plus a `body > #gl-bg > i` count of 4.
+- Updated `CLAUDE.md` file-roles table (`index.html` row) from "four-hue progress hairline" to "golden progress hairline and soft glow".
+
+**State:** `npm run lint:html` clean (0 errors). Full Playwright suite passed 124/124 on isolated port 3005 (`index.spec.js` 13/13); direct `npm test` on port 3000 collided with a concurrent Playwright run in `portfolio-website-gw` holding port 3000 via `reuseExistingServer`. Visual check passed on `/index.html#stay` screenshots (dark, light, 390px).
+**Decided:** Kept timing, redirect/hash logic, layout, fonts, logo, and `tasks/todo.md` untouched per task scope.
+**Blocked / Next:** PR to `dev` open for Vishal's review (no merge or deploy).
+**Modified:** `index.html`, `tests/e2e/index.spec.js`, `CLAUDE.md`, `tasks/DEVLOG.md`
+
+## [2026-12-05] Claude Code (local) — docs/openwiki-setup · commit OpenWiki index, workflow and agent-doc blocks
+
+**Mode:** Execution
+**Did:**
+- Committed the user's OpenWiki setup as given: generated `openwiki/` index, `.github/workflows/openwiki-update.yml`, and the OpenWiki blocks in `AGENTS.md` and `CLAUDE.md`.
+- Left `prototypes/glass-preview.html` out (throwaway mockup, handover said never commit).
+
+**State:** `openwiki/` named two tailnet hostnames (`runtime-services.md`, `routes-and-site-map.md`); sanitised by hand (generic wording, no hostnames anywhere in `openwiki/` or `.github/`). Added `/openwiki` to `.vercelignore`; `pages.yml` deletes what that file lists, so Pages is covered too. Exposure spec now asserts `/openwiki` is ignored.
+**Decided:** Vishal chose fix-first, then push and merge to `dev` without a PR.
+**Blocked / Next:** next `openwiki-update` run regenerates pages from source, which no longer has the hostnames; if they reappear, sanitise again.
+**Modified:** `AGENTS.md`, `CLAUDE.md`, `.github/workflows/openwiki-update.yml`, `openwiki/**`, `.vercelignore`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-04] Claude Code (cloud) — claude/funny-cori-987mm5 · /code-review of the SPA (5 findings)
+
+**Mode:** Execution
+**Did:**
+- Project index cards (`href="#projects"`): handlers now `return false`, so the hash and history stay put (no second `showPage` from `hashchange`).
+- `/me` card: copy no longer promises a destination ("open it from your bookmarks"); the placeholder span and its CSS are gone.
+- `--c-roadmap-nav` removed; the Roadmap nav link uses `--c-roadmap`, which already has the darker light-theme grey.
+- `balanceHomeBars()` skips `[data-barless]` (the Projects stat) instead of `[data-nobar]`, so a second run no longer drops its own tags.
+- Stale "search/lang" comment fixed; the redundant `html.light #pg-home .tl-badge` rule removed. The home `[data-nobar]:hover` rule is kept on purpose: `#pg-home .w[class*="hue-"]:hover` out-ranks the global `[data-nobar]` rule.
+- Tests: index-card hash test and light-theme Roadmap nav test (both fail on the old HTML).
+- Lesson: a Python `re.sub` replacement with `\'` wrote literal backslashes into the handlers; the suite still passed because no test clicked those cards. Caught by a manual click, now covered by a test.
+
+**State:** `lint:html` clean; 117/117 e2e tests pass (scratch Playwright config, see previous entry).
+**Blocked / Next:** none new.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-04] Claude Code (cloud) — claude/funny-cori-987mm5 · review findings 1-10 (clean/minimal pass)
+
+**Mode:** Execution
+**Did:**
+- #1 Caddy `/me` gate: allows the Tailscale IPv6 ULA `fd7a:115c:a1e0::/48` as well as `100.64.0.0/10`; upstream `127.0.0.1:8900`; comment says the site name must resolve on the tailnet. CONTEXT.md updated. The site address itself is not changed (needs athena's real MagicDNS name).
+- #2 SPA `og:image`/`twitter:image` absolute, `<link rel="canonical">` added; the og test now covers the SPA.
+- #3 Only the concrete sink hardened: `financeData` label set with `textContent`. Not done: moving the 36 inline `onclick`s and hashing inline scripts to drop `'unsafe-inline'` (large refactor, needs a hash step on every edit), and a CSP for the Pages mirror.
+- #4 `devlog.yml` passes `github.base_ref` through `env`; `ci.yml` got `permissions: contents: read`. Actions are still pinned by tag, not SHA (could not look up SHAs from here).
+- #5 `pages.yml` deletes exactly what `.vercelignore` lists (one list); dead `lib/assets/CNAME` triggers removed.
+- #6 Smoke check asserts `id="cg"` and `id="hermes-desktop-oauth"` instead of strings that only lived in comments; dropped the `langBtn` check.
+- #7 Deleted resume-v1, v2, v2-dark, v3, v3-dark, their five redirects, and test entries; `rel="noopener noreferrer"` on the remaining resume links. Old `/prototypes/resume-v*` URLs now 404.
+- #8 Contribution widget relabelled "activity · illustrative", fake `401` total removed (grid stays decorative).
+- #9 Removed the EN/DE toggle (button, stub, CSS, tests), the unused `COPY`, the no-op `preventDefault`; one `ROUTES` list (search derives its list from it); `index.html` forwards `#me` too.
+- #10 Public SPA no longer shows the tailnet name or hostnames: Finance Buddy text, infra widget ("private tailnet"), `/me` card (the link is now a plain label, so the card has no clickable gate URL). CONTEXT.md and the Caddy config still name the tailnet; the repo is public, so moving them is Vishal's call.
+
+**Review follow-up:** reviewer subagent found a stale README bullet (EN/DE toggle, removed), a vacuous `/me` index test, no `/#me` forwarding test; fixed, plus a Caddy TODO for the site address and a clearer smoke-check label. Left for Vishal: catch-all redirect for the old resume-v* URLs (now 404), dead-end `/me` card.
+**State:** `lint:html` clean; 114/114 e2e tests pass (+1 new `/#me` test after the follow-up). In this cloud container `npx playwright test` with the repo config fails to launch the browser, so I ran it with a scratch config pointing at `/opt/pw-browsers/chromium`.
+**Blocked / Next:** Vishal: restore the `/me` link if wanted; decide on #3 and on the tailnet names in the repo files; real MagicDNS name for the Caddy site address.
+**Modified:** `.github/workflows/{ci,devlog,pages}.yml`, `homelab-configs/me-tailscale-caddy.conf`, `CONTEXT.md`, `README.md`, `index.html`, `vercel.json`, `prototypes/portfolio-combined.html`, `prototypes/resume/*`, `tests/e2e/*`, `tasks/DEVLOG.md`
+## [2026-12-04] Claude Code (local) — feat/glassmorphism · light glassmorphism on all pages
+
+**Mode:** Builder
+**Did:**
+- Folded the handover block into `prototypes/portfolio-combined.html`: `#gl-bg` glow layer (direct child of `<body>`), one glass recipe (fill, blur 10px/8px phone, saturate 1.2, inset hairline, soft drop) for the pill, progress widget and outer cards on Home, Projects, Roadmap, About.
+- Removed what it replaces: `body::after` and the three `body:has(#pg-*.active)::after` rules, Widget-zone solid bg2/no-blur rules, `.pcard` gradient glass, `.pill` liquid glass, `!important` widget hover shadow and solid-background hovers. `--glass-*` tokens stay (still used by the timeline, search panel, roadmap nav).
+- Roadmap internal nav keeps its own glass styling to match the preview. Coloured bars and odd/even rule untouched; `/me` untouched.
+- Contrast: "01 / 04" moved clear of the bar-chart icon (`.proj-head` padding), light `system time` and `currently enrolled` darkened. Two pre-existing light/dark misses remain (roadmap "learning path overview", about "Education"), same as before.
+- Computed-style parity check against `glass-preview.html` (rest + hover, dark + light, 4 pages): 1 diff, the light Projects `.pi` hover shadow, kept as the handover's recipe intends.
+- Follow-up at Vishal's request: `/me` `.me-card` and the search window (`.sx-panel`) are glass too (same recipe; panel keeps its 82% fill for legibility).
+- New tests: outer cards blur on all four pages; `#gl-bg` outside every `.page`; `/me` card + search panel blur. Docs: CLAUDE.md design-layers table, CONTEXT.md.
+- Search window migrated to the design system: overlay and input icon follow the active page accent; each result, group heading and page filter wears the colour of the page it belongs to (home sand, projects lime, about orange, roadmap grey) via `data-pg` + `--c-*` tokens, overriding the per-topic `hue-*` class. Removed the "Try a search, for example" suggestions (Recent chips stay when there are any). Pure CSS plus 3 small JS attribute changes.
+- Roadmap: Careers nav icon now sand grey too (the Careers section itself keeps its hues); the mind map section is removed (HTML, CSS, `buildMindMap`, README, 2 specs; one replaced by a topic-popup spec). The "Mind map" tree inside the topic popup is a different feature and stays.
+- Headless frame time: Home on glass ~100ms/frame vs ~33ms on `dev` (software rendering on this ARM board; Projects/Roadmap/About idle at 17ms). Worth watching on a real phone.
+- Test race fixed: the roadmap scroll-progress spec scrolled before the page finished easing in (failed only in full runs with glass); added the 700ms settle other specs use.
+
+**State:** `npm test` 124/124, `lint:html` clean. Screenshots viewed for most pages/sizes plus `/me` and search (dark + light). Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done.
+**Decided:** Keep `.timeline` and `.sx-panel`/modal as before (timeline keeps its own glass; pop-ups mostly solid per handover).
+**Blocked / Next:** Vishal review; real-phone scroll test (Projects ~79 and Roadmap ~65 blurred elements); no merge or deploy until go-ahead.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `CLAUDE.md`, `CONTEXT.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-04] Claude Code (local) — feat/roadmap-sand-grey · sand grey on the Roadmap page
+
+**Mode:** Execution
+**Did:**
+- Roadmap page uses the neutral sand grey (`--c-roadmap`: `#888780` dark, `#66655F` light for AA contrast) instead of its nine hues. Scoped remap of every hue token, `--acc`, `--h` to the grey on all roadmap sections except `#timeline` (month-by-month) and `#careers` (career paths), which keep their colours.
+- Also grey: hero, overview phase cards, getting started, mind map, topics grid, topic modal, progress widget, top scroll bar, resources, and the roadmap nav icons except the Careers link (follows its section).
+- Badge and level pills with hardcoded green/amber/red rgba now use the grey; status colours collapse to it as on the other pages.
+- Fixed the resource cards' level row inheriting the browser's default link blue.
+- Tests: 2 new (dark + light) check overview/topics/resources are grey and timeline/careers are not.
+
+**State:** `npm test` 111/111, `lint:html` clean; dark and light full-page screenshots checked at 1280px. Phones not checked. A computed-colour scan found no leftover colour in the grey scope apart from the Careers nav icon and the `CS.` logo dot.
+**Decided:** nav icon for Careers stays indigo because it points at the excepted block. Light theme uses a darker grey than the dark `#888780`.
+**Blocked / Next:** Vishal review. Overlaps #53 (nav Roadmap link grey) only in intent, not in code.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+## [2026-12-04] Claude Code (local) — fix/review-findings · code + security review fixes
+
+**Mode:** Execution
+**Did:**
+- Closed roadmap modal is `inert` (was focusable via opacity/pointer-events only); `openModal` clears it, `closeModal` sets it. First try with `visibility:hidden` broke focus-in (child stayed hidden), so switched to `inert`.
+- `vercel.json` now sends CSP (`frame-ancestors 'none'`, no external scripts, Google Fonts allowed), nosniff, Referrer-Policy, Permissions-Policy. CSP verified clean (no violations) on index, SPA hashes, `/me` gate and four resume pages with a local server sending the same headers.
+- `.vercelignore` now tracked (tasks, homelab-configs, docs, tests, .claude, .github, CONTEXT/CLAUDE/AGENTS/README, package files); `pages.yml` removes the private paths before upload because Pages ignores `.vercelignore`.
+- 3 GitHub links got `rel="noopener noreferrer"`; 14 `javascript:void(0)` hrefs became `#projects` (their onclick already returns false).
+- 3 tests added (modal inert, link hygiene, headers + ignore lists).
+
+**State:** `npm test` 112/112, `lint:html` clean.
+**Decided / left:** not changed on purpose: tailnet hostnames shown on the page (`me.`/`buddy.auxois-wyrm.ts.net`), clear-text email, Google Fonts (self-host later), 36 inline `onclick`s (why the CSP keeps `'unsafe-inline'`). Reviews were not full line-by-line (CSS and static body only grepped).
+**Blocked / Next:** Vishal decides on the tailnet name and font self-hosting. Verify headers on the live Vercel deploy after merge.
+**Modified:** `prototypes/portfolio-combined.html`, `vercel.json`, `.vercelignore`, `.github/workflows/pages.yml`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+## [2026-12-04] Claude Code (local) — feat/two-tone-pages · one accent colour per page
+
+**Mode:** Builder
+**Did:**
+- Home sand, Projects lime, About orange; Roadmap untouched. `#pg-home/#pg-projects/#pg-about` remap every hue token, `--acc`, `--h` to the page colour (`--c-*` on `:root`, so light theme follows).
+- Hardcoded colours handled: timeline, badge fills, contribution grid (4 strengths), homelab LEDs, finance bars, `--nothing-red`, top glow per active page. Nav links in page colours, Roadmap link grey `#888780`.
+- Tests: two rewritten by design (timeline icons, project icons), new two-tone test (dark + light) and nav test. README Colour paragraph updated.
+
+**State:** `lint:html` 0 errors; screenshots dark+light for all four pages checked at 1280px; `npm test` 112/112; phone light home checked at 390px. Focus ring, search palette, pop-ups and SVG icons with hardcoded `rgba()` strokes not checked.
+**Decided:** `prototypes/two-tone-preview.html` did not exist; built from the handover notes and the mockup JPGs. Status colours (amber/green) collapse to the page colour too.
+**Blocked / Next:** Vishal to review the PR; Roadmap recolour later.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `README.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ---
 
+## [2026-12-04] Claude Code (local) — feat/home-odd-even-bars · odd/even hue bars on the homepage
+
+**Mode:** Execution
+**Did:**
+- Homepage widgets now follow the odd/even accent bar rule from Projects/Roadmap/About: big widgets (`.s22`, `.s32`, `.s41`: Identity, Featured Project, About) always keep the 4px hue left bar; the smaller ones (`.s11`, `.s12`, `.s21`) alternate in page order, the even ones get `[data-nobar]` (transparent edge, same 4px width, so nothing shifts).
+- `balanceHomeBars()` added next to `balanceBars()` in `prototypes/portfolio-combined.html`; a layout checkerboard does not fit the irregular home grid, so it counts page order instead.
+- Fix after review: hovering or clicking a bar-less widget brought the hue bar back (the home hover rule is `!important` and out-ranked `[data-nobar]`). Added `#pg-home .w[data-nobar]:hover` keeping the edge transparent, plus a hover+click test.
+- Projects stat widget (`.hue-sand`, "8 shipped") never carries a bar: `data-nobar` in the markup, excluded from the alternation count (Hermes now keeps a bar, Contact does not).
+- Replaced the "every home widget has a bar" test with one that checks big = bar, small = alternate, width 4px and top 1px on all.
+
+**State:** `npm test` 109/109, `lint:html` 0 errors, 1280px dark screenshot checked. Phones (single column) and light theme not re-screenshotted.
+**Decided:** "big" = widget classes `.s22/.s32/.s41`, by class not by rendered size, so it stays the same at every breakpoint.
+**Blocked / Next:** PR to `dev` open; release `dev` -> `main` still pending. Earlier `docs/todo-ask-assistant` branch (assistant plan) is still local only.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
+---
+---
+
+## [2026-11-07] Claude Code (local) — docs/todo-logo-merged · branch cleanup and verification
+
+**Mode:** Execution
+
+**Did:** merged #50 (root `AGENTS-WORKFLOW.md` symlink ignored, raw logo sources committed) and #48 (`devlog.yml` CI check, DEVLOG entry moved into date order). Deleted `agent/claude-code-config-ci-devlog`, `backup/dev-unpushed` and the `chore/` branch, local and remote. Verified before deleting: both CI commits are ancestors of `dev`; `CLAUDE.md`, `AGENTS.md` and `.gitignore` on `dev` equal the backup branch; the only backup-only path was `docs/germany-tax-map.html`, which stays out of git (copy at `~/private-backup/`); the old uncommitted `todo.md` differs from `dev` only by the logo checklist now ticked. Fixed stale `todo.md` wording (merged in #49, new-logos committed in #50).
+
+**State:** `dev` at #48; `main` does not have the logo work yet (release PR pending).
+
+**Modified:** `tasks/todo.md`, `tasks/DEVLOG.md`.
+
+---
+
+## [2026-11-07] Claude Code (local) — chore/workflow-symlink-and-logo-sources · root workflow symlink ignored, raw logo sources committed
+
+**Mode:** Execution
+
+**Did:** `AGENTS-WORKFLOW.md` at the repo root (symlink to `~/dev-shared/workflow/agents_workflow/AGENTS-WORKFLOW.md`) is now in `.gitignore`; `CLAUDE.md` and `AGENTS.md` point at it instead of `./workflow/`. Took only those three files from the local `backup/dev-unpushed` branch, which also carried the private `docs/germany-tax-map.html` (not committed; copy kept in `~/private-backup/`). Committed the four raw 5016px logo renders (`prototypes/assets/new-logos/`, 3.9MB) as sources, at Vishal's request, so the derivative script can be rerun.
+
+**Note:** the repo is public and `vercel.json` serves the repo root, so the renders are publicly fetchable. The earlier logo PR deliberately left them out.
+
+**State:** branch pushed, PR open against `dev`.
+
+**Modified:** `.gitignore`, `CLAUDE.md`, `AGENTS.md`, `prototypes/assets/new-logos/*`, `tasks/DEVLOG.md`.
+
+---
+
+## [2026-11-07] Claude Code (local) — feat/redesign-logo-update · redesigned VK logo rolled out to every asset
+
+**Mode:** Execution
+
+**Did:** replaced the old glass VK logo with the redesigned `new-logos/logo.png` (5016px, ~330px black margin). Tight-cropped to the squircle bbox (x 329..4658, y 328..4716, square 4388px) so the `border-radius` placements fill edge to edge (L-068). Regenerated with one deterministic Pillow script (LANCZOS): `logo.png` 1024, `logo-512/256/128.png`, `logo-192.webp` (q88, 6KB), `icon-192/512.png`, `apple-touch-icon.png`, `icon-mask.png` (82% on `#080808`). Small-size set (`logo-cropped.png`, `favicon-16/32`, `favicon.ico` 16+32+48 here and at the repo root, `favicon.svg`) uses a 72% inner crop on the VK with 1.6x contrast and 1.3x brightness, because at 16px the full squircle swallowed the glyph. `og-image.png` re-rendered from `_og-template.html` in Playwright (seeded `Math.random` for the contribution grid, `document.fonts.ready`). `new-logos/` removed from the branch (the 4 raw renders stay untracked in the main checkout).
+
+**Light-theme QA:** real light theme (`localStorage vk-theme=light`, not `prefers-color-scheme`) screenshotted for `index.html#stay`, home at 0/250 and `#me`, plus a favicon sheet on `#ECECEC` and `#080808`. It showed black square corners on the light tab background, so `favicon-16/32`, `favicon.ico` and `favicon.svg` now carry a 22% rounded alpha mask. Apple touch and maskable icons stay opaque.
+
+**OG black bars:** the squircle's outer corners in `logo.png` were opaque black, so the rounded clip in `_og-template.html` showed a dark frame. The corners are now transparent (flood-fill from the 4 corners, 1px feather) in `logo.png`, `logo-512/256/128.png` and `logo-192.webp`; `_og-template.html` (gitignored, local only) uses `border-radius:44px` so the ring follows the squircle; `og-image.png` re-rendered. Icons, favicons and the Apple touch icon are unchanged.
+
+**OG banner redesign (tried, reverted):** rebuilt `_og-template.html` on the current design tokens (hue-edge widgets, Syne wordmark, four-hue hairline), but Vishal preferred the earlier banner, so `og-image.png` is back to the previous layout (glass card, identity row, pills, "open to work" pill, contribution widget) with the black-corner fix kept. Only the rendered PNG is committed; the template is gitignored and the local copy was restored to the old layout with `border-radius:44px` on the logo.
+
+**Git fix:** the branch was cut from local `dev`, which carried two unpushed commits (one added the private `docs/germany-tax-map.html`). Rebased onto `origin/dev` and force-pushed (with lease) so the branch carries only the logo work.
+
+**Verified:** screenshots of the favicon sheet, `index.html#stay`, home at scroll 0 and 250, `#me`, and the OG banner; `npm run lint:html` 0 errors; Playwright suite 108/108.
+
+**Notes:** `logo.png` is 616KB (kickoff said under 300KB; lossless, was 1.4MB). `_og-template.html` is gitignored, so it only exists in the main checkout. It still says "open to work" and `intern-ready`, so the banner repeats that; not changed here. `logo-blue/brown/mono.png` variants were not used.
+
+**State:** pushed to `feat/redesign-logo-update`, not merged.
+
+**Modified:** `prototypes/assets/{logo,logo-512,logo-256,logo-128,logo-cropped,icon-192,icon-512,icon-mask,apple-touch-icon,favicon-16x16,favicon-32x32,og-image}.png`, `logo-192.webp`, `favicon.ico` (x2), `favicon.svg`, `tasks/DEVLOG.md`, `tasks/todo.md`, `tasks/kickoff-redesign-logo-update.md`.
+
+---
+
+## [2026-11-02] Claude Code (local) — chore(ci): add DEVLOG check workflow
+
+**Mode:** Builder
+
+**Did:** added `.github/workflows/devlog.yml`, the `devlog` job from `workflow/agents_workflow/enforcement/ci-devlog-job.yml`. It fails a pull request that does not change `tasks/DEVLOG.md`. It is the backstop for `--no-verify` and cloud sessions.
+
+**Config change:** file `.github/workflows/devlog.yml` (new); old: none; new: workflow with `on: pull_request` and no branch or path filter; rollback: `git revert 175942b`. It is a separate file because this repo's `ci.yml` filters `pull_request` by branch or path, so a job pasted there would be skipped on some pull requests. `ci.yml` is unchanged.
+
+**State:** branch `agent/claude-code-config-ci-devlog`, PR open against `dev`, not merged.
 ## [2026-11-01] Claude Code (local) — fix/release-review-findings · fixes from the code review of release PR #46
 
 **Mode:** Builder

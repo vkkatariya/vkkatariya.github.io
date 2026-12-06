@@ -1,0 +1,27 @@
+# vercel.json serves the whole tree (outputDirectory "."), so keep everything that is not the public site out of Vercel deploys.
+# GitHub Pages ignores this file; .github/workflows/pages.yml removes the same paths before upload.
+/tasks
+/homelab-configs
+/docs
+/tests
+/.claude
+/.github
+/CONTEXT.md
+/CLAUDE.md
+/AGENTS.md
+/README.md
+/package.json
+/package-lock.json
+/playwright.config.js
+/openwiki
+/GLOSSARY.md
+/prototypes/assets/new-logos
+/.gitignore
+/.htmlhintrc
+/.agents
+/skills-lock.json
+/prototypes/me
+/AGENTS-WORKFLOW.md
+/.env
+/test-results
+/playwright-report

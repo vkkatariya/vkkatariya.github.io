@@ -4,7 +4,10 @@ on:
   push:
     branches: [main, dev]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
+
+permissions:
+  contents: read
 
 jobs:
   # Pinned to ubuntu-24.04: `ubuntu-latest` now resolves to 26.04, which Playwright 1.56 cannot install
@@ -20,6 +23,18 @@ jobs:
       - run: npm ci
       - name: Lint HTML prototypes
         run: npm run lint:html
+
+  unit:
+    name: Unit Tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Run unit tests
+        run: npm run test:unit
 
   e2e:
     name: E2E Tests (Playwright)

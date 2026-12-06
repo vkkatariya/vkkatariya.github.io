@@ -6,9 +6,6 @@ on:
     paths:
       - 'index.html'
       - 'prototypes/**'
-      - 'lib/**'
-      - 'assets/**'
-      - 'CNAME'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +34,9 @@ jobs:
       - name: Lint HTML prototypes
         run: npm run lint:html
 
+      - name: Unit tests
+        run: npm run test:unit
+
   deploy:
     needs: validate
     environment:
@@ -52,6 +52,9 @@ jobs:
 
       - name: Add .nojekyll (bypass Jekyll processing)
         run: touch .nojekyll
+
+      - name: Remove everything listed in .vercelignore (Pages ignores that file)
+        run: grep '^/' .vercelignore | sed 's#^/##' | xargs rm -rf
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -117,7 +120,6 @@ jobs:
           check 'id="pg-roadmap"'         "pg-roadmap section"
           check 'id="pg-about"'           "pg-about section"
           check 'id="themeBtn"'           "theme toggle button"
-          check 'id="langBtn"'            "language toggle button"
           check 'id="pg-me"'              "pg-me section"
           check 'id="modal-overlay"'      "roadmap modal"
           check 'id="shared-nav"'         "shared navigation"
@@ -131,8 +133,8 @@ jobs:
               && echo "✓ $2" \
               || { echo "::error::Missing $2"; fail=1; }
           }
-          check 'HERMES OAUTH'        "HERMES OAUTH widget"
-          check 'GITHUB ACTIVITY'     "GITHUB ACTIVITY widget"
+          check 'id="cg"'             "activity grid"
+          check 'id="hermes-desktop-oauth"' "Hermes OAuth project card"
           check 'topics-grid'         "CS roadmap topics grid"
           check 'careers-grid'        "CS roadmap careers grid"
           exit $fail
