@@ -3708,33 +3708,15 @@ html.lg[data-glb="shapes"]:has(#pg-home.active) #gl-bg i:nth-child(-n+2){filter:
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
 
-/* tiles: highlight and blue from the top left, champagne from the bottom right; --cool/--warm/--hx/--hy come from screen position */
+/* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
 html.lg #pg-home .grid > :is(.w,.about-contact){--cool:.6;--warm:.4;--hx:16%;--hy:-6%}
-html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{border:1px solid var(--ol)!important;
-  background:
-    radial-gradient(110% 62% at var(--hx) var(--hy),rgba(222,234,245,calc(var(--k)*.11)),rgba(222,234,245,calc(var(--k)*.03)) 38%,transparent 60%) padding-box,
-    radial-gradient(72% 62% at 108% 112%,rgba(246,212,176,calc(var(--warm)*var(--k)*.34)),transparent 100%) padding-box,
-    radial-gradient(86% 80% at -10% -14%,rgba(120,166,206,calc(var(--cool)*var(--k)*.34)),transparent 100%) padding-box,
-    linear-gradient(156deg,rgba(var(--b1),var(--a1)),rgba(var(--b2),var(--a2)) 46%,rgba(var(--b3),var(--a3))) padding-box,
-    linear-gradient(135deg,rgba(228,240,250,calc(.10 + var(--cool)*var(--k)*.62)),rgba(169,191,213,.17) 20%,rgba(140,150,165,.09) 48%,rgba(242,213,182,.13) 74%,rgba(250,228,200,calc(.10 + var(--warm)*var(--k)*.68))) border-box!important;
-  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(228,240,250,calc(var(--k)*.20)),inset 0 -1px 0 rgba(250,228,200,calc(var(--k)*.17)),
-    inset 14px 14px 30px -21px rgba(180,210,238,calc(var(--k)*.55)),
-    inset -16px -16px 34px -21px rgba(250,214,178,calc(var(--warm)*var(--k)*.80)),
-    -13px -11px 38px -22px rgba(104,156,202,calc(var(--cool)*var(--k)*.80)),
-    15px 17px 42px -21px rgba(232,180,132,calc(var(--warm)*var(--k)*.60)),
-    0 26px 48px -26px rgba(0,0,0,.72),0 7px 15px -10px rgba(0,0,0,.55)!important}
-/* light theme: warm up the champagne and ease the blue so the two read evenly */
-html.lg.light #pg-home .grid > :is(.w,.about-contact){--wm:calc(var(--warm)*1.4);--cm:calc(var(--cool)*.78)}
+html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
+  border-radius:20px!important;border:1px solid var(--ol)!important;
+  background:var(--gl-fill)!important;
+  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.10),0 10px 32px rgba(0,0,0,.30)!important}
 html.lg.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
-  background:
-    radial-gradient(110% 62% at var(--hx) var(--hy),rgba(255,255,255,.80),rgba(255,255,255,.22) 40%,transparent 62%) padding-box,
-    radial-gradient(76% 66% at 108% 112%,rgba(240,194,148,calc(var(--wm)*var(--k)*.32)),transparent 100%) padding-box,
-    radial-gradient(86% 80% at -10% -14%,rgba(126,170,210,calc(var(--cm)*var(--k)*.62)),transparent 100%) padding-box,
-    linear-gradient(156deg,rgba(255,255,255,var(--a1)),rgba(244,246,249,var(--a2)) 50%,rgba(237,239,242,var(--a3))) padding-box,
-    linear-gradient(135deg,#fff,rgba(110,148,186,calc(.12 + var(--cm)*var(--k)*.55)) 24%,rgba(255,255,255,.85) 52%,rgba(214,160,112,calc(.10 + var(--wm)*var(--k)*.66)) 100%) border-box!important;
-  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 #fff,inset 14px 14px 30px -21px #fff,inset -16px -16px 34px -21px rgba(226,170,120,calc(var(--wm)*var(--k)*.36)),
-    -13px -11px 38px -24px rgba(80,132,182,calc(var(--cm)*var(--k)*.55)),15px 17px 42px -22px rgba(190,128,76,calc(var(--wm)*var(--k)*.34)),
-    0 22px 40px -26px rgba(34,52,72,.34),0 5px 12px -9px rgba(34,52,72,.22)!important}
+  background:var(--gl-fill)!important;
+  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.90),0 10px 30px rgba(30,32,36,.10)!important}
 
 /* no left colour bars */
 html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{border-left-width:1px!important;padding-left:20px!important}

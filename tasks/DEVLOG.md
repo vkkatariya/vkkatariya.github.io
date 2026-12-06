@@ -4,20 +4,21 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
-## [2026-12-06] Antigravity — feat/home-card-depth · Home tiles card-edge outline, depth, light warmth & buttons
+## [2026-12-06] Antigravity — feat/home-card-depth · card-style flat 20px Home tiles, light warmth & flipboard scroll fix
 
 **Mode:** Execution
 **Did:**
-- Branched `feat/home-card-depth` off clean `dev` (`2547f7a`) and applied `home-card-depth.patch` via `git apply`:
-  - Added `--ol` / `--ol-in` tokens at the top of `#lg-css` so Home tiles share `.pcard`'s 1px outer border and 1px inner ring in dark and light themes (`prototypes/portfolio-combined.html`).
-  - Warmed light-theme corner champagne glow (`0.34` matching blue `0.34`), balanced tile `--wm` (`*1.4`) / `--cm` (`*.78`), increased lower light pill opacity (`* .9`), and updated light-mode selected/unselected pills, chips, and Blocks buttons to white/champagne gold & peach tones.
-  - Applied test updates in [tests/e2e/logo-subtle.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/logo-subtle.spec.js) (3 new outline/ring/warmth tests) and [tests/e2e/spa.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/spa.spec.js) (`borderLeftColor !== borderTopColor` check).
-- Verified cleanly: `npm run lint:html` 0 errors (5 files), `npm run test:unit` 16/16 across 5 suites, full Playwright suite `npx playwright test --workers=1` **195/195 passed (`8.2m`)**, and visual screenshot QA at 1440px, 800px, and 390px in both dark and light themes.
+- Integrated `tile-outline-light-balance.patch` + `#pc-preview` flat-glass 20px-corner styling from `prototypes/home-card-style-preview.html` into `#lg-css` ([prototypes/portfolio-combined.html](prototypes/portfolio-combined.html)):
+  - Added `--ol` / `--ol-in` tokens so Home tiles match `.pcard`'s 1px outer outline, 1px inner ring, 20px corners, flat `var(--gl-fill)` surface (preserving `medium`/`strong` strength and `prefers-reduced-transparency` fallbacks), and soft ambient shadow.
+  - Warmed light-theme corner champagne glow (`0.34` = blue `0.34`), raised lower light pill opacity (`* .9`), and updated light-mode selected pills/CTAs to white-to-champagne gold and unselected pills/chips/Blocks controls to white-to-peach.
+  - Updated [tests/e2e/logo-subtle.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/logo-subtle.spec.js) (outline/ring/warmth tests) and [tests/e2e/spa.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/spa.spec.js) (flat `.pcard` background match + `>= 20px` radius + `borderLeftColor !== borderTopColor`).
+- Rolled `dev` / `origin/dev` back 1 commit to `2b0ca1e` (`--force-with-lease`, with Vishal's approval) so PR #63 also includes the flipboard scroll-flicker fix (`2547f7a`) for review before merging to `dev`.
+- Verified cleanly after final code edit: `npm run lint:html` 0 errors (6 files), `npm run test:unit` 16/16 across 5 suites; `npx playwright test tests/e2e/logo-subtle.spec.js tests/e2e/glass-widget.spec.js tests/e2e/spa.spec.js --workers=1` passed 159/160 (1 timing jitter on #48 `scrolling repaints no tile`, which passed `1/1` with `Probe hits: []` and full `tests/e2e/logo-subtle.spec.js` `15/15`); dark/light screenshots verified at `1440px` and `390px`.
 
-**State:** Clean on `feat/home-card-depth`; PR open to `dev` (not merged or deployed).
-**Decided:** Applied the pasted patch verbatim with zero manual CSS edits beyond what checks forced (all checks passed untouched).
-**Blocked / Next:** PR ready for Vishal's review (do not merge or deploy without approval); cleanup of unused `#lg-js` `--cool`/`--warm`/`--hx`/`--hy` writes left for later cleanup pass.
-**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+**State:** Clean on `feat/home-card-depth`; PR #63 open against `dev` (`2b0ca1e`), not merged or deployed.
+**Decided:** Used `var(--gl-fill)` instead of hardcoded `rgba(255,255,255,.04/.38)` inside `#lg-css` so `#pc-preview`'s default light look matches pixel-for-pixel while honoring "Try the Glass" strengths and reduced-transparency fallbacks; left untracked preview/patch files (`prototypes/home-card-style-preview.html`, `prototypes/tile-outline-light-balance.patch`) unstaged.
+**Blocked / Next:** PR #63 ready for Vishal's review (no merge/deploy); cleanup of unused `#lg-js` `--cool`/`--warm`/`--hx`/`--hy` writes left for follow-up cleanup.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/spa.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
 
 ## [2026-12-06] Antigravity — dev · fix flipboard widget compositor flicker on scroll
 

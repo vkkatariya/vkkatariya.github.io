@@ -285,13 +285,14 @@ test.describe('final fixes', () => {
 
   test('home widgets are neutral with a hue accent bar', async ({ page }) => {
     await page.goto(SPA);
-    const bg = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => getComputedStyle(e).backgroundImage);
-    expect(bg).toContain('gradient'); // logo look paints the tile light as gradients
+    const cardBg = await page.locator('#pg-home .pcard').first().evaluate(e => getComputedStyle(e).backgroundColor);
+    const bg = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => getComputedStyle(e).backgroundColor);
+    expect(bg).toBe(cardBg); // Home tiles share the flat glass surface of .pcard
     // the accent is a 4px left border (not a flat strip), so it follows the rounded corners; the top is a plain 1px outline again
     const bar = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.borderLeftColor !== c.borderTopColor, c.borderTopWidth, c.borderTopLeftRadius]; });
     expect(bar[0]).toBe('1px'); // logo look: no hue bar
     expect(bar[2]).toBe('1px');
-    expect(parseFloat(bar[3])).toBeGreaterThan(20);
+    expect(parseFloat(bar[3])).toBeGreaterThanOrEqual(20);
   });
 
   test('home (logo look): no widget carries a hue bar, every edge is the same 1px outline', async ({ page }) => {
