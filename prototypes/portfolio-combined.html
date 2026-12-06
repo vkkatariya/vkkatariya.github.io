@@ -702,7 +702,7 @@ main {
    STAGGER ENTER ANIMATION
 ══════════════════════════════════════════ */
 .w {
-  animation: widget-enter .6s cubic-bezier(.4,0,.2,1) both;
+  animation: widget-enter .6s cubic-bezier(.4,0,.2,1) backwards;
 }
 @keyframes widget-enter {
   from { opacity: 0; transform: translateY(16px) scale(.98); }
@@ -766,7 +766,7 @@ main {
   border: 1px solid var(--w06);
   box-shadow: var(--shadow);
   transition: transform .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
-  animation: widget-enter .6s cubic-bezier(.4,0,.2,1) both;
+  animation: widget-enter .6s cubic-bezier(.4,0,.2,1) backwards;
 }
 .pcard:hover {
   transform: translateY(-3px);
@@ -963,6 +963,8 @@ footer {
 .ico-blink3{animation:ico-blink-led 3s ease-in-out infinite 1.4s}
 .ico-throb{animation:ico-throb 2s ease-in-out infinite}
 .ico-wander{animation:ico-wander 4s ease-in-out infinite}
+/* decorative icon transforms inside Home backdrop-filter cards trigger compositor mask flicker on macOS Chromium */
+#pg-home :is(.ico-float,.ico-float2,.ico-throb){animation:none}
 /* label row with icon */
 .wlbl-row{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size: 11px;letter-spacing:3px;color:var(--w60);text-transform:uppercase;margin-bottom:10px}
 /* social icon links in footer */
@@ -3647,13 +3649,13 @@ html:root[data-gl="off"] #gl-bg{display:none}
 .pz-ft{font:11px var(--mono);color:var(--w60);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pz svg.dm{max-width:100%;max-height:100%;height:auto;display:block}
 /* flip board */
-.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto;transform:translateZ(0);backface-visibility:hidden}
+.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto}
 .flap .r{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .flap i{position:relative;aspect-ratio:40/52;border-radius:7px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--w12);display:grid;place-items:center;font:500 clamp(18px,2.2vw,28px) var(--data);font-style:normal;color:var(--w)}
 .flap i::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--bg);opacity:.9}
 .flap .r:last-child i{color:var(--c-home)}
 .flap i.go{animation:flip .12s linear}
-@keyframes flip{50%{transform:scaleY(.15)}}
+@keyframes flip{0%,100%{clip-path:inset(-12px -12px round 7px)}50%{clip-path:inset(42% 0 round 7px)}}
 /* blocks */
 .tet-box{flex:1;min-height:0;position:relative}
 .tet-box canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--c-home);touch-action:pan-y;cursor:pointer;border-radius:12px}
@@ -7846,12 +7848,14 @@ function sfx(n,a){if(window.SFX)window.SFX(n,a)}
 var box=$('pz-flap'),n=0,timers=[],html='';
 for(var r=0;r<4;r++){html+='<span class="r">';for(var c=0;c<8;c++)html+='<i></i>';html+='</span>'}box.innerHTML=html;
 box.addEventListener('animationend',function(e){if(e.target&&e.target.classList)e.target.classList.remove('go')});
+box.addEventListener('animationcancel',function(e){if(e.target&&e.target.classList)e.target.classList.remove('go')});
 var cells=[].slice.call(box.querySelectorAll('i'));
 function target(m){var a=[];m.forEach(function(w){var p=Math.floor((8-w.length)/2),s=Array(p+1).join(' ')+w;while(s.length<8)s+=' ';a=a.concat(s.slice(0,8).split(''))});return a}
 function show(anim){var t=target(msgs[n]);timers.forEach(clearTimeout);timers=[];
 $('pz-flip').setAttribute('aria-label','Flip board: '+msgs[n].join(' ').trim()+'. Press for the next message.');
 cells.forEach(function(el,i){el.classList.remove('go');if(!anim||reduce){el.textContent=t[i].trim();return}
-var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}.bind(null,s===steps),s*65))})}
+var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}.bind(null,s===steps),s*65));
+timers.push(setTimeout(function(){el.classList.remove('go')},steps*65+150))})}
 $('pz-flip').addEventListener('click',function(){sfx('flip');n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){show(true)},600)})();
 
 function mountCanvasHost(cv,opts){var g=cv.getContext('2d'),W0=0,H=0;
@@ -7861,7 +7865,7 @@ function draw(){if(!W0)return;var s=getComputedStyle(cv);opts.onDraw(g,W0,H,{acc
 document.addEventListener('pz-play',function(e){if(e.detail!==opts.name)opts.onPause()});
 document.addEventListener('visibilitychange',function(){if(document.hidden)opts.onPause()});
 window.addEventListener('vk-route',function(e){if(e.detail&&e.detail.id!=='home')opts.onPause()});
-if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)opts.onPause();else size()}).observe(cv);
+if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)opts.onPause();else size()}).observe(cv.closest('.pz')||cv);
 if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
 new MutationObserver(function(){setTimeout(draw,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 return{size:size,draw:draw,dims:function(){return{w:W0,h:H}},notifyPlay:function(){document.dispatchEvent(new CustomEvent('pz-play',{detail:opts.name}))}}}
@@ -7944,7 +7948,7 @@ var go=$('pz-open');
 $('pz-roll').addEventListener('click',function(){if(busy)return;var res=DICE.pickProject(CAT.PROJECTS,Math.random,prev);if(!res)return;
 prev=res.index;busy=true;go.disabled=true;go.textContent='rolling…';
 var b=this;sfx('roll');b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll');
-setTimeout(function(){face(DICE.rollFace(Math.random));sfx('rollend');pick=res.project;go.textContent=pick.indexTitle+' →';go.disabled=false;busy=false},reduce?0:500)});
+setTimeout(function(){b.classList.remove('roll');face(DICE.rollFace(Math.random));sfx('rollend');pick=res.project;go.textContent=pick.indexTitle+' →';go.disabled=false;busy=false},reduce?0:500)});
 go.addEventListener('click',function(){if(!pick)return;sfx('go');scrollToAnchor(pick.id)});face(5)})();
 })();</script>
 <script id="lg-js">(function(){var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,qt=false,qp=false;
