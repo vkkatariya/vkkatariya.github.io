@@ -8,7 +8,7 @@ async function open(page) {
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(SPA);
   await expect(page.locator('#pg-home')).toHaveClass(/active/);
-  await page.waitForTimeout(700); // page transition + balanceHomeBars()
+  await page.waitForTimeout(700); // page transition
   return errors;
 }
 const tet = page => page.locator('#pz-tet-cv');

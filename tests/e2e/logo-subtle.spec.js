@@ -16,11 +16,9 @@ const sfxLog = page => page.evaluate(() => window.vkSfx.log.slice());
 const fab = page => page.locator('.sfx-fab');
 
 test.describe('logo look (subtle)', () => {
-  test('the look is on, with no compare switch and no left colour bars', async ({ page }) => {
+  test('the look is on, with no left colour bars', async ({ page }) => {
     const errors = await open(page);
     await expect(page.locator('html')).toHaveClass(/\blg\b/);
-    await expect(page.locator('html')).not.toHaveClass(/\bmd\b/);
-    await expect(page.locator('#lg-cmp')).toHaveCount(0);
     expect(await prop(page, '--k')).toBe('.36');
     expect(await prop(page, '--lg-warm')).toBe('#F2D2AE');
     await expect(page.locator('#pz-tet')).toHaveCSS('border-left-width', '1px');

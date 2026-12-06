@@ -283,7 +283,7 @@ test.describe('final fixes', () => {
     }
   });
 
-  test('home widgets are neutral with a hue accent bar', async ({ page }) => {
+  test('home widgets share the flat project-card surface and a 1px outline (no hue bar)', async ({ page }) => {
     await page.goto(SPA);
     const cardBg = await page.locator('#pg-home .pcard').first().evaluate(e => getComputedStyle(e).backgroundColor);
     const bg = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => getComputedStyle(e).backgroundColor);
@@ -297,7 +297,7 @@ test.describe('final fixes', () => {
 
   test('home (logo look): no widget carries a hue bar, every edge is the same 1px outline', async ({ page }) => {
     await page.goto(SPA);
-    await page.waitForTimeout(600); // balanceHomeBars() runs on load; the edge colour then fades out over the .w transition
+    await page.waitForTimeout(600); // let the .w entrance transition settle
     const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== c.borderTopColor }; })); // a hue bar = a left edge that differs from the outline
     expect(ws.length).toBeGreaterThanOrEqual(11);
     expect(ws.some(w => w.big)).toBe(true);

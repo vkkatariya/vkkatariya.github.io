@@ -3687,10 +3687,8 @@ html.lg:root.light{--c-home:#2F5272;--lg-steel:#4E6F8E;--lg-warm:#8C5E30}
 html.lg:root{--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14)}
 html.lg:root.light{--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85)}
 /* strengths */
-html.lg{--k:.36;--a1:.34;--a2:.40;--a3:.48;--b1:48,53,60;--b2:35,37,41;--b3:29,29,31;--pill:.40;--corner-c:.17;--corner-w:.11}
-html.lg[data-gls="medium"]{--a1:.26;--a2:.30;--a3:.36}html.lg[data-gls="strong"]{--a1:.18;--a2:.20;--a3:.24}
-html.lg.light{--k:.55;--a1:.66;--a2:.52;--a3:.60;--pill:.55}
-html.lg.light[data-gls="medium"]{--a1:.52;--a2:.38;--a3:.44}html.lg.light[data-gls="strong"]{--a1:.40;--a2:.26;--a3:.30}
+html.lg{--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
+html.lg.light{--k:.55;--pill:.55}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
 html.lg:has(#pg-home.active) #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
 html.lg.light:has(#pg-home.active) #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
@@ -3711,7 +3709,6 @@ html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradi
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
 
 /* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
-html.lg #pg-home .grid > :is(.w,.about-contact){--cool:.6;--warm:.4;--hx:16%;--hy:-6%}
 html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
   border-radius:20px!important;border:1px solid var(--ol)!important;
   background:var(--gl-fill)!important;
@@ -3777,10 +3774,8 @@ html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-glow:20%}
 html.lg.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
 @media (max-width:560px){
-  html.lg:not(.light){--pill:.66;--a1:.28;--a2:.36;--a3:.46}
-  html.lg.light{--pill:.8;--a1:.52;--a2:.40;--a3:.50}
-  html.lg[data-gls="medium"]:not(.light){--a1:.22;--a2:.26;--a3:.34}
-  html.lg[data-gls="strong"]:not(.light){--a1:.14;--a2:.18;--a3:.24}
+  html.lg:not(.light){--pill:.66}
+  html.lg.light{--pill:.8}
   html.lg:has(#pg-home.active) #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
   html.lg:has(#pg-home.active) #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
   html.lg:not(.light):has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
@@ -3820,16 +3815,6 @@ function hiss(t,d,v,f,q){var n=ac.createBufferSource(),b=ac.createBiquadFilter()
 function run(notes,step,d,v,type){notes.forEach(function(f,i){tone(f,i*step,d,v,type)})}
 var S={
 soundon:function(){run([523,659,784,1047],.07,.09,.5)},
-bark:function(){tone(520,0,.09,.7,'square',250);tone(660,.15,.12,.7,'square',300);hiss(0,.05,.4,900);hiss(.15,.07,.4,1100)},
-boot:function(){tone(70,0,.45,.5,'sawtooth',900);hiss(0,.25,.35,3000)},
-static:function(){hiss(0,.24,.7,2400,.4)},
-knob:function(){tone(180,0,.03,.8);hiss(0,.025,.6,4000)},
-key:function(){tone(820+Math.random()*160,0,.02,.07,'sine')},
-chip:function(){tone(660,0,.05,.4);tone(990,.05,.06,.4)},
-open:function(){run([392,523,784],.05,.07,.4)},
-close:function(){run([784,523,392],.05,.07,.4)},
-send:function(){tone(500,0,.09,.4,'square',1200)},
-reply:function(){run([880,1175],.08,.09,.35)},
 tstart:function(){run([330,440,554,659],.08,.09,.45)},
 tmove:function(){tone(220,0,.035,.35)},
 trot:function(){tone(440,0,.04,.35);tone(660,.035,.05,.35)},
@@ -3854,7 +3839,7 @@ flip:function(){for(var i=0;i<10;i++){var t=i*.058+Math.random()*.012;hiss(t,.02
 var GAP={tmove:70,tdown:100,pwall:90,phit:70,pcpu:70,trot:60};
 var api={log:[],isOn:function(){return on},
 play:function(n,a){if(!on||!ac||document.hidden||!S[n])return;var t=Date.now();if(t-(last[n]||0)<(GAP[n]||28))return;last[n]=t;api.log.push(n);if(api.log.length>200)api.log.shift();S[n](a)},
-set:function(v){on=Boolean(v);if(prefs)prefs.setSound(on);if(on){unlock();api.play('soundon')}paint();if(on)document.dispatchEvent(new Event('vk-sound-on'))},
+set:function(v){on=Boolean(v);if(prefs)prefs.setSound(on);if(on){unlock();api.play('soundon')}paint()},
 debug:function(){return {ac:ac,out:out}}};
 function icon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>'}
 function paint(){[].forEach.call(document.querySelectorAll('[data-sfx]'),function(b){b.innerHTML=icon()+(b.hasAttribute('data-label')?'<span>'+(on?'sound on':'sound off')+'</span>':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')})}
@@ -4093,7 +4078,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     </div>
 
     <!-- 10 · PROJECTS STAT · 1×1 -->
-    <div class="w s11 hue-sand pz" data-nobar data-barless id="pz-eyes">
+    <div class="w s11 hue-sand pz" data-nobar id="pz-eyes">
       <div class="wlbl-row">
         <svg class="ico" width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="3.500" cy="6.500" r="2.500" stroke="rgba(255,255,255,.4)"/><circle cx="9.500" cy="6.500" r="2.500" stroke="rgba(255,255,255,.4)"/></svg>
         hi there
@@ -6247,14 +6232,6 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       return (coordSlot(xs, r.left, tol) + coordSlot(ys, r.top, tol)) % 2 === 1;
     });
   }
-  function solveHomeBars(items) {
-    var smallIdx = 0;
-    return (items || []).map(function (item) {
-      if (item && (item.big || item.barless)) return false;
-      return (smallIdx++) % 2 === 1;
-    });
-  }
-
   function esc(str) {
     return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
@@ -6659,8 +6636,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       rollFace: rollFace
     },
     GridAlternation: {
-      solveCheckerboard: solveCheckerboard,
-      solveHomeBars: solveHomeBars
+      solveCheckerboard: solveCheckerboard
     }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = VKCore;
@@ -7350,18 +7326,6 @@ function balanceBars() {
     cards.forEach(el => el.toggleAttribute('data-nobar', nobarSet.has(el)));
   });
 }
-function balanceHomeBars() {
-  if (document.documentElement.classList.contains('lg')) return;
-  const els = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')];
-  const flags = window.VKCore.GridAlternation.solveHomeBars(els.map(el => ({
-    big: el.matches('.s22, .s32, .s41'),
-    barless: el.matches('[data-barless]')
-  })));
-  els.forEach((el, i) => {
-    if (!el.matches('.s22, .s32, .s41, [data-barless]')) el.toggleAttribute('data-nobar', flags[i]);
-  });
-}
-balanceHomeBars();
 let barsQueued = false;
 function queueBars() {
   if (barsQueued) return;
@@ -7959,27 +7923,18 @@ var b=this;sfx('roll');b.classList.remove('roll');void b.offsetWidth;b.classList
 setTimeout(function(){b.classList.remove('roll');face(DICE.rollFace(Math.random));sfx('rollend');pick=res.project;go.textContent=pick.indexTitle+' →';go.disabled=false;busy=false},reduce?0:500)});
 go.addEventListener('click',function(){if(!pick)return;sfx('go');scrollToAnchor(pick.id)});face(5)})();
 })();</script>
-<script id="lg-js">(function(){var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,qt=false,qp=false;
-var SEL='#pg-home .grid > .w,#pg-home .grid > .about-contact';
+<script id="lg-js">(function(){var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,qp=false;
 function c(v){return Math.max(0,Math.min(1,v))}
-function setv(el,k,v){if(el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v)}
-/* tile light follows each tile's place in the grid. It is set on load, resize and page change only: nothing is written while scrolling, so scrolling repaints no tile */
-function tint(){qt=false;var g=document.querySelector('#pg-home .grid');if(!g)return;var gr=g.getBoundingClientRect();if(!gr.width)return;var span=Math.max(innerHeight*1.2,1);
-[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.width)return;
-var x=c((r.left+r.width/2-gr.left)/gr.width),y=c((r.top+r.height/2-gr.top)/span),d=x*.45+y*.55;setv(el,'--cool',(1-d*.85).toFixed(2));setv(el,'--warm',(.12+d*.88).toFixed(2));
-if(!el.matches(':hover')){setv(el,'--hx',(8+(1-x)*22).toFixed(0)+'%');setv(el,'--hy','-6%')}})}
 /* pills glide and tilt a little with scroll (two small layers; still under reduced motion) */
 var native=window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
 function span(){root.style.setProperty('--sp',String(Math.max(0,Math.round(document.documentElement.scrollHeight-innerHeight))))}
 function pills(){qp=false;if(calm||native)return;var s=window.scrollY,p=document.querySelectorAll('#gl-bg i');[[-.07,.035,.006],[-.13,-.045,-.007]].forEach(function(f,n){if(!p[n])return;p[n].style.setProperty('--dy',(s*f[0]).toFixed(1)+'px');p[n].style.setProperty('--dx',(s*f[1]).toFixed(1)+'px');p[n].style.setProperty('--dr',(s*f[2]).toFixed(2)+'deg')})}
-function askTint(){if(!qt){qt=true;requestAnimationFrame(tint)}}
 function askPills(){if(!qp){qp=true;requestAnimationFrame(pills)}}
 /* activity squares run from the logo's blue to its champagne */
 function heat(){var g=document.getElementById('cg');if(!g)return;var b=g.getBoundingClientRect();if(!b.width)return;[].forEach.call(g.querySelectorAll('.cc'),function(k){var t=c((k.getBoundingClientRect().left-b.left)/b.width);k.style.setProperty('--pc','color-mix(in srgb,var(--lg-steel),var(--lg-warm) '+Math.round(t*100)+'%)')})}
 if(!native)addEventListener('scroll',askPills,{passive:true});else{span();if(window.ResizeObserver)new ResizeObserver(span).observe(document.body);addEventListener('load',span)}
-addEventListener('resize',function(){askTint();heat();if(native)span()});window.addEventListener('vk-route',function(){afterRouteReady(function(){askTint();if(native)span()})});
-document.addEventListener('pointermove',function(e){if(calm||e.pointerType==='touch')return;var el=e.target.closest&&e.target.closest(SEL);if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty('--hx',((e.clientX-r.left)/r.width*100).toFixed(0)+'%');el.style.setProperty('--hy',((e.clientY-r.top)/r.height*100).toFixed(0)+'%')},{passive:true});
-setTimeout(function(){tint();heat();pills()},60);setTimeout(function(){tint();heat();pills();if(native)span()},900)})();
+addEventListener('resize',function(){heat();if(native)span()});window.addEventListener('vk-route',function(){afterRouteReady(function(){if(native)span()})});
+setTimeout(function(){heat();pills()},60);setTimeout(function(){heat();pills();if(native)span()},900)})();
 </script>
 </body>
 </html>
