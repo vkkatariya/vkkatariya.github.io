@@ -115,10 +115,13 @@ test.describe('game sounds', () => {
     expect(await page.evaluate(() => localStorage.getItem('vk-sound'))).toBe('0');
   });
 
-  test('blocks, pong, eyes and dice each make their sound once sound is on', async ({ page }) => {
+  test('flipboard, blocks, pong, eyes and dice each make their sound once sound is on', async ({ page }) => {
     await open(page);
     await fab(page).click();
     await page.evaluate(() => { window.vkSfx.log.length = 0; });
+    await page.locator('#pz-flip').scrollIntoViewIfNeeded();
+    await page.locator('#pz-flip').click();
+    await expect.poll(() => sfxLog(page)).toContain('flip');
     await page.locator('#pz-tet-cv').scrollIntoViewIfNeeded();
     await page.locator('#pz-tet-cv').click();
     await expect.poll(() => sfxLog(page)).toContain('tstart');

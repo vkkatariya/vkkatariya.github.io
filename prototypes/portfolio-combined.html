@@ -1,22 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-(function(){
-  var light = false;
-  try { light = localStorage.getItem('vk-theme') === 'light'; } catch (e) { /* storage blocked: stay dark */ }
-  if(light){
-    document.documentElement.classList.add('light');
+<script id="glass-restore">
+(function(rootScope){
+  var GLASS_DEF = { gl: 'on', gls: 'light', glb: 'glow' };
+  var GLASS_OK = { gl: ['on', 'off'], gls: ['light', 'medium', 'strong'], glb: ['glow', 'shapes', 'plain'] };
+
+  function createPreferenceStore(storage) {
+    function rawGet(k) { try { return storage ? storage.getItem(k) : null; } catch (e) { return null; } }
+    function rawSet(k, v) { try { if (storage) storage.setItem(k, v); } catch (e) { /* blocked */ } }
+    function jsonGet(k, fallback) {
+      var raw = rawGet(k);
+      if (!raw) return fallback;
+      try { return JSON.parse(raw); } catch (e) { return fallback; }
+    }
+    return {
+      getTheme: function () { return rawGet('vk-theme') === 'light' ? 'light' : 'dark'; },
+      setTheme: function (v) { var t = v === 'light' ? 'light' : 'dark'; rawSet('vk-theme', t); return t; },
+      getGlass: function () {
+        var parsed = jsonGet('vk-glass', null);
+        var src = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        var out = {};
+        for (var k in GLASS_DEF) out[k] = GLASS_OK[k].indexOf(src[k]) > -1 ? src[k] : GLASS_DEF[k];
+        return out;
+      },
+      setGlass: function (patch) {
+        var cur = this.getGlass();
+        var src = patch && typeof patch === 'object' ? patch : {};
+        var out = {};
+        for (var k in GLASS_DEF) {
+          var v = src[k] !== undefined ? src[k] : cur[k];
+          out[k] = GLASS_OK[k].indexOf(v) > -1 ? v : GLASS_DEF[k];
+        }
+        rawSet('vk-glass', JSON.stringify(out));
+        return out;
+      },
+      getTetrisBest: function () {
+        var n = parseInt(rawGet('vk-tetris'), 10);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      },
+      setTetrisBest: function (n) {
+        var safe = Number.isFinite(Number(n)) && Number(n) > 0 ? Math.floor(Number(n)) : 0;
+        rawSet('vk-tetris', String(safe));
+        return safe;
+      },
+      getSound: function () { return rawGet('vk-sound') === '1'; },
+      setSound: function (v) { var next = Boolean(v); rawSet('vk-sound', next ? '1' : '0'); return next; },
+      getProgress: function () {
+        var v = jsonGet('cs-roadmap-progress', null);
+        if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+        var out = {};
+        Object.keys(v).forEach(function (k) { if (v[k] === true) out[k] = true; });
+        return out;
+      },
+      setProgress: function (map) {
+        var out = {};
+        if (map && typeof map === 'object' && !Array.isArray(map)) {
+          Object.keys(map).forEach(function (k) { if (map[k] === true) out[k] = true; });
+        }
+        rawSet('cs-roadmap-progress', JSON.stringify(out));
+        return out;
+      },
+      getRecentSearches: function () {
+        var v = jsonGet('pf-search-recent', null);
+        return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string' && x.trim().length >= 2; }).slice(0, 5) : [];
+      },
+      addRecentSearch: function (q) {
+        var clean = String(q == null ? '' : q).trim();
+        if (clean.length < 2) return this.getRecentSearches();
+        var next = [clean].concat(this.getRecentSearches().filter(function (x) { return x !== clean; })).slice(0, 5);
+        rawSet('pf-search-recent', JSON.stringify(next));
+        return next;
+      }
+    };
   }
-  /* theme-color follows the site theme (not the OS): both metas get the same value */
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.content = light ? '#ECECEC' : '#1B1C1D'; });
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { createPreferenceStore: createPreferenceStore };
+    return;
+  }
+
+  var store = null;
+  try { store = window.localStorage; } catch (e) { store = null; }
+  var prefs = createPreferenceStore(store);
+  rootScope.VKPrefs = prefs;
+
+  var docEl = document.documentElement;
+  var isLight = prefs.getTheme() === 'light';
+  if (isLight) docEl.classList.add('light');
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
   });
-})();
+  var glass = prefs.getGlass();
+  for (var k in glass) docEl.setAttribute('data-' + k, glass[k]);
+})(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script id="glass-restore">(function(){var d={gl:'on',gls:'light',glb:'glow'},ok={gl:['on','off'],gls:['light','medium','strong'],glb:['glow','shapes','plain']},s={};
-try{s=JSON.parse(localStorage.getItem('vk-glass'))||{}}catch(e){}
-for(var k in d)document.documentElement.setAttribute('data-'+k,ok[k].indexOf(s[k])>-1?s[k]:d[k])})();</script>
 <script>
 window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
@@ -511,75 +589,9 @@ main {
   color: rgba(8,8,8,.45);
 }
 
-/* ══════════════════════════════════════════
-   CLOCK WIDGET — NothingOS ndot style
-══════════════════════════════════════════ */
-.clock-time {
-  display: flex; align-items: baseline; gap: 2px;
-}
-.clock-h {
-  font-family: var(--font-ndot);
-  font-size: 72px; font-weight: 400;
-  line-height: 1; letter-spacing: -4px;
-  color: var(--w);
-}
-.clock-colon {
-  font-family: var(--font-ndot);
-  font-size: 44px; font-weight: 300;
-  color: var(--w60); line-height: 1;
-  margin: 0 3px;
-  animation: colon-blink 1s step-end infinite;
-}
-@keyframes colon-blink { 50% { opacity: 0 } }
-.clock-m {
-  font-family: var(--font-ndot);
-  font-size: 72px; font-weight: 300;
-  line-height: 1; letter-spacing: -4px;
-  color: var(--w60);
-}
-.clock-date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 2px;
-  color: var(--w60);
-  text-transform: uppercase;
-  margin-top: 6px;
-}
-
-/* ══════════════════════════════════════════
-   SKILL BARS — neomorphic inset track
-══════════════════════════════════════════ */
-.skill-row {
-  display: flex; align-items: center; gap: 9px;
-  margin-bottom: 9px;
-}
-.skill-n {
-  font-family: var(--font-ndot);
-  font-size: 11px; letter-spacing: 0.4px; color: var(--w60);
-  width: 58px; flex-shrink: 0;
-  letter-spacing: .3px;
-}
-.skill-track {
-  flex: 1; height: 3px;
-  border-radius: 2px;
-  background: rgba(0,0,0,.5);
-  /* neomorphic inset */
-  box-shadow: inset 1px 1px 3px rgba(0,0,0,.7), inset -1px -1px 1px rgba(255,255,255,.025);
-  overflow: hidden;
-}
-.skill-fill {
-  height: 100%; border-radius: 2px;
-  background: var(--w);
-  animation: grow 1.4s cubic-bezier(.4,0,.2,1) both;
-  transform-origin: left;
-}
 @keyframes grow {
   from { transform: scaleX(0); opacity: 0 }
   to   { transform: scaleX(1); opacity: 1 }
-}
-.skill-pct {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 0.4px; color: var(--w12);
-  width: 26px; text-align: right;
 }
 
 /* ══════════════════════════════════════════
@@ -640,31 +652,6 @@ main {
 .cc.l2 { background: rgba(255,255,255,.30); }
 .cc.l3 { background: rgba(255,255,255,.55); }
 .cc.l4 { background: rgba(255,255,255,.88); }
-
-/* ══════════════════════════════════════════
-   STACK LIST
-══════════════════════════════════════════ */
-.si {
-  display: flex; align-items: center; gap: 9px;
-  padding: 7px 0;
-  border-bottom: 1px solid rgba(255,255,255,.04);
-}
-.si:last-child { border-bottom: none; padding-bottom: 0; }
-.si-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--w);
-  flex-shrink: 0;
-}
-.si-name {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 0.4px; color: var(--w60);
-  flex: 1; letter-spacing: .3px;
-}
-.si-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--w60);
-  letter-spacing: 1.5px;
-}
 
 /* ══════════════════════════════════════════
    NEO RING (neomorphic progress ring)
@@ -835,8 +822,6 @@ main {
   .s32 { grid-column: span 2; grid-row: span 2; }
   .s41 { grid-column: span 3; grid-row: span 1; }
 
-  .clock-h, .clock-m { font-size: 58px; letter-spacing: -3px; }
-  .clock-colon { font-size: 36px; }
   .proj-title { font-size: 19px; }
 
   .proj-row {
@@ -886,17 +871,8 @@ main {
   .s32 { grid-column: span 2; grid-row: span 2; }
   .s41 { grid-column: span 2; grid-row: span 1; }
 
-  /* Clock — shrink text for 2-col */
-  .clock-h, .clock-m { font-size: 52px; letter-spacing: -3px; }
-  .clock-colon { font-size: 32px; }
-  .clock-date { font-size: 10px; letter-spacing: 1px; }
-
   /* Identity widget — tighter */
   .w .proj-title { font-size: 16px; }
-
-  /* Skills label truncate */
-  .skill-n { width: 46px; font-size: 10px; }
-  .skill-pct { font-size: 10px; }
 
   /* Featured project */
   .proj-title { font-size: 18px; }
@@ -935,7 +911,6 @@ main {
 @media (max-width: 380px) {
   .grid { grid-template-columns: 1fr; grid-auto-rows: minmax(148px, auto); gap: 9px; }
   .s22, .s21, .s12, .s11, .s32, .s41 { grid-column: span 1; grid-row: span 1; }
-  .clock-h, .clock-m { font-size: 46px; letter-spacing: -2px; }
   .w { padding: 14px; }
 }
 
@@ -2194,13 +2169,6 @@ footer {
 .tl-badge.collab { border-color: rgba(167,139,250,.25); background: rgba(167,139,250,.1); color: var(--purple); }
 .tl-badge.ai { border-color: rgba(52,199,123,.2); background: rgba(52,199,123,.08); color: var(--green); }
 .tl-badge.goal { border-color: rgba(0,212,170,.25); background: rgba(0,212,170,.1); color: var(--acc); }
-/* Skill fill/pct: ≥80 green, 70-79 blue, <70 amber */
-.skill-row.pct-high .skill-pct { color: var(--green); }
-.skill-row.pct-high .skill-fill { background: var(--green); }
-.skill-row.pct-mid .skill-pct { color: var(--blue); }
-.skill-row.pct-mid .skill-fill { background: var(--blue); }
-.skill-row.pct-low .skill-pct { color: var(--amber); }
-.skill-row.pct-low .skill-fill { background: var(--amber); }
 /* Project footer labels: app=blue, collab=purple, ai=green */
 .pfoot-type.app { color: var(--blue); }
 .pfoot-type.collab { color: var(--purple); }
@@ -2494,8 +2462,6 @@ html.light #pg-home .pcard-num { color: var(--w80); }
 #pg-home main { padding-top: 96px; } /* topbar bottom edge is 68px; leaves a 28px gap above the first widget row */
 #pg-projects main, #pg-about main { padding-top: 76px; }
 
-html.light .skill-track { background: rgba(0,0,0,.08); }
-html.light .skill-fill { background: var(--w30); }
 html.light .cc { background: rgba(0,0,0,.08); }
 html.light .cc.l1 { background: rgba(0,0,0,.15); }
 html.light .cc.l2 { background: rgba(0,0,0,.28); }
@@ -2526,19 +2492,6 @@ html.light .w [style*="color: rgba(240,240,240,.85)"] { color: var(--w) !importa
 html.light .w [style*="color:var(--w60)"],
 html.light .w [style*="color: var(--w60)"] { color: var(--w60) !important; }
 
-html.light .skill-track {
-  background: rgba(0,0,0,.08) !important;
-  box-shadow: inset 1px 1px 3px rgba(0,0,0,.12), inset -1px -1px 1px rgba(255,255,255,.5) !important;
-}
-html.light .skill-fill { background: var(--w30) !important; }
-html.light .skill-pct { color: var(--w60); }
-/* Light-mode overrides for home/projects tinted skill bars */
-html.light .skill-row.pct-high .skill-fill { background: var(--green) !important; }
-html.light .skill-row.pct-mid .skill-fill { background: var(--blue) !important; }
-html.light .skill-row.pct-low .skill-fill { background: var(--amber) !important; }
-html.light .skill-row.pct-high .skill-pct { color: var(--green); }
-html.light .skill-row.pct-mid .skill-pct { color: var(--blue); }
-html.light .skill-row.pct-low .skill-pct { color: var(--amber); }
 /* Light-mode overrides for home/projects tinted timeline badges */
 html.light .tl-badge.edu { background: rgba(91,156,246,.1); border-color: rgba(91,156,246,.25); color: var(--blue); }
 html.light .tl-badge.lab { background: rgba(245,181,95,.08); border-color: rgba(245,181,95,.2); color: var(--amber); }
@@ -2763,6 +2716,22 @@ html.light footer.roadmap-footer a { color: var(--w); }
   border: 1px solid var(--w12);
   border-radius: 28px;
 }
+#home-identity {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#pg-home .grid > .about-contact {
+  width: 260px;
+  justify-self: start;
+  gap: 10px;
+  padding: 14px 14px 14px 11px;
+  overflow: visible;
+  align-self: stretch;
+  flex-shrink: 0;
+}
 
 #pg-home .pcard {
   border: 1px solid var(--glass-border);
@@ -2812,15 +2781,14 @@ html.light footer.roadmap-footer a { color: var(--w); }
 @media (max-width: 380px) { #pg-home .w[class*="hue-"] { padding-left: 11px; } }
 #pg-home .w[class*="hue-"] .wlbl-row { color: var(--h); }
 #pg-home .w[class*="hue-"] .wlbl-row svg * { stroke: var(--h); }
+#pg-home .w[class*="hue-"] .wlbl-row svg [fill="rgba(255,255,255,.4)"] { fill: var(--h); }
+html.light #pg-home .w[class*="hue-"] .wlbl-row svg [fill="rgba(255,255,255,.4)"] { fill: var(--h) !important; }
 
 /* --- Homepage: type roles. display = titles, mono = labels/chips, read = descriptions, data = numbers.
    w80 for reading text, w for headings, w60 (not w30) for any text that carries meaning. --- */
 #pg-home .wlbl-row, #pg-home .lbl { font-family: var(--mono); color: var(--w60); }
-#pg-home .sub, #pg-home .chip, #pg-home .tl-badge, #pg-home .clock-date { font-family: var(--mono); }
-#pg-home .sub, #pg-home .chip, #pg-home .tl-badge, #pg-home .clock-date, #pg-home .skill-n, #pg-home .si-tag, #pg-home .tl-year { color: var(--w60); }
-#pg-home .skill-n, #pg-home .si-name, #pg-home .si-tag { font-family: var(--mono); }
-#pg-home .skill-n { width: 68px; } /* fits "TypeScript" at 11px mono without touching the bar */
-#pg-home .clock-h, #pg-home .clock-colon, #pg-home .clock-m, #pg-home .skill-pct,
+#pg-home .sub, #pg-home .chip, #pg-home .tl-badge { font-family: var(--mono); }
+#pg-home .sub, #pg-home .chip, #pg-home .tl-badge, #pg-home .tl-year { color: var(--w60); }
 #pg-home .proj-num, #pg-home .pcard-num, #pg-home .tl-year { font-family: var(--data); }
 #pg-home .proj-title { font-family: var(--sans); font-weight: 700; color: var(--w); }
 #pg-home .pcard-title, #pg-home .tl-title { font-family: var(--sans); font-weight: 700; color: var(--w); }
@@ -3128,29 +3096,9 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 @media (prefers-reduced-motion: reduce) {
   #pg-projects .cs-stat:hover, #pg-projects .pipe-stage:hover, #pg-projects .plat:hover, #pg-projects .vis-wrap:hover, #pg-projects .feat:hover, #pg-projects .cs-skills:hover { transform: none; }
 }
-/* accent bars, stripped down (they were on 95 elements, often nested): odd items keep the 4px hue edge, even items keep the same 4px
-   but transparent, so text stays aligned and nothing shifts. The two wide panels carry no bar at all; the cards and bars inside them
-   already carry the hue. The hover ring still shows the hue on every card. Must stay after the rules above (same specificity).
-   In a 2-column grid plain odd/even would stripe whole columns, so the index cards (2 columns above 700px) and the stat tiles
-   (2x2 at 600px and below) flip every row instead: a checkerboard. */
-#pg-projects :is(.feat, .pipe-stage, .plat):nth-child(even),
-#pg-projects :is(.feat, .pipe-stage, .plat):nth-child(even):hover,
+/* wide panels carry no bar at all; the cards and bars inside them already carry the hue */
 #pg-projects :is(.vis-wrap, .cs-skills),
 #pg-projects :is(.vis-wrap, .cs-skills):hover { border-left-color: transparent; }
-@media (min-width: 701px) {
-  #pg-projects .pi:is(:nth-child(4n+2), :nth-child(4n+3)),
-  #pg-projects .pi:is(:nth-child(4n+2), :nth-child(4n+3)):hover { border-left-color: transparent; }
-}
-@media (max-width: 700px) {
-  #pg-projects .pi:nth-child(even), #pg-projects .pi:nth-child(even):hover { border-left-color: transparent; }
-}
-@media (min-width: 601px) {
-  #pg-projects .cs-stat:nth-child(even), #pg-projects .cs-stat:nth-child(even):hover { border-left-color: transparent; }
-}
-@media (max-width: 600px) {
-  #pg-projects .cs-stat:is(:nth-child(4n+2), :nth-child(4n+3)),
-  #pg-projects .cs-stat:is(:nth-child(4n+2), :nth-child(4n+3)):hover { border-left-color: transparent; }
-}
 #pg-projects .bar-lbl { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; color: var(--w80); }
 #pg-projects .bar-val { font-family: var(--data); font-size: 12.5px; letter-spacing: 0; color: var(--w80); }
 /* ══════════════════════════════════════════════════════════════════════
@@ -3279,17 +3227,16 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-roadmap .career-card { background: var(--bg2); border: 1px solid var(--w12); border-left: 4px solid var(--h); border-radius: 20px; padding: 22px 22px 22px 19px;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; min-width: 0; }
 #pg-roadmap .career-card:hover { transform: translateY(-3px); border-color: var(--w12); border-left-color: var(--h); }
-/* alternating accent bars: balanceBars() tags every other visible card; its 4px hue edge turns transparent (same width, so nothing
-   shifts). !important beats the per-card :hover edge rules. Roadmap + About only. */
-[data-nobar] { border-left-color: transparent !important; }
+/* alternating accent bars: GridAlternation solver tags every other visible card; its 4px hue edge turns transparent (same width,
+   so nothing shifts). !important beats the per-card :hover edge rules across Projects, Roadmap, About, and Home. */
+[data-nobar], [data-nobar]:hover { border-left-color: transparent !important; }
 #pg-roadmap .career-title { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--w); }
 #pg-roadmap .career-title svg.ico { width: 22px; height: 22px; }
 #pg-roadmap .career-tagline { font-family: var(--read); font-size: 15px; letter-spacing: 0; color: var(--w80); margin-top: 4px; }
-/* JS writes an inline status colour on these two; the hue wins */
-#pg-roadmap .career-pct { font-family: var(--data); font-size: 44px; color: var(--h) !important; }
+#pg-roadmap .career-pct { font-family: var(--data); font-size: 44px; color: var(--h); }
 #pg-roadmap .career-pct-label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: none; color: var(--w60); max-width: 110px; }
 #pg-roadmap .career-bar-track { height: 10px; border-radius: 5px; background: var(--w12); box-shadow: none; }
-#pg-roadmap .career-bar-fill { border-radius: 0 5px 5px 0; background: var(--h) !important; }
+#pg-roadmap .career-bar-fill { border-radius: 0 5px 5px 0; background: var(--h); }
 #pg-roadmap .career-section-label { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: none; color: var(--w60); }
 #pg-roadmap .career-chips { gap: 6px; }
 
@@ -3666,10 +3613,6 @@ html:root.light{--w60:#404347}
 :root.light #pg-home .w[class*="hue-"] .wlbl-row{color:color-mix(in srgb,var(--h) 72%,#000)}
 :root.light #pg-about .edu-badge{color:color-mix(in srgb,var(--pc) 70%,#000)}
 
-/* solid fallback */
-@media (prefers-reduced-transparency:reduce){html:root,html:root.light{--gl-fill:var(--bg2);--gl-blur:0px}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root,html:root.light{--gl-fill:var(--bg2)}}
-
 /* ── Try-the-glass widget: three <html> attributes override the glass variables (defaults on / light / glow = the base look above) ── */
 html:root[data-gls="medium"]{--gl-fill:rgba(255,255,255,.065);--gl-blur:18px}
 html:root[data-gls="strong"]{--gl-fill:rgba(255,255,255,.085);--gl-blur:28px}
@@ -3692,7 +3635,6 @@ html:root[data-gl="off"] #gl-bg{display:none}
 #home-glass button:focus-visible{outline:2px solid var(--c-home);outline-offset:2px}
 #home-glass button[aria-pressed="true"]{background:var(--w);border-color:var(--w);color:var(--bg)}
 #home-glass button:disabled{opacity:.4;cursor:default}
-@media (min-width:381px) and (max-width:560px){#pg-home .grid{grid-auto-flow:row dense}}
 @media (max-width:560px){#home-glass button{min-height:32px}#home-glass .gx-k{width:100%}#home-glass .gx{gap:8px}}
 /* fallbacks come last so no saved choice can override them */
 @media (prefers-reduced-transparency:reduce){html:root[data-gl][data-gls][data-glb],html:root.light[data-gl][data-gls][data-glb]{--gl-fill:var(--bg2);--gl-blur:0px}}
@@ -3715,7 +3657,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
 /* blocks */
 .tet-box{flex:1;min-height:0;position:relative}
 .tet-box canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--c-home);touch-action:pan-y;cursor:pointer;border-radius:12px}
-.tet-box canvas[data-state="playing"]{touch-action:none}
+.tet-box canvas[data-state="playing"],#pz-pong canvas[data-state="playing"]{touch-action:none}
 .tet-ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .tet-ctl button{height:32px;display:grid;place-items:center;padding:0;border:1px solid var(--w12);border-radius:10px;background:transparent;color:var(--w);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tet-ctl button:active{background:var(--c-home);color:var(--bg)}
@@ -3840,19 +3782,25 @@ html.lg #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px -2
 
 html.lg:not(.light) #pg-home .grid .chip{color:#E6EDF5!important}
 html.lg:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
-@media (max-width:560px){html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:16px!important}html.lg #pg-home #home-identity{display:none!important}}
-@media (max-width:380px){html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:14px!important}}
-@media (prefers-reduced-transparency:reduce){html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)!important}html.lg #gl-bg{display:none}}
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .72)}
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-glow:20%}
 html.lg.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
-/* phone: tiles cover most of the screen, so the pills get a brighter edge and sit a bit narrower to show their ends */
-@media (max-width:560px){html.lg:not(.light){--pill:.66;--a1:.28;--a2:.36;--a3:.46}html.lg.light{--pill:.8;--a1:.52;--a2:.40;--a3:.50}
-html.lg[data-gls="medium"]:not(.light){--a1:.22;--a2:.26;--a3:.34}html.lg[data-gls="strong"]:not(.light){--a1:.14;--a2:.18;--a3:.24}
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
-html.lg:has(#pg-home.active) #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
-html.lg:not(.light):has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
-html.lg:not(.light):has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}}
+/* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
+@media (max-width:560px){
+  html.lg:not(.light){--pill:.66;--a1:.28;--a2:.36;--a3:.46}
+  html.lg.light{--pill:.8;--a1:.52;--a2:.40;--a3:.50}
+  html.lg[data-gls="medium"]:not(.light){--a1:.22;--a2:.26;--a3:.34}
+  html.lg[data-gls="strong"]:not(.light){--a1:.14;--a2:.18;--a3:.24}
+  html.lg:has(#pg-home.active) #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
+  html.lg:has(#pg-home.active) #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
+  html.lg:not(.light):has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
+  html.lg:not(.light):has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
+  html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:16px!important}
+  html.lg #pg-home #home-identity{display:none}
+  #pg-home .grid > .about-contact{width:auto;grid-column:1/-1;grid-row:auto;justify-self:stretch}
+}
+@media (max-width:380px){html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:14px!important}}
+@media (prefers-reduced-transparency:reduce){html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)!important}html.lg #gl-bg{display:none}}
 /* pills glide with scroll on the compositor (no script runs per scroll frame); --sp is the scrollable distance in px, set by the script. Browsers without scroll-driven animation use the script fallback. */
 @supports (animation-timeline:scroll()){
 html.lg:has(#pg-home.active) #gl-bg i:nth-child(1){animation:lg-p1 linear both;animation-timeline:scroll(root block)}
@@ -3861,9 +3809,6 @@ html.lg:has(#pg-home.active) #gl-bg i:nth-child(2){animation:lg-p2 linear both;a
 @keyframes lg-p2{to{transform:translate3d(calc(var(--sp,0)*-.045px),calc(var(--sp,0)*-.13px),0) rotate(calc(var(--rot) + var(--sp,0)*-.007deg))}}
 @media (prefers-reduced-motion:reduce){html.lg:has(#pg-home.active) #gl-bg i:nth-child(-n+2){animation:none}}
 }
-
-/* phone: the Contact tile carries an inline width:260px meant for desktop; on phones it spans the whole row and is as tall as its content */
-@media (max-width:560px){#pg-home .grid > .about-contact{width:auto!important;grid-column:1/-1!important;grid-row:auto!important;justify-self:stretch!important}}
 
 /* sound button: bottom right, home page only; hidden while the search dialog is open */
 .sfx-fab{position:fixed;right:20px;bottom:20px;z-index:150;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px;border-radius:99px;cursor:pointer;font:11.5px var(--mono);color:var(--w);border:1px solid rgba(242,210,174,.55);background:var(--bg2);box-shadow:0 4px 0 rgba(0,0,0,.28),0 12px 22px rgba(0,0,0,.3)}
@@ -3875,8 +3820,8 @@ html:has(#pg-home:not(.active)) .sfx-fab,html:has(.sx-ov:not([hidden])) .sfx-fab
 <script id="sfx-js">
 /* 8-bit sounds, synthesised in the browser: no audio files. Off until the visitor turns it on. */
 (function(){
-var on=false,ac=null,out=null,nb=null,last={};
-try{on=localStorage.getItem('vk-sound')==='1'}catch(e){}
+var prefs=window.VKPrefs;
+var on=prefs?prefs.getSound():false,ac=null,out=null,nb=null,last={};
 function unlock(){if(!on)return;if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();out=ac.createGain();out.gain.value=.055;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;lp.Q.value=.4;out.connect(lp);lp.connect(ac.destination);
 nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var d=nb.getChannelData(0),h=0;for(var i=0;i<d.length;i++){if(i%6===0)h=Math.random()*2-1;d[i]=h}}if(ac.state!=='running')ac.resume()}
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){addEventListener(n,unlock,true)});
@@ -3914,11 +3859,12 @@ plose:function(){run([440,370,311,233],.17,.22,.38,'sawtooth')},
 roll:function(){for(var i=0;i<9;i++){var t=i*.052+Math.random()*.015;hiss(t,.03,.8,1500+Math.random()*2500,2);tone(180+Math.random()*260,t,.022,.22)}},
 rollend:function(){run([988,1319],.09,.2,.45)},
 go:function(){run([659,988],.06,.08,.4)},
-wink:function(){tone(700,0,.07,.4,'triangle',1500);tone(1500,.09,.09,.4,'triangle',850)}};
+wink:function(){tone(700,0,.07,.4,'triangle',1500);tone(1500,.09,.09,.4,'triangle',850)},
+flip:function(){for(var i=0;i<10;i++){var t=i*.058+Math.random()*.012;hiss(t,.022,.45,2200+Math.random()*1400,2.2);tone(320+Math.random()*180,t,.024,.18,'triangle',140)}}};
 var GAP={tmove:70,tdown:100,pwall:90,phit:70,pcpu:70,trot:60};
 var api={log:[],isOn:function(){return on},
 play:function(n,a){if(!on||!ac||document.hidden||!S[n])return;var t=Date.now();if(t-(last[n]||0)<(GAP[n]||28))return;last[n]=t;api.log.push(n);if(api.log.length>200)api.log.shift();S[n](a)},
-set:function(v){on=v;try{localStorage.setItem('vk-sound',v?'1':'0')}catch(e){}if(v){unlock();api.play('soundon')}paint();if(v)document.dispatchEvent(new Event('vk-sound-on'))},
+set:function(v){on=Boolean(v);if(prefs)prefs.setSound(on);if(on){unlock();api.play('soundon')}paint();if(on)document.dispatchEvent(new Event('vk-sound-on'))},
 debug:function(){return {ac:ac,out:out}}};
 function icon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>'}
 function paint(){[].forEach.call(document.querySelectorAll('[data-sfx]'),function(b){b.innerHTML=icon()+(b.hasAttribute('data-label')?'<span>'+(on?'sound on':'sound off')+'</span>':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')})}
@@ -3979,7 +3925,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
 <!-- NavPill: sticky topbar, three glass pills (brand · links · tools) -->
 <header class="top" id="shared-nav">
   <div class="tb">
-    <a href="#home" class="pill brand" aria-label="Vishal Katariya, home" onclick="showPage('home')">
+    <a href="#home" class="pill brand" aria-label="Vishal Katariya, home" data-nav="home">
       <span class="nav-logo-name">
         <span class="hn-script">V</span><span class="hn-sans">ishal</span>&thinsp;<span class="hn-script">K</span><span class="hn-sans">atariya</span>
       </span>
@@ -3987,10 +3933,10 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     </a>
 
     <nav class="pill links" aria-label="Sections">
-      <a class="hue-sand" href="#home" aria-label="home" aria-current="true" onclick="showPage('home')"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>home</span></a>
-      <a class="hue-lime" href="#projects" aria-label="projects" onclick="showPage('projects')"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span>projects</span></a>
-      <a class="hue-grey" href="#roadmap" aria-label="roadmap" onclick="showPage('roadmap')"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>roadmap</span></a>
-      <a class="hue-orange" href="#about" aria-label="about" onclick="showPage('about')"><svg class="i" aria-hidden="true"><use href="#i-figure"/></svg><span>about</span></a>
+      <a class="hue-sand" href="#home" aria-label="home" aria-current="true" data-nav="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>home</span></a>
+      <a class="hue-lime" href="#projects" aria-label="projects" data-nav="projects"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span>projects</span></a>
+      <a class="hue-grey" href="#roadmap" aria-label="roadmap" data-nav="roadmap"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>roadmap</span></a>
+      <a class="hue-orange" href="#about" aria-label="about" data-nav="about"><svg class="i" aria-hidden="true"><use href="#i-figure"/></svg><span>about</span></a>
     </nav>
 
     <div class="pill tools">
@@ -4002,22 +3948,22 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
         <span class="srch-label">search…</span>
         <kbd id="sxKbd" aria-hidden="true">Ctrl K</kbd>
       </button>
-      <button class="tbtn nav-theme" id="themeBtn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+      <button class="tbtn nav-theme" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">
         <svg width="16" height="16" aria-hidden="true"><use id="theme-ico" href="#ic-moon"></use></svg>
       </button>
-      <button class="tbtn nav-profile" onclick="showPage('me')" title="Private section" aria-label="Private section"><img class="nav-profile-mark" src="assets/logo-128.png" alt="" width="26" height="26"></button>
+      <button class="tbtn nav-profile" type="button" data-nav="me" title="Private section" aria-label="Private section"><img class="nav-profile-mark" src="assets/logo-128.png" alt="" width="26" height="26"></button>
     </div>
   </div>
 </header>
 
 <!-- Roadmap internal nav (slides in when roadmap page active) -->
 <nav id="roadmap-internal-nav">
-  <a href="#" class="nav-logo" onclick="showPage('home');return false;">CS<em>.</em></a>
+  <a href="#home" class="nav-logo" data-nav="home">CS<em>.</em></a>
   <ul class="nav-links">
-    <li><a href="#roadmap" aria-label="overview" class="hue-blue" onclick="scrollInRoadmap('roadmap');return false;"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>overview</span></a></li>
-    <li><a href="#topics" aria-label="topics" class="hue-teal" onclick="scrollInRoadmap('topics');return false;"><svg class="i" aria-hidden="true"><use href="#i-grad"/></svg><span>topics</span></a></li>
-    <li><a href="#careers" aria-label="careers" class="hue-indigo" onclick="scrollInRoadmap('careers');return false;"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>careers</span></a></li>
-    <li><a href="#resources" aria-label="resources" class="hue-purple" onclick="scrollInRoadmap('resources');return false;"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>resources</span></a></li>
+    <li><a href="#roadmap" aria-label="overview" class="hue-blue" data-nav="roadmap" data-scroll="roadmap"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>overview</span></a></li>
+    <li><a href="#topics" aria-label="topics" class="hue-teal" data-nav="roadmap" data-scroll="topics"><svg class="i" aria-hidden="true"><use href="#i-grad"/></svg><span>topics</span></a></li>
+    <li><a href="#careers" aria-label="careers" class="hue-indigo" data-nav="roadmap" data-scroll="careers"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>careers</span></a></li>
+    <li><a href="#resources" aria-label="resources" class="hue-purple" data-nav="roadmap" data-scroll="resources"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>resources</span></a></li>
   </ul>
 </nav>
 
@@ -4043,7 +3989,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     </div>
 
     <!-- 2 · IDENTITY · 2×1 -->
-    <a class="w s21 hue-teal" id="home-identity" href="#about" onclick="showPage('about');return false;" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;">
+    <a class="w s21 hue-teal" id="home-identity" href="#about" data-nav="about">
       <div class="wlbl-row">
         <svg class="ico" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.8" stroke="rgba(255,255,255,.4)" stroke-width="1"/><path d="M2 13 C2 10 4.5 8.5 7 8.5 C9.5 8.5 12 10 12 13" stroke="rgba(255,255,255,.4)" stroke-width="1" stroke-linecap="round" fill="none"/></svg>
         identity
@@ -4151,7 +4097,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
         </div>
       </div>
       <div style="display:flex;gap:10px;align-items:center;margin-top:16px;">
-        <a class="np" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('finance-buddy')?.scrollIntoView({behavior:'smooth'}),500);return false;" style="text-decoration:none">view →</a>
+        <a class="np" href="#projects" data-nav="projects" data-scroll="finance-buddy" style="text-decoration:none">view →</a>
         <a class="np-ghost" href="https://github.com/vkkatariya/finance-buddy" target="_blank" rel="noopener noreferrer" style="text-decoration:none">github</a>
       </div>
     </div>
@@ -4163,7 +4109,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
         hi there
       </div>
       <button type="button" class="pz-hit" id="pz-eyes-hit" aria-label="Blink"><span id="pz-eyes-art" style="display:flex;justify-content:center;width:100%"></span></button>
-      <div class="pz-ft"><span>8 projects shipped</span></div>
+      <div class="pz-ft"><span id="pz-proj-count">8 projects shipped</span></div>
     </div>
 
     <!-- 12 · HERMES OAUTH FORK · 1×1 — auto-placed at col4 row5 -->
@@ -4190,7 +4136,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     </div>
 
     <!-- 11 · CONTACT · 1×2 -->
-    <div class="w s12 about-contact hue-blue" style="width:260px;justify-self:start;gap:10px;padding:14px 14px 14px 11px;overflow:visible;align-self:stretch;flex-shrink:0">
+    <div class="w s12 about-contact hue-blue">
       <div class="wlbl-row">
         <svg class="ico" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4z" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="rgba(255,255,255,.04)"/><polyline points="1,4 7,8.5 13,4" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         contact
@@ -4293,7 +4239,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
   ══════════════════════════════════════════ -->
   <div class="sec-head">
     <h2>all projects</h2>
-    <a class="np-ghost" href="#projects" onclick="showPage('projects');return false;" style="text-decoration:none;font-size:13px;padding:6px 14px;letter-spacing:2px">view all →</a>
+    <a class="np-ghost" href="#projects" data-nav="projects" style="text-decoration:none;font-size:13px;padding:6px 14px;letter-spacing:2px">view all →</a>
   </div>
 
   <div class="proj-row">
@@ -4313,7 +4259,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pcard-foot">
         <span class="pfoot-type app">App · private</span>
         <div style="display:flex;gap:6px;align-items:center">
-          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('homelab')?.scrollIntoView({behavior:'smooth'}),500);return false;">view →</a>
+          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" data-nav="projects" data-scroll="homelab">view →</a>
           <a class="np-ghost" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="https://github.com/vkkatariya/homelab-dashboard" target="_blank" rel="noopener noreferrer">github →</a>
         </div>
       </div>
@@ -4334,7 +4280,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pcard-foot">
         <span class="pfoot-type collab">Collab · open source</span>
         <div style="display:flex;gap:6px;align-items:center">
-          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('typeshift')?.scrollIntoView({behavior:'smooth'}),500);return false;">view →</a>
+          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" data-nav="projects" data-scroll="typeshift">view →</a>
           <a class="np-ghost" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="https://github.com/nayalambaliya/TypeShift" target="_blank" rel="noopener noreferrer">github →</a>
         </div>
       </div>
@@ -4355,7 +4301,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pcard-foot">
         <span class="pfoot-type ai">AI · ML · in progress</span>
         <div style="display:flex;gap:6px;align-items:center">
-          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" onclick="showPage('projects');setTimeout(()=>document.getElementById('orlon-bot')?.scrollIntoView({behavior:'smooth'}),500);return false;">view →</a>
+          <a class="np" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="#projects" data-nav="projects" data-scroll="orlon-bot">view →</a>
           <a class="np-ghost" style="padding:6px 12px;font-size:10px;text-decoration:none;white-space:nowrap" href="https://github.com/vkkatariya/orlon-bot" target="_blank" rel="noopener noreferrer">github →</a>
         </div>
       </div>
@@ -4376,7 +4322,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
 <!-- PROJECT INDEX GRID -->
 <section style="position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 80px">
   <div class="proj-index">
-    <a href="#projects" class="pi hue-blue p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('finance-buddy');return false">
+    <a href="#projects" class="pi hue-blue p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="finance-buddy">
       <div class="pi-num">01 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="8" width="2.5" height="4" fill="rgba(255,255,255,.5)"/><rect x="5.25" y="5" width="2.5" height="7" fill="rgba(255,255,255,.5)"/><rect x="9.5" y="2" width="2.5" height="10" fill="rgba(255,255,255,.5)"/></svg>Finance Buddy</div>
       <div class="pi-sub">Personal finance tracker</div>
@@ -4388,7 +4334,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Prototype complete</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-teal p-red" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('homelab');return false">
+    <a href="#projects" class="pi hue-teal p-red" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="homelab">
       <div class="pi-num">02 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="4.5" height="5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="1" width="4.5" height="3" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="1" y="8" width="4.5" height="4" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="6" width="4.5" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>Homelab Dashboard</div>
       <div class="pi-sub">Realtime ops · 2-node cluster</div>
@@ -4400,7 +4346,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Prototype complete</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-cyan" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('typeshift');return false">
+    <a href="#projects" class="pi hue-cyan" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="typeshift">
       <div class="pi-num">03 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="7" rx="1.5" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><line x1="3.5" y1="5.5" x2="5" y2="5.5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="8" y1="5.5" x2="9.5" y2="5.5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="4" y1="8" x2="9" y2="8" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>TypeShift</div>
       <div class="pi-sub">Cross-platform AI · collab</div>
@@ -4412,7 +4358,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>In progress</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-indigo" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('orlon-bot');return false">
+    <a href="#projects" class="pi hue-indigo" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="orlon-bot">
       <div class="pi-num">04 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="3" y="4" width="7" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><circle cx="5" cy="7" r=".8" fill="rgba(255,255,255,.5)"/><circle cx="8" cy="7" r=".8" fill="rgba(255,255,255,.5)"/><line x1="6.5" y1="1.5" x2="6.5" y2="4" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="6.5" cy="1.5" r=".8" fill="rgba(255,255,255,.5)"/></svg>orlon-bot</div>
       <div class="pi-sub">QLoRA fine-tune · Telegram</div>
@@ -4424,7 +4370,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>In progress</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-purple p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('portfolio-website');return false">
+    <a href="#projects" class="pi hue-purple p-acc" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="portfolio-website">
       <div class="pi-num">05 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="2" width="10" height="9" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><line x1="1.5" y1="5" x2="11.5" y2="5" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="3.5" cy="3.5" r=".6" fill="rgba(255,255,255,.5)"/><circle cx="5.5" cy="3.5" r=".6" fill="rgba(255,255,255,.5)"/></svg>Portfolio Website</div>
       <div class="pi-sub">This site · Vercel + Tailscale</div>
@@ -4437,7 +4383,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Live</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-pink" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('hermes-desktop-oauth');return false">
+    <a href="#projects" class="pi hue-pink" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="hermes-desktop-oauth">
       <div class="pi-num">06 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="3" y="6" width="7" height="5.5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><path d="M4.5 6V4.5a2 2 0 0 1 4 0V6" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><circle cx="6.5" cy="9" r=".8" fill="rgba(255,255,255,.5)"/></svg>Hermes One (OAuth fork)</div>
       <div class="pi-sub">Hermes One · OAuth for gated dashboards</div>
@@ -4452,7 +4398,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>13 PRs merged</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-orange" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('openclaw-dashboard');return false">
+    <a href="#projects" class="pi hue-orange" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="openclaw-dashboard">
       <div class="pi-num">07 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="4.5" height="5" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="1" width="4.5" height="3" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="1" y="8" width="4.5" height="4" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/><rect x="7.5" y="6" width="4.5" height="6" rx="1" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>OpenClaw Dashboard</div>
       <div class="pi-sub">Control UI for OpenClaw gateway</div>
@@ -4465,7 +4411,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <div class="pi-status"><span class="status-badge v-near" aria-hidden="true"><svg><use href="#i-bang"/></svg></span>Active dev</div>
       <div class="pi-arrow">↗</div>
     </a>
-    <a href="#projects" class="pi hue-lime" style="text-decoration:none;color:inherit;padding:22px 24px" onclick="scrollToAnchor('unilox-fitness-ai');return false">
+    <a href="#projects" class="pi hue-lime" style="text-decoration:none;color:inherit;padding:22px 24px" data-nav="projects" data-scroll="unilox-fitness-ai">
       <div class="pi-num">08 / 08</div>
       <div class="pi-title"><svg class="ico" width="28" height="28" viewBox="0 0 13 13" fill="none"><path d="M1 6.5H3.5L5 3L6.5 10L8 4L9.5 6.5H12" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/></svg>UNILOX Fitness AI</div>
       <div class="pi-sub">AI Gym & Fitness Assistant · 7 modules</div>
@@ -5392,7 +5338,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
 
   <!-- Bottom nav for entire /projects page -->
   <div class="proj-nav">
-    <a href="#home" class="pnav-btn" onclick="showPage('home'); return false;">← home</a>
+    <a href="#home" class="pnav-btn" data-nav="home">← home</a>
     <a href="#finance-buddy" class="pnav-btn">↑ back to top</a>
   </div>
 
@@ -5418,8 +5364,8 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       <span class="stat-badge"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg>ML · Infra · Full-stack</span>
     </div>
     <div class="hero-cta">
-      <a class="np" href="#topics" onclick="scrollInRoadmap('topics');return false;">Start Your Journey →</a>
-      <a class="np-ghost" href="#home" onclick="showPage('home');return false;">← back to portfolio</a>
+      <a class="np" href="#topics" data-nav="roadmap" data-scroll="topics">Start Your Journey →</a>
+      <a class="np-ghost" href="#home" data-nav="home">← back to portfolio</a>
     </div>
   </section>
 
@@ -5928,7 +5874,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
   <span class="footer-logo">CS Roadmap 2025 · vkkatariya</span>
   <ul class="footer-links">
     <li><a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer">roadmap.sh ↗</a></li>
-    <li><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">back to top ↑</a></li>
+    <li><a href="#" data-action="scroll-top">back to top ↑</a></li>
   </ul>
 </footer>
 
@@ -5936,9 +5882,9 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
 <!-- /pg-roadmap -->
 
 <!-- Roadmap modal (supports #pg-roadmap topic-expand cards) -->
-<div class="modal-overlay" id="modal-overlay" inert onclick="if(event.target===this)closeModal()">
+<div class="modal-overlay" id="modal-overlay" inert>
   <div class="modal" id="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
-    <button class="modal-close" id="modal-close" onclick="closeModal()">Close</button>
+    <button class="modal-close" id="modal-close" type="button">Close</button>
     <div id="modal-body"></div>
   </div>
 </div>
@@ -6272,7 +6218,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     <div class="me-logo"><img src="assets/logo-192.webp" alt="VK" width="64" height="64" decoding="async"></div>
     <h2 class="me-title"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Private section</h2>
     <p class="me-text">/me is reachable only from the Tailnet. Connect to Tailscale and open it from your bookmarks.</p>
-    <button type="button" class="np" onclick="showPage('home')">Back home</button>
+    <button type="button" class="np" data-nav="home">Back home</button>
   </div>
 
 </div>
@@ -6291,6 +6237,446 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
     <div class="sx-ft"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span><span id="sxCount"></span></div>
   </div>
 </div>
+<script id="vk-core">
+(function (rootScope) {
+  function clusterCoords(vals, tol) {
+    var limit = tol == null ? 4 : tol;
+    return vals.slice().sort(function (a, b) { return a - b; }).reduce(function (out, v) {
+      return out.length && v - out[out.length - 1] <= limit ? out : out.concat(v);
+    }, []);
+  }
+  function coordSlot(list, v, tol) {
+    var limit = tol == null ? 4 : tol;
+    return list.findIndex(function (c) { return Math.abs(c - v) <= limit; });
+  }
+  function solveCheckerboard(rects, tol) {
+    if (!rects || !rects.length) return [];
+    var xs = clusterCoords(rects.map(function (r) { return r.left; }), tol);
+    var ys = clusterCoords(rects.map(function (r) { return r.top; }), tol);
+    return rects.map(function (r) {
+      return (coordSlot(xs, r.left, tol) + coordSlot(ys, r.top, tol)) % 2 === 1;
+    });
+  }
+  function solveHomeBars(items) {
+    var smallIdx = 0;
+    return (items || []).map(function (item) {
+      if (item && (item.big || item.barless)) return false;
+      return (smallIdx++) % 2 === 1;
+    });
+  }
+
+  function esc(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var ROUTES = ['home', 'projects', 'roadmap', 'about', 'me'];
+  var PUBLIC_PAGES = ['home', 'projects', 'roadmap', 'about'];
+  var PAGE_DOCS = [
+    { t: 'page', pg: 'home', ti: 'Home', tx: 'Landing page: identity, live widgets and highlights', ic: 'i-home', h: 'blue', meta: [] },
+    { t: 'page', pg: 'projects', ti: 'Projects', tx: 'Case studies and what each one is built with', ic: 'i-box', h: 'teal', meta: [] },
+    { t: 'page', pg: 'roadmap', ti: 'CS Roadmap', tx: 'Learning path, core topics, career paths and timeline', ic: 'i-map', h: 'indigo', meta: [] },
+    { t: 'page', pg: 'about', ti: 'About', tx: 'Education, interests and languages', ic: 'i-figure', h: 'purple', meta: [] }
+  ];
+  var PROJECTS = [
+    { id: 'finance-buddy', num: '01 / 08', title: 'Finance Buddy', indexTitle: 'Finance Buddy', hue: 'blue', sub: 'Personal finance tracker', tags: ['SvelteKit', 'PostgreSQL', 'Chart.js'] },
+    { id: 'homelab', num: '02 / 08', title: 'Homelab Dashboard', indexTitle: 'Homelab Dashboard', hue: 'teal', sub: 'Realtime ops · 2-node cluster', tags: ['Fastify', 'WebSocket', 'Docker'] },
+    { id: 'typeshift', num: '03 / 08', title: 'TypeShift', indexTitle: 'TypeShift', hue: 'cyan', sub: 'Cross-platform AI · collab', tags: ['Kotlin', 'Swift', 'C#'] },
+    { id: 'orlon-bot', num: '04 / 08', title: 'orlon-bot', indexTitle: 'orlon-bot', hue: 'indigo', sub: 'QLoRA fine-tune · Telegram', tags: ['Python', 'QLoRA', 'Unsloth'] },
+    { id: 'portfolio-website', num: '05 / 08', title: 'Portfolio Website', indexTitle: 'Portfolio Website', hue: 'purple', sub: 'This site · Vercel + Tailscale', tags: ['SvelteKit', 'Vercel', 'Tailscale', 'Liquid Glass'] },
+    { id: 'hermes-desktop-oauth', num: '06 / 08', title: 'Hermes One OAuth Fork', indexTitle: 'Hermes One (OAuth fork)', hue: 'pink', sub: 'Hermes One · OAuth for gated dashboards', tags: ['Electron', 'TypeScript', 'React 18', 'Vite', 'Tailwind', 'better-sqlite3'] },
+    { id: 'openclaw-dashboard', num: '07 / 08', title: 'OpenClaw Dashboard', indexTitle: 'OpenClaw Dashboard', hue: 'orange', sub: 'Control UI for OpenClaw gateway', tags: ['React', 'TypeScript', 'WebSocket', 'Neopop'] },
+    { id: 'unilox-fitness-ai', num: '08 / 08', title: 'UNILOX Fitness AI', indexTitle: 'UNILOX Fitness AI', hue: 'lime', sub: 'AI Gym & Fitness Assistant · 7 modules', tags: ['Next.js 14', 'FastAPI', 'MediaPipe', 'HuggingFace', 'PostgreSQL', 'MQTT'] }
+  ];
+
+  var SEARCH_TYPE = { page: 'Pages', project: 'Projects', topic: 'Roadmap topics', path: 'Roadmap', about: 'About', home: 'Home' };
+  var SEARCH_LIMIT = { page: 4, project: 4, topic: 5, path: 6, about: 4, home: 4 };
+  var SEARCH_MULT = { page: 1.25, project: 1.2, topic: 1.1, path: 1, about: 1, home: 1 };
+  var SEARCH_PG_OF = { project: 'projects', topic: 'roadmap', path: 'roadmap', about: 'about', home: 'home' };
+  var SEARCH_FILTERS = [['all', 'all pages'], ['projects', 'projects'], ['roadmap', 'roadmap'], ['about', 'about'], ['home', 'home']];
+
+  function cleanText(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function normText(s) { return String(s).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function tokenize(s) {
+    return normText(s).split(/[^a-z0-9%.+#]+/).map(function (t) { return t.replace(/^\.+|\.+$/g, ''); }).filter(Boolean);
+  }
+  function rxEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function lev1(a, b) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    if (la === lb) {
+      var k = 0;
+      while (k < la && a[k] === b[k]) k++;
+      if (k < la - 1 && a[k] === b[k + 1] && a[k + 1] === b[k] && a.slice(k + 2) === b.slice(k + 2)) return true;
+    }
+    var i = 0, j = 0, e = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++e > 1) return false;
+      if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+    }
+    return e + (la - i) + (lb - j) <= 1;
+  }
+  function pref(arr, t) { return t.length >= 2 && arr.some(function (a) { return a.indexOf(t) === 0; }); }
+  function fuzzy(arr, t) { return arr.some(function (a) { return a.length >= 4 && lev1(a, t); }); }
+  function tokScore(t, d) {
+    if (d.tT.indexOf(t) > -1) return 10;
+    if (pref(d.tT, t)) return 6;
+    if (d.xT.indexOf(t) > -1) return 4;
+    if (pref(d.xT, t)) return 3;
+    if (t.length >= 3 && d.nT.indexOf(t) > -1) return 2.5;
+    if (t.length >= 3 && d.nX.indexOf(t) > -1) return 1.5;
+    if (t.length >= 5 && (fuzzy(d.tT, t) || fuzzy(d.xT, t))) return 1;
+    return 0;
+  }
+  function prepareDocs(rawDocs) {
+    var docs = [];
+    (rawDocs || []).forEach(function (src) {
+      if (src.pg === 'me') return; // private page is never indexed
+      var ti = cleanText(src.ti);
+      if (!ti) return;
+      var tx = cleanText(src.tx).slice(0, 1500);
+      var d = {};
+      for (var k in src) d[k] = src[k];
+      d.ti = ti; d.tx = tx;
+      d.i = docs.length;
+      d.nT = normText(ti); d.nX = normText(tx);
+      d.tT = tokenize(ti); d.xT = tokenize(tx);
+      docs.push(d);
+    });
+    return docs;
+  }
+  function searchDocs(docs, q, filter) {
+    var qt = tokenize(q);
+    if (!qt.length) return [];
+    var f = filter || 'all';
+    var phrase = qt.join(' '), out = [];
+    (docs || []).forEach(function (d) {
+      if (f !== 'all' && d.pg !== f) return;
+      var sum = 0;
+      for (var idx = 0; idx < qt.length; idx++) {
+        var s = tokScore(qt[idx], d);
+        if (!s) return;
+        sum += s;
+      }
+      if (qt.length > 1) {
+        if (d.nT.indexOf(phrase) > -1) sum += 12;
+        else if (d.nX.indexOf(phrase) > -1) sum += 6;
+      }
+      out.push({ d: d, s: sum * (SEARCH_MULT[d.t] || 1) });
+    });
+    return out.sort(function (a, b) { return b.s - a.s || a.d.i - b.d.i; });
+  }
+  function rxFor(q) {
+    var parts = tokenize(q).filter(function (t) { return t.length >= 2; }).map(rxEsc);
+    return parts.length ? new RegExp('(' + parts.join('|') + ')', 'gi') : null;
+  }
+  function markHtml(raw, rx) {
+    if (!rx) return esc(raw);
+    var out = '', last = 0, m;
+    rx.lastIndex = 0;
+    while ((m = rx.exec(raw))) {
+      if (m[0] === '') break;
+      out += esc(raw.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(raw.slice(last));
+  }
+  function snippet(raw, rx) {
+    if (raw.length <= 150 || !rx) return raw.length > 150 ? raw.slice(0, 150).replace(/\s+\S*$/, '') + '…' : raw;
+    rx.lastIndex = 0;
+    var m = rx.exec(raw), at = m ? m.index : 0;
+    var a = Math.max(0, at - 50), b = Math.min(raw.length, a + 150);
+    var t = raw.slice(a, b);
+    if (a > 0) t = '…' + t.replace(/^\S*\s/, '');
+    if (b < raw.length) t = t.replace(/\s+\S*$/, '') + '…';
+    return t;
+  }
+
+  function buildCatalogDocs(opts) {
+    var cfg = opts || {};
+    var docs = PAGE_DOCS.slice();
+    var readProject = cfg.readProject || function (p) { return p.sub + ' ' + p.tags.join(' '); };
+    PROJECTS.forEach(function (p) {
+      var detail = readProject(p);
+      docs.push({
+        t: 'project', pg: 'projects', id: p.id, ti: p.title,
+        tx: typeof detail === 'string' ? detail : (detail && detail.tx) || '',
+        el: detail && detail.el ? detail.el : null,
+        ic: 'i-box', h: p.hue, meta: [p.num || 'project']
+      });
+    });
+    (cfg.topics || []).forEach(function (t) {
+      docs.push({
+        t: 'topic', pg: 'roadmap', topicId: t.id, ti: t.name, ic: 'i-grad', h: 'teal',
+        tx: [t.desc, t.what].concat(t.why || [], (t.learn || []).map(function (c) { return c.cat + ' ' + c.items.join(' '); }),
+          (t.projects || []).map(function (g) { return g.items.join(' '); }), (t.resources || []).map(function (r) { return r.name; })).join(' '),
+        meta: [t.phase || 'topic', t.badge || '']
+      });
+    });
+    (cfg.careers || []).forEach(function (c) {
+      docs.push({
+        t: 'path', pg: 'roadmap', ti: c.title, ic: 'i-briefcase', h: 'indigo',
+        tx: [c.title, c.tagline, c.pct + '% CS Fundamentals Required', (c.csReq || []).join(' '), (c.additional || []).join(' ')].join(' '),
+        careerTitle: c.title,
+        meta: ['career path']
+      });
+    });
+    if (typeof cfg.collectExtra === 'function') {
+      (cfg.collectExtra() || []).forEach(function (d) { docs.push(d); });
+    }
+    return prepareDocs(docs);
+  }
+
+  function pickProject(projects, rng, prevIndex) {
+    if (!projects || !projects.length) return null;
+    var rand = rng || Math.random;
+    var i;
+    do { i = Math.floor(rand() * projects.length); } while (projects.length > 1 && i === prevIndex);
+    return { index: i, project: projects[i] };
+  }
+  function rollFace(rng) { return 1 + Math.floor((rng || Math.random)() * 6); }
+
+  function createRouteCoordinator(opts) {
+    var cfg = opts || {};
+    var valid = cfg.routes || ROUTES;
+    var active = valid.indexOf(cfg.initial) > -1 ? cfg.initial : valid[0];
+    var onRoute = cfg.onRoute || function () {};
+    return {
+      getCurrent: function () { return active; },
+      navigate: function (id, navOpts) {
+        if (valid.indexOf(id) === -1) return false;
+        var prev = active;
+        active = id;
+        onRoute(id, prev, navOpts || {});
+        return true;
+      }
+    };
+  }
+
+  function createOverlayStack(opts) {
+    var cfg = opts || {};
+    var stack = [];
+    var onLockChange = cfg.onLockChange || function () {};
+    return {
+      open: function (id, opener, onClose) {
+        var wasEmpty = stack.length === 0;
+        stack = stack.filter(function (item) { return item.id !== id; });
+        stack.push({ id: id, opener: opener || null, onClose: onClose || null });
+        if (wasEmpty) onLockChange(true);
+      },
+      close: function (id) {
+        var idx = -1;
+        for (var i = stack.length - 1; i >= 0; i--) { if (stack[i].id === id) { idx = i; break; } }
+        if (idx === -1) return null;
+        var removed = stack.splice(idx, 1)[0];
+        if (stack.length === 0) onLockChange(false);
+        return removed.opener;
+      },
+      closeTop: function () {
+        if (!stack.length) return false;
+        var top = stack[stack.length - 1];
+        if (typeof top.onClose === 'function') top.onClose();
+        else this.close(top.id);
+        return true;
+      },
+      topId: function () { return stack.length ? stack[stack.length - 1].id : null; },
+      isOpen: function (id) { return stack.some(function (item) { return item.id === id; }); },
+      size: function () { return stack.length; }
+    };
+  }
+
+  var BLOCKS_SHAPES = [
+    [[1, 1, 1, 1]],
+    [[1, 1], [1, 1]],
+    [[0, 1, 0], [1, 1, 1]],
+    [[0, 1, 1], [1, 1, 0]],
+    [[1, 1, 0], [0, 1, 1]],
+    [[1, 0, 0], [1, 1, 1]],
+    [[0, 0, 1], [1, 1, 1]]
+  ];
+
+  function createBlocksGame(opts) {
+    var cfg = opts || {};
+    var C = cfg.cols || 8, R = cfg.rows || 14;
+    var rand = cfg.rng || function () { return Math.random(); };
+    var onBestChange = cfg.onBestChange || function () {};
+    var onEvent = cfg.onEvent || function () {};
+    var board = null, piece = null, lines = 0, best = Math.max(0, cfg.best || 0), state = 'idle';
+
+    function emptyBoard() {
+      var b = [];
+      for (var r = 0; r < R; r++) b.push(Array(C).fill(0));
+      return b;
+    }
+    function fits(m, x, y) {
+      return m.every(function (row, r) {
+        return row.every(function (v, c) {
+          return !v || (x + c >= 0 && x + c < C && y + r < R && !board[y + r][x + c]);
+        });
+      });
+    }
+    function spawn() {
+      var m = BLOCKS_SHAPES[Math.floor(rand() * BLOCKS_SHAPES.length)];
+      piece = { m: m, x: (C - m[0].length) >> 1, y: 0 };
+      if (!fits(piece.m, piece.x, piece.y)) { piece = null; state = 'over'; onEvent('tover'); }
+    }
+    function lock() {
+      piece.m.forEach(function (row, r) {
+        row.forEach(function (v, c) { if (v) board[piece.y + r][piece.x + c] = 1; });
+      });
+      board = board.filter(function (row) { return !row.every(Boolean); });
+      var cleared = R - board.length;
+      while (board.length < R) board.unshift(Array(C).fill(0));
+      if (cleared) {
+        lines += cleared;
+        if (lines > best) { best = lines; onBestChange(best); }
+        onEvent('tline', cleared);
+      }
+      spawn();
+    }
+
+    return {
+      cols: C,
+      rows: R,
+      start: function () {
+        if (state === 'playing') return false;
+        if (!board || state === 'over') { board = emptyBoard(); lines = 0; state = 'idle'; spawn(); }
+        if (state !== 'over') { state = 'playing'; onEvent('tstart'); }
+        return state === 'playing';
+      },
+      pause: function () { if (state === 'playing') { state = 'paused'; return true; } return false; },
+      move: function (dx) { if (state === 'playing' && piece && fits(piece.m, piece.x + dx, piece.y)) { piece.x += dx; onEvent('tmove'); return true; } return false; },
+      rotate: function () {
+        if (state !== 'playing' || !piece) return false;
+        var m = piece.m[0].map(function (_, i) { return piece.m.map(function (row) { return row[i]; }).reverse(); });
+        var ok = [0, -1, 1, -2, 2].some(function (k) {
+          if (!fits(m, piece.x + k, piece.y)) return false;
+          piece.m = m; piece.x += k; return true;
+        });
+        if (ok) onEvent('trot');
+        return ok;
+      },
+      down: function () {
+        if (state !== 'playing' || !piece) return false;
+        if (fits(piece.m, piece.x, piece.y + 1)) piece.y++;
+        else { onEvent('tlock'); lock(); }
+        return true;
+      },
+      drop: function () {
+        if (state !== 'playing' || !piece) return false;
+        while (fits(piece.m, piece.x, piece.y + 1)) piece.y++;
+        onEvent('tdrop');
+        lock();
+        return true;
+      },
+      tickDelay: function () { return Math.max(160, 600 - 40 * Math.floor(lines / 5)); },
+      getSnapshot: function () { return { board: board, piece: piece, lines: lines, best: best, state: state }; }
+    };
+  }
+
+  function createPongGame(opts) {
+    var cfg = opts || {};
+    var rand = cfg.rng || function () { return Math.random(); };
+    var winScore = cfg.winScore || 5;
+    var onEvent = cfg.onEvent || function () {};
+    var me = 0.5, cpu = 0.5, ball = null, score = [0, 0], state = 'idle', msg = 'tap to play';
+
+    function clampPos(v, width) {
+      var margin = width > 0 ? 20 / width : 0.08;
+      return Math.min(1 - margin, Math.max(margin, v));
+    }
+    function serve(dir) {
+      var a = rand() * 0.8 - 0.4;
+      ball = { x: 0.5, y: 0.5, vx: a * 0.9, vy: dir * 0.55 };
+    }
+
+    return {
+      start: function () {
+        if (state === 'playing') return false;
+        if (state === 'over' || !ball) {
+          if (state === 'over') score = [0, 0];
+          serve(1);
+        }
+        state = 'playing';
+        onEvent('pstart');
+        return true;
+      },
+      pause: function () { if (state !== 'playing') return false; state = 'paused'; msg = 'paused · tap'; return true; },
+      setPlayer: function (pos, width) { me = clampPos(pos, width); },
+      movePlayer: function (delta, width) { me = clampPos(me + delta, width); },
+      step: function (dtRaw, width, height) {
+        if (state !== 'playing' || !ball || !width || !height) return false;
+        var dt = Math.min(0.033, dtRaw || 0.016);
+        cpu = clampPos(cpu + Math.max(-0.42 * dt, Math.min(0.42 * dt, ball.x - cpu)), width);
+        ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+        var padX = 6 / width;
+        if (ball.x < padX) { onEvent('pwall'); ball.x = padX; ball.vx = Math.abs(ball.vx); }
+        if (ball.x > 1 - padX) { onEvent('pwall'); ball.x = 1 - padX; ball.vx = -Math.abs(ball.vx); }
+        var top = 18 / height, bot = 1 - 18 / height;
+        if (ball.vy < 0 && ball.y <= top && ball.y > top - 0.05 && Math.abs(ball.x - cpu) < 24 / width) {
+          onEvent('pcpu'); ball.vy = -ball.vy; ball.vx += (ball.x - cpu) * 1.6;
+        }
+        if (ball.vy > 0 && ball.y >= bot && ball.y < bot + 0.05 && Math.abs(ball.x - me) < 26 / width) {
+          onEvent('phit'); ball.vy = -ball.vy * 1.05; ball.vx += (ball.x - me) * 2.4;
+        }
+        if (ball.y < 0 || ball.y > 1) {
+          var mine = ball.y < 0;
+          score[mine ? 1 : 0]++;
+          onEvent(score[1] >= winScore ? 'pwin' : score[0] >= winScore ? 'plose' : mine ? 'ppoint' : 'pmiss');
+          if (score[0] >= winScore || score[1] >= winScore) {
+            state = 'over';
+            msg = score[1] >= winScore ? 'you win · again?' : 'cpu wins · again?';
+            ball = null;
+            return true;
+          }
+          serve(mine ? 1 : -1);
+        }
+        return true;
+      },
+      getSnapshot: function () { return { me: me, cpu: cpu, ball: ball, score: score.slice(), state: state, msg: msg }; }
+    };
+  }
+
+  var VKCore = {
+    esc: esc,
+    createBlocksGame: createBlocksGame,
+    createPongGame: createPongGame,
+    createRouteCoordinator: createRouteCoordinator,
+    createOverlayStack: createOverlayStack,
+    Catalog: {
+      ROUTES: ROUTES,
+      PUBLIC_PAGES: PUBLIC_PAGES,
+      PROJECTS: PROJECTS,
+      buildDocs: buildCatalogDocs
+    },
+    SearchEngine: {
+      TYPE: SEARCH_TYPE,
+      LIMIT: SEARCH_LIMIT,
+      PG_OF: SEARCH_PG_OF,
+      FILTERS: SEARCH_FILTERS,
+      clean: cleanText,
+      norm: normText,
+      tok: tokenize,
+      lev1: lev1,
+      prepareDocs: prepareDocs,
+      search: searchDocs,
+      rxFor: rxFor,
+      mark: markHtml,
+      snippet: snippet
+    },
+    ProjectDice: {
+      pickProject: pickProject,
+      rollFace: rollFace
+    },
+    GridAlternation: {
+      solveCheckerboard: solveCheckerboard,
+      solveHomeBars: solveHomeBars
+    }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = VKCore;
+  else rootScope.VKCore = VKCore;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 <script>
 /* === portfolio-v4 JS === */
 
@@ -6307,6 +6693,9 @@ function tick() {
     `${D[n.getDay()]} · ${String(n.getDate()).padStart(2,'0')} ${M[n.getMonth()]} ${n.getFullYear()}`;
 }
 tick(); setInterval(tick, 1000);
+
+const themeBtnEl = document.getElementById('themeBtn');
+if (themeBtnEl) themeBtnEl.addEventListener('click', toggleTheme);
 
 // ── Topbar scroll-swap (wordmark → logo mark past 80px) ──
 (function(){
@@ -6342,22 +6731,11 @@ function trackRoadmapNav() {
 }
 window.addEventListener('resize', alignRoadmapNav);
 
-// ── Storage helpers: localStorage can throw (blocked / private mode) and the saved JSON can be corrupt;
-// neither may stop the page script from running.
-function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-function lsSet(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* ignore */ } }
-function readProgress() {
-  try {
-    const v = JSON.parse(lsGet('cs-roadmap-progress') || '{}');
-    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
-  } catch (e) { return {}; }
-}
-
 // ── Theme toggle
 function toggleTheme() {
   const html = document.documentElement;
   const isLight = html.classList.toggle('light');
-  lsSet('vk-theme', isLight ? 'light' : 'dark');
+  window.VKPrefs.setTheme(isLight ? 'light' : 'dark');
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
   const ico = document.getElementById('theme-ico');
   if (ico) ico.setAttribute('href', isLight ? '#ic-sun' : '#ic-moon');
@@ -6676,15 +7054,7 @@ const CAREERS = [
 // ═══════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════
-function pctColor(p) {
-  if (p <= 50) return 'var(--blue)';
-  if (p <= 69) return 'var(--amber)';
-  return 'var(--green)';
-}
-
-function esc(str) {
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
+function esc(str) { return window.VKCore.esc(str); }
 
 // ═══════════════════════════════════════════
 // RENDER TOPICS
@@ -6707,7 +7077,7 @@ function esc(str) {
 
     function renderTopics() {
   const grid = document.getElementById('topics-grid');
-  const saved = readProgress();
+  const saved = window.VKPrefs.getProgress();
   grid.innerHTML = '';
 
   TOPICS.forEach((t, idx) => {
@@ -6752,13 +7122,13 @@ function esc(str) {
 
 function handleCheckbox(e) {
   const id = parseInt(e.target.dataset.topicId);
-  const saved = readProgress();
+  const saved = window.VKPrefs.getProgress();
   if (e.target.checked) {
     saved[id] = true;
   } else {
     delete saved[id];
   }
-  lsSet('cs-roadmap-progress', JSON.stringify(saved));
+  window.VKPrefs.setProgress(saved);
   updateProgressWidget(saved);
   // update card style
   const card = e.target.closest('.topic-card');
@@ -6817,7 +7187,6 @@ function updateProgressWidget(saved) {
   grid.innerHTML = '';
 
   CAREERS.forEach((c, idx) => {
-    const color = pctColor(c.pct);
     const card = document.createElement('article');
     card.className = 'pcard career-card glass-card';
     card.dataset.pct = c.pct;
@@ -6833,11 +7202,11 @@ function updateProgressWidget(saved) {
         <p class="career-tagline">${esc(c.tagline)}</p>
       </div>
       <div class="career-pct-row">
-        <span class="career-pct" style="color:${color}">${c.pct}%</span>
+        <span class="career-pct">${c.pct}%</span>
         <span class="career-pct-label">CS Fundamentals Required</span>
       </div>
       <div class="career-bar-track">
-        <div class="career-bar-fill" style="background:${color}" data-target="${c.pct}"></div>
+        <div class="career-bar-fill" data-target="${c.pct}"></div>
       </div>
       <div>
         <div class="career-section-label">CS Required</div>
@@ -6857,13 +7226,16 @@ function updateProgressWidget(saved) {
 
 
 // ═══════════════════════════════════════════
-// MODAL
+// OVERLAY STACK & MODAL
 // ═══════════════════════════════════════════
-let modalOpener = null;
+const overlayStack = window.VKCore.createOverlayStack({
+  onLockChange: locked => { document.documentElement.style.overflow = locked ? 'hidden' : ''; }
+});
+
 function openModal(id) {
   const t = TOPICS.find(x => x.id === id);
   if (!t) return;
-  modalOpener = document.activeElement;
+  const opener = document.activeElement;
 
   const learnHTML = t.learn.map(cat => `
     <div class="modal-learn-cat">
@@ -6936,7 +7308,7 @@ function openModal(id) {
   const overlay = document.getElementById('modal-overlay');
   overlay.inert = false; // closed modal is inert: out of the tab order and the accessibility tree
   overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  overlayStack.open('modal', opener, closeModal);
   document.getElementById('modal-content').scrollTop = 0;
   document.getElementById('modal-close').focus();
 }
@@ -6946,10 +7318,8 @@ function closeModal() {
   const wasOpen = overlay.classList.contains('open');
   overlay.classList.remove('open');
   overlay.inert = true;
-  document.body.style.overflow = '';
-  // hand focus back to whatever opened the dialog
-  if (wasOpen && modalOpener && typeof modalOpener.focus === 'function' && document.contains(modalOpener)) modalOpener.focus();
-  modalOpener = null;
+  const opener = overlayStack.close('modal');
+  if (wasOpen && opener && typeof opener.focus === 'function' && document.contains(opener)) opener.focus();
 }
 
 document.getElementById('modal-overlay').addEventListener('click', (e) => {
@@ -6957,9 +7327,12 @@ document.getElementById('modal-overlay').addEventListener('click', (e) => {
 });
 document.getElementById('modal-close').addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
-  // keep Tab inside the open dialog
-  if (e.key === 'Tab' && document.getElementById('modal-overlay').classList.contains('open')) {
+  if (e.key === 'Escape' && overlayStack.topId() === 'modal') {
+    e.preventDefault();
+    overlayStack.closeTop();
+  }
+  // keep Tab inside the open modal when it is top-most
+  if (e.key === 'Tab' && overlayStack.topId() === 'modal') {
     const f = document.querySelectorAll('#modal-content a[href], #modal-content button');
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
@@ -6974,25 +7347,29 @@ document.addEventListener('keydown', (e) => {
 // Cards in a grid or list keep their 4px hue edge on a checkerboard of the *visible* cards; the others get [data-nobar] (transparent
 // edge, same width). Row and column come from the real layout, so it holds for auto-fit grids, breakpoints and the topic filter.
 // Without JS every card simply keeps its bar.
-const ALT_BAR_CARDS = '#pg-roadmap .phase-card, #pg-roadmap .topic-card, #pg-roadmap .career-card, #pg-roadmap .guide-col, #pg-roadmap .resource-item, #pg-about .skill-group, #pg-about .int-card';
-let barsRO = null; // watches every card parent; set below. Parents are registered inside balanceBars, so grids rendered later (topics, careers, mind map) are picked up too
+const ALT_BAR_CARDS = '#pg-projects .pi, #pg-projects .cs-stat, #pg-projects .feat, #pg-projects .pipe-stage, #pg-projects .plat, #pg-roadmap .phase-card, #pg-roadmap .topic-card, #pg-roadmap .career-card, #pg-roadmap .guide-col, #pg-roadmap .resource-item, #pg-about .skill-group, #pg-about .int-card';
+let barsRO = null;
 function balanceBars() {
-  const cluster = vals => vals.sort((a, b) => a - b).reduce((out, v) => (out.length && v - out[out.length - 1] <= 4 ? out : out.concat(v)), []);
-  const slot = (list, v) => list.findIndex(c => Math.abs(c - v) <= 4);
   new Set([...document.querySelectorAll(ALT_BAR_CARDS)].map(el => el.parentElement)).forEach(parent => {
-    if (barsRO) barsRO.observe(parent); // no-op when already observed; fires once on first observe, then on resize and when a hidden page is shown
+    if (barsRO) barsRO.observe(parent);
     const cards = [...parent.children].filter(el => el.matches(ALT_BAR_CARDS));
     const shown = cards.filter(el => el.offsetParent !== null);
-    if (!shown.length) return; // page not visible: keep the last pattern so it does not flash all-barred when the page opens
-    const xs = cluster(shown.map(el => el.offsetLeft)), ys = cluster(shown.map(el => el.offsetTop));
-    cards.forEach(el => el.toggleAttribute('data-nobar', shown.includes(el) && (slot(xs, el.offsetLeft) + slot(ys, el.offsetTop)) % 2 === 1));
+    if (!shown.length) return;
+    const flags = window.VKCore.GridAlternation.solveCheckerboard(shown.map(el => ({ left: el.offsetLeft, top: el.offsetTop })));
+    const nobarSet = new Set(shown.filter((_, i) => flags[i]));
+    cards.forEach(el => el.toggleAttribute('data-nobar', nobarSet.has(el)));
   });
 }
-// Home: the big widgets (2x2, 3x2) always keep their bar; the smaller ones alternate in page order. Grid sizes are irregular, so a
-// row/column checkerboard would not read as odd/even here.
 function balanceHomeBars() {
-  const small = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')].filter(el => !el.matches('.s22, .s32, .s41, [data-barless]')); // [data-barless] = never barred (Projects stat), not counted
-  small.forEach((el, i) => el.toggleAttribute('data-nobar', i % 2 === 1));
+  if (document.documentElement.classList.contains('lg')) return;
+  const els = [...document.querySelectorAll('#pg-home .w[class*="hue-"]')];
+  const flags = window.VKCore.GridAlternation.solveHomeBars(els.map(el => ({
+    big: el.matches('.s22, .s32, .s41'),
+    barless: el.matches('[data-barless]')
+  })));
+  els.forEach((el, i) => {
+    if (!el.matches('.s22, .s32, .s41, [data-barless]')) el.toggleAttribute('data-nobar', flags[i]);
+  });
 }
 balanceHomeBars();
 let barsQueued = false;
@@ -7126,7 +7503,7 @@ renderCareers();
 document.querySelectorAll('.career-card').forEach(c => barObserver.observe(c));
 
 // restore progress
-const savedProgress = readProgress();
+const savedProgress = window.VKPrefs.getProgress();
 updateProgressWidget(savedProgress);
 
 // observe anim elements (includes newly rendered ones)
@@ -7138,22 +7515,28 @@ observeAnimElements();
 
 
 /* === shared SPA helpers === */
-
+function afterRouteReady(fn) {
+  requestAnimationFrame(() => requestAnimationFrame(fn));
+}
 function scrollToAnchor(id) {
-  showPage('projects');
-  setTimeout(() => {
+  const alreadyOnProjects = routeCoordinator.getCurrent() === 'projects';
+  showPage('projects', { scrollTop: !alreadyOnProjects });
+  const run = () => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({behavior:'smooth'});
-  }, 50);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+  if (alreadyOnProjects) run();
+  else afterRouteReady(run);
 }
 function scrollInRoadmap(id) {
-  const alreadyOnRoadmap = document.getElementById('pg-roadmap')?.classList.contains('active');
+  const alreadyOnRoadmap = routeCoordinator.getCurrent() === 'roadmap';
   showPage('roadmap', { scrollTop: !alreadyOnRoadmap });
-  const delay = alreadyOnRoadmap ? 50 : 420;
-  setTimeout(() => {
+  const run = () => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
-  }, delay);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  if (alreadyOnRoadmap) run();
+  else afterRouteReady(run);
 }
 
 // ═══════════════════════════════════════════
@@ -7198,65 +7581,79 @@ const chartObserver = new IntersectionObserver((entries) => {
 const financeChartWrap = document.getElementById('finance-buddy');
 if (financeChartWrap) chartObserver.observe(financeChartWrap);
 
-const ROUTES = ['home','projects','roadmap','about','me'];
+const ROUTES = window.VKCore.Catalog.ROUTES;
+const routeCoordinator = window.VKCore.createRouteCoordinator({
+  routes: ROUTES,
+  initial: 'home',
+  onRoute: (id, prev, options) => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
+    const page = document.getElementById('pg-' + id);
+    if (page) {
+      page.classList.add('active');
+      void page.offsetWidth;
+      requestAnimationFrame(() => page.classList.add('page-visible'));
+    }
+    if (options.scrollTop !== false) {
+      window.scrollTo({ top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth' });
+    }
+    if (id === 'roadmap') {
+      afterRouteReady(() => {
+        observeAnimElements();
+        document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
+      });
+    }
+    const sharedNav = document.getElementById('shared-nav');
+    const roadmapNav = document.getElementById('roadmap-internal-nav');
+    if (id === 'roadmap') {
+      sharedNav.classList.add('nav-hidden');
+      roadmapNav.classList.add('nav-visible');
+      alignRoadmapNav();
+    } else {
+      sharedNav.classList.remove('nav-hidden');
+      roadmapNav.classList.remove('nav-visible');
+    }
+    document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
+    const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
+    if (navLink) {
+      navLink.setAttribute('aria-current', 'true');
+      const strip = navLink.parentElement;
+      strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
+    }
+    const progressBar = document.getElementById('progress-bar');
+    if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
+    updateProgressWidget(window.VKPrefs.getProgress());
+    if (typeof queueBars === 'function') queueBars();
+    window.dispatchEvent(new CustomEvent('vk-route', { detail: { id, prev } }));
+  }
+});
+
 function showPage(id, opts) {
-  const options = opts || {};
-  if (!ROUTES.includes(id)) return; // let in-page anchors work normally
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
-  const page = document.getElementById('pg-' + id);
-  if (page) {
-    page.classList.add('active');
-    void page.offsetWidth;
-    requestAnimationFrame(() => page.classList.add('page-visible'));
-  }
-  if (options.scrollTop !== false) {
-    window.scrollTo({top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth'});
-  }
-  // Re-observe animations for the now-visible page (elements were hidden at init)
-  if (id === 'roadmap') {
-    setTimeout(() => {
-      observeAnimElements();
-      document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
-    }, 100);
-  }
-  // Center-pill morph: fade/scale down shared center links, pop out roadmap nav
-  const sharedNav = document.getElementById('shared-nav');
-  const roadmapNav = document.getElementById('roadmap-internal-nav');
-  if (id === 'roadmap') {
-    sharedNav.classList.add('nav-hidden');
-    roadmapNav.classList.add('nav-visible');
-    alignRoadmapNav();
-  } else {
-    sharedNav.classList.remove('nav-hidden');
-    roadmapNav.classList.remove('nav-visible');
-  }
-  // Update shared nav active link
-  document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
-  const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
-  if (navLink) {
-    navLink.setAttribute('aria-current', 'true');
-    // the links pill scrolls sideways on small screens: keep the active page in view
-    const strip = navLink.parentElement;
-    strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
-  }
-  // the scroll-progress strip belongs to the roadmap: clear it when leaving, or it lingers on every other page
-  const progressBar = document.getElementById('progress-bar');
-  if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
-  const progressWidget = document.getElementById('progress-widget');
-  if (progressWidget) {
-    progressWidget.style.display = id === 'roadmap' && progressWidget.classList.contains('show') ? 'block' : 'none';
-  }
+  return routeCoordinator.navigate(id, opts);
 }
-// ── Site search (Ctrl/Cmd+K or "/"): index crawled from the live DOM + TOPICS, ranked client-side.
+
+// Declarative click delegation: replaces inline onclick handlers and prevents duplicate hashchange firing
+document.addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if (actionEl && actionEl.dataset.action === 'scroll-top') {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const navEl = e.target.closest('[data-nav], [data-scroll]');
+  if (!navEl) return;
+  if (navEl.tagName === 'A') e.preventDefault();
+  const pageId = navEl.dataset.nav;
+  const scrollId = navEl.dataset.scroll;
+  if (scrollId && pageId === 'roadmap') scrollInRoadmap(scrollId);
+  else if (scrollId && pageId === 'projects') scrollToAnchor(scrollId);
+  else if (pageId) showPage(pageId);
+});
+// ── Site search (Ctrl/Cmd+K or "/"): backed by VKCore.Catalog + VKCore.SearchEngine.
 // #pg-me is the private gate page and is never indexed.
 (function () {
-  const PAGES = ROUTES.filter(p => p !== 'me');
-  const TYPE = { page: 'Pages', project: 'Projects', topic: 'Roadmap topics', path: 'Roadmap', about: 'About', home: 'Home' };
-  const LIMIT = { page: 4, project: 4, topic: 5, path: 6, about: 4, home: 4 };
-  const MULT = { page: 1.25, project: 1.2, topic: 1.1, path: 1, about: 1, home: 1 };
-  const PG_OF = { project: 'projects', topic: 'roadmap', path: 'roadmap', about: 'about', home: 'home' };
-  const FILTERS = [['all', 'all pages'], ['projects', 'projects'], ['roadmap', 'roadmap'], ['about', 'about'], ['home', 'home']];
-  const RK = 'pf-search-recent';
+  const SE = window.VKCore.SearchEngine, CAT = window.VKCore.Catalog;
+  const PAGES = CAT.PUBLIC_PAGES;
+  const TYPE = SE.TYPE, LIMIT = SE.LIMIT, PG_OF = SE.PG_OF, FILTERS = SE.FILTERS;
 
   const ov = document.getElementById('sxOv'), inp = document.getElementById('sxQ'), resEl = document.getElementById('sxRes');
   const flEl = document.getElementById('sxFl'), cnt = document.getElementById('sxCount');
@@ -7267,119 +7664,55 @@ function showPage(id, opts) {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   const kh = document.getElementById('sxKbd'); if (kh) kh.textContent = isMac ? '⌘K' : 'Ctrl K';
 
-  // ── text helpers ──
-  const clean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
-  const norm = s => String(s).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const tok = s => norm(s).split(/[^a-z0-9%.+#]+/).map(t => t.replace(/^\.+|\.+$/g, '')).filter(Boolean);
-  const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const hueOf = el => { const h = el && el.closest('[class*="hue-"]'); const m = h && /hue-(\w+)/.exec(h.className); return m ? m[1] : 'blue'; };
-  const textOf = el => clean(el ? el.textContent : '');
+  const textOf = el => SE.clean(el ? el.textContent : '');
 
-  // ── index ──
   function buildIndex() {
-    const docs = [];
-    const add = d => { d.tx = clean(d.tx).slice(0, 1500); d.ti = clean(d.ti); if (d.ti) docs.push(d); };
-
-    [['home', 'Home', 'Landing page: identity, live widgets and highlights', 'i-home', 'blue'],
-     ['projects', 'Projects', 'Case studies and what each one is built with', 'i-box', 'teal'],
-     ['roadmap', 'CS Roadmap', 'Learning path, core topics, career paths and timeline', 'i-map', 'indigo'],
-     ['about', 'About', 'Education, interests and languages', 'i-figure', 'purple']
-    ].forEach(p => add({ t: 'page', pg: p[0], ti: p[1], tx: p[2], ic: p[3], h: p[4], meta: [] }));
-
-    document.querySelectorAll('#pg-projects .cs-section').forEach(el => add({
-      t: 'project', pg: 'projects', ti: textOf(el.querySelector('.cs-title')), tx: textOf(el), ic: 'i-box', h: hueOf(el), el,
-      meta: [textOf(el.querySelector('.cs-number')) || 'project']
-    }));
-
-    (typeof TOPICS !== 'undefined' ? TOPICS : []).forEach(t => add({
-      t: 'topic', pg: 'roadmap', ti: t.name, ic: 'i-grad', h: 'teal', open: () => openTopic(t.id),
-      tx: [t.desc, t.what].concat(t.why || [], (t.learn || []).map(c => c.cat + ' ' + c.items.join(' ')),
-        (t.projects || []).map(g => g.items.join(' ')), (t.resources || []).map(r => r.name)).join(' '),
-      meta: [t.phase || 'topic', t.badge || '']
-    }));
-
-    document.querySelectorAll('#pg-roadmap .tl-item').forEach(el => {
-      const head = el.querySelector('.tl-header');
-      add({ t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.tl-title')), tx: textOf(el), ic: 'i-map', h: hueOf(el), el: head || el,
-        open: head && (() => openTimeline(el, head)), meta: [textOf(el.querySelector('.tl-month')) || 'timeline'] });
+    const docs = CAT.buildDocs({
+      topics: typeof TOPICS !== 'undefined' ? TOPICS : [],
+      careers: typeof CAREERS !== 'undefined' ? CAREERS : [],
+      readProject: p => {
+        const el = document.getElementById(p.id);
+        return { el, tx: el ? textOf(el) : (p.sub + ' ' + p.tags.join(' ')) };
+      },
+      collectExtra: () => {
+        const out = [];
+        document.querySelectorAll('#pg-roadmap .tl-item').forEach(el => {
+          const head = el.querySelector('.tl-header');
+          out.push({ t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.tl-title')), tx: textOf(el), ic: 'i-map', h: hueOf(el), el: head || el,
+            open: head && (() => openTimeline(el, head)), meta: [textOf(el.querySelector('.tl-month')) || 'timeline'] });
+        });
+        document.querySelectorAll('#pg-roadmap .resource-item').forEach(el => out.push({
+          t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.resource-name')) || textOf(el), tx: textOf(el), ic: 'i-book', h: 'purple', el, meta: ['resource']
+        }));
+        document.querySelectorAll('#pg-about .edu-card').forEach(el => out.push({
+          t: 'about', pg: 'about', ti: textOf(el.querySelector('.edu-degree')) + ' · ' + textOf(el.querySelector('.edu-inst')), tx: textOf(el), ic: 'i-grad', h: hueOf(el), el, meta: ['education']
+        }));
+        document.querySelectorAll('#pg-about .int-card').forEach(el => out.push({
+          t: 'about', pg: 'about', ti: textOf(el.querySelector('.int-title')), tx: textOf(el), ic: 'i-bulb', h: hueOf(el), el, meta: ['interest']
+        }));
+        document.querySelectorAll('#pg-about .lang-card').forEach(el => out.push({
+          t: 'about', pg: 'about', ti: textOf(el.querySelector('.lang-name')), tx: textOf(el), ic: 'i-globe', h: hueOf(el), el, meta: ['language']
+        }));
+        document.querySelectorAll('#pg-home .w').forEach(el => {
+          const lbl = textOf(el.querySelector('.wlbl-row, .wlbl'));
+          if (lbl) out.push({ t: 'home', pg: 'home', ti: lbl, tx: textOf(el), ic: 'i-layers', h: hueOf(el), el, meta: ['home widget'] });
+        });
+        return out;
+      }
     });
-    document.querySelectorAll('#careers-grid .career-card').forEach(el => add({
-      t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('h3, h4, .career-title')), tx: textOf(el), ic: 'i-briefcase', h: 'indigo', el, meta: ['career path']
-    }));
-    document.querySelectorAll('#pg-roadmap .resource-item').forEach(el => add({
-      t: 'path', pg: 'roadmap', ti: textOf(el.querySelector('.resource-name')) || textOf(el), tx: textOf(el), ic: 'i-book', h: 'purple', el, meta: ['resource']
-    }));
-
-    document.querySelectorAll('#pg-about .edu-card').forEach(el => add({
-      t: 'about', pg: 'about', ti: textOf(el.querySelector('.edu-degree')) + ' · ' + textOf(el.querySelector('.edu-inst')), tx: textOf(el), ic: 'i-grad', h: hueOf(el), el, meta: ['education']
-    }));
-    document.querySelectorAll('#pg-about .int-title').forEach(t => { const el = t.parentElement; add({
-      t: 'about', pg: 'about', ti: textOf(t), tx: textOf(el), ic: 'i-bulb', h: hueOf(el), el, meta: ['interest'] }); });
-    document.querySelectorAll('#pg-about .lang-name').forEach(t => { const el = t.parentElement; add({
-      t: 'about', pg: 'about', ti: textOf(t), tx: textOf(el), ic: 'i-globe', h: hueOf(el), el, meta: ['language'] }); });
-
-    document.querySelectorAll('#pg-home .w').forEach(el => {
-      const lbl = textOf(el.querySelector('.wlbl-row, .wlbl'));
-      if (lbl) add({ t: 'home', pg: 'home', ti: lbl, tx: textOf(el), ic: 'i-layers', h: hueOf(el), el, meta: ['home widget'] });
-    });
-
-    docs.forEach((d, i) => {
-      d.i = i; d.nT = norm(d.ti); d.nX = norm(d.tx); d.tT = tok(d.ti); d.xT = tok(d.tx);
+    docs.forEach(d => {
+      if (d.t === 'topic' && d.topicId != null) d.open = () => openTopic(d.topicId);
+      if (d.careerTitle && !d.el) {
+        d.el = [...document.querySelectorAll('#careers-grid .career-card')].find(c => textOf(c.querySelector('.career-title')) === d.careerTitle) || null;
+      }
     });
     return docs;
   }
 
-  // ── ranking: exact title word > title prefix > text word > text prefix > substring > one-typo ──
-  const pref = (arr, t) => t.length >= 2 && arr.some(a => a.indexOf(t) === 0);
-  function lev1(a, b) {
-    const la = a.length, lb = b.length;
-    if (Math.abs(la - lb) > 1) return false;
-    if (la === lb) { let k = 0; while (k < la && a[k] === b[k]) k++; if (k < la - 1 && a[k] === b[k + 1] && a[k + 1] === b[k] && a.slice(k + 2) === b.slice(k + 2)) return true; }
-    let i = 0, j = 0, e = 0;
-    while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
-    return e + (la - i) + (lb - j) <= 1;
-  }
-  const fuzzy = (arr, t) => arr.some(a => a.length >= 4 && lev1(a, t));
-  function tokScore(t, d) {
-    if (d.tT.includes(t)) return 10; if (pref(d.tT, t)) return 6;
-    if (d.xT.includes(t)) return 4; if (pref(d.xT, t)) return 3;
-    if (t.length >= 3 && d.nT.includes(t)) return 2.5; if (t.length >= 3 && d.nX.includes(t)) return 1.5;
-    if (t.length >= 5 && (fuzzy(d.tT, t) || fuzzy(d.xT, t))) return 1;
-    return 0;
-  }
-  function search(q, f) {
-    const qt = tok(q); if (!qt.length) return [];
-    const phrase = qt.join(' '), out = [];
-    DOCS.forEach(d => {
-      if (f !== 'all' && d.pg !== f) return;
-      let sum = 0;
-      for (const t of qt) { const s = tokScore(t, d); if (!s) return; sum += s; }
-      if (qt.length > 1) { if (d.nT.includes(phrase)) sum += 12; else if (d.nX.includes(phrase)) sum += 6; }
-      out.push({ d, s: sum * MULT[d.t] });
-    });
-    return out.sort((a, b) => b.s - a.s || a.d.i - b.d.i);
-  }
-  function rxFor(q) {
-    const parts = tok(q).filter(t => t.length >= 2).map(rxEsc);
-    return parts.length ? new RegExp('(' + parts.join('|') + ')', 'gi') : null;
-  }
-  function mark(raw, rx) {
-    if (!rx) return esc(raw);
-    let out = '', last = 0, m; rx.lastIndex = 0;
-    while ((m = rx.exec(raw))) { if (m[0] === '') break; out += esc(raw.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>'; last = m.index + m[0].length; }
-    return out + esc(raw.slice(last));
-  }
-  function snippet(raw, rx) {
-    if (raw.length <= 150 || !rx) return raw.length > 150 ? raw.slice(0, 150).replace(/\s+\S*$/, '') + '…' : raw;
-    rx.lastIndex = 0; const m = rx.exec(raw), at = m ? m.index : 0;
-    const a = Math.max(0, at - 50), b = Math.min(raw.length, a + 150);
-    let t = raw.slice(a, b); if (a > 0) t = '…' + t.replace(/^\S*\s/, ''); if (b < raw.length) t = t.replace(/\s+\S*$/, '') + '…';
-    return t;
-  }
-
-  // ── recents (storage can throw / hold junk: lsGet/lsSet are guarded) ──
-  function recent() { try { const r = JSON.parse(lsGet(RK) || '[]'); return Array.isArray(r) ? r.filter(x => typeof x === 'string').slice(0, 5) : []; } catch (e) { return []; } }
-  function addRecent(q) { q = q.trim(); if (q.length < 2) return; lsSet(RK, JSON.stringify([q].concat(recent().filter(x => x !== q)).slice(0, 5))); }
+  // ── recents (delegated to VKPrefs) ──
+  function recent() { return window.VKPrefs.getRecentSearches(); }
+  function addRecent(q) { window.VKPrefs.addRecentSearch(q); }
 
   // ── render ──
   const chipBtn = (attr, val, label, pressed) => '<button class="sx-chip" type="button"' + (attr === 'data-f' && val !== 'all' ? ' data-pg="' + esc(val) + '"' : '') + ' ' + attr + '="' + esc(val) + '"' + (pressed === undefined ? '' : ' aria-pressed="' + pressed + '"') + '>' + esc(label) + '</button>';
@@ -7388,18 +7721,18 @@ function showPage(id, opts) {
     const meta = ['<span>' + esc(TYPE[d.t].replace(/s$/, '')) + '</span>'].concat(d.meta.filter(Boolean).map(m => '<span>' + esc(m) + '</span>')).join('');
     return '<div class="sx-item hue-' + esc(d.h) + '" data-pg="' + esc(d.pg) + '" role="option" id="sxo' + idx + '" data-i="' + idx + '" aria-selected="false">' +
       '<span class="sx-ri"><svg aria-hidden="true"><use href="#' + d.ic + '"/></svg></span>' +
-      '<span><div class="sx-rt">' + mark(d.ti, rx) + '</div>' + (d.tx ? '<div class="sx-rx">' + mark(snippet(d.tx, rx), rx) + '</div>' : '') + '<div class="sx-rm">' + meta + '</div></span></div>';
+      '<span><div class="sx-rt">' + SE.mark(d.ti, rx) + '</div>' + (d.tx ? '<div class="sx-rx">' + SE.mark(SE.snippet(d.tx, rx), rx) + '</div>' : '') + '<div class="sx-rm">' + meta + '</div></span></div>';
   }
   function render() {
     const q = inp.value; let h = ''; flat = []; active = -1;
-    if (!tok(q).length) {
+    if (!SE.tok(q).length) {
       h += '<div class="sx-grp">Jump to a page</div>';
       DOCS.filter(d => d.t === 'page').forEach(d => { flat.push(d); h += item(d, null, flat.length - 1); });
       const r = recent();
       if (r.length) h += '<div class="sx-empty"><div>Recent</div><div class="sx-sug">' + r.map(x => chipBtn('data-q', x, x)).join('') + '</div></div>';
       cnt.textContent = DOCS.length + ' entries indexed';
     } else {
-      const rs = search(q, flt), rx = rxFor(q), by = {};
+      const rs = SE.search(DOCS, q, flt), rx = SE.rxFor(q), by = {};
       Object.keys(TYPE).forEach(t => { by[t] = []; });
       rs.forEach(r => { if (by[r.d.t].length < LIMIT[r.d.t]) by[r.d.t].push(r.d); });
       Object.keys(TYPE).forEach(t => {
@@ -7425,12 +7758,15 @@ function showPage(id, opts) {
   function openDlg() {
     if (!ov.hidden) return;
     if (!DOCS) DOCS = buildIndex();
-    opener = document.activeElement; ov.hidden = false; root.style.overflow = 'hidden';
+    const opener = document.activeElement;
+    ov.hidden = false;
+    overlayStack.open('search', opener, closeDlg);
     chips(); inp.value = ''; render(); setTimeout(() => inp.focus(), 0);
   }
   function closeDlg() {
     if (ov.hidden) return;
-    ov.hidden = true; root.style.overflow = '';
+    ov.hidden = true;
+    const opener = overlayStack.close('search');
     if (opener && opener.focus) opener.focus();
   }
   const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7450,14 +7786,14 @@ function showPage(id, opts) {
   }
   function go(d) {
     addRecent(inp.value); closeDlg();
-    const same = PAGES.some(p => document.getElementById('pg-' + p)?.classList.contains('active') && p === d.pg);
+    const same = routeCoordinator.getCurrent() === d.pg;
     if (!same) showPage(d.pg, { scrollTop: false });
     const run = () => {
       if (d.open) d.open();
       else if (d.el) flash(d.el);
       else window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
     };
-    if (same) run(); else setTimeout(run, 120);
+    if (same) run(); else afterRouteReady(run);
   }
 
   sbtn.addEventListener('click', openDlg);
@@ -7474,9 +7810,9 @@ function showPage(id, opts) {
   document.addEventListener('keydown', e => {
     const k = e.key;
     if ((k === 'k' || k === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (ov.hidden) openDlg(); else closeDlg(); return; }
-    if (k === '/' && ov.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && !document.querySelector('#modal-overlay.open')) { e.preventDefault(); openDlg(); return; }
-    if (ov.hidden) return;
-    if (k === 'Escape') { e.preventDefault(); closeDlg(); }
+    if (k === '/' && ov.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && !overlayStack.isOpen('modal')) { e.preventDefault(); openDlg(); return; }
+    if (overlayStack.topId() !== 'search') return;
+    if (k === 'Escape') { e.preventDefault(); overlayStack.closeTop(); }
     else if (k === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
     else if (k === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
     else if (k === 'Enter' && document.activeElement === inp && flat[active]) { e.preventDefault(); go(flat[active]); }
@@ -7499,14 +7835,14 @@ window.addEventListener('DOMContentLoaded', routeFromHash);
 
 </script>
 
-<script id="glass-controls">(function(){var root=document.documentElement,w=document.getElementById('home-glass');
+<script id="glass-controls">(function(){var root=document.documentElement,w=document.getElementById('home-glass'),prefs=window.VKPrefs;
 var mq=window.matchMedia('(prefers-reduced-transparency: reduce)');
 var blur=window.CSS&&(CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'));
 function sync(){var na=mq.matches||!blur;w.querySelector('.gx-na').hidden=!na;
 w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(root.getAttribute('data-'+k)===b.dataset.val));
 b.disabled=na||(k!=='gl'&&root.getAttribute('data-gl')==='off')})}
-w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;root.setAttribute('data-'+b.dataset.key,b.dataset.val);sync();
-try{localStorage.setItem('vk-glass',JSON.stringify({gl:root.getAttribute('data-gl'),gls:root.getAttribute('data-gls'),glb:root.getAttribute('data-glb')}))}catch(err){}});
+w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var patch={};patch[b.dataset.key]=b.dataset.val;
+var next=prefs.setGlass(patch);for(var k in next)root.setAttribute('data-'+k,next[k]);sync()});
 if(mq.addEventListener)mq.addEventListener('change',sync);sync()})();</script>
 <script id="pz-js">
 (function(){
@@ -7515,7 +7851,7 @@ var $=function(id){return document.getElementById(id)};
 function dots(cols,rows,step,fn){var o='<svg class="dm" viewBox="0 0 '+cols*step+' '+rows*step+'" width="'+cols*step+'" height="'+rows*step+'" aria-hidden="true">';
 for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var c=fn(x,y);if(c)o+='<circle cx="'+(x+.5)*step+'" cy="'+(y+.5)*step+'" r="'+step*.38+'" style="fill:'+c+'"/>'}return o+'</svg>'}
 var L='var(--c-home)',W='var(--w)',D='var(--w12)';
-function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function sfx(n,a){if(window.SFX)window.SFX(n,a)}
 
 /* 1 · flip board */
 (function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
@@ -7527,91 +7863,77 @@ function show(anim){var t=target(msgs[n]);timers.forEach(clearTimeout);timers=[]
 $('pz-flip').setAttribute('aria-label','Flip board: '+msgs[n].join(' ').trim()+'. Press for the next message.');
 cells.forEach(function(el,i){if(!anim||reduce){el.textContent=t[i].trim();return}
 var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}.bind(null,s===steps),s*65))})}
-$('pz-flip').addEventListener('click',function(){n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){show(true)},600)})();
+$('pz-flip').addEventListener('click',function(){sfx('flip');n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){show(true)},600)})();
+
+function mountCanvasHost(cv,opts){var g=cv.getContext('2d'),W0=0,H=0;
+function size(){if(!cv.offsetWidth)return;var d=devicePixelRatio||1;W0=cv.offsetWidth;H=cv.offsetHeight;cv.width=W0*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+if(opts.onSize)opts.onSize(W0,H);draw()}
+function draw(){if(!W0)return;var s=getComputedStyle(cv);opts.onDraw(g,W0,H,{acc:s.color,fg:s.getPropertyValue('--w').trim(),dim12:s.getPropertyValue('--w12').trim(),dim30:s.getPropertyValue('--w30').trim(),bg:s.getPropertyValue('--bg').trim()})}
+document.addEventListener('pz-play',function(e){if(e.detail!==opts.name)opts.onPause()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)opts.onPause()});
+window.addEventListener('vk-route',function(e){if(e.detail&&e.detail.id!=='home')opts.onPause()});
+if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)opts.onPause();else size()}).observe(cv);
+if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
+new MutationObserver(function(){setTimeout(draw,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+return{size:size,draw:draw,dims:function(){return{w:W0,h:H}},notifyPlay:function(){document.dispatchEvent(new CustomEvent('pz-play',{detail:opts.name}))}}}
 
 /* 2 · falling blocks */
-(function(){var cv=$('pz-tet-cv'),g=cv.getContext('2d'),C=8,R=14,
-S=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]],
-board=null,p=null,lines=0,best=parseInt(store('vk-tetris'),10)||0,state='idle',timer=0,W0=0,H=0,cell=0,ox=0,oy=0,touch=null;
-function fits(m,x,y){return m.every(function(row,r){return row.every(function(v,c){return !v||(x+c>=0&&x+c<C&&y+r<R&&!board[y+r][x+c])})})}
-function footer(){$('pz-lines').textContent='lines '+lines;$('pz-best').textContent='best '+best}
-function set(s){state=s;cv.dataset.state=s;if(s!=='playing')clearTimeout(timer);draw()}
-function spawn(){var m=S[Math.random()*S.length|0];p={m:m,x:(C-m[0].length)>>1,y:0};if(!fits(p.m,p.x,p.y)){p=null;SFX('tover');set('over')}}
-function lock(){p.m.forEach(function(row,r){row.forEach(function(v,c){if(v)board[p.y+r][p.x+c]=1})});
-board=board.filter(function(row){return !row.every(Boolean)});var n=R-board.length;while(board.length<R)board.unshift(Array(C).fill(0));
-if(n){SFX('tline',n);lines+=n;if(lines>best){best=lines;store('vk-tetris',String(best))}footer()}spawn()}
-function move(dx){if(fits(p.m,p.x+dx,p.y)){p.x+=dx;SFX('tmove');draw()}}
-function rotate(){var m=p.m[0].map(function(_,i){return p.m.map(function(row){return row[i]}).reverse()});
-if([0,-1,1,-2,2].some(function(k){if(!fits(m,p.x+k,p.y))return false;p.m=m;p.x+=k;return true}))SFX('trot');draw()}
-function down(){if(fits(p.m,p.x,p.y+1))p.y++;else{SFX('tlock');lock()}draw()}
-function drop(){while(fits(p.m,p.x,p.y+1))p.y++;SFX('tdrop');lock();draw()}
-function tick(){clearTimeout(timer);if(state!=='playing')return;timer=setTimeout(function(){down();tick()},Math.max(160,600-40*Math.floor(lines/5)))}
-function start(){if(state==='playing')return;if(!board||state==='over'){board=[];while(board.length<R)board.push(Array(C).fill(0));lines=0;footer();state='idle';spawn()}
-document.dispatchEvent(new CustomEvent('pz-play',{detail:'blocks'}));SFX('tstart');set('playing');tick()}
-function pause(){if(state==='playing')set('paused')}
-function act(a){if(state!=='playing'){start();return false}if(a==='left')move(-1);else if(a==='right')move(1);else if(a==='rot')rotate();else if(a==='down'){SFX('tdown');down()}else drop();return true}
-function size(){var r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!cv.offsetWidth)return;W0=cv.offsetWidth;H=cv.offsetHeight;cv.width=W0*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
-cell=Math.floor(Math.min(W0/C,H/R));ox=(W0-cell*C)/2;oy=(H-cell*R)/2;draw()}
+(function(){var cv=$('pz-tet-cv'),timer=0,cell=0,ox=0,oy=0,touch=null,
+game=window.VKCore.createBlocksGame({best:window.VKPrefs.getTetrisBest(),onBestChange:function(b){window.VKPrefs.setTetrisBest(b)},onEvent:sfx});
+function footer(){var s=game.getSnapshot();$('pz-lines').textContent='lines '+s.lines;$('pz-best').textContent='best '+s.best}
+function syncState(){var s=game.getSnapshot();cv.dataset.state=s.state;if(s.state!=='playing')clearTimeout(timer);footer();host.draw()}
+function tick(){clearTimeout(timer);if(game.getSnapshot().state!=='playing')return;timer=setTimeout(function(){game.down();syncState();tick()},game.tickDelay())}
+function start(){if(!game.start())return;host.notifyPlay();syncState();tick()}
+function pause(){if(game.pause())syncState()}
+function act(a){if(game.getSnapshot().state!=='playing'){start();return false}
+if(a==='left')game.move(-1);else if(a==='right')game.move(1);else if(a==='rot')game.rotate();else if(a==='down'){sfx('tdown');game.down()}else game.drop();syncState();return true}
+var host=mountCanvasHost(cv,{name:'blocks',onPause:pause,
+onSize:function(W0,H){cell=Math.floor(Math.min(W0/game.cols,H/game.rows));ox=(W0-cell*game.cols)/2;oy=(H-cell*game.rows)/2},
+onDraw:function(g,W0,H,tok){var s=game.getSnapshot();if(s.piece)cv.dataset.piece=s.piece.x+','+s.piece.y+','+s.piece.m[0].length;
 function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(ox+(x+.5)*cell,oy+(y+.5)*cell,cell*.38,0,7);g.fill()}
-function draw(){if(p){cv.dataset.piece=p.x+','+p.y+','+p.m[0].length}if(!W0)return;var s=getComputedStyle(cv),acc=s.color,fg=s.getPropertyValue('--w').trim(),dim=s.getPropertyValue('--w12').trim();g.clearRect(0,0,W0,H);
-for(var y=0;y<R;y++)for(var x=0;x<C;x++)dot(x,y,board&&board[y][x]?fg:dim);
-if(p)p.m.forEach(function(row,r){row.forEach(function(v,c){if(v)dot(p.x+c,p.y+r,acc)})});
-if(state!=='playing'){var t=state==='over'?'game over · tap':state==='paused'?'paused · tap':'tap to play';g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.textBaseline='middle';
-var w=g.measureText(t).width+16;g.fillStyle=s.getPropertyValue('--bg').trim();g.fillRect((W0-w)/2,H/2-12,w,24);g.fillStyle=fg;g.fillText(t,W0/2,H/2)}}
+g.clearRect(0,0,W0,H);for(var y=0;y<game.rows;y++)for(var x=0;x<game.cols;x++)dot(x,y,s.board&&s.board[y][x]?tok.fg:tok.dim12);
+if(s.piece)s.piece.m.forEach(function(row,r){row.forEach(function(v,c){if(v)dot(s.piece.x+c,s.piece.y+r,tok.acc)})});
+if(s.state!=='playing'){var t=s.state==='over'?'game over · tap':s.state==='paused'?'paused · tap':'tap to play';
+g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.textBaseline='middle';
+var w=g.measureText(t).width+16;g.fillStyle=tok.bg;g.fillRect((W0-w)/2,H/2-12,w,24);g.fillStyle=tok.fg;g.fillText(t,W0/2,H/2)}}});
 /* board gestures: tap rotates, drag moves, swipe down drops */
-cv.addEventListener('pointerdown',function(e){touch={x:e.clientX,y:e.clientY,last:e.clientX,moved:false,fresh:state!=='playing'};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',function(e){if(!touch||state!=='playing'||!cell)return;while(Math.abs(e.clientX-touch.last)>=cell){var d=e.clientX>touch.last?1:-1;move(d);touch.last+=d*cell;touch.moved=true}});
+cv.addEventListener('pointerdown',function(e){touch={x:e.clientX,y:e.clientY,last:e.clientX,moved:false,fresh:game.getSnapshot().state!=='playing'};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!touch||game.getSnapshot().state!=='playing'||!cell)return;
+while(Math.abs(e.clientX-touch.last)>=cell){var d=e.clientX>touch.last?1:-1;game.move(d);syncState();touch.last+=d*cell;touch.moved=true}});
 cv.addEventListener('pointerup',function(e){if(!touch)return;var dx=e.clientX-touch.x,dy=e.clientY-touch.y,t=touch;touch=null;
 if(t.fresh){if(Math.abs(dx)<10&&Math.abs(dy)<10)start();return}
-if(state!=='playing')return;if(dy>Math.max(30,cell*2.5)&&dy>Math.abs(dx))drop();else if(!t.moved&&Math.abs(dx)<8&&Math.abs(dy)<8)rotate()});
+if(game.getSnapshot().state!=='playing')return;
+if(dy>Math.max(30,cell*2.5)&&dy>Math.abs(dx)){game.drop();syncState()}else if(!t.moved&&Math.abs(dx)<8&&Math.abs(dy)<8){game.rotate();syncState()}});
 cv.addEventListener('pointercancel',function(){touch=null});
 cv.addEventListener('keydown',function(e){var k=e.key,a={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rot',ArrowDown:'down',' ':'drop'}[k];
-if(k==='Enter'||k==='p'){e.preventDefault();e.stopPropagation();state==='playing'?pause():start();return}
-if(!a||(state!=='playing'&&k!==' '))return;e.preventDefault();e.stopPropagation();act(a)});
-/* buttons: hold left, right or down to repeat; click with detail 0 is a keyboard press */
+if(k==='Enter'||k==='p'){e.preventDefault();e.stopPropagation();game.getSnapshot().state==='playing'?pause():start();return}
+if(!a||(game.getSnapshot().state!=='playing'&&k!==' '))return;e.preventDefault();e.stopPropagation();act(a)});
 [].forEach.call(document.querySelectorAll('#pz-tet [data-act]'),function(b){var a=b.dataset.act,wait=0,rep=0;
 function stop(){clearTimeout(wait);clearInterval(rep)}
-b.addEventListener('pointerdown',function(e){if(e.button)return;stop();if(act(a)&&a!=='rot')wait=setTimeout(function(){rep=setInterval(function(){if(state==='playing')act(a);else stop()},100)},250)});
+b.addEventListener('pointerdown',function(e){if(e.button)return;stop();if(act(a)&&a!=='rot')wait=setTimeout(function(){rep=setInterval(function(){if(game.getSnapshot().state==='playing')act(a);else stop()},100)},250)});
 ['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,stop)});
 b.addEventListener('click',function(e){if(e.detail===0)act(a)});b.addEventListener('contextmenu',function(e){e.preventDefault()})});
-document.addEventListener('pz-play',function(e){if(e.detail!=='blocks')pause()});
-document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
-if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)pause();else size()}).observe(cv);
-if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
-new MutationObserver(function(){setTimeout(draw,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-cv.dataset.state=state;footer();size()})();
+cv.dataset.state=game.getSnapshot().state;footer();host.size()})();
 
 /* 3 · pong */
-(function(){var cv=$('pz-canvas'),g=cv.getContext('2d'),W0=0,H=0,me=.5,cpu=.5,b,sc=[0,0],on=false,raf=0,last=0,seen=true,msg='tap to play';
-function size(){if(!cv.offsetWidth)return;var d=devicePixelRatio||1;W0=cv.offsetWidth;H=cv.offsetHeight;cv.width=W0*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw()}
-function serve(dir){var a=(Math.random()*.8-.4);b={x:.5,y:.5,vx:a*.9,vy:dir*.55}}
+(function(){var cv=$('pz-canvas'),raf=0,last=0,game=window.VKCore.createPongGame({onEvent:sfx});
+function syncScore(){var s=game.getSnapshot();$('pz-score').textContent='you '+s.score[1]+' : '+s.score[0]+' cpu';cv.dataset.state=s.state}
+var host=mountCanvasHost(cv,{name:'pong',onPause:pause,onDraw:function(g,W0,H,tok){var s=game.getSnapshot();
 function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
-function draw(){if(!W0)return;var s=getComputedStyle(cv),acc=s.color,fg=s.getPropertyValue('--w').trim(),dim=s.getPropertyValue('--w30').trim();g.clearRect(0,0,W0,H);
-for(var x=6;x<W0;x+=14)dot(x,H/2,dim);
-for(var i=-2;i<=2;i++){dot(cpu*W0+i*8,8,fg);dot(me*W0+i*8,H-8,acc)}
-if(b)[[0,0],[7,0],[0,7],[7,7]].forEach(function(o){dot(b.x*W0+o[0]-3.5,b.y*H+o[1]-3.5,acc)});
-if(!on){g.fillStyle=fg;g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.fillText(msg,W0/2,H/2-14)}}
-function score(){$('pz-score').textContent='you '+sc[1]+' : '+sc[0]+' cpu'}
-function clamp(v){return Math.min(1-20/W0,Math.max(20/W0,v))}
-function step(t){if(!on)return;var dt=Math.min(.033,(t-last)/1000||.016);last=t;
-cpu=clamp(cpu+Math.max(-.42*dt,Math.min(.42*dt,b.x-cpu)));b.x+=b.vx*dt;b.y+=b.vy*dt;
-if(b.x<6/W0){SFX('pwall');b.x=6/W0;b.vx=Math.abs(b.vx)}if(b.x>1-6/W0){SFX('pwall');b.x=1-6/W0;b.vx=-Math.abs(b.vx)}
-var top=18/H,bot=1-18/H;
-if(b.vy<0&&b.y<=top&&b.y>top-.05&&Math.abs(b.x-cpu)<24/W0){SFX('pcpu');b.vy=-b.vy;b.vx+=(b.x-cpu)*1.6}
-if(b.vy>0&&b.y>=bot&&b.y<bot+.05&&Math.abs(b.x-me)<26/W0){SFX('phit');b.vy=-b.vy*1.05;b.vx+=(b.x-me)*2.4}
-if(b.y<0||b.y>1){var mine=b.y<0;sc[mine?1:0]++;score();SFX(sc[1]>=5?'pwin':sc[0]>=5?'plose':mine?'ppoint':'pmiss');if(sc[0]>=5||sc[1]>=5){on=false;cv.dataset.state='over';msg=sc[1]>=5?'you win · again?':'cpu wins · again?';b=null;draw();return}serve(mine?1:-1)}
-draw();raf=requestAnimationFrame(step)}
-function start(){if(on)return;document.dispatchEvent(new CustomEvent('pz-play',{detail:'pong'}));cv.dataset.state='playing';if(sc[0]>=5||sc[1]>=5||!b){if(sc[0]>=5||sc[1]>=5)sc=[0,0];score();serve(1)}SFX('pstart');on=true;last=performance.now();raf=requestAnimationFrame(step)}
-function pause(){if(!on)return;on=false;cv.dataset.state='paused';msg='paused · tap';cancelAnimationFrame(raf);draw()}
-function move(e){var r=cv.getBoundingClientRect();me=clamp((e.clientX-r.left)/r.width);if(!on)draw()}
+g.clearRect(0,0,W0,H);for(var x=6;x<W0;x+=14)dot(x,H/2,tok.dim30);
+for(var i=-2;i<=2;i++){dot(s.cpu*W0+i*8,8,tok.fg);dot(s.me*W0+i*8,H-8,tok.acc)}
+if(s.ball)[[0,0],[7,0],[0,7],[7,7]].forEach(function(o){dot(s.ball.x*W0+o[0]-3.5,s.ball.y*H+o[1]-3.5,tok.acc)});
+if(s.state!=='playing'){g.fillStyle=tok.fg;g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.fillText(s.msg,W0/2,H/2-14)}}});
+function step(t){var d=host.dims();if(game.getSnapshot().state!=='playing')return;
+game.step((t-last)/1000,d.w,d.h);last=t;syncScore();host.draw();if(game.getSnapshot().state==='playing')raf=requestAnimationFrame(step)}
+function start(){if(!game.start())return;host.notifyPlay();syncScore();last=performance.now();raf=requestAnimationFrame(step)}
+function pause(){if(!game.pause())return;cancelAnimationFrame(raf);syncScore();host.draw()}
+function move(e){var r=cv.getBoundingClientRect();game.setPlayer((e.clientX-r.left)/r.width,host.dims().w);if(game.getSnapshot().state!=='playing')host.draw()}
 cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',function(e){move(e);start()});
-cv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();me=clamp(me+(e.key==='ArrowLeft'?-.12:.12));if(!on)draw()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();on?pause():start()}});
-document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
-document.addEventListener('pz-play',function(e){if(e.detail!=='pong')pause()});
-if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)pause();else size()}).observe(cv);
-if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
-new MutationObserver(function(){setTimeout(draw,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-cv.dataset.state='idle';score();size()})();
+cv.addEventListener('keydown',function(e){var s=game.getSnapshot().state;
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();game.movePlayer(e.key==='ArrowLeft'?-.12:.12,host.dims().w);if(s!=='playing')host.draw()}
+else if(e.key==='Enter'||e.key===' '){e.preventDefault();s==='playing'?pause():start()}});
+syncScore();host.size()})();
 
 /* 4 · eyes */
 (function(){var host=$('pz-eyes-art'),px=0,py=0,blink=false,key='';
@@ -7621,18 +7943,20 @@ function look(x,y){var r=host.getBoundingClientRect();if(!r.width)return;var dx=
 addEventListener('pointermove',function(e){look(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerdown',function(e){look(e.clientX,e.clientY)},{passive:true});
 function wink(){blink=true;draw();setTimeout(function(){blink=false;draw()},150)}
-$('pz-eyes-hit').addEventListener('click',function(){SFX('wink');wink()});
+$('pz-eyes-hit').addEventListener('click',function(){sfx('wink');wink()});
 if(!reduce)setInterval(function(){if(!document.hidden&&Math.random()<.5)wink()},2600);draw()})();
 
-/* 5 · project dice */
-(function(){var spots={1:[[5,5]],2:[[2,2],[8,8]],3:[[2,2],[5,5],[8,8]],4:[[2,2],[8,2],[2,8],[8,8]],5:[[2,2],[8,2],[5,5],[2,8],[8,8]],6:[[2,2],[8,2],[2,5],[8,5],[2,8],[8,8]]},pick=null,prev=-1,busy=false;
+/* 5 · project dice (backed by Catalog + ProjectDice) */
+(function(){var CAT=window.VKCore.Catalog,DICE=window.VKCore.ProjectDice;
+var spots={1:[[5,5]],2:[[2,2],[8,8]],3:[[2,2],[5,5],[8,8]],4:[[2,2],[8,2],[2,8],[8,8]],5:[[2,2],[8,2],[5,5],[2,8],[8,8]],6:[[2,2],[8,2],[2,5],[8,5],[2,8],[8,8]]},pick=null,prev=-1,busy=false;
+var cnt=$('pz-proj-count');if(cnt)cnt.textContent=CAT.PROJECTS.length+' projects shipped';
 function face(n){$('pz-die').innerHTML=dots(11,11,6,function(x,y){if(spots[n].some(function(p){return Math.abs(x-p[0])+Math.abs(y-p[1])<=1}))return L;if((x===0||x===10||y===0||y===10)&&!((x===0||x===10)&&(y===0||y===10)))return W;return null})}
 var go=$('pz-open');
-$('pz-roll').addEventListener('click',function(){if(busy)return;var cards=[].slice.call(document.querySelectorAll('#pg-projects a.pi'));if(!cards.length)return;
-var i;do{i=Math.random()*cards.length|0}while(cards.length>1&&i===prev);prev=i;busy=true;go.disabled=true;go.textContent='rolling…';
-var b=this;SFX('roll');b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll');
-setTimeout(function(){face(1+(Math.random()*6|0));SFX('rollend');pick=cards[i];var t=pick.querySelector('.pi-title');go.textContent=(t?t.textContent.trim():'project')+' →';go.disabled=false;busy=false},reduce?0:500)});
-go.addEventListener('click',function(){if(!pick)return;SFX('go');showPage('projects');pick.click()});face(5)})();
+$('pz-roll').addEventListener('click',function(){if(busy)return;var res=DICE.pickProject(CAT.PROJECTS,Math.random,prev);if(!res)return;
+prev=res.index;busy=true;go.disabled=true;go.textContent='rolling…';
+var b=this;sfx('roll');b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll');
+setTimeout(function(){face(DICE.rollFace(Math.random));sfx('rollend');pick=res.project;go.textContent=pick.indexTitle+' →';go.disabled=false;busy=false},reduce?0:500)});
+go.addEventListener('click',function(){if(!pick)return;sfx('go');scrollToAnchor(pick.id)});face(5)})();
 })();</script>
 <script id="lg-js">(function(){var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,qt=false,qp=false;
 var SEL='#pg-home .grid > .w,#pg-home .grid > .about-contact';
@@ -7652,7 +7976,7 @@ function askPills(){if(!qp){qp=true;requestAnimationFrame(pills)}}
 /* activity squares run from the logo's blue to its champagne */
 function heat(){var g=document.getElementById('cg');if(!g)return;var b=g.getBoundingClientRect();if(!b.width)return;[].forEach.call(g.querySelectorAll('.cc'),function(k){var t=c((k.getBoundingClientRect().left-b.left)/b.width);k.style.setProperty('--pc','color-mix(in srgb,var(--lg-steel),var(--lg-warm) '+Math.round(t*100)+'%)')})}
 if(!native)addEventListener('scroll',askPills,{passive:true});else{span();if(window.ResizeObserver)new ResizeObserver(span).observe(document.body);addEventListener('load',span)}
-addEventListener('resize',function(){askTint();heat();if(native)span()});document.addEventListener('click',function(){setTimeout(function(){askTint();if(native)span()},500)});
+addEventListener('resize',function(){askTint();heat();if(native)span()});window.addEventListener('vk-route',function(){afterRouteReady(function(){askTint();if(native)span()})});
 document.addEventListener('pointermove',function(e){if(calm||e.pointerType==='touch')return;var el=e.target.closest&&e.target.closest(SEL);if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty('--hx',((e.clientX-r.left)/r.width*100).toFixed(0)+'%');el.style.setProperty('--hy',((e.clientY-r.top)/r.height*100).toFixed(0)+'%')},{passive:true});
 setTimeout(function(){tint();heat();pills()},60);setTimeout(function(){tint();heat();pills();if(native)span()},900)})();
 </script>
