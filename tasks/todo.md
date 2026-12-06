@@ -4,6 +4,18 @@
 
 ---
 
+## Deepen SPA Architecture (2026-12-06)
+
+Branch: `fix/codebase-architecture-improvment` off `dev`. Goal: implement and verify all 6 deepening candidates from the architecture review while preserving Phase 0 single-file self-containment and zero external dependencies.
+
+- [x] Stage 1: `PreferenceStore` module (`vk-theme`, `vk-glass`, `vk-tetris` non-negative clamped, `cs-roadmap-progress`, `pf-search-recent`) + `node --test` unit tests
+- [ ] Stage 2: `GridAlternation` pure solver unifying Home, Projects, Roadmap, and About (drop Projects `:nth-child` approximations) + unit tests
+- [ ] Stage 3: `Catalog` + `SearchEngine` + `ProjectDice` pure `in-process` modules (remove DOM scraping) + unit tests
+- [ ] Stage 4: `NavigationCoordinator` (declarative `data-nav`/`data-scroll`, unified `Overlay` stack, post-transition scroll, game/progress hooks, `window.showPage`/`openModal` aliases)
+- [ ] Stage 5: `BlocksGame` + `PongGame` pure state machines behind shared `CanvasWidgetHost` adapter + unit tests
+- [ ] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills
+- [ ] Verify: `npm run lint:html`, `npm run test:unit`, full `npm test` (Playwright), and dark/light visual screenshots
+
 ## Playful home widgets (2026-12-05)
 
 Source: `tasks/handover-playful-widgets.md` + `tasks/playful/` (local, untracked). Branch `feat/playful-widgets` off `dev` (PR #59 `#home-glass` already merged).

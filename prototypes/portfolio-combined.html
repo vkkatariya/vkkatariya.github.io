@@ -1,22 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-(function(){
-  var light = false;
-  try { light = localStorage.getItem('vk-theme') === 'light'; } catch (e) { /* storage blocked: stay dark */ }
-  if(light){
-    document.documentElement.classList.add('light');
+<script id="glass-restore">
+(function(rootScope){
+  var GLASS_DEF = { gl: 'on', gls: 'light', glb: 'glow' };
+  var GLASS_OK = { gl: ['on', 'off'], gls: ['light', 'medium', 'strong'], glb: ['glow', 'shapes', 'plain'] };
+
+  function createPreferenceStore(storage) {
+    function rawGet(k) { try { return storage ? storage.getItem(k) : null; } catch (e) { return null; } }
+    function rawSet(k, v) { try { if (storage) storage.setItem(k, v); } catch (e) { /* blocked */ } }
+    function jsonGet(k, fallback) {
+      var raw = rawGet(k);
+      if (!raw) return fallback;
+      try { return JSON.parse(raw); } catch (e) { return fallback; }
+    }
+    return {
+      getTheme: function () { return rawGet('vk-theme') === 'light' ? 'light' : 'dark'; },
+      setTheme: function (v) { var t = v === 'light' ? 'light' : 'dark'; rawSet('vk-theme', t); return t; },
+      getGlass: function () {
+        var parsed = jsonGet('vk-glass', null);
+        var src = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        var out = {};
+        for (var k in GLASS_DEF) out[k] = GLASS_OK[k].indexOf(src[k]) > -1 ? src[k] : GLASS_DEF[k];
+        return out;
+      },
+      setGlass: function (patch) {
+        var cur = this.getGlass();
+        var src = patch && typeof patch === 'object' ? patch : {};
+        var out = {};
+        for (var k in GLASS_DEF) {
+          var v = src[k] !== undefined ? src[k] : cur[k];
+          out[k] = GLASS_OK[k].indexOf(v) > -1 ? v : GLASS_DEF[k];
+        }
+        rawSet('vk-glass', JSON.stringify(out));
+        return out;
+      },
+      getTetrisBest: function () {
+        var n = parseInt(rawGet('vk-tetris'), 10);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      },
+      setTetrisBest: function (n) {
+        var safe = Number.isFinite(Number(n)) && Number(n) > 0 ? Math.floor(Number(n)) : 0;
+        rawSet('vk-tetris', String(safe));
+        return safe;
+      },
+      getProgress: function () {
+        var v = jsonGet('cs-roadmap-progress', null);
+        if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+        var out = {};
+        Object.keys(v).forEach(function (k) { if (v[k] === true) out[k] = true; });
+        return out;
+      },
+      setProgress: function (map) {
+        var out = {};
+        if (map && typeof map === 'object' && !Array.isArray(map)) {
+          Object.keys(map).forEach(function (k) { if (map[k] === true) out[k] = true; });
+        }
+        rawSet('cs-roadmap-progress', JSON.stringify(out));
+        return out;
+      },
+      getRecentSearches: function () {
+        var v = jsonGet('pf-search-recent', null);
+        return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string' && x.trim().length >= 2; }).slice(0, 5) : [];
+      },
+      addRecentSearch: function (q) {
+        var clean = String(q == null ? '' : q).trim();
+        if (clean.length < 2) return this.getRecentSearches();
+        var next = [clean].concat(this.getRecentSearches().filter(function (x) { return x !== clean; })).slice(0, 5);
+        rawSet('pf-search-recent', JSON.stringify(next));
+        return next;
+      }
+    };
   }
-  /* theme-color follows the site theme (not the OS): both metas get the same value */
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.content = light ? '#ECECEC' : '#1B1C1D'; });
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { createPreferenceStore: createPreferenceStore };
+    return;
+  }
+
+  var store = null;
+  try { store = window.localStorage; } catch (e) { store = null; }
+  var prefs = createPreferenceStore(store);
+  rootScope.VKPrefs = prefs;
+
+  var docEl = document.documentElement;
+  var isLight = prefs.getTheme() === 'light';
+  if (isLight) docEl.classList.add('light');
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
   });
-})();
+  var glass = prefs.getGlass();
+  for (var k in glass) docEl.setAttribute('data-' + k, glass[k]);
+})(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script id="glass-restore">(function(){var d={gl:'on',gls:'light',glb:'glow'},ok={gl:['on','off'],gls:['light','medium','strong'],glb:['glow','shapes','plain']},s={};
-try{s=JSON.parse(localStorage.getItem('vk-glass'))||{}}catch(e){}
-for(var k in d)document.documentElement.setAttribute('data-'+k,ok[k].indexOf(s[k])>-1?s[k]:d[k])})();</script>
 <script>
 window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
@@ -6148,22 +6224,11 @@ function trackRoadmapNav() {
 }
 window.addEventListener('resize', alignRoadmapNav);
 
-// ── Storage helpers: localStorage can throw (blocked / private mode) and the saved JSON can be corrupt;
-// neither may stop the page script from running.
-function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-function lsSet(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* ignore */ } }
-function readProgress() {
-  try {
-    const v = JSON.parse(lsGet('cs-roadmap-progress') || '{}');
-    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
-  } catch (e) { return {}; }
-}
-
 // ── Theme toggle
 function toggleTheme() {
   const html = document.documentElement;
   const isLight = html.classList.toggle('light');
-  lsSet('vk-theme', isLight ? 'light' : 'dark');
+  window.VKPrefs.setTheme(isLight ? 'light' : 'dark');
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
   const ico = document.getElementById('theme-ico');
   if (ico) ico.setAttribute('href', isLight ? '#ic-sun' : '#ic-moon');
@@ -6513,7 +6578,7 @@ function esc(str) {
 
     function renderTopics() {
   const grid = document.getElementById('topics-grid');
-  const saved = readProgress();
+  const saved = window.VKPrefs.getProgress();
   grid.innerHTML = '';
 
   TOPICS.forEach((t, idx) => {
@@ -6558,13 +6623,13 @@ function esc(str) {
 
 function handleCheckbox(e) {
   const id = parseInt(e.target.dataset.topicId);
-  const saved = readProgress();
+  const saved = window.VKPrefs.getProgress();
   if (e.target.checked) {
     saved[id] = true;
   } else {
     delete saved[id];
   }
-  lsSet('cs-roadmap-progress', JSON.stringify(saved));
+  window.VKPrefs.setProgress(saved);
   updateProgressWidget(saved);
   // update card style
   const card = e.target.closest('.topic-card');
@@ -6932,7 +6997,7 @@ renderCareers();
 document.querySelectorAll('.career-card').forEach(c => barObserver.observe(c));
 
 // restore progress
-const savedProgress = readProgress();
+const savedProgress = window.VKPrefs.getProgress();
 updateProgressWidget(savedProgress);
 
 // observe anim elements (includes newly rendered ones)
@@ -7183,9 +7248,9 @@ function showPage(id, opts) {
     return t;
   }
 
-  // ── recents (storage can throw / hold junk: lsGet/lsSet are guarded) ──
-  function recent() { try { const r = JSON.parse(lsGet(RK) || '[]'); return Array.isArray(r) ? r.filter(x => typeof x === 'string').slice(0, 5) : []; } catch (e) { return []; } }
-  function addRecent(q) { q = q.trim(); if (q.length < 2) return; lsSet(RK, JSON.stringify([q].concat(recent().filter(x => x !== q)).slice(0, 5))); }
+  // ── recents (delegated to VKPrefs) ──
+  function recent() { return window.VKPrefs.getRecentSearches(); }
+  function addRecent(q) { window.VKPrefs.addRecentSearch(q); }
 
   // ── render ──
   const chipBtn = (attr, val, label, pressed) => '<button class="sx-chip" type="button"' + (attr === 'data-f' && val !== 'all' ? ' data-pg="' + esc(val) + '"' : '') + ' ' + attr + '="' + esc(val) + '"' + (pressed === undefined ? '' : ' aria-pressed="' + pressed + '"') + '>' + esc(label) + '</button>';
@@ -7305,14 +7370,14 @@ window.addEventListener('DOMContentLoaded', routeFromHash);
 
 </script>
 
-<script id="glass-controls">(function(){var root=document.documentElement,w=document.getElementById('home-glass');
+<script id="glass-controls">(function(){var root=document.documentElement,w=document.getElementById('home-glass'),prefs=window.VKPrefs;
 var mq=window.matchMedia('(prefers-reduced-transparency: reduce)');
 var blur=window.CSS&&(CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'));
 function sync(){var na=mq.matches||!blur;w.querySelector('.gx-na').hidden=!na;
 w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(root.getAttribute('data-'+k)===b.dataset.val));
 b.disabled=na||(k!=='gl'&&root.getAttribute('data-gl')==='off')})}
-w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;root.setAttribute('data-'+b.dataset.key,b.dataset.val);sync();
-try{localStorage.setItem('vk-glass',JSON.stringify({gl:root.getAttribute('data-gl'),gls:root.getAttribute('data-gls'),glb:root.getAttribute('data-glb')}))}catch(err){}});
+w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var patch={};patch[b.dataset.key]=b.dataset.val;
+var next=prefs.setGlass(patch);for(var k in next)root.setAttribute('data-'+k,next[k]);sync()});
 if(mq.addEventListener)mq.addEventListener('change',sync);sync()})();</script>
 <script id="pz-js">
 (function(){
@@ -7321,7 +7386,6 @@ var $=function(id){return document.getElementById(id)};
 function dots(cols,rows,step,fn){var o='<svg class="dm" viewBox="0 0 '+cols*step+' '+rows*step+'" width="'+cols*step+'" height="'+rows*step+'" aria-hidden="true">';
 for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var c=fn(x,y);if(c)o+='<circle cx="'+(x+.5)*step+'" cy="'+(y+.5)*step+'" r="'+step*.38+'" style="fill:'+c+'"/>'}return o+'</svg>'}
 var L='var(--c-home)',W='var(--w)',D='var(--w12)';
-function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
 /* 1 · flip board */
 (function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
@@ -7338,14 +7402,14 @@ $('pz-flip').addEventListener('click',function(){n=(n+1)%msgs.length;show(true)}
 /* 2 · falling blocks */
 (function(){var cv=$('pz-tet-cv'),g=cv.getContext('2d'),C=8,R=14,
 S=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]],
-board=null,p=null,lines=0,best=parseInt(store('vk-tetris'),10)||0,state='idle',timer=0,W0=0,H=0,cell=0,ox=0,oy=0,touch=null;
+board=null,p=null,lines=0,best=window.VKPrefs.getTetrisBest(),state='idle',timer=0,W0=0,H=0,cell=0,ox=0,oy=0,touch=null;
 function fits(m,x,y){return m.every(function(row,r){return row.every(function(v,c){return !v||(x+c>=0&&x+c<C&&y+r<R&&!board[y+r][x+c])})})}
 function footer(){$('pz-lines').textContent='lines '+lines;$('pz-best').textContent='best '+best}
 function set(s){state=s;cv.dataset.state=s;if(s!=='playing')clearTimeout(timer);draw()}
 function spawn(){var m=S[Math.random()*S.length|0];p={m:m,x:(C-m[0].length)>>1,y:0};if(!fits(p.m,p.x,p.y)){p=null;set('over')}}
 function lock(){p.m.forEach(function(row,r){row.forEach(function(v,c){if(v)board[p.y+r][p.x+c]=1})});
 board=board.filter(function(row){return !row.every(Boolean)});var n=R-board.length;while(board.length<R)board.unshift(Array(C).fill(0));
-if(n){lines+=n;if(lines>best){best=lines;store('vk-tetris',String(best))}footer()}spawn()}
+if(n){lines+=n;if(lines>best){best=window.VKPrefs.setTetrisBest(lines)}footer()}spawn()}
 function move(dx){if(fits(p.m,p.x+dx,p.y)){p.x+=dx;draw()}}
 function rotate(){var m=p.m[0].map(function(_,i){return p.m.map(function(row){return row[i]}).reverse()});
 [0,-1,1,-2,2].some(function(k){if(!fits(m,p.x+k,p.y))return false;p.m=m;p.x+=k;return true});draw()}
