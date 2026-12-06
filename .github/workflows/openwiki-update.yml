@@ -1,9 +1,10 @@
 name: OpenWiki Update
 
+# Manual only. The scheduled run was removed: the provider login has no unattended equivalent and
+# no CI credentials are configured, so a daily run would fail and open noise on main.
+# Restore `schedule:` (cron "0 8 * * *") once OPENWIKI credentials exist as repo secrets.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 8 * * *"
 
 permissions:
   contents: write
