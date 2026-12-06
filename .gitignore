@@ -65,3 +65,8 @@ AGENTS-WORKFLOW.md
 
 # OpenWiki transient run state (the update workflow deletes it; never commit it)
 openwiki/.run*.json
+
+# Third-party agent skills (mattpocock/skills): local tooling, restored from skills-lock.json by the skills CLI; never commit
+.agents/
+.claude/skills/
+skills-lock.json
