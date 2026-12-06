@@ -1,0 +1,69 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadInlineScript } from './_loader.mjs';
+
+function memoryStorage(initial = {}) {
+  const map = new Map(Object.entries(initial));
+  return {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+    dump: () => Object.fromEntries(map),
+  };
+}
+
+function throwingStorage() {
+  return {
+    getItem() { throw new Error('blocked'); },
+    setItem() { throw new Error('blocked'); },
+  };
+}
+
+describe('PreferenceStore (Candidate 6)', () => {
+  const { createPreferenceStore } = loadInlineScript('glass-restore');
+
+  it('returns safe defaults on empty, corrupt, and throwing storage', () => {
+    for (const store of [
+      createPreferenceStore(null),
+      createPreferenceStore(throwingStorage()),
+      createPreferenceStore(memoryStorage({
+        'vk-theme': 'sepia',
+        'vk-glass': '{bad json',
+        'vk-tetris': '-5',
+        'cs-roadmap-progress': '[1,2]',
+        'pf-search-recent': '{"not":"array"}',
+      })),
+    ]) {
+      assert.equal(store.getTheme(), 'dark');
+      assert.deepEqual(store.getGlass(), { gl: 'on', gls: 'light', glb: 'glow' });
+      assert.equal(store.getTetrisBest(), 0);
+      assert.deepEqual(store.getProgress(), {});
+      assert.deepEqual(store.getRecentSearches(), []);
+    }
+  });
+
+  it('validates glass allowlists and patches partially without scraping DOM', () => {
+    const s = memoryStorage();
+    const prefs = createPreferenceStore(s);
+    assert.deepEqual(prefs.setGlass({ gls: 'strong' }), { gl: 'on', gls: 'strong', glb: 'glow' });
+    assert.deepEqual(prefs.setGlass({ gls: 'huge', glb: 'shapes' }), { gl: 'on', gls: 'light', glb: 'shapes' });
+    assert.deepEqual(JSON.parse(s.dump()['vk-glass']), { gl: 'on', gls: 'light', glb: 'shapes' });
+  });
+
+  it('clamps vk-tetris to non-negative integers and persists recent searches (max 5, deduped)', () => {
+    const prefs = createPreferenceStore(memoryStorage());
+    assert.equal(prefs.setTetrisBest(-12), 0);
+    assert.equal(prefs.setTetrisBest(7.9), 7);
+    assert.equal(prefs.getTetrisBest(), 7);
+
+    prefs.addRecentSearch('a'); // < 2 chars ignored
+    for (const q of ['docker', 'c++', 'rust', 'linux', 'sql', 'c++', 'git']) prefs.addRecentSearch(q);
+    assert.deepEqual(prefs.getRecentSearches(), ['git', 'c++', 'sql', 'linux', 'rust']);
+  });
+
+  it('filters roadmap progress to strict true entries', () => {
+    const prefs = createPreferenceStore(memoryStorage({
+      'cs-roadmap-progress': JSON.stringify({ '1': true, '2': false, '3': 'yes' }),
+    }));
+    assert.deepEqual(prefs.getProgress(), { '1': true });
+  });
+});
