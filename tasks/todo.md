@@ -14,7 +14,9 @@ Branch: `fix/codebase-architecture-improvment` off `dev`. Goal: implement and ve
 - [x] Stage 4: `NavigationCoordinator` (declarative `data-nav`/`data-scroll`, unified `Overlay` stack, post-transition scroll, game/progress hooks, `window.showPage`/`openModal` aliases)
 - [x] Stage 5: `BlocksGame` + `PongGame` pure state machines behind shared `CanvasWidgetHost` adapter + unit tests
 - [x] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills
-- [ ] Verify: `npm run lint:html`, `npm run test:unit`, full `npm test` (Playwright), and dark/light visual screenshots
+- [x] Verify: `npm run lint:html`, `npm run test:unit`, full Playwright suite (`--workers=1`)
+
+**Results:** `npm run lint:html` 0 errors (4 files scanned); `npm run test:unit` 15/15 across 5 suites; Playwright 180/180 passed (`--workers=1`, isolated port `3006` in `/tmp/pw-arch-verify` after another session switched the main checkout to `feat/logo-subtle`). Note: `index.html` and `prototypes/resume/*.html` left standalone per Q1; dark/light visual contrast covered by the 18 automated pixel-contrast checks in `glass-widget.spec.js`.
 
 ## Playful home widgets (2026-12-05)
 
