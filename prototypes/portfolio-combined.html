@@ -3837,13 +3837,13 @@ html:has(#pg-home:not(.active)) .sfx-fab,html:has(.sx-ov:not([hidden])) .sfx-fab
 @media (max-width:560px){.sfx-fab{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 58px);width:48px;height:48px;padding:0;justify-content:center}.sfx-fab span{display:none}}
 </style>
 <script id="sfx-js">
-/* 8-bit sounds, synthesised in the browser: no audio files. Off until the visitor turns it on. */
-(function(){
-var prefs=window.VKPrefs;
-var on=prefs?prefs.getSound():false,ac=null,out=null,nb=null,last={};
-function unlock(){if(!on)return;if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();out=ac.createGain();out.gain.value=.055;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;lp.Q.value=.4;out.connect(lp);lp.connect(ac.destination);
+/* The WebAudio adapter: 8-bit voices synthesised in the browser, no audio files. It only makes noise when
+   asked; when to ask (on/off, throttle, hidden page) is the Sound board's job in vk-core. */
+(function(root){
+function createWebAudioSynth(env){
+var cfg=env||{},ac=null,out=null,nb=null;
+function unlock(){if(!ac){var C=cfg.AudioContext||root.AudioContext||root.webkitAudioContext;if(!C)return;ac=new C();out=ac.createGain();out.gain.value=.055;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;lp.Q.value=.4;out.connect(lp);lp.connect(ac.destination);
 nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var d=nb.getChannelData(0),h=0;for(var i=0;i<d.length;i++){if(i%6===0)h=Math.random()*2-1;d[i]=h}}if(ac.state!=='running')ac.resume()}
-['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){addEventListener(n,unlock,true)});
 function tone(f,t,d,v,type,to){var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type==='sine'?'sine':'triangle';o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(.001,s);g.gain.linearRampToValueAtTime(v,s+Math.min(.012,d/3));g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(out);o.start(s);o.stop(s+d+.02)}
 function hiss(t,d,v,f,q){var n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),s=ac.currentTime+t;n.buffer=nb;b.type='bandpass';b.frequency.value=f*.7;b.Q.value=q||.8;g.gain.setValueAtTime(v*.4,s);g.gain.exponentialRampToValueAtTime(.001,s+d);n.connect(b);b.connect(g);g.connect(out);n.start(s,Math.random()*.5);n.stop(s+d+.02)}
 function run(notes,step,d,v,type){notes.forEach(function(f,i){tone(f,i*step,d,v,type)})}
@@ -3870,18 +3870,10 @@ rollend:function(){run([988,1319],.09,.2,.45)},
 go:function(){run([659,988],.06,.08,.4)},
 wink:function(){tone(700,0,.07,.4,'triangle',1500);tone(1500,.09,.09,.4,'triangle',850)},
 flip:function(){for(var i=0;i<10;i++){var t=i*.058+Math.random()*.012;hiss(t,.022,.45,2200+Math.random()*1400,2.2);tone(320+Math.random()*180,t,.024,.18,'triangle',140)}}};
-var GAP={tmove:70,tdown:100,pwall:90,phit:70,pcpu:70,trot:60};
-var api={log:[],isOn:function(){return on},
-play:function(n,a){if(!on||!ac||document.hidden||!S[n])return;var t=Date.now();if(t-(last[n]||0)<(GAP[n]||28))return;last[n]=t;api.log.push(n);if(api.log.length>200)api.log.shift();S[n](a)},
-set:function(v){on=Boolean(v);if(prefs)prefs.setSound(on);if(on){unlock();api.play('soundon')}paint()},
-debug:function(){return {ac:ac,out:out}}};
-function icon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>'}
-function paint(){[].forEach.call(document.querySelectorAll('[data-sfx]'),function(b){b.innerHTML=icon()+(b.hasAttribute('data-label')?'<span>'+(on?'sound on':'sound off')+'</span>':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')})}
-api.paint=paint;
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sfx]');if(b)api.set(!on)});
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.type='button';b.className='sfx-fab';b.setAttribute('data-sfx','');b.setAttribute('data-label','');document.body.append(b);paint()});
-window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
-})();
+return {ready:function(){return !!ac},unlock:unlock,play:function(n,a){if(S[n])S[n](a)},voices:Object.keys(S)}}
+if(typeof module!=='undefined'&&module.exports){module.exports={createWebAudioSynth:createWebAudioSynth};return}
+root.VKWebAudio=createWebAudioSynth();
+})(typeof window!=='undefined'?window:globalThis);
 </script>
 </head>
 <body>
@@ -6964,12 +6956,55 @@ var CAREERS = [
     };
   }
 
+  // ── Sound: when a sound may play. The engine behind it is an adapter (WebAudio in sfx-js, a recording
+  // synth in tests): { ready(), unlock(), play(name, arg) }. ──
+  var SOUND_EVENTS = ['soundon', 'tstart', 'tmove', 'trot', 'tdown', 'tdrop', 'tlock', 'tline', 'tover', 'pstart', 'pwall', 'phit', 'pcpu', 'ppoint', 'pmiss', 'pwin', 'plose', 'roll', 'rollend', 'go', 'wink', 'flip'];
+  var SOUND_GAP = { tmove: 70, tdown: 100, pwall: 90, phit: 70, pcpu: 70, trot: 60 }; // ms between repeats; others 28
+  function createSoundBoard(cfg) {
+    var prefs = cfg.prefs, synth = cfg.synth;
+    var now = cfg.now || Date.now, hidden = cfg.hidden || function () { return false; };
+    var on = prefs ? !!prefs.getSound() : false, last = {}, listeners = [];
+    var board = {
+      isOn: function () { return on; },
+      unlock: function () { if (on && synth) synth.unlock(); },
+      play: function (name, arg) {
+        if (!on || !synth || !synth.ready() || hidden() || SOUND_EVENTS.indexOf(name) === -1) return false;
+        var t = now();
+        if (t - (last[name] || 0) < (SOUND_GAP[name] || 28)) return false;
+        last[name] = t;
+        synth.play(name, arg);
+        return true;
+      },
+      set: function (v) {
+        on = Boolean(v);
+        if (prefs) prefs.setSound(on);
+        if (on && synth) { synth.unlock(); board.play('soundon'); }
+        listeners.slice().forEach(function (fn) { fn(on); });
+        return on;
+      },
+      toggle: function () { return board.set(!on); },
+      subscribe: function (fn) {
+        listeners.push(fn);
+        return function () { listeners = listeners.filter(function (f) { return f !== fn; }); };
+      }
+    };
+    return board;
+  }
+  function createRecordingSynth() {
+    var synth = { calls: [], unlocks: 0, ready: function () { return true; }, unlock: function () { synth.unlocks++; },
+      play: function (name, arg) { synth.calls.push(arg === undefined ? [name] : [name, arg]); } };
+    return synth;
+  }
+
   var VKCore = {
     esc: esc,
     createBlocksGame: createBlocksGame,
     createPongGame: createPongGame,
     createRouteCoordinator: createRouteCoordinator,
     settle: settle,
+    createSoundBoard: createSoundBoard,
+    createRecordingSynth: createRecordingSynth,
+    Sound: { EVENTS: SOUND_EVENTS, GAP: SOUND_GAP },
     createOverlayStack: createOverlayStack,
     Catalog: {
       ROUTES: ROUTES,
@@ -7008,6 +7043,20 @@ var CAREERS = [
   if (typeof module !== 'undefined' && module.exports) module.exports = VKCore;
   else rootScope.VKCore = VKCore;
 })(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script id="sound-ui">
+/* The sound button and the page-wide gesture hook, around VKCore's Sound board. A test (or another host) can
+   put its own synth on window.VKSynth before this runs; otherwise the WebAudio adapter is used. */
+(function(){
+var board=window.VKCore.createSoundBoard({prefs:window.VKPrefs,synth:window.VKSynth||window.VKWebAudio,hidden:function(){return document.hidden}});
+window.VKSound=board;
+['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){addEventListener(n,board.unlock,true)});
+function icon(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>'}
+function paint(on){[].forEach.call(document.querySelectorAll('[data-sfx]'),function(b){b.innerHTML=icon(on)+(b.hasAttribute('data-label')?'<span>'+(on?'sound on':'sound off')+'</span>':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')})}
+board.subscribe(paint);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sfx]');if(b)board.toggle()});
+document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.type='button';b.className='sfx-fab';b.setAttribute('data-sfx','');b.setAttribute('data-label','');document.body.append(b);paint(board.isOn())});
+})();
 </script>
 <script>
 /* === portfolio-v4 JS === */
@@ -7870,7 +7919,7 @@ var $=function(id){return document.getElementById(id)};
 function dots(cols,rows,step,fn){var o='<svg class="dm" viewBox="0 0 '+cols*step+' '+rows*step+'" width="'+cols*step+'" height="'+rows*step+'" aria-hidden="true">';
 for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var c=fn(x,y);if(c)o+='<circle cx="'+(x+.5)*step+'" cy="'+(y+.5)*step+'" r="'+step*.38+'" style="fill:'+c+'"/>'}return o+'</svg>'}
 var L='var(--c-home)',W='var(--w)',D='var(--w12)';
-function sfx(n,a){if(window.SFX)window.SFX(n,a)}
+function sfx(n,a){if(window.VKSound)window.VKSound.play(n,a)}
 
 /* 1 · flip board */
 (function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
