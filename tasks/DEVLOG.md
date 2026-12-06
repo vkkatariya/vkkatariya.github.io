@@ -16,6 +16,7 @@
 **Decided:** fix the wait rather than add retries or skip the test.
 **Blocked / Next:** the `blocks: buttons and gestures work` spec in `playful-widgets.spec.js` also went flaky once in the same run (passed on retry); watch it, deflake the same way if it recurs.
 **Modified:** `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Claude Code (cloud) — docs/openwiki-refresh · OpenWiki regenerated through its MCP integration
 
 **Mode:** Execution
