@@ -75,8 +75,41 @@
     };
   }
 
+  var THEME_COLOR = { light: '#ECECEC', dark: '#1B1C1D' };
+
+  // Appearance: the one writer of theme and glass onto the root element. Preferences come in through
+  // the Preference Store (the only thing that touches storage); root classes, data-gl* attributes and the
+  // theme-color metas go out. The state is held here, so controls render from state() instead of reading
+  // the DOM back, and a blocked storage still lets the page change look.
+  // env (all optional): metas() -> theme-color metas; glassSupported() -> bool; watchGlass(fn) -> calls fn when that changes.
+  function createAppearance(prefs, root, env) {
+    var cfg = env || {};
+    var theme = prefs.getTheme(), glass = prefs.getGlass();
+    function paintTheme() {
+      if (theme === 'light') root.classList.add('light'); else root.classList.remove('light');
+      var metas = cfg.metas ? cfg.metas() : [];
+      for (var i = 0; i < metas.length; i++) metas[i].content = THEME_COLOR[theme];
+    }
+    function paintGlass() { for (var k in glass) root.setAttribute('data-' + k, glass[k]); }
+    return {
+      restore: function () { paintTheme(); paintGlass(); },
+      syncMeta: paintTheme,
+      state: function () {
+        return { theme: theme, glass: Object.assign({}, glass), glassAvailable: cfg.glassSupported ? !!cfg.glassSupported() : true };
+      },
+      setTheme: function (v) { theme = prefs.setTheme(v); paintTheme(); return theme; },
+      toggleTheme: function () { return this.setTheme(theme === 'light' ? 'dark' : 'light'); },
+      setGlass: function (patch) {
+        glass = prefs.setGlass(Object.assign({}, glass, patch && typeof patch === 'object' ? patch : {}));
+        paintGlass();
+        return Object.assign({}, glass);
+      },
+      watchGlass: function (fn) { if (cfg.watchGlass) cfg.watchGlass(fn); }
+    };
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { createPreferenceStore: createPreferenceStore };
+    module.exports = { createPreferenceStore: createPreferenceStore, createAppearance: createAppearance };
     return;
   }
 
@@ -85,14 +118,17 @@
   var prefs = createPreferenceStore(store);
   rootScope.VKPrefs = prefs;
 
-  var docEl = document.documentElement;
-  var isLight = prefs.getTheme() === 'light';
-  if (isLight) docEl.classList.add('light');
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
+  // Browser adapter: where metas live, and whether the glass look can be drawn at all.
+  var reducedTransparency = window.matchMedia ? window.matchMedia('(prefers-reduced-transparency: reduce)') : null;
+  var canBlur = !!(window.CSS && CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
+  var appearance = createAppearance(prefs, document.documentElement, {
+    metas: function () { return document.querySelectorAll('meta[name="theme-color"]'); },
+    glassSupported: function () { return canBlur && !(reducedTransparency && reducedTransparency.matches); },
+    watchGlass: function (fn) { if (reducedTransparency && reducedTransparency.addEventListener) reducedTransparency.addEventListener('change', fn); }
   });
-  var glass = prefs.getGlass();
-  for (var k in glass) docEl.setAttribute('data-' + k, glass[k]);
+  rootScope.VKAppearance = appearance;
+  appearance.restore();
+  document.addEventListener('DOMContentLoaded', appearance.syncMeta); // the metas below this script did not exist yet
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
@@ -7029,17 +7065,13 @@ window.addEventListener('resize', alignRoadmapNav);
 
 // ── Theme toggle
 function toggleTheme() {
-  const html = document.documentElement;
-  const isLight = html.classList.toggle('light');
-  window.VKPrefs.setTheme(isLight ? 'light' : 'dark');
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = isLight ? '#ECECEC' : '#1B1C1D'; });
-  const ico = document.getElementById('theme-ico');
-  if (ico) ico.setAttribute('href', isLight ? '#ic-sun' : '#ic-moon');
+  paintThemeIcon(window.VKAppearance.toggleTheme());
 }
-(function initThemeIcon(){
+function paintThemeIcon(theme) {
   const ico = document.getElementById('theme-ico');
-  if (ico) ico.setAttribute('href', document.documentElement.classList.contains('light') ? '#ic-sun' : '#ic-moon');
-})();
+  if (ico) ico.setAttribute('href', theme === 'light' ? '#ic-sun' : '#ic-moon');
+}
+paintThemeIcon(window.VKAppearance.state().theme);
 
 // ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
 const g = document.getElementById('cg');
@@ -7825,15 +7857,12 @@ window.addEventListener('DOMContentLoaded', routeFromHash);
 
 </script>
 
-<script id="glass-controls">(function(){var root=document.documentElement,w=document.getElementById('home-glass'),prefs=window.VKPrefs;
-var mq=window.matchMedia('(prefers-reduced-transparency: reduce)');
-var blur=window.CSS&&(CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'));
-function sync(){var na=mq.matches||!blur;w.querySelector('.gx-na').hidden=!na;
-w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(root.getAttribute('data-'+k)===b.dataset.val));
-b.disabled=na||(k!=='gl'&&root.getAttribute('data-gl')==='off')})}
-w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var patch={};patch[b.dataset.key]=b.dataset.val;
-var next=prefs.setGlass(patch);for(var k in next)root.setAttribute('data-'+k,next[k]);sync()});
-if(mq.addEventListener)mq.addEventListener('change',sync);sync()})();</script>
+<script id="glass-controls">(function(){var w=document.getElementById('home-glass'),A=window.VKAppearance;
+function sync(){var st=A.state(),na=!st.glassAvailable;w.querySelector('.gx-na').hidden=!na;
+w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(st.glass[k]===b.dataset.val));
+b.disabled=na||(k!=='gl'&&st.glass.gl==='off')})}
+w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var patch={};patch[b.dataset.key]=b.dataset.val;A.setGlass(patch);sync()});
+A.watchGlass(sync);sync()})();</script>
 <script id="pz-js">
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -89,6 +89,39 @@ test.describe('try the glass widget', () => {
   });
 });
 
+test.describe('appearance: one writer for theme and glass', () => {
+  const metaColours = page => page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.content));
+
+  test('the theme button flips the class, the meta colours and the icon, and a reload keeps it', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.goto(SPA + '#home');
+    await expect(page.locator('html')).not.toHaveClass(/\blight\b/);
+    await page.locator('#themeBtn').click();
+    await expect(page.locator('html')).toHaveClass(/\blight\b/);
+    expect(await metaColours(page)).toEqual(['#ECECEC', '#ECECEC']);
+    await expect(page.locator('#theme-ico')).toHaveAttribute('href', '#ic-sun');
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/\blight\b/);
+    expect(await metaColours(page)).toEqual(['#ECECEC', '#ECECEC']);
+    await expect(page.locator('#theme-ico')).toHaveAttribute('href', '#ic-sun');
+    await page.locator('#themeBtn').click();
+    await expect(page.locator('html')).not.toHaveClass(/\blight\b/);
+    expect(await metaColours(page)).toEqual(['#1B1C1D', '#1B1C1D']);
+    expect(errors).toEqual([]);
+  });
+
+  test('with storage blocked the theme and glass still change', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+    await page.goto(SPA + '#home');
+    await page.locator('#themeBtn').click();
+    await expect(page.locator('html')).toHaveClass(/\blight\b/);
+    await page.locator('#home-glass button[data-key="gls"][data-val="strong"]').click();
+    await page.locator('#home-glass button[data-key="glb"][data-val="plain"]').click();
+    expect(await attrs(page)).toEqual(['on', 'strong', 'plain']);
+  });
+});
+
 test.describe('glass widget: layout, fallbacks, readability', () => {
   const URL = '/prototypes/portfolio-combined.html#home';
   const preset = (page, v) => page.addInitScript(x => localStorage.setItem('vk-glass', JSON.stringify(x)), v);
