@@ -18,3 +18,5 @@
 /prototypes/assets/new-logos
 /.gitignore
 /.htmlhintrc
+/.agents
+/skills-lock.json
