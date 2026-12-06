@@ -164,7 +164,7 @@ test.describe('glass widget: readable on every combination', () => {
         while (w.nextNode()) { const t = w.currentNode; if (!t.textContent.trim()) continue; const e = t.parentElement; if (seen.has(e)) continue; seen.add(e);
           const r = document.createRange(); r.selectNodeContents(t); const b = r.getBoundingClientRect();
           if (b.width < 3 || b.height < 3 || b.top < 0 || b.bottom > innerHeight) continue;
-          const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+          const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none') continue; let gt = false; for (let x = e; x && x !== document.body; x = x.parentElement) { const k = getComputedStyle(x); if ((k.webkitBackgroundClip || k.backgroundClip) === 'text') { gt = true; break; } } if (gt) continue; // gradient text (the home name) is covered by logo-subtle.spec.js
           let op = 1; for (let x = e; x && x !== document.body; x = x.parentElement) op *= +getComputedStyle(x).opacity; if (op < .05) continue;
           out.push({ x: b.left, y: b.top, w: b.width, h: b.height, color: cs.color, op, fs: parseFloat(cs.fontSize), fw: +cs.fontWeight, txt: t.textContent.trim().slice(0, 20) }); }
         return out; });
