@@ -12,7 +12,24 @@ Goal: V/K steel blue and champagne at subtle strength, scroll-gliding glass pill
 - [x] 1. Run `python3 tasks/logo-subtle/apply.py` (look, sounds, Contact fix, spec copy, spec updates)
 - [x] 2. Verify `npm run lint:html` and full Playwright suite (192 tests)
 - [x] 3. Visual QA at 1440/800/390/360, dark + light; sound on/off/reload; reduced motion
-- [x] 4. DEVLOG entry, commit allowed files, push `feat/logo-subtle`, open PR to `dev` (no merge or deploy)
+- [x] 4. Merge `fix/codebase-architecture-improvment` and conform `#sfx-js`, `#lg-css`, `#lg-js`, `.about-contact`, `#home-identity`, and game `onEvent` SFX hooks to all 6 deepening fixes
+- [x] 5. Add flipboard click sound (`sfx('flip')`), verify `npm run lint:html`, `npm run test:unit`, Playwright (`--workers=1`), DEVLOG update, and push updated `feat/logo-subtle` (no merge or deploy)
+
+**Results:** Merged `fix/codebase-architecture-improvment` (`611192e`) into `feat/logo-subtle` and added synthesized split-flap sound (`flip`) on `#pz-flip` click; `npm run lint:html` 0 errors (5 files); `npm run test:unit` 16/16 across 5 suites; `npx playwright test --workers=1` 192/192 passed (`7.9m`, including flipboard sound assertion in `logo-subtle.spec.js`); dark/light screenshots at `1440px` (`contactWidth: 260`, `idDisplay: flex`, `scrollOverflow: 0`) and `390px` (`contactWidth: 366 === gridWidth`, `idDisplay: none`, `scrollOverflow: 0`) visually verified cleanly.
+
+## Deepen SPA Architecture (2026-12-06)
+
+Branch: `fix/codebase-architecture-improvment` off `dev`. Goal: implement and verify all 6 deepening candidates from the architecture review while preserving Phase 0 single-file self-containment and zero external dependencies.
+
+- [x] Stage 1: `PreferenceStore` module (`vk-theme`, `vk-glass`, `vk-tetris` non-negative clamped, `cs-roadmap-progress`, `pf-search-recent`, `vk-sound`) + `node --test` unit tests
+- [x] Stage 2: `GridAlternation` pure solver unifying Home, Projects, Roadmap, and About (drop Projects `:nth-child` approximations) + unit tests
+- [x] Stage 3: `Catalog` + `SearchEngine` + `ProjectDice` pure `in-process` modules (remove DOM scraping) + unit tests
+- [x] Stage 4: `NavigationCoordinator` (declarative `data-nav`/`data-scroll`, unified `Overlay` stack, post-transition scroll, game/progress hooks, `window.showPage`/`openModal` aliases)
+- [x] Stage 5: `BlocksGame` + `PongGame` pure state machines behind shared `CanvasWidgetHost` adapter + unit tests
+- [x] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills
+- [x] Verify: `npm run lint:html`, `npm run test:unit`, full Playwright suite (`--workers=1`)
+
+**Results:** `npm run lint:html` 0 errors (4 files scanned); `npm run test:unit` 15/15 across 5 suites; Playwright 180/180 passed (`--workers=1`, isolated port `3006` in `/tmp/pw-arch-verify` after another session switched the main checkout to `feat/logo-subtle`). Note: `index.html` and `prototypes/resume/*.html` left standalone per Q1; dark/light visual contrast covered by the 18 automated pixel-contrast checks in `glass-widget.spec.js`.
 
 ## Playful home widgets (2026-12-05)
 
