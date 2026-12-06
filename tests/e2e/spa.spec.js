@@ -884,7 +884,7 @@ test.describe('review fixes', () => {
     await page.goto(SPA + '#home');
     await page.evaluate(() => showPage('projects')); // like "view all" or a search jump: the page changes, the hash stays
     const before = await page.evaluate(() => history.length);
-    await page.locator('a.pi[onclick*="finance-buddy"]').click();
+    await page.locator('a.pi[data-scroll="finance-buddy"]').click();
     await expect(page.locator('#pg-projects')).toHaveClass(/active/);
     expect(await page.evaluate(() => location.hash)).toBe('#home');
     expect(await page.evaluate(() => history.length)).toBe(before);
