@@ -6401,18 +6401,37 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
   }
   function rollFace(rng) { return 1 + Math.floor((rng || Math.random)() * 6); }
 
+  // Wait until the browser has painted the page that was just shown (two frames), so a follow-up
+  // step (scroll to an anchor, measure a layout) sees the final geometry.
+  function settle(fn) {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(fn); });
+    else setTimeout(fn, 0);
+  }
+
+  // Navigation: who is on which page, plus everything that should follow a change.
+  //   navigate(id, opts, then)  show page `id`; then (optional) runs once it has settled, or at once
+  //                             (without re-routing) when that page is already showing.
+  //   subscribe(fn)             fn(id, prev, opts) after every route change, in subscription order;
+  //                             returns the unsubscribe function.
   function createRouteCoordinator(opts) {
     var cfg = opts || {};
     var valid = cfg.routes || ROUTES;
     var active = valid.indexOf(cfg.initial) > -1 ? cfg.initial : valid[0];
-    var onRoute = cfg.onRoute || function () {};
+    var wait = cfg.settle || settle;
+    var subscribers = cfg.onRoute ? [cfg.onRoute] : [];
     return {
       getCurrent: function () { return active; },
-      navigate: function (id, navOpts) {
+      subscribe: function (fn) {
+        subscribers.push(fn);
+        return function () { subscribers = subscribers.filter(function (f) { return f !== fn; }); };
+      },
+      navigate: function (id, navOpts, then) {
         if (valid.indexOf(id) === -1) return false;
-        var prev = active;
+        var prev = active, same = prev === id;
+        if (same && typeof then === 'function') { then(); return true; }
         active = id;
-        onRoute(id, prev, navOpts || {});
+        subscribers.slice().forEach(function (fn) { fn(id, prev, navOpts || {}); });
+        if (typeof then === 'function') wait(then);
         return true;
       }
     };
@@ -6914,6 +6933,7 @@ var CAREERS = [
     createBlocksGame: createBlocksGame,
     createPongGame: createPongGame,
     createRouteCoordinator: createRouteCoordinator,
+    settle: settle,
     createOverlayStack: createOverlayStack,
     Catalog: {
       ROUTES: ROUTES,
@@ -7487,29 +7507,15 @@ observeAnimElements();
 
 
 /* === shared SPA helpers === */
-function afterRouteReady(fn) {
-  requestAnimationFrame(() => requestAnimationFrame(fn));
-}
-function scrollToAnchor(id) {
-  const alreadyOnProjects = routeCoordinator.getCurrent() === 'projects';
-  showPage('projects', { scrollTop: !alreadyOnProjects });
-  const run = () => {
+// Go to a page, then scroll an element into view once the page has settled (or at once if already there).
+function scrollToElementOn(pageId, id, block) {
+  showPage(pageId, undefined, () => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-  if (alreadyOnProjects) run();
-  else afterRouteReady(run);
+    if (el) el.scrollIntoView(block ? { behavior: 'smooth', block } : { behavior: 'smooth' });
+  });
 }
-function scrollInRoadmap(id) {
-  const alreadyOnRoadmap = routeCoordinator.getCurrent() === 'roadmap';
-  showPage('roadmap', { scrollTop: !alreadyOnRoadmap });
-  const run = () => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-  if (alreadyOnRoadmap) run();
-  else afterRouteReady(run);
-}
+const scrollToAnchor = id => scrollToElementOn('projects', id);
+const scrollInRoadmap = id => scrollToElementOn('roadmap', id, 'start');
 
 // ═══════════════════════════════════════════
 // PROJECTS — Finance spending chart
@@ -7554,53 +7560,62 @@ const financeChartWrap = document.getElementById('finance-buddy');
 if (financeChartWrap) chartObserver.observe(financeChartWrap);
 
 const ROUTES = window.VKCore.Catalog.ROUTES;
-const routeCoordinator = window.VKCore.createRouteCoordinator({
-  routes: ROUTES,
-  initial: 'home',
-  onRoute: (id, prev, options) => {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
-    const page = document.getElementById('pg-' + id);
-    if (page) {
-      page.classList.add('active');
-      void page.offsetWidth;
-      requestAnimationFrame(() => page.classList.add('page-visible'));
-    }
-    if (options.scrollTop !== false) {
-      window.scrollTo({ top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth' });
-    }
-    if (id === 'roadmap') {
-      afterRouteReady(() => {
-        observeAnimElements();
-        document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
-      });
-    }
-    const sharedNav = document.getElementById('shared-nav');
-    const roadmapNav = document.getElementById('roadmap-internal-nav');
-    if (id === 'roadmap') {
-      sharedNav.classList.add('nav-hidden');
-      roadmapNav.classList.add('nav-visible');
-      alignRoadmapNav();
-    } else {
-      sharedNav.classList.remove('nav-hidden');
-      roadmapNav.classList.remove('nav-visible');
-    }
-    document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
-    const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
-    if (navLink) {
-      navLink.setAttribute('aria-current', 'true');
-      const strip = navLink.parentElement;
-      strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
-    }
-    const progressBar = document.getElementById('progress-bar');
-    if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
-    updateProgressWidget();
-    if (typeof queueBars === 'function') queueBars();
-    window.dispatchEvent(new CustomEvent('vk-route', { detail: { id, prev } }));
+const routeCoordinator = window.VKCore.createRouteCoordinator({ routes: ROUTES, initial: 'home' });
+const settle = window.VKCore.settle;
+
+// Route effects, one small subscriber each, run in this order after every route change.
+routeCoordinator.subscribe(id => {   // show the page
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
+  const page = document.getElementById('pg-' + id);
+  if (page) {
+    page.classList.add('active');
+    void page.offsetWidth;
+    requestAnimationFrame(() => page.classList.add('page-visible'));
   }
 });
+routeCoordinator.subscribe((id, prev, options) => {   // scroll to the top unless the caller keeps the position
+  if (options.scrollTop !== false) {
+    window.scrollTo({ top: 0, behavior: id === 'roadmap' ? 'auto' : 'smooth' });
+  }
+});
+routeCoordinator.subscribe(id => {   // Roadmap's animated bits start once the page is laid out
+  if (id !== 'roadmap') return;
+  settle(() => {
+    observeAnimElements();
+    document.querySelectorAll('#pg-roadmap .career-card').forEach(c => barObserver.observe(c));
+  });
+});
+routeCoordinator.subscribe(id => {   // navigation chrome: the Roadmap has its own top bar
+  const sharedNav = document.getElementById('shared-nav');
+  const roadmapNav = document.getElementById('roadmap-internal-nav');
+  if (id === 'roadmap') {
+    sharedNav.classList.add('nav-hidden');
+    roadmapNav.classList.add('nav-visible');
+    alignRoadmapNav();
+  } else {
+    sharedNav.classList.remove('nav-hidden');
+    roadmapNav.classList.remove('nav-visible');
+  }
+  document.querySelectorAll('#shared-nav .links a').forEach(a => a.removeAttribute('aria-current'));
+  const navLink = document.querySelector('#shared-nav .links a[href="#' + id + '"]');
+  if (navLink) {
+    navLink.setAttribute('aria-current', 'true');
+    const strip = navLink.parentElement;
+    strip.scrollLeft = Math.max(0, navLink.offsetLeft - (strip.clientWidth - navLink.offsetWidth) / 2);
+  }
+});
+routeCoordinator.subscribe(id => {   // progress strips and bars
+  const progressBar = document.getElementById('progress-bar');
+  if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
+  updateProgressWidget();
+  if (typeof queueBars === 'function') queueBars();
+});
+routeCoordinator.subscribe((id, prev) => {   // for the other scripts (game pause, background pills)
+  window.dispatchEvent(new CustomEvent('vk-route', { detail: { id, prev } }));
+});
 
-function showPage(id, opts) {
-  return routeCoordinator.navigate(id, opts);
+function showPage(id, opts, then) {
+  return routeCoordinator.navigate(id, opts, then);
 }
 
 // Keep the URL on the visible page so Back/Forward and reload follow it. pushState does not fire
@@ -7763,14 +7778,11 @@ document.addEventListener('click', (e) => {
   }
   function go(d) {
     addRecent(inp.value); closeDlg();
-    const same = routeCoordinator.getCurrent() === d.pg;
-    if (!same) showPage(d.pg, { scrollTop: false });
-    const run = () => {
+    showPage(d.pg, { scrollTop: false }, () => {
       if (d.open) d.open();
       else if (d.el) flash(d.el);
       else window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
-    };
-    if (same) run(); else afterRouteReady(run);
+    });
   }
 
   sbtn.addEventListener('click', openDlg);
@@ -7948,7 +7960,7 @@ function factors(p){return pf||(pf=[0,1].map(function(n){var cs=p[n]&&getCompute
 function pills(){qp=false;if(calm||native)return;var s=window.scrollY,p=document.querySelectorAll('#gl-bg i'),f=factors(p);f.forEach(function(k,n){if(!p[n])return;p[n].style.setProperty('--dy',(s*k[0]).toFixed(1)+'px');p[n].style.setProperty('--dx',(s*k[1]).toFixed(1)+'px');p[n].style.setProperty('--dr',(s*k[2]).toFixed(2)+'deg')})}
 function askPills(){if(!qp){qp=true;requestAnimationFrame(pills)}}
 if(!native)addEventListener('scroll',askPills,{passive:true});else{span();if(window.ResizeObserver)new ResizeObserver(span).observe(document.body);addEventListener('load',span)}
-addEventListener('resize',function(){if(native)span()});window.addEventListener('vk-route',function(){afterRouteReady(function(){if(native)span()})});
+addEventListener('resize',function(){if(native)span()});window.addEventListener('vk-route',function(){VKCore.settle(function(){if(native)span()})});
 setTimeout(pills,60);setTimeout(function(){pills();if(native)span()},900)})();
 </script>
 </body>
