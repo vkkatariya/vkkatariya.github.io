@@ -813,7 +813,19 @@ test.describe('roadmap nav on phones and card surfaces', () => {
       const links = await page.locator('#roadmap-internal-nav .nav-links a').evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), a.getAttribute('aria-label'), getComputedStyle(a.querySelector('span')).display]; }));
       expect(links.map(l => l[2])).toEqual(['overview', 'topics', 'careers', 'resources']);
       for (const [w, h, , span] of links) { expect(w).toBeGreaterThanOrEqual(30); expect(h).toBeGreaterThanOrEqual(30); expect(span).toBe('none'); }
-      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { message: 'no horizontal overflow' }).toBe(0);
+      const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      try {
+        await expect.poll(overflow, { message: 'no horizontal overflow' }).toBe(0);
+      } catch (err) {
+        // CI-only failure: name the culprits so the next red run says what overflows instead of just that it does.
+        const detail = await page.evaluate(() => ({
+          over: document.documentElement.scrollWidth - document.documentElement.clientWidth, vw: innerWidth,
+          fonts: [...document.fonts].filter(f => f.status !== 'unloaded').map(f => `${f.family}:${f.status}`),
+          wide: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 0.5)
+            .slice(0, 6).map(e => `${e.tagName}#${e.id}.${String(e.className).slice(0, 30)} right=${Math.round(e.getBoundingClientRect().right)}`),
+        }));
+        throw new Error(`${err.message}\n${JSON.stringify(detail)}`);
+      }
     });
   }
 
