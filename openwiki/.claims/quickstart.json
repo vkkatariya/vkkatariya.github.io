@@ -1,72 +1,76 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:41f9381ac238e68a9fe40679dec3113a24b4e53ceec28fd5d60d6fc886e922a0",
+  "pageVersion": "sha256:455b751112ef08a789af02ad887277fcf20a7b5b34f0e08254e05261e3f0e58e",
   "claims": [
     {
       "id": "claim_e6e6646918624ed48b6050aaac4114af",
-      "statement": "The portfolio is a static, single-file SPA shipped directly from prototypes/portfolio-combined.html without a build step; the root index.html is a separate splash that redirects to the portfolio URL.",
+      "statement": "The portfolio is a static single-file app shipped directly from prototypes/portfolio-combined.html without a build step, with its page-independent logic organised as unit-tested modules, and the root index.html is a separate splash that redirects to it.",
       "evidence": [
         {
-          "resource": "repo://README.md#L1-L8",
-          "version": "repo-lines-v1:sha256:8fff145ee5a4298a0a5cf37e5ff5313dcef61f72381ac7d584d273ad1798d4b7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FlMjA1YmY5OTE3NDQ4OWI2MTZiY2IzOTYxNDAwYjA5YTlhMWNmMmY1NDQxNTczODRlZmIyZjJjNzMwZWI5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM2OTQ5MjU5ZmIwMmY4MGU1ODIyYzAyNDY5NDEyMzZhYWQzYmVhYmM2ZmMzMWY5NzRmODE3M2ViZTk1MjQ3MyJ9"
+          "resource": "repo://README.md#L1-L10",
+          "version": "repo-lines-v1:sha256:05402637bbb40f3ac5da876a4eca6f96d52107b0cd1f3357c37ddfababcec0b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1OWJjYjRjYmJjM2M4NjAzYWZmYjJhOWVmNTYyNDhlODZjYTUxYTEyNzVhNjlkNDA4NjRjZTVhOTU5NzJiOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3OTg0MDhlOGIxNWZlYjE5MjcwMmRmNWE3ODEyMmU5YWQyNzI1Nzg4YzgxMTE5ZDkwYzg2ODk0YmRjOWQ2NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyMDQ5NDEwOTMyYTdiOTc4YTQwZGZlNjFiMzFiNGY0NjFhODFhMTYxYWUyNDc3ZmVhMDI1MmE5M2M5MzcxNmQifQ"
         },
         {
-          "resource": "repo://README.md#L82-L95",
-          "version": "repo-lines-v1:sha256:c587d6f790cf0b50e42e59ad7a8ad1b1d4925fc4d7e12c5cf0eea0640d600d09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMmVhOGIyNjVlZDU5MDUwMWI0NDJmNzA4NjQwOWJmODg1YTdlNjQxZGVhN2VmMzc0ZjZjMTRhMDNhNWUwOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzZTFkYmQ5ODBiOTdiNzJkZjkzMjkxMDlhNzM4NTg2OGU1NTIyZmY0NzdhNDgwN2JhOTk2YmM1OGI1M2JkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNTEzN2FmN2NhNjIyNzc0YjNhNTRiMDhhODU3NjY5NjNmZDhhYTYwZjU2ZDUzYWIxMmRlMzE3YTY5M2IzNGEifQ"
+          "resource": "repo://README.md#L51-L69",
+          "version": "repo-lines-v1:sha256:835b620aafb54d61bd51cc30958feeda2c82f6c3da7926094a8ddef998a080f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MmQ3NzU3NzMwM2NjYTAxOWY0NGZmYTBiZTRhMDI3MTBlMTc4NjY4MDNhZjMxOGY1MjA2NzAyNGZhOTExM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMjU3OGYzYzZkNTgyM2QwZjUwMTFlYWYxYjQyYTMwOTU2MGJjNjI1MmIwNTQwM2NjMDEyOGQ2MzY2OGY2OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3YmY4N2ZlZDU2MjA4ZDQ2NjRiODg1NzkyNTAwMzgyYTg2MGE2NWFlMzljYzgzODc0NGRmMmYxZmU3NGFhZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNjAxZTUyMTVkMWE5NGQ1N2FkNmY3MmU1OTUzMjE2ZDI3Nzk2MjNkOGMwYjI0YTdlYTY2MmM3OGE4OGMxOTAifQ"
         }
       ]
     },
     {
       "id": "claim_be10266acb6640889fe02f591b73a256",
-      "statement": "Local development should serve the repository over HTTP because the intro splash redirects to an extensionless portfolio URL; http-server resolves it while Python's basic server does not.",
+      "statement": "Local development should serve the repository over HTTP with http-server because the intro redirects to an extensionless portfolio URL that http-server resolves and Python's basic server does not.",
       "evidence": [
         {
-          "resource": "repo://README.md#L82-L95",
-          "version": "repo-lines-v1:sha256:c587d6f790cf0b50e42e59ad7a8ad1b1d4925fc4d7e12c5cf0eea0640d600d09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMmVhOGIyNjVlZDU5MDUwMWI0NDJmNzA4NjQwOWJmODg1YTdlNjQxZGVhN2VmMzc0ZjZjMTRhMDNhNWUwOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzZTFkYmQ5ODBiOTdiNzJkZjkzMjkxMDlhNzM4NTg2OGU1NTIyZmY0NzdhNDgwN2JhOTk2YmM1OGI1M2JkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNTEzN2FmN2NhNjIyNzc0YjNhNTRiMDhhODU3NjY5NjNmZDhhYTYwZjU2ZDUzYWIxMmRlMzE3YTY5M2IzNGEifQ"
+          "resource": "repo://README.md#L12-L26",
+          "version": "repo-lines-v1:sha256:9d67d3f9be3425ac5c3f7b8a4e35a02d21fe786730c41e1983a68fabccf159d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1M2ZiMjQ5MTZhYTk5ZDZkNTdiMTI2NzM1ZDVjZDNlNGJkOWVlNmQwNGU3YTFhYzViYTE5MjNhNGQxMTJhMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZjJiNDY0OTUwZjU2Mzg2NDYyZTk1MDNkMjExNTFmM2ZlZjViNTdhMDYxMjBkZWRmNzBkNTM4NzhmMmZmNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkY2E4OWM0NGM5ZDU1YmE3ZGEwNTk1YmI4MmNjNmZhMmFkMzY4Y2YyMTQ5ODQ1ZmE1MjU2MzNmOTRmYTgwMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1NjJmOTAwYTI0ZjI5ZDY1ZWFjY2VhMTJiYjBlNDg4MTA3NTc4NGFjZWYxODM3YjllNmU1NWM4N2Q5ZWI0NzEifQ"
         }
       ]
     },
     {
       "id": "claim_48c3710178e64f049af87f6b34285105",
-      "statement": "The project validates HTML with htmlhint and browser behavior with Playwright e2e tests, and CI runs both checks on pushes to main and dev and pull requests to main.",
+      "statement": "The project validates HTML with htmlhint, logic with node:test unit tests and browser behaviour with Playwright, and CI runs them on pushes to main and dev and on pull requests to main and dev.",
       "evidence": [
         {
-          "resource": "repo://README.md#L82-L96",
-          "version": "repo-lines-v1:sha256:d9c2b6c8b375f640170654e69edf7266758b849d68467cf8c7eb5d7ec7d2451f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzZTFkYmQ5ODBiOTdiNzJkZjkzMjkxMDlhNzM4NTg2OGU1NTIyZmY0NzdhNDgwN2JhOTk2YmM1OGI1M2JkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1Y2E1YTFiYTc1ZDc1YTc5OTkyN2NlNjdhODI4YzhkMTgxMDJmNTdjNjllYzNmMWI0NTM0Nzc4NmRhNzJhZGUifQ"
+          "resource": "repo://.github/workflows/ci.yml#L1-L59",
+          "version": "repo-lines-v1:sha256:37a10634fc9bd1846f66432166cc95532f15501c95bc2807ab7ed145b2338113:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MTM3NDY0M2ZlZmE5NzI3NDZlMjRjZGZmY2VmZDBjMDBkMDY3ZDRjOTE3ZGU5YzllZjM0Yjc1ODQxMDhjNjgifQ"
         },
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+          "resource": "repo://package.json#L6-L12",
+          "version": "repo-lines-v1:sha256:b3bbcc1ae019fc6dc2a8495ae1fc7a16ecf1bbb32bee18d466608e123a3bd99c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmNTYyZWNmODdlNThiMjc1NDdmZGM2ZjIzYjQ3YjJlMzU3ZDRhN2ZiNjc5ZmRiZWY4ZTQ1NTdmYjFkODIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVkZjViZTI4OGM3MGFjYTYwZGJkZmE3Y2NjNjc1NmI4NjBkNTRlM2MxNjQzNTVhYzAxMmYyZWNkN2RmMmJiOCJ9"
         }
       ]
     },
     {
       "id": "claim_8f4a52c667bb40109b206b67f6516618",
-      "statement": "Vercel and GitHub Pages deploy the public repository files from main, while private /me content is intentionally served separately from a Tailscale-restricted home server and must not be published on either public host.",
+      "statement": "Vercel and GitHub Pages deploy the public repository files from main, while private /me content is intentionally served separately from a Tailscale-restricted home server.",
       "evidence": [
         {
-          "resource": "repo://README.md#L54-L68",
-          "version": "repo-lines-v1:sha256:e43ecb9895467495d9fa8f05435681e097bc476e892de9b5e889d1dbb47cc395:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZmE5YmZmNzVjZTI3OTk4MTIwMDU1MmZlNTNjZThmZDU1NzEzZmMzODMxN2U0YjYwYWM5MzJiYTI1YzRlODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMDZjYmUwNjcxNjI5MDc4YTVhY2E2NzI4OWZiMTFjMWI2YmJiNmJhNzNkNTQ2ZWE4ZGZlNjUzZjFmYTAxMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMzU0NDU5NzNhMjNhZmRlMGFjOTU5NWYyNzdhYWM5ZGQ0MzZjNWY0M2M2Y2Q4YzVmNzI2YTZlOGQ1MmIwNjQifQ"
+          "resource": "repo://.github/workflows/pages.yml#L1-L66",
+          "version": "repo-lines-v1:sha256:9b2ba364409ee62ccd0564192d8666c22f347a15ef7ae6c3847bcfd5497332ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMWRhYThmMThjYTgxODM5NzgzMGZkMTkzYTI0ZDkwMTIxNWI4ZjNlY2U0NzM2MTc4MDNiMmI0NjBjMTc1NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MzQxMzJhMWI5YWUwNmQ4YjQ5YjY1ZTY0YmVhNTExZGQ2MGI5N2NkYjJhNDM1ZTQ2ZDAwYjIwYjUwODJjZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4OWUxNDFiNTU0N2YxNDJmNmRlN2Y2YmUyZDE2MWJhOTlmYTQwMzU1Njg1ZjdiZTA4M2FlMTFlMDExYTM4MmMifQ"
         },
         {
-          "resource": "repo://README.md#L96-L109",
-          "version": "repo-lines-v1:sha256:24bf816f6aae3067db10097d25b0d0c4e29d9ed912594986544251e3d4e23cfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MDMxOWE5ODZkMjc2N2I1OGY5YjJkNGU0YmExZDFiMGU4NzA2ZWM3YmRlZDRmYWZjNzczN2FiYzgwMjUyY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMTRjNGU4MzhlMGMxZGFkYzU5YjI4OWE3NWFkNGUwNDI0YjZiM2NlN2ZiMDk3ZWVlNGU4NjAwMmVmNjE0YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0OGY0NmRmNWM1NzljZmFmYTk0NzU2ZTNlOGQxOTkyYzA0ZTU5ZmM5YzM1N2Q4MzU2ZGQxN2JjMDYyNGJiZDMifQ"
+          "resource": "repo://README.md#L100-L113",
+          "version": "repo-lines-v1:sha256:bb638e24a73543433de4eb210b81960767fe5c1dc4cce265863f2e234a44a2ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3OGExNzRmNTM0N2E0YTZiNWU5N2FiMzJhZGNhYzg1MWRmMDg1MmI4NTdiNTNlNmIyYzkzZjY1YTcwMmI0ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODQzYWIwYjlkYzM1MWM5YjNjYjc1MGVlMWJiYzkzZDNlZmVhZjExMDQ4OTYzMzc2NmRhOTdhMDIwYWU4YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZGU2NzI3MTNlMTk3OWUxYmNlNTUxNGRlMjk4NzhjZmZjMThmNDU1ZjcyM2NjZDE5YjllNTA5MjQwYzAwMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNWRkZDljZTYyMmIxYjlhMmQ5ODhhNGE5Mjc4M2I5NzU1OTczY2M1MmNjZjk0ZDYwOTNkNWM2OTczNDg4YzgifQ"
         }
       ]
     },
     {
       "id": "claim_e7018ffee958459ca254917201ce6858",
-      "statement": "Contributor workflow routes work through feature/fix/docs branches to dev, then release to main through a pull request; main is the deployment branch.",
+      "statement": "Contributor work goes through feature, fix and docs branches into dev and is released to main by pull request; main is the deployment branch.",
       "evidence": [
         {
-          "resource": "repo://README.md#L92-L96",
-          "version": "repo-lines-v1:sha256:892c0d3a614574fd17e2bc4670c0b6d77e2e5e3367c9d8fb0ae4d08f7b19a057:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg1ODlmNWM5ZGU2ZGY0MGQzY2NiNjQ5MWY2NGI5NDM3MDRhMDIxZjU1MTQ0Y2MwMjIxNDdjOTU5YThkMTc0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVjYTVhMWJhNzVkNzVhNzk5OTI3Y2U2N2E4MjhjOGQxODEwMmY1N2M2OWVjM2YxYjQ1MzQ3Nzg2ZGE3MmFkZSJ9"
+          "resource": "repo://CLAUDE.md#L128-L193",
+          "version": "repo-lines-v1:sha256:e74a6766f0576fc99d60a4b6bae84a75808d83f5006d92ada4b8e968d02ab6a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjcxNGM1MjA4OTU2NzFmODQzMWFjNjhlZmJiMzRjNzZhNTg5MDVhM2I3NzVkZjA2MTY1YmJkZWQ1OTZiMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1MzNhYjA2MzgyNjc2OWE1MGMyNDgzNzhhNGI4YjgwOWMyOTk2ZDA3NDZkYjE1ZjkwYzBkNmEzM2QzZmVmMWYifQ"
+        },
+        {
+          "resource": "repo://README.md#L138-L145",
+          "version": "repo-lines-v1:sha256:ba69eb462e1cc26fecc13a7c97201b36704ff0e2ad0f04384f1c37ba04560e8a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRlNmViMjJjOTFhZDQyYzQ4Y2UzNjc5NzRmYjdmYjY3ZWNiYjU4ZTQyMGRjYzQ0NmQzZjQyN2Q0M2U5Njg0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNlZDY5MWYwMDBhOWVmYjhjMzY3MDQ0M2Y2MDZiMzJjZDUzZmIwZjE5NjJiMTlkYzdlNzZhNGZjNGJiNmY5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM3MzU0ZTIxMGFkOGZmYzVlMjI3ZmE1YmM5MTk5NzhiZDk5NTA0OTY1YjE3ZDhkOWI1YjYyZDk2OTFkNjUyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTllMmU0ZWYxMzliYzVkOWM0NzZkZDgyMmFjMjM4Y2JjODc3YzAxMjM4MzlkNTdjYmQ0NDVhMzc5OWY4OWQzNCJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T14:54:45.447Z"
+    "at": "2026-12-06T20:47:10.280Z"
   }
 }

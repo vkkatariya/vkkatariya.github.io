@@ -1,4 +1,4 @@
 # Files
 
-- [Editing the portfolio and resume prototypes](editing-the-portfolio.md) - Safe maintenance workflow for the static HTML portfolio, its visual conventions, resume variants, intro redirect, and Vercel redirects. Explains which artifacts are authoritative and how to verify affected routes and rendering.
-- [User-facing application workflow](user-facing-application.md) - Explains the browser path from the portfolio splash to the static SPA, its section navigation and standalone project links, and the separate Tailscale-only boundary for private /me content.
+- [Editing the portfolio](editing-the-portfolio.md) - How to change the single-file app, the intro splash, the resume pages and the redirects safely - what to read first, where logic belongs, the rules that prevent past mistakes, which checks to run, and the branch, commit and DEVLOG conventions.
+- [User-facing application](user-facing-application.md) - What a visitor can do on the site - arrive through the intro splash, move between the five sections, use search, tick roadmap topics, change theme and glass, turn on game sounds and play with the home widgets - and which of those choices are remembered in the browser.

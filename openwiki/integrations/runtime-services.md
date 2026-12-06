@@ -1,14 +1,18 @@
 ---
-type: integration overview
-title: Runtime Services and Integrations
-description: Maps the external services used by the public portfolio, their configuration and trust boundaries, and what happens when they are unavailable. Distinguishes runtime dependencies from outbound links and deployment infrastructure.
-tags: [integrations, runtime, configuration, deployment]
+type: integration
+title: Runtime services and external dependencies
+description: What the page contacts or links at run time (Google Fonts, Vercel analytics scripts, outbound links), what it does not (no API calls, no backend, no secrets), and which services only act at build and release time (CI, the manual OpenWiki workflow).
+tags: [runtime, external-services, google-fonts, vercel-analytics, ci, privacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T14:26:02.025Z
+    at: 2026-12-06T20:47:10.280Z
 sources:
-  - id: openwiki-source-e4be9c2230d19dd6026c1bb4
-    resource: repo://.env.local
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-39c3295efc089133e87a9c80
+    resource: repo://CONTEXT.md
+  - id: openwiki-source-f8d10828394c4129061d5b0e
+    resource: repo://index.html
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-c00d0aeb417e6e95db7cab19
@@ -17,43 +21,51 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-55831e92f29f8b3e9d43f58b
     resource: repo://vercel.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T14:26:02.025Z" }
+generated: { by: "claude-code", at: "2026-12-06T20:47:10.280Z" }
 ---
 
-# Runtime Services and Integrations
+# Runtime services and external dependencies
 
 ## Runtime profile
 
-The public portfolio is a static, single-file HTML application with no server-side runtime, API routes, or build step. Its core navigation, search, theme selection, and roadmap progress work in the browser; roadmap progress and theme preference use browser `localStorage`. There is no application credential configuration: the tracked `.env.local` is Vercel CLI workspace state containing an OIDC token, not an application setting. Treat it as sensitive operational material and never copy the token into documentation, client code, or a public deployment.
+The public site is static: no server-side runtime, API routes or build step. The app itself makes no network requests of its own: there is no `fetch`, `XMLHttpRequest`, WebSocket or beacon call in the page scripts, and the CSP's `connect-src 'self'` would block one. Search, theme, glass, sound, the roadmap and every game run entirely in the browser, and visitor state stays in `localStorage` (and the intro's visit flag in `sessionStorage`). The word "WebSocket" in the page only appears in project descriptions of other apps. [Portfolio HTML](../../prototypes/portfolio-combined.html#L10-L80) [vercel.json](../../vercel.json#L72-L80) [README](../../README.md#L8-L10)
 
-The main external runtime dependency is Google Fonts: the page preconnects to `fonts.googleapis.com` and `fonts.gstatic.com` and loads its font stylesheet. If these services are blocked or unavailable, text falls back through CSS font stacks; the application itself remains usable. Other remote URLs are links the visitor may follow, not services required to render or operate the SPA. These include GitHub project/profile links, learning resources, and the private-site URL.
+## What the browser loads from third parties
 
-## Boundaries and lifecycle
+| Dependency | Where | Effect if blocked |
+|---|---|---|
+| Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | preconnect and a stylesheet link in the app and the intro splash | text falls back through the CSS font stacks; the app stays usable |
+| Vercel Speed Insights and Web Analytics (`/_vercel/speed-insights/script.js`, `/_vercel/insights/script.js`) | deferred scripts in the head of the app and the splash | measurement only; they are served from the same origin and exist on Vercel deploys, not on GitHub Pages |
+
+Everything else is self-contained: icons are inline SVG (no icon CDN), the game sounds are synthesised with WebAudio (no audio files), and images are local assets. [Portfolio HTML](../../prototypes/portfolio-combined.html#L138-L142) [Portfolio HTML](../../prototypes/portfolio-combined.html#L163-L165) [index.html](../../index.html#L43-L50) [README](../../README.md#L48-L49)
 
 ```mermaid
 flowchart TD
   Visitor["Visitor browser"] --> App["Static portfolio HTML"]
-  App -->|"font stylesheet request"| Fonts["Google Fonts"]
-  App -->|"read and write preferences"| Storage["Browser localStorage"]
-  App -->|"optional outbound navigation"| Links["GitHub and resource sites"]
-  Links -.->|"not an application API"| App
-  Vercel["Vercel static hosting"] -->|"serves files"| Visitor
+  App -->|"font stylesheet"| Fonts["Google Fonts"]
+  App -->|"deferred scripts, Vercel only"| Analytics["Vercel analytics"]
+  App -->|"read and write preferences"| Storage["Browser storage"]
+  App -->|"user-clicked links"| Links["GitHub and resource sites"]
+  Vercel["Vercel"] -->|"serves files"| Visitor
   Pages["GitHub Pages mirror"] -->|"serves files"| Visitor
 ```
 
-The diagram separates page-time browser dependencies and optional navigation from the deployment systems that publish the static files. Hosting failures affect reachability, while an external font failure affects presentation only; there is no backend integration whose outage can block application data operations.
+## Outbound links are navigation, not APIs
 
-## Configuration ownership and operations
+GitHub repositories, learning resources and project pages are plain anchors that open in a new tab with `rel="noopener noreferrer"`; the page does not call their APIs. The home activity grid is decorative and is not backed by a data feed. Standalone project apps run on their own private hosts and are described, not embedded. [Portfolio HTML](../../prototypes/portfolio-combined.html#L4103-L4103) [Portfolio HTML](../../prototypes/portfolio-combined.html#L4147-L4147) [README](../../README.md#L34-L34)
 
-`vercel.json` configures Vercel as a static deployment (`framework: null`, repository root as output, clean URLs) and defines compatibility redirects for older prototype and resume URLs. It does not configure application secrets or external API credentials. The README documents Vercel deployment of the public site and a GitHub Pages mirror, both from repository content.
+## Configuration and secrets
 
-The private `/me` content is deliberately outside these public deployments. The public SPA's `#pg-me` is an information card that says the private site is reachable only from the tailnet (it no longer links to it); actual private content is served from a home server protected at the network layer with Tailscale, as described in the README and `homelab-configs/me-tailscale-caddy.conf`. It is not protected by client-side authentication in this app. The home-server route and its access policy are an independent operational boundary: a failed/private-only service does not supply content to the public SPA, and publishing private content to either public host would violate the boundary.
+`vercel.json` configures Vercel as a static host (repository-root output, clean URLs, redirects, response headers) and carries no application secrets or API credentials. The app has no environment-variable contract. Local environment files (`.env`, `.env.local`) are git-ignored and listed in `.vercelignore`, so they never ship; treat any such file as sensitive and do not document its contents. [vercel.json](../../vercel.json#L1-L5) [.gitignore](../../.gitignore#L12-L12) [.vercelignore](../../.vercelignore#L22-L22)
 
-There is no integration-specific test suite for remote services or credential rotation. Repository checks are HTML linting and Playwright browser tests; the README describes their local commands and CI coverage. Since these integrations are static references rather than API clients, meaningful verification is to check the rendered page and links, font fallback, local browser storage behavior, and deployment/redirect configuration. See [Deployment Model](../architecture/deployment-model.md) and [User-facing Application](../workflows/user-facing-application.md) for related hosting and browser behavior.
+The private `/me` content is deliberately outside the public deploys; the in-app `#pg-me` card only says that the private site is reachable from the tailnet and does not link to it. Access control lives at the network layer on the home server. See [Hosting and network gating](hosting-and-network-gating.md). [Portfolio HTML](../../prototypes/portfolio-combined.html#L6208-L6215) [CONTEXT](../../CONTEXT.md#L55-L70)
 
-## Evidence notes
+## Build-time and release-time services
 
-- The application shape, local storage features, and excluded private content are documented in the [README](../../README.md).
-- The static hosting and legacy redirects are declared in [`vercel.json`](../../vercel.json).
-- Font loading and external links are visible in [`prototypes/portfolio-combined.html`](../../prototypes/portfolio-combined.html).
-- `.env.local` is local Vercel CLI token state; it is not an application environment-variable contract.
+These act on the repository, not on visitors:
+
+- **GitHub Actions**: `ci.yml` (lint, unit and end-to-end jobs), `devlog.yml` (requires a DEVLOG entry on pull requests), `pages.yml` (mirror deploy and smoke test) and `openwiki-update.yml`. See [Testing and release](../operations/testing-and-release.md).
+- **OpenWiki update workflow**: manual dispatch only. Its daily schedule was removed because the provider login has no unattended equivalent and no CI credentials are configured; it would otherwise fail every day once on `main`. When it runs it installs a pinned `openwiki` version and opens a pull request that touches only the wiki and its agent-file blocks. [OpenWiki workflow](../../.github/workflows/openwiki-update.yml#L1-L7) [OpenWiki workflow](../../.github/workflows/openwiki-update.yml#L30-L32)
+- **Vercel**: builds nothing (`framework: null`), publishes files, and posts a preview deployment comment on pull requests.
+
+There is no test suite for remote services or credential rotation because the site has none to test; repository checks are HTML lint, `node:test` unit tests and Playwright. [package.json](../../package.json#L6-L12)

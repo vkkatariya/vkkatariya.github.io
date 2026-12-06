@@ -1,71 +1,85 @@
 ---
 type: workflow
-title: Editing the portfolio and resume prototypes
-description: Safe maintenance workflow for the static HTML portfolio, its visual conventions, resume variants, intro redirect, and Vercel redirects. Explains which artifacts are authoritative and how to verify affected routes and rendering.
-tags: [portfolio, prototypes, workflow, validation]
+title: Editing the portfolio
+description: How to change the single-file app, the intro splash, the resume pages and the redirects safely - what to read first, where logic belongs, the rules that prevent past mistakes, which checks to run, and the branch, commit and DEVLOG conventions.
+tags: [workflow, editing, conventions, testing, git-workflow]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T14:54:45.447Z
+    at: 2026-12-06T20:47:10.280Z
 sources:
+  - id: openwiki-source-251ae334dd66fa8a8672a077
+    resource: repo://.github/workflows/devlog.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-a2371d6362e5db4bc834ad03
     resource: repo://CLAUDE.md
   - id: openwiki-source-f8d10828394c4129061d5b0e
     resource: repo://index.html
-  - id: openwiki-source-eac8842841e0eba9e400dd52
-    resource: repo://prototypes/resume/resume-dark.html
-  - id: openwiki-source-221fbb4f7c039d641575d9f1
-    resource: repo://prototypes/resume/resume-v1.html
-  - id: openwiki-source-c1e66d7962e0bcbc210a34f9
-    resource: repo://prototypes/resume/resume-v2-dark.html
-  - id: openwiki-source-8b8891c6d1a2f5ee967fee89
-    resource: repo://prototypes/resume/resume-v2.html
-  - id: openwiki-source-9ec782b17a92b1501a3def90
-    resource: repo://prototypes/resume/resume-v3-dark.html
-  - id: openwiki-source-42d389a008937d380298c161
-    resource: repo://prototypes/resume/resume-v3.html
+  - id: openwiki-source-c00d0aeb417e6e95db7cab19
+    resource: repo://prototypes/portfolio-combined.html
   - id: openwiki-source-18b3e09543d9aec927479a89
     resource: repo://prototypes/resume/resume.html
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+  - id: openwiki-source-b3f11f7e818953f422d7bab5
+    resource: repo://tests/unit/_loader.mjs
   - id: openwiki-source-55831e92f29f8b3e9d43f58b
     resource: repo://vercel.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T14:54:45.447Z" }
+generated: { by: "claude-code", at: "2026-12-06T20:47:10.280Z" }
 ---
 
-# Editing the portfolio and resume prototypes
+# Editing the portfolio
 
-## Identify the artifact before editing
+## Read first, then identify the artifact
 
-The deployed portfolio is currently a static, hand-maintained HTML prototype, not an application with a compilation pipeline. The principal portfolio surface is `prototypes/portfolio-combined.html`; its pages are presented within that combined prototype. Treat this file as the primary source of truth for portfolio page behavior and styling rather than editing a historical standalone route. `index.html` is a separate intro splash which forwards visitors to the combined prototype; it is not the portfolio itself. The root Vercel configuration declares no framework build (`framework: null`) and publishes the repository root (`outputDirectory: "."`).
+Before meaningful work an agent reads `CONTEXT.md`, the latest entries of `tasks/DEVLOG.md`, `tasks/todo.md` and `tasks/lessons.md`, and states what it understood. A session ends with a new DEVLOG entry at the top of `tasks/DEVLOG.md`; a pull request without one fails the DEVLOG check. [CLAUDE](../../CLAUDE.md#L7-L14) [DEVLOG check](../../.github/workflows/devlog.yml#L1-L28)
 
-Resume pages are standalone HTML files under `prototypes/resume/`. The directory contains the base `resume.html`, a dark counterpart, and numbered v1/v2/v3 variants including dark versions for v2 and v3. Check the exact existing files and route mappings before adding or removing a variant; these are distinct served documents, not routes in the combined portfolio SPA.
+Decide which artifact a change belongs to:
 
-For context on the broader runtime and visual tokens, see [Application and Runtime](../architecture/application-and-runtime.md) and [Design System](../concepts/design-system.md). For validation conventions, see [Tooling and Validation](../operations/tooling-and-validation.md).
+| Change | File |
+|---|---|
+| Any section, widget, style or behaviour of the site | `prototypes/portfolio-combined.html` (the file that ships) |
+| The intro animation and hash forwarding | `index.html` |
+| The resume | `prototypes/resume/resume.html` or `resume-dark.html` (two standalone A4 pages) |
+| A moved or renamed URL | `vercel.json` redirects |
+| Something that must not be published | `.vercelignore` (and keep it out of git if private) |
+
+Background is in [Application and runtime](../architecture/application-and-runtime.md) and [Visual design system](../concepts/design-system.md).
+
+## Where logic belongs inside the app
+
+The page-independent behaviour lives in small factory modules in the `glass-restore`, `sfx-js` and `vk-core` scripts; the main script only wires them to the DOM. Put new logic that does not need the page into `vk-core` as a factory with injected dependencies (storage, synth, random source), expose it on `VKCore`, and add a `tests/unit/*.test.mjs` file beside the others. Anything persistent goes through the Preference Store; theme and glass changes go through Appearance; page changes go through `showPage` (the route coordinator), never by toggling classes by hand. See [Core modules](../architecture/core-modules.md). [Portfolio HTML](../../prototypes/portfolio-combined.html#L6242-L6248) [Portfolio HTML](../../prototypes/portfolio-combined.html#L7700-L7702)
+
+## Rules that prevent known mistakes
+
+These come from `tasks/lessons.md` and are summarised in `CLAUDE.md`:
+
+- Before changing a CSS property, grep for duplicate selectors at the same specificity; the later rule wins.
+- Map the real layout with a `getBoundingClientRect()` sweep before touching the widget grid, and prefer HTML auto-placement over explicit grid lines.
+- Do not add hover to layout-only wrappers.
+- Never place `position: fixed` elements inside a transformed element, and re-observe `IntersectionObserver` targets after `showPage()` makes a page visible.
+- For any element you fix, grep the whole file for every script that writes to its id; the last one to run wins.
+- Add no external dependencies without asking, and never expose `/me` content on a public host.
+- Browser overrides in the Playwright config belong under `launchOptions`, not directly under `use`.
+
+[CLAUDE](../../CLAUDE.md#L324-L349) [Lessons](../../tasks/lessons.md#L8-L20)
 
 ## Change workflow
 
-1. **Trace the user-visible route.** Determine whether the change belongs in the combined portfolio, the splash (`index.html`), a resume document, or a redirect. Search `vercel.json` and the relevant HTML for links, IDs, navigation, and shared styles before editing.
-2. **Preserve the static-site contract.** Do not introduce assumptions about a build output or framework transformation: Vercel serves the repository root and the HTML artifacts are directly addressable. Keep relative asset URLs valid from the document's location, especially for files nested under `prototypes/resume/`.
-3. **Follow the established visual language.** Consult the CSS custom properties and theme behavior in the combined prototype when changing its visual system. The intro repeats a deliberately limited subset of the design tokens in its inline CSS; if changing a shared token or theme convention, check both locations rather than assuming the splash inherits styles. Keep dark/light behavior, responsive layout, and reduced-motion handling aligned with the edited surface.
-4. **Keep routes intentional.** `vercel.json` uses non-permanent (307) redirects for legacy prototype URLs and resume aliases. When moving/renaming a document, update the mapping so the old URL resolves to the intended current artifact. Do not point a resume alias at the portfolio SPA or silently remove a compatibility route. Preserve `cleanUrls` behavior and verify the final destination including any SPA hash.
-5. **Review the complete diff and affected surfaces.** Check for broken links, duplicate IDs, missing assets, unintended inline style divergence, and any outdated route references. Do not edit generated or unrelated prototype/archive material merely because it is adjacent.
+1. Branch off `dev` as `feat/<name>`, `fix/<name>`, `docs/<name>`, `chore/<name>`, `perf/<name>`, `style/<name>` or `refactor/<name>`; never name a branch after an agent or tool.
+2. Make the smallest change that does the job; trace the visible route first (page, hash, redirect, nav link, shared ids).
+3. Run `npm run lint:html`, `npm run test:unit` and the relevant Playwright specs, then the full `npm test` before pushing; after a small isolated edit a targeted spec is enough. Check both themes, narrow and wide viewports, keyboard focus and reduced motion.
+4. Commit as `<type>(<scope>): <description>` with no AI attribution lines; confirm the branch and review `git diff --staged` first.
+5. Add the DEVLOG entry, open a pull request into `dev`, and release through `dev` to `main`. See [Testing and release](../operations/testing-and-release.md).
 
-## Intro and navigation behavior
+[CLAUDE](../../CLAUDE.md#L128-L193) [AGENTS](../../AGENTS.md#L118-L125)
 
-The splash uses `index.html` to render its own themed intro, then forwards to `/prototypes/portfolio-combined`. Its script maps only the recognized `#home`, `#projects`, `#roadmap`, and `#about` hashes through to the portfolio. `/#stay` is an explicit preview escape hatch that leaves the intro visible. On the first visit in a tab session it plays the short animation and redirects; later visits in that tab skip it using `sessionStorage` key `vk-intro`. If storage is blocked, the intro still plays. The splash reads `localStorage` key `vk-theme` to apply the light theme when selected, otherwise remains dark; storage access failure is handled by retaining the default. The logo link itself is also a direct entry point. Its no-JavaScript fallback redirects after two seconds, while JavaScript controls normal forwarding and hash handling.
+## Intro splash and redirects
 
-When editing this flow, preserve the distinction between preview (`#stay`) and forwarding hashes, the `location.replace` navigation behavior, and the reduced-motion path. Check the intro's canonical URL, prefetch, no-JS redirect, and logo href together if the portfolio destination changes.
+The splash forwards only the five section hashes (`home`, `projects`, `roadmap`, `about`, `me`), keeps `/#stay` as a preview that does not redirect, skips the intro for a repeat visit in the same tab, honours reduced motion, and has a `<noscript>` fallback; keep those paths intact when editing it. It repeats a small subset of the design tokens in its own `<style>`, so a theme or token change has to be made there too (it reads the saved theme itself and adds `html.light`). [index.html](../../index.html#L36-L39) [index.html](../../index.html#L51-L82) [index.html](../../index.html#L128-L147)
 
-## Resume and redirect lifecycle
+`vercel.json` keeps 13 non-permanent redirects for moved URLs: the old portfolio prototype names go to the app, the retired `resume-v1`, `-v2` and `-v3` (and dark) URLs go to the two surviving resume pages. When a document moves, update the mapping so the old URL lands on the intended page, and test the redirect target including any hash. [vercel.json](../../vercel.json#L5-L71)
 
-Resume aliases in `vercel.json` direct old root-level-style paths to matching documents below `prototypes/resume/`; the basic `/prototypes/resume` and `/prototypes/resume-dark` routes map to the corresponding base files, while numbered aliases map to v1/v2/v3 files. These redirects are 307, allowing the route target to be changed without asserting permanent browser caching. Update document links and redirect entries as one change when a variant is renamed. Avoid inventing a variant URL unless its destination file exists.
+## Running it locally
 
-The redirect table also preserves legacy standalone portfolio paths by routing them to the combined SPA, sometimes with a section hash (for example about, projects, roadmap). Test that the path, status/redirect target, and hash destination remain appropriate after changing a page name or section identifier.
-
-## Focused verification
-
-The repository's current workflow documents opening `prototypes/portfolio-combined.html` directly in a browser; a local HTTP server is useful when checking real URL behavior and relative assets:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then inspect `http://localhost:8080/prototypes/portfolio-combined.html`, the intro at `/`, and the affected resume HTML route. Browser-check both themes where applicable, narrow and wide viewports, keyboard/focus behavior, reduced-motion behavior, and browser-console/network failures. For the intro, explicitly check `/#stay`, a supported hash such as `/#projects`, first-visit versus repeat-visit behavior, and storage-disabled fallback. Validate the Vercel redirects against `vercel.json` and the actual destination files; local static hosting does not itself emulate Vercel redirect rules. Run the relevant repository smoke tests when they cover the changed surface, but do not treat a successful static HTML open as verification of redirect configuration.
+Serve with `npx http-server . -p 8080 -c-1` and open `http://localhost:8080/prototypes/portfolio-combined`. Do not use `python3 -m http.server` or open the file directly for anything involving the splash: the intro redirects to an extensionless URL that only `http-server` resolves. See [Tooling and validation](../operations/tooling-and-validation.md). [README](../../README.md#L12-L26)

@@ -1,62 +1,104 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a0d60e88f529c01eb77da0a3dd1ad8210f463935f45b8706317780a058476757",
+  "pageVersion": "sha256:75c08b5a187f60dbbc0766a8d38498019f5b5e1f713b76f0561b75bd61222ab4",
   "claims": [
     {
       "id": "claim_428187620a5e4b7d8269990330513ff1",
-      "statement": "The package scripts define a no-op build command, an HTMLHint command covering prototype and root index files, and test/test:e2e aliases that both run Playwright.",
+      "statement": "The package scripts define a no-op build, an HTMLHint command over prototype, resume and root index files, a node:test unit command, and test and test:e2e aliases that both run Playwright.",
       "evidence": [
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+          "resource": "repo://package.json#L6-L12",
+          "version": "repo-lines-v1:sha256:b3bbcc1ae019fc6dc2a8495ae1fc7a16ecf1bbb32bee18d466608e123a3bd99c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmNTYyZWNmODdlNThiMjc1NDdmZGM2ZjIzYjQ3YjJlMzU3ZDRhN2ZiNjc5ZmRiZWY4ZTQ1NTdmYjFkODIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVkZjViZTI4OGM3MGFjYTYwZGJkZmE3Y2NjNjc1NmI4NjBkNTRlM2MxNjQzNTVhYzAxMmYyZWNkN2RmMmJiOCJ9"
         }
       ]
     },
     {
       "id": "claim_e12a17de956b428d8d7470f4c0d8e51b",
-      "statement": "HTMLHint is configured through .htmlhintrc with structural and naming rules plus explicit exceptions, and linting covers only the paths enumerated by the package script.",
+      "statement": "HTMLHint is configured through .htmlhintrc with seven structural and naming rules, and linting covers only the paths enumerated by the package script.",
       "evidence": [
         {
-          "resource": "repo://.htmlhintrc",
-          "version": "repo-file-v1:sha256:d6eab1390edccff69c5355dfc63324452be374aa5bbf419f62bdc933327fd0c9"
+          "resource": "repo://.htmlhintrc#L1-L9",
+          "version": "repo-lines-v1:sha256:d6eab1390edccff69c5355dfc63324452be374aa5bbf419f62bdc933327fd0c9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+          "resource": "repo://package.json#L11-L11",
+          "version": "repo-lines-v1:sha256:e12149997c419fd6f2cf2f18594ef13713f3cd31d8fc55773f4a5eb74dbc9c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEyMTQ5OTk3YzQxOWZkNmYyY2YyZjE4NTk0ZWYxMzcxM2YzY2QzMWQ4ZmM1NTc3M2Y0YTVlYjc0ZGJjOWM1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEyMTQ5OTk3YzQxOWZkNmYyY2YyZjE4NTk0ZWYxMzcxM2YzY2QzMWQ4ZmM1NTc3M2Y0YTVlYjc0ZGJjOWM1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJiNGI2ODYzYjY2MDVhMGFhYzkzMDczZTVkNjk2MzdlNmUwYTAzM2NkZmJlMDFkYWM4YjdiYzFjOGNhNzllNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDcxYjNlMTJiOTJmM2ExMWMxNWY4YWQyNWY0Zjc4NjRmMWEyMDVkMmJlNTE2MTAyZjA3MmVhY2FmYTM4MWZkMCJ9"
         }
       ]
     },
     {
       "id": "claim_3597723b982640688fcd5ec9e7f9d3ce",
-      "statement": "Playwright configuration controls test discovery, Chromium execution, a local HTTP server on port 4173, readiness/reuse behavior, and trace capture on retry.",
+      "statement": "The Playwright configuration discovers tests under tests/e2e, runs a single Chromium project, starts a local http-server on 127.0.0.1:3000, reuses an existing server only outside CI, and records traces on the first retry.",
       "evidence": [
         {
-          "resource": "repo://playwright.config.js",
-          "version": "repo-file-v1:sha256:1bcabfc79f9244c84274f030405aeeb8874b7771d5cf43bd776fd569af2c75ca"
+          "resource": "repo://playwright.config.js#L7-L31",
+          "version": "repo-lines-v1:sha256:408215e5ed187b57d97c3326f62ed6b11887236eaed78a041b6b9627c773dedc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3OWQyMjM0Nzk1ZDAzMzA1MjlhOTk5MzNiZmI2MzhlZGFhMmFhZmZiOGViOWFmNWZjN2U3OTc5M2MyZDc4ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMzYyNWFiNjI3YWUwMjhkM2E3YWY4MmU4ZWIyMzE5OWY4MjI4YTZlOTE3MDQ5MTQ4MDMzMWFmNTUyYzg0MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_601d53f4425d42798fb45dd273a8b576",
-      "statement": "The Playwright suite includes end-to-end tests in the e2e directory.",
+      "statement": "The Playwright suite consists of six spec files in tests/e2e plus a shared support module.",
       "evidence": [
         {
-          "resource": "repo://tests/e2e/index.spec.js",
-          "version": "repo-file-v1:sha256:afe48943ed54d2341a9c165ef70226d677474b8a7ecc3fbba4528c0f9cbc6f2d"
+          "resource": "repo://tests/e2e/index.spec.js#L1-L10",
+          "version": "repo-lines-v1:sha256:b425d133547da532e065edeffbb3df3c5f0682c3a22f5508cc9fcdbd2424ca89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YWU3NjVlMTE0YmE5Y2VjMGFkNmQ0MzAyMGUzYzFlNmM4OTcwZjczNTdlNmViNjEzYTM1YTk2ZjdkMGNiYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMjAzNTU1M2M4ODdjNWQwZmY3MWZhNjUwNDVkNGY3ZGU5YzBmOTFiMzIwNzgwZmFkY2MzZjExZjg3M2I3ZTUifQ"
         },
         {
-          "resource": "repo://tests/e2e/phone-and-legacy.spec.js",
-          "version": "repo-file-v1:sha256:8fb08b467d5ce530b4765dfaeb66a2743350989ed4a21cfde31bd4b13485627e"
+          "resource": "repo://tests/e2e/spa.spec.js#L1-L10",
+          "version": "repo-lines-v1:sha256:9ab4b7491c41c77fd91b0a023d27c7e218b2aeb62938a8d484757b490006af75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZWNlNjFlNzkyZjE1OGQzZGFmMzIzYzUyMjJjMmI3YzkwYTEyOWUwMzIwZTJmN2FhOTNmNTBmMTAyYzJjNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MTVkMmQ2NGIwNGM0MjhlMGY2NGU0YWI5ZWFmNDY0MTcyNWVjYWU2MjNjOWJiZTlhZTcwZmEzY2MyMjEyZGQifQ"
         },
         {
-          "resource": "repo://tests/e2e/spa.spec.js",
-          "version": "repo-file-v1:sha256:66a38c3efefdd8f630ef49eb77efb2139928f2b12acd78c6c73dc1afa2bfc97a"
+          "resource": "repo://tests/e2e/support.js#L1-L61",
+          "version": "repo-lines-v1:sha256:5c9f19b10f680f019fccddcdda02345dd2f510783f8c872382de0d13eebd1937:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85b104af0fde4301969357fd043c6c85",
+      "statement": "A third-party skill collection of about 40 skills is installed under .agents/skills, locked by commit and hash in skills-lock.json, symlinked into .claude/skills and excluded from deploys through .vercelignore.",
+      "evidence": [
+        {
+          "resource": "repo://.vercelignore#L21-L22",
+          "version": "repo-lines-v1:sha256:a8bdddf1d2be4d52c3c9d0d6f69f564679bed832ae0583cd5ecc7c450e2a3135:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczNGNjNjFiZmYxYWZkNmNjMjRjYzBjMjRjYTlkYzEyMDhlMjI2MThkOTE2OGMzYTRkNjdhNTgwNTMwY2RhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzExOTBhMTY1YjQ2YWUxMDE2YzEzYmE3YzllNTcxZTcxNDkwMWU2YjJkNTU0Zjk0Yjc0NDFhOGU3ZmZjZmY2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI3OGI2NjU4YTAwYjg4MzI3MzFlNWY0ZGZkYzViMzlmNGU2OGM5NDE5YWM2NTMzNmI2MzUzMTJhYzNjMmE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGFhYWViN2Q2Yjc4ZDZiNGI3NWVhYzNhYTNmOTBjMmYyMWUyZjI2M2IyOGUwNDY2MTUxNDY5MTMwZTIxZjNkMyJ9"
+        },
+        {
+          "resource": "repo://skills-lock.json#L1-L10",
+          "version": "repo-lines-v1:sha256:404416f0ddccd61cf1218b922785fa2a29592fab486fa8d6831d405ae48f8956:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNjUzNDIzOGYyMmE5YzhkZDkyZTNlOGQ4YmI4MjVmYzc0NTU0NmYwNWJhMTMwMTliZTljMTMwZmNjOWMwMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyYWFiYzc4Y2RmOWRkZmZjZDIzOThiZGMwNjgwNmZiYmYyMmJhNWYxY2U4Y2EzY2U2NDM1YWVkOTk2ZDQ0MDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c23cf060e6d41d1b2aea1973cbdc336",
+      "statement": "A SessionStart hook runs npm install only in remote Claude Code environments.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/hooks/session-start.sh#L1-L14",
+          "version": "repo-lines-v1:sha256:3d8e3e72c3a09aeffaf9fd2996b016029373dcfd2ca075e7ad42c710862c5bf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZTFlYTMyNzE1NGYzODcwMmMzY2ExNjc2NjE5ZGMxNTVjYmMzYjc5NzRhNDZkZDc4OWUzMGI0YmJhNjhjN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.claude/settings.json#L1-L14",
+          "version": "repo-lines-v1:sha256:ef056e55192969b7dfa2e7286657886425112eb7c8de4a55ea55f0ffa5ce7e06:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_896ed8d47ef8402c83dd24fe2c60598d",
+      "statement": "The OpenWiki workflow is manual dispatch only, installs a pinned openwiki version, and opens a pull request touching only the wiki and agent-file paths.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L32",
+          "version": "repo-lines-v1:sha256:d79ed0e554d28f56f014008e72da05c2b84488e9a0963b49c18a45c625589cf3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NjA4NjAzYTcxZGVmNmExOWU2NTQ3MjQyNGZhZjQ3MDg5MzBhYzRlNjYyNmY5OWIwNmU1ZjhhZDBkYWU1ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNzY5ZDI5MmFhYTAwYzJkM2QwMjcwZGZjOTIyMzg2YTBkZTRkYTM4YzkwNzAwNTU4ZWIyMzJiOGRiMmI3YjcifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L56-L70",
+          "version": "repo-lines-v1:sha256:d5baada9b4741dadddeaf2968861463b87937c611ccf7edd357ef9cefb2de115:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NTViYjdjMWRlN2UzZTA1MmVlYmI5MDkwOTYwZjk2YzAyZDI3ZTc5YzBlYTZhOTcyMzI5MWFlNGYyZmIxZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3Y2Q1OGU4YjRjNDc4ZTEzM2JlMjU5ZTFmMDg3MmUwNzFlY2U0YzdmMmRkNDE2ZDMwM2FmODA5NzIwNGRkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiNGM5ODMwODRmMWJkMDZhMDk3MGM1NzRjNWIzYjI2NzhmMGI5NGIzZTllNzRiYjQ0ZGMwNTRmMGExMWUzZjAifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T14:54:45.447Z"
+    "at": "2026-12-06T20:47:10.280Z"
   }
 }

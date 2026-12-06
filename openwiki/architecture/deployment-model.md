@@ -1,72 +1,70 @@
 ---
 type: deployment architecture
 title: Hybrid deployment model
-description: Describes the boundary between the publicly hosted portfolio and the privately network-gated `/me` access path through athena, Tailscale, and Caddy. Distinguishes repository configuration and reference design from deployment facts that this repository cannot verify.
-tags: [deployment, hybrid-hosting, tailscale, caddy, network-security]
+description: How the public portfolio is served from Vercel and mirrored on GitHub Pages while the private /me section is gated at the network layer on the home server through Tailscale and Caddy, what keeps private files out of public deploys, and what the repository cannot prove about live state.
+tags: [deployment, hybrid-hosting, vercel, github-pages, tailscale, caddy, network-security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T14:54:45.447Z
+    at: 2026-12-06T20:47:10.280Z
 sources:
+  - id: openwiki-source-5f219f204b3e870beec929d9
+    resource: repo://.github/workflows/pages.yml
+  - id: openwiki-source-1de6c256af13f424a3e95cbb
+    resource: repo://.vercelignore
   - id: openwiki-source-39c3295efc089133e87a9c80
     resource: repo://CONTEXT.md
   - id: openwiki-source-2708973493eb13b0797ac8af
     resource: repo://homelab-configs/me-tailscale-caddy.conf
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
   - id: openwiki-source-55831e92f29f8b3e9d43f58b
     resource: repo://vercel.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T14:54:45.447Z" }
+generated: { by: "claude-code", at: "2026-12-06T20:47:10.280Z" }
 ---
 
 # Hybrid deployment model
 
-## Two separate access paths
+## Three serving paths
 
-The intended architecture separates the public portfolio from private `/me` services. Vercel serves public portfolio routes; private routes are served from athena and are reachable through the Tailnet path. The private boundary is enforced at the homelab edge, not by a login interface or JavaScript in the page. The repository describes this as a design and includes a Caddy reference configuration; it does not independently prove that the live services, DNS, or access controls currently match that design.
+| Path | Serves | Deploys how |
+|---|---|---|
+| Vercel (`vishal-katariya.com`) | the public site: `index.html` and `prototypes/` | automatically on push to `main`; `vercel.json` sets clean URLs, redirects and security headers |
+| GitHub Pages (`vkkatariya.github.io`) | a mirror of the same files | `.github/workflows/pages.yml` on push to `main` |
+| Home server (athena), Tailscale only | the private `/me` section | not part of any public deploy |
+
+The split is a routing and network boundary, not a proxy: Vercel does not forward requests into the home server. The private boundary is enforced at the homelab edge, not by a login screen or JavaScript. The repository describes this design and ships a Caddy reference snippet; it does not prove that the live services, DNS or access controls match it. [CONTEXT](../../CONTEXT.md#L31-L70) [README](../../README.md#L100-L113)
 
 ```mermaid
 flowchart LR
-  Visitor[Public visitor] -->|public portfolio routes| Vercel[Vercel public site]
-  Tailnet[Tailnet client] -->|private hostname /me path| Caddy[Caddy on athena]
-  Outside[Non-Tailnet client] -->|request| Caddy
-  Caddy -->|source outside allowed range| Deny[403]
-  Caddy -->|allowed request| Local[Loopback-bound static upstream]
+  Visitor[Public visitor] --> Vercel[Vercel]
+  Visitor --> Pages[GitHub Pages mirror]
+  Tailnet[Tailnet client] -->|private hostname| Caddy[Caddy on athena]
+  Outside[Non-tailnet client] --> Caddy
+  Caddy -->|source outside Tailscale ranges| Deny[403]
+  Caddy -->|allowed| Local[Loopback static upstream]
 ```
 
-The split is a routing and network boundary, not a claim that Vercel proxies requests into athena. A public-site request and a private-host request use different serving paths. The architecture context explicitly says `/me` content must not be deployed to the public Vercel site; the reference configuration similarly requires private content to remain outside the public build.
+## What keeps private files out of public deploys
+
+`vercel.json` uses `outputDirectory: "."`, so Vercel would serve the whole tree. `.vercelignore` is therefore the allow-list's inverse: it lists everything that is not the public site (tasks, tests, CI config, docs, agent files and skills, `openwiki/`, the unused logo set, and the git-ignored private `prototypes/me/`, `.env`, test output). GitHub Pages ignores that file, so the Pages workflow removes the same paths with a `grep '^/' .vercelignore | sed … | xargs rm -rf` step before uploading the artifact; both hosts publish the same set. An end-to-end test checks the exclusion list. [.vercelignore](../../.vercelignore#L1-L27) [Pages workflow](../../.github/workflows/pages.yml#L53-L62) [vercel.json](../../vercel.json#L1-L4)
 
 ## Private request gate on athena
 
-`homelab-configs/me-tailscale-caddy.conf` is a Caddy reference snippet intended for deployment on athena. Its recommended flow is:
+`homelab-configs/me-tailscale-caddy.conf` is a Caddy reference snippet. A client whose source address is not in the Tailscale IPv4 CGNAT range `100.64.0.0/10` or the IPv6 ULA range `fd7a:115c:a1e0::/48` gets HTTP `403` from a negated `remote_ip` matcher before the request is proxied; allowed requests go to a static upstream on `127.0.0.1:8900`, which must stay bound to loopback so it is not internet-reachable. The site address in the file is a placeholder with a TODO: it must be athena's real MagicDNS name or a name with a DNS record, because a made-up subdomain does not resolve. [Caddy config](../../homelab-configs/me-tailscale-caddy.conf#L6-L24)
 
-1. A client requests the private hostname.
-2. Caddy checks the connection's remote IP against the Tailscale IPv4 CGNAT range `100.64.0.0/10` using a negated `remote_ip` matcher.
-3. A client outside that range receives HTTP `403` before proxying.
-4. A matching request is reverse-proxied to `localhost:8900`, which the comments specify should be bound to loopback so the upstream is not directly internet-reachable.
+The file's alternative skips the matcher and binds the upstream to the machine's Tailscale IP only, so no listening socket exists on `0.0.0.0` or the public interface; Caddy's reverse proxy and automatic HTTPS remain the recommended production path for a stable hostname and certificate. Its hard constraints: no page-level passwords, no client-side auth checks, no `/me` content in the public build, and athena containers bind to `127.0.0.1` unless they need Tailscale. [Caddy config](../../homelab-configs/me-tailscale-caddy.conf#L26-L40) [CONTEXT](../../CONTEXT.md#L55-L70)
 
-This is network gating: the access decision precedes the static upstream and is not an application-level password or client-side authentication check. The configuration offers an alternative: bind the upstream server only to the machine's Tailscale IP and omit the Caddy matcher. In that alternative, the service must not listen on `0.0.0.0` or a public interface. The file recommends retaining Caddy reverse-proxy and automatic HTTPS for a stable hostname and TLS path.
+## Public configuration
 
-The document describes a static prototype/private app as possible upstream content but does not establish which content is currently deployed there. This page intentionally makes no claim about the contents of `/me`.
-
-## Public routes and repository configuration
-
-`CONTEXT.md` assigns the public portfolio routes (`/`, `/projects`, `/roadmap`, `/about`) to Vercel and private `/me` routes to athena. The public routes are intended to remain public; the private services are outside the public hosting path. For broader route taxonomy, see [Routes and site map](../concepts/routes-and-site-map.md) and [Hosting and network gating](../integrations/hosting-and-network-gating.md).
-
-The checked-in [`vercel.json`](../../vercel.json) sets `framework` to `null`, uses `.` as the output directory, enables clean URLs, and defines redirects for older `/prototypes/...` paths. It contains no `/me` route or private-host proxy rule. That is consistent with the stated separation, but a configuration file alone cannot demonstrate what files were included in a particular deployed artifact or what routes are active in the Vercel dashboard.
+`vercel.json` sets `framework` to `null`, serves the repository root, enables clean URLs, redirects moved pages (see [Routes and site map](../concepts/routes-and-site-map.md)) and adds response headers: a Content-Security-Policy, `X-Content-Type-Options: nosniff`, a `strict-origin-when-cross-origin` referrer policy and a Permissions-Policy that disables camera, microphone and geolocation. It contains no `/me` route and no proxy rule. Headers are Vercel-only; GitHub Pages cannot set them. See [Hosting and network gating](../integrations/hosting-and-network-gating.md). [vercel.json](../../vercel.json#L1-L5) [vercel.json](../../vercel.json#L72-L94)
 
 ## What repository evidence does not establish
 
-Treat the files here as intended architecture and configuration, not live-state monitoring. They do not establish that:
-
-- Caddy is installed, loaded with this snippet, or currently running on athena;
-- the private hostname resolves to athena through the intended Tailnet path, or that external DNS/firewall rules prevent other paths;
-- the upstream service is running, bound only to loopback/Tailscale, or serving a particular application;
-- Vercel's current deployment artifact excludes private material, or its dashboard, domains, and routing match checked-in expectations;
-- the Tailscale network, device posture, identity policies, or access-control rules are configured as expected.
-
-Operational verification therefore requires checking the relevant host, Tailnet, Caddy, Vercel deployment, and DNS configuration directly. A successful response from the public homepage says nothing about private-host gating; likewise, a working Tailnet request does not prove that private material is absent from the public deployment.
+The files here are intended architecture and configuration, not live-state monitoring. They do not establish that Caddy is installed or loaded on athena, that the private hostname resolves through the intended Tailnet path, that the upstream runs and is bound as described, that a particular Vercel deployment excluded private material, or how the Tailscale network and access policies are configured. A healthy public homepage says nothing about private gating, and a working Tailnet request does not prove the public deployment is clean. Verify the host, Tailnet, Caddy, Vercel deployment and DNS separately.
 
 ## Safe change boundaries
 
-- Keep private `/me` content out of public Vercel output; do not substitute page-level passwords or client-side checks for the network gate.
-- When changing Caddy or the upstream bind address, preserve the reject-before-proxy boundary and ensure there is no unintended public listening socket.
-- Validate public and private paths separately after changes. For route concepts and user-facing flows, see [User-facing application](../workflows/user-facing-application.md); for getting started, see [Quickstart](../quickstart.md).
-- Treat the Caddy file as a reference until its installation and live behavior have been verified on athena.
+- Keep `/me` content out of the public build; never substitute page-level passwords or client-side checks for the network gate.
+- When changing Caddy or the upstream bind address, keep the reject-before-proxy behaviour and avoid a public listening socket.
+- When adding a file or folder that is not part of the public site, add it to `.vercelignore` so both hosts drop it.
+- Validate the public and private paths separately after a change. See [User-facing application](../workflows/user-facing-application.md) and [Quickstart](../quickstart.md).
