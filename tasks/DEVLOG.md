@@ -4,6 +4,23 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Claude Code (cloud) — claude/pensive-bohr-xusqs3 · pre-release review (code + security + refactor) and fixes
+
+**Mode:** Mixed (Analytical + Execution)
+**Did:**
+- Reviewed the full `main..dev` release delta (87 commits, ~5.4k lines): baseline `lint:html` clean, `test:unit` 16/16, Playwright 195/195, `npm audit --omit=dev` 0 vulnerabilities. Security review (`/security-review`) found nothing at >=80% confidence: no secrets in tree or history, every `innerHTML` sink fed by `esc()`d or static data, hash routing allowlisted twice, workflows have no untrusted-input trigger, Caddy gate only widened to Tailscale's own IPv6 ULA.
+- Applied the `/code-review` findings:
+  - **Nav history (Important):** the delegated `a[data-nav]` handler called `preventDefault()` and nothing updated the URL, so Back/reload ignored in-site navigation. Added `syncHash()` (`history.pushState`, no double hashchange) for plain page nav; `hashchange` with an empty hash now means Home. In-page `data-scroll` links still leave the hash alone.
+  - **Resume redirects (Important):** restored `/prototypes/resume-v1|v2|v3|v2-dark|v3-dark` in `vercel.json`, pointing at the surviving `resume` / `resume-dark` pages (the old targets were deleted).
+  - `devlog.yml` skips the `openwiki/update` bot branch; `ci.yml` gains a `unit` job and `pages.yml` runs `test:unit` before deploy; deleted stray `openwiki/.run 2.json`, added `openwiki/.run*.json` to `.gitignore` and to the workflow cleanup step; Pong `step()` clamps negative `dt`.
+- Refactor / hardening beyond the review: `esc()` now escapes `'`; `playwright.config.js` moves `executablePath` into `launchOptions` (the top-level key was ignored, so local and cloud runs could not launch a browser); `.vercelignore` now also excludes `prototypes/assets/new-logos` (4 MB of source PNGs), `.gitignore`, `.htmlhintrc`.
+- Tests added: back/forward/reload follows nav (`spa.spec.js`), old resume URLs redirect to existing pages (`phone-and-legacy.spec.js`), deploy-exclusion list extended, Pong negative-`dt` and `esc()` quote unit tests.
+
+**State:** all changes on `claude/pensive-bohr-xusqs3`, not merged, no PR opened, no deploy.
+**Decided:** kept the Phase 0 single-file SPA (no extraction of CSS/JS) and did not reformat the dense inline scripts: both are large, behaviour-neutral diffs better done on their own branch. Did not disable the OpenWiki schedule or enable Dependabot: both need the owner's call.
+**Blocked / Next:** owner decisions: (1) OpenWiki `openai-chatgpt` provider has no unattended credential, so the 08:00 UTC run fails daily; give it a repo secret or drop the `schedule` trigger. (2) Make `main` branch protection require the `HTML Lint`, `Unit Tests` and `E2E Tests` checks (currently none required). (3) Optional hardening: hash-based CSP instead of `'unsafe-inline'`, self-host Google Fonts (privacy), enable Dependabot, pin Actions by SHA. (4) Real-phone scroll check still outstanding from the glass work.
+**Modified:** `prototypes/portfolio-combined.html`, `vercel.json`, `.vercelignore`, `.gitignore`, `playwright.config.js`, `.github/workflows/{ci,devlog,pages,openwiki-update}.yml`, `openwiki/.run 2.json` (deleted), `tests/e2e/{spa,phone-and-legacy}.spec.js`, `tests/unit/{games,search-and-dice}.test.mjs`, `tasks/DEVLOG.md`, `tasks/lessons.md`
+
 ## [2026-12-06] Antigravity — feat/fix-flipboard-backdrop · fix BackdropFilter detach on Flip Board & bottom 3 project cards
 
 **Mode:** Execution

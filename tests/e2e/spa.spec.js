@@ -889,6 +889,26 @@ test.describe('review fixes', () => {
     expect(await page.evaluate(() => history.length)).toBe(before);
   });
 
+  test('nav links keep the URL on the visible page: Back, Forward and reload follow it', async ({ page }) => {
+    await page.goto(SPA); // lands with no hash
+    await page.locator('#shared-nav .links a[data-nav="projects"]').click();
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    expect(await page.evaluate(() => location.hash)).toBe('#projects');
+    await page.locator('#shared-nav .links a[data-nav="about"]').click();
+    await expect(page.locator('#pg-about')).toHaveClass(/active/);
+    expect(await page.evaluate(() => location.hash)).toBe('#about');
+
+    await page.goBack(); // About -> Projects
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    await page.goBack(); // Projects -> the entry with no hash = Home
+    await expect(page.locator('#pg-home')).toHaveClass(/active/);
+    await page.goForward();
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+
+    await page.reload(); // reload stays on the page the URL names
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+  });
+
   test('the Roadmap nav link uses the darker grey in light theme (AA contrast)', async ({ page }) => {
     await page.goto(SPA);
     const hue = () => page.evaluate(() => getComputedStyle(document.querySelector('#shared-nav a.hue-grey')).getPropertyValue('--h').trim());
@@ -910,7 +930,7 @@ test.describe('review fixes', () => {
     expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
     const ignore = readFileSync('.vercelignore', 'utf8');
     const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
-    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki']) expect(ignore).toContain('/' + p);
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'prototypes/assets/new-logos', '.gitignore', '.htmlhintrc']) expect(ignore).toContain('/' + p);
     expect(pages).toContain('.vercelignore'); // Pages deletes exactly what .vercelignore lists
     expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
   });

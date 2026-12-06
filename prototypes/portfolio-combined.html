@@ -6256,7 +6256,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
   }
 
   function esc(str) {
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   var ROUTES = ['home', 'projects', 'roadmap', 'about', 'me'];
@@ -6596,7 +6596,7 @@ window.vkSfx=api;window.SFX=function(n,a){api.play(n,a)};
       movePlayer: function (delta, width) { me = clampPos(me + delta, width); },
       step: function (dtRaw, width, height) {
         if (state !== 'playing' || !ball || !width || !height) return false;
-        var dt = Math.min(0.033, dtRaw || 0.016);
+        var dt = Math.max(0, Math.min(0.033, dtRaw || 0.016)); // a first rAF timestamp can precede the stored start time
         cpu = clampPos(cpu + Math.max(-0.42 * dt, Math.min(0.42 * dt, ball.x - cpu)), width);
         ball.x += ball.vx * dt; ball.y += ball.vy * dt;
         var padX = 6 / width;
@@ -7621,6 +7621,13 @@ function showPage(id, opts) {
   return routeCoordinator.navigate(id, opts);
 }
 
+// Keep the URL on the visible page so Back/Forward and reload follow it. pushState does not fire
+// hashchange, so the page is not routed twice. Home with no hash is the default and needs no entry.
+function syncHash(id) {
+  if (location.hash === '#' + id || (!location.hash && id === 'home')) return;
+  try { history.pushState(null, '', '#' + id); } catch (err) { location.hash = id; }
+}
+
 // Declarative click delegation: replaces inline onclick handlers and prevents duplicate hashchange firing
 document.addEventListener('click', (e) => {
   const actionEl = e.target.closest('[data-action]');
@@ -7636,7 +7643,7 @@ document.addEventListener('click', (e) => {
   const scrollId = navEl.dataset.scroll;
   if (scrollId && pageId === 'roadmap') scrollInRoadmap(scrollId);
   else if (scrollId && pageId === 'projects') scrollToAnchor(scrollId);
-  else if (pageId) showPage(pageId);
+  else if (pageId && showPage(pageId)) syncHash(pageId);
 });
 // ── Site search (Ctrl/Cmd+K or "/"): backed by VKCore.Catalog + VKCore.SearchEngine.
 // #pg-me is the private gate page and is never indexed.
@@ -7820,7 +7827,8 @@ function routeFromHash() {
     if (home) home.classList.add('active', 'page-visible');
   }
 }
-window.addEventListener('hashchange', () => showPage(location.hash.replace('#','')));
+// An empty hash (Back to the entry the visitor landed on) means Home; unknown hashes stay a no-op.
+window.addEventListener('hashchange', () => showPage(location.hash.replace('#','') || 'home'));
 window.addEventListener('DOMContentLoaded', routeFromHash);
 
 </script>
