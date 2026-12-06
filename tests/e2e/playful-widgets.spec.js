@@ -35,6 +35,7 @@ test.describe('playful home widgets', () => {
     await expect.poll(text).toBe('HALLOIBUILDTHINGSTHATRUN');
     await page.locator('#pz-flip').click();
     await expect.poll(text).toBe('MLINFRAFULLSTACK');
+    await expect(page.locator('#pz-flap i.go')).toHaveCount(0);
     await expect(page.locator('#ch')).toHaveText(/^\d\d$/);
     await expect(page.locator('#cd')).not.toBeEmpty();
   });
