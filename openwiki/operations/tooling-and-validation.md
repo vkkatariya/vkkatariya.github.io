@@ -1,48 +1,74 @@
 ---
-type: operational guide
+type: operations
 title: Tooling and validation
-description: Package scripts, HTMLHint rules, and Playwright setup for checking portfolio prototypes. Provides a repeatable local validation loop before changes are shared.
-tags: [tooling, validation, testing, playwright]
+description: The repository's scripts and tools - npm scripts, HTMLHint, the node:test unit runner, Playwright, the installed agent skills and session hook, and the manual OpenWiki workflow - and the local validation loop to use after editing the app.
+tags: [tooling, npm-scripts, htmlhint, playwright, agent-skills, openwiki]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T14:54:45.447Z
+    at: 2026-12-06T20:47:10.280Z
 sources:
+  - id: openwiki-source-d124003587fd2c0646da962d
+    resource: repo://.claude/hooks/session-start.sh
+  - id: openwiki-source-1fe463fcf07912e5cdbb5a91
+    resource: repo://.claude/settings.json
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-d9651273518dfd4e2d81b79c
     resource: repo://.htmlhintrc
+  - id: openwiki-source-1de6c256af13f424a3e95cbb
+    resource: repo://.vercelignore
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-ebee4a6bd315dc1dfbba354d
     resource: repo://playwright.config.js
+  - id: openwiki-source-453611660ffbf02a66fa4bf3
+    resource: repo://skills-lock.json
   - id: openwiki-source-e978ab0beec3618366334a13
     resource: repo://tests/e2e/index.spec.js
-  - id: openwiki-source-48df1d8af4bab90dba94154b
-    resource: repo://tests/e2e/phone-and-legacy.spec.js
   - id: openwiki-source-0b6553414d9ee6f2753ec057
     resource: repo://tests/e2e/spa.spec.js
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T14:54:45.447Z" }
+  - id: openwiki-source-e00fc6cf76beab13a8eeb186
+    resource: repo://tests/e2e/support.js
+generated: { by: "claude-code", at: "2026-12-06T20:47:10.280Z" }
 ---
 
 # Tooling and validation
 
-The repository is a static HTML portfolio with no compilation step. Its package scripts provide the routine checks: `npm run build` is intentionally a no-op, `npm run lint:html` runs HTMLHint, and both `npm test` and `npm run test:e2e` invoke Playwright. The test aliases currently execute the same suite.
+The repository is a static HTML site with no compilation step, so tooling is limited to scripts that check it, a development server, and agent-assist files.
+
+## npm scripts and dependencies
+
+| Script | Does |
+|---|---|
+| `build` | echoes that no build step is needed; a placeholder |
+| `lint:html` | HTMLHint over `prototypes/*.html`, `prototypes/resume/*.html` and `index.html`, using `.htmlhintrc` |
+| `test:unit` | `node --test tests/unit/*.test.mjs`, no browser |
+| `test`, `test:e2e` | Playwright end-to-end suite (both run the same command) |
+
+Dev dependencies are `@playwright/test` pinned to 1.56.1, `htmlhint` and `http-server`; the package is private and has no runtime dependencies. CI uses Node 20, the OpenWiki workflow Node 22. [package.json](../../package.json#L6-L21)
 
 ## HTML linting
 
-`lint:html` checks `prototypes/*.html`, `prototypes/resume/*.html`, and the root `index.html` with `.htmlhintrc`. The config enables checks for doctype, tag and attribute casing, duplicate IDs, title presence, and tag pairing; it permits selected conventions such as inline styles and scripts and has explicit rule overrides. Treat lint output as actionable for the configured file set, not as coverage of every HTML file in the repository.
+`.htmlhintrc` enables seven rules: lowercase tag names, double-quoted attribute values, doctype first, paired tags, non-empty `src`, a required title and unique ids. It checks markup structure of the listed files only; it does not run scripts, and the inline JavaScript in the app is covered by the unit and end-to-end tests instead. [.htmlhintrc](../../.htmlhintrc#L1-L9) [package.json](../../package.json#L11-L11)
 
-## Browser tests
+## Serving and browser tests
 
-`playwright.config.js` discovers tests under `tests`, runs them in a Chromium project, and configures a local `http-server` web server rooted at the repository. The server is started on port 4173 and Playwright waits for its root URL before running tests; reuse of an already-running server is enabled for local development. Browser execution is headless by default, with trace capture on retry. See the actual test files under `tests/e2e/` for assertions and covered user flows.
+For local use, serve the root with `npx http-server . -p 8080 -c-1` and open `/prototypes/portfolio-combined`. Use `http-server`, not `python3 -m http.server` or opening the file: the intro splash redirects to an extensionless URL that only `http-server` resolves. The Playwright config starts its own `http-server` on `127.0.0.1:3000` with caching disabled, a Chromium project, 30-second timeouts and traces on first retry; see [Testing and release](testing-and-release.md) for the details and the shared `support.js`. [README](../../README.md#L12-L26) [Playwright config](../../playwright.config.js#L7-L31)
 
 ## Local validation loop
 
-After editing a prototype, run `npm run lint:html` to catch structural issues, then `npm run test:e2e` (or `npm test`) to exercise browser behavior. Use `npm run build` only as a consistency check: it does not compile or validate assets. If browser tests fail, inspect the Playwright output and trace artifacts, confirm the local server can serve the changed file, and rerun after addressing the failure. Review the changed page in a browser as an additional visual check; automated checks do not establish visual correctness.
+After editing the app: run `npm run lint:html`, then `npm run test:unit` (fast, no browser), then `npm test`. A first run on a machine needs `npx playwright install chromium`. In the cloud sandbox a bundled Chromium is picked up automatically. Use a screenshot comparison against a baseline when changing layout or the glass look, since the end-to-end suite asserts behaviour and colours, not pixels. See [Editing the portfolio](../workflows/editing-the-portfolio.md). [README](../../README.md#L12-L23) [Playwright config](../../playwright.config.js#L5-L18)
 
-For the broader change and release process, see [Testing and release](testing-and-release.md); for the workflow specific to portfolio edits, see [Editing the portfolio](../workflows/editing-the-portfolio.md).
+## Agent-assist files
 
-## Evidence sources
+- **`AGENTS.md`, `CLAUDE.md`**: working agreements for coding agents (startup reading, task models, DEVLOG entry, git workflow, and the hard rules that commits and pull requests carry no AI attribution and branch names follow the `feat/*`, `fix/*`, … scheme).
+- **`CONTEXT.md`, `GLOSSARY.md`**: stack, decisions, constraints and domain terms.
+- **`tasks/`**: `todo.md` (sprint items), `DEVLOG.md` (newest entry at the top, mandatory per session) and `lessons.md` (prevention rules). A CI check enforces the DEVLOG entry on pull requests.
+- **`.agents/skills` and `skills-lock.json`**: a third-party skill collection (about 40 skills, locked to a commit by hash and symlinked into `.claude/skills`). It is excluded from deploys through `.vercelignore` and accounts for most of the file count in large diffs.
+- **`.claude/settings.json` and `.claude/hooks/session-start.sh`**: a SessionStart hook that runs `npm install`, only in remote Claude Code environments.
 
-- `package.json` defines the available scripts and development dependencies.
-- `.htmlhintrc` defines lint rules and exceptions.
-- `playwright.config.js` defines discovery, browser, server, and trace behavior.
-- `tests/` contains the browser tests.
+[AGENTS](../../AGENTS.md#L118-L125) [CLAUDE](../../CLAUDE.md#L128-L161) [skills-lock.json](../../skills-lock.json#L1-L10) [Session hook](../../.claude/hooks/session-start.sh#L1-L14) [.vercelignore](../../.vercelignore#L21-L22)
+
+## OpenWiki
+
+`openwiki/` is a generated evidence index of the repository for agents; do not hand-edit it. It is refreshed by running OpenWiki (through a coding agent's MCP integration or the CLI) or by the manual-dispatch `openwiki-update.yml` workflow, which installs a pinned version and opens a pull request touching only the wiki and agent-file blocks. The daily schedule is disabled until CI credentials exist. Generated pages must not name tailnet hostnames or describe private `/me` content. [OpenWiki workflow](../../.github/workflows/openwiki-update.yml#L1-L32) [OpenWiki instructions](../../openwiki/INSTRUCTIONS.md#L26-L30)

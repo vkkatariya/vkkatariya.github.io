@@ -16,6 +16,19 @@
 **Decided:** fix the wait rather than add retries or skip the test.
 **Blocked / Next:** the `blocks: buttons and gestures work` spec in `playful-widgets.spec.js` also went flaky once in the same run (passed on retry); watch it, deflake the same way if it recurs.
 **Modified:** `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+## [2026-12-06] Claude Code (cloud) — docs/openwiki-refresh · OpenWiki regenerated through its MCP integration
+
+**Mode:** Execution
+**Did:**
+- Installed `openwiki` 0.9.0 globally and its Claude Code integration (user level, nothing added to the repo), then ran the update lifecycle against the MCP server (`openwiki_begin`, `openwiki_submit_plan`, a page loop, `openwiki_finish`). The server only honours a run inside the process that began it, so a small local bridge held one connection for the whole run.
+- Rewrote all 11 existing pages from current source and added `openwiki/architecture/core-modules.md` (Preference Store, Appearance, Catalog, Search, Roadmap, route coordinator, overlay stack, games, Sound Board, how tests load them). 70 stale or unresolved claims were reconciled: revised against current line spans, one retracted (the `.env.local` claim; that file is git-ignored and not in the repo), new claims added.
+- Pages now match the current app: five sections, golden splash and per-page accents, one glass recipe with user controls, 13 redirects, only two resume pages, CSP and security headers, `.vercelignore` and the Pages exclusion step, unit and e2e structure, CI on pull requests into `main` and `dev`, manual-only OpenWiki workflow. No tailnet hostnames or private `/me` content.
+- `README.md`: CI line now says pull requests to `main` and `dev`; the Home accent is steel blue (the logo look overrides the sand token), not sand. Line counts unchanged.
+
+**State:** `openwiki/` regenerated and finished (`status: complete`, `.last-update.json` at `40c3e9a`); all seven Mermaid diagrams validated. Unit tests and lint unchanged.
+**Decided:** cited only source and docs files as evidence (OpenWiki refuses `openwiki/` and Git metadata as evidence); kept the wiki pages' structure so links stay stable.
+**Blocked / Next:** `CLAUDE.md` still mentions a PreCompact hook that `.claude/settings.json` does not define (only SessionStart); decide whether to add the hook or fix the doc. Restore the OpenWiki cron once CI credentials exist.
+**Modified:** `openwiki/**` (12 pages, indexes, claims, metadata), `README.md`, `tasks/DEVLOG.md`, `tasks/todo.md`
 
 ## [2026-12-06] Claude Code (cloud) — chore/ci-hygiene · OpenWiki schedule off, dev dependency advisories
 

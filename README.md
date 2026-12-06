@@ -77,7 +77,7 @@ Terms are defined in [`GLOSSARY.md`](GLOSSARY.md); background and decisions are 
 | NeoPOP | Calls to action and project cards | An offset 3D shadow in plain CSS |
 | NothingOS | Labels and data widgets | Mono labels, dot markers, uppercase tracking |
 
-**Colour**: a neutral graphite base (`#1B1C1D` dark) with **one accent per page** (Home sand, Projects lime,
+**Colour**: a neutral graphite base (`#1B1C1D` dark) with **one accent per page** (Home steel blue, Projects lime,
 About orange, Roadmap grey). Inside a page every hue token is remapped to that page's colour, and each has a
 darker light-theme variant so text keeps WCAG AA contrast.
 
@@ -95,7 +95,7 @@ E2E specs share one support module, `tests/e2e/support.js` (visit, change page, 
 wait for a page to settle, resolve a CSS colour), so a spec states only what it is checking.
 
 CI (`.github/workflows/ci.yml`) runs the lint, the unit tests and the e2e suite on pushes to `main` and `dev` and on
-pull requests to `main`.
+pull requests to `main` and `dev`.
 
 ## Hosting and deploys
 

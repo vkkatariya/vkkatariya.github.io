@@ -1,134 +1,188 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:83a30fdd0f05158da112db16a7278d4c5c251fe0238ec4873826467ef88fe668",
+  "pageVersion": "sha256:dc8cccffd5c08bc6af586b72b478e7a98494efef503ec5f25e048e372259b8c6",
   "claims": [
     {
       "id": "claim_11eaeed835534f1aa2fb5c4ac9f27d38",
-      "statement": "The repository has no compilation or bundling step; the build script is a placeholder and the static source files are served directly.",
+      "statement": "There is no compilation or bundling step: the npm build script is a placeholder echo and the static source files are served directly.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+          "resource": "repo://README.md#L8-L10",
+          "version": "repo-lines-v1:sha256:bc990a986bc99545224f1ff7fb03396ddd26be4520fb773f4a7a348d285960b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y0ZTY0OGRkMTk0MTE2NDJlY2ZhMTczZmYwMjNhZWY4NDQ0ZTdmMWQyNzVlNTNmMzI3MDM0MzUyNDg2NzUzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODc5ODQwOGU4YjE1ZmViMTkyNzAyZGY1YTc4MTIyZTlhZDI3MjU3ODhjODExMTlkOTBjODY4OTRiZGM5ZDY3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBlZGFjZjM0ODE2Y2VmOGY0OTdlZmRmOWIwY2RjMmViMDJkMTM1OTRiNjA2ZmExZDcwYzNhYTk4MjAzNDdjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwNDk0MTA5MzJhN2I5NzhhNDBkZmU2MWIzMWI0ZjQ2MWE4MWExNjFhZTI0NzdmZWEwMjUyYTkzYzkzNzE2ZCJ9"
         },
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+          "resource": "repo://package.json#L6-L12",
+          "version": "repo-lines-v1:sha256:b3bbcc1ae019fc6dc2a8495ae1fc7a16ecf1bbb32bee18d466608e123a3bd99c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmNTYyZWNmODdlNThiMjc1NDdmZGM2ZjIzYjQ3YjJlMzU3ZDRhN2ZiNjc5ZmRiZWY4ZTQ1NTdmYjFkODIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVkZjViZTI4OGM3MGFjYTYwZGJkZmE3Y2NjNjc1NmI4NjBkNTRlM2MxNjQzNTVhYzAxMmYyZWNkN2RmMmJiOCJ9"
         }
       ]
     },
     {
       "id": "claim_886c32feeb5d460e9c5c091767d44f23",
-      "statement": "The HTML lint script runs HTMLHint over prototypes/*.html, prototypes/resume/*.html, and index.html using .htmlhintrc, so it checks selected markup sources but not runtime behavior or every repository file.",
+      "statement": "The HTML lint script runs HTMLHint over prototypes/*.html, prototypes/resume/*.html and index.html with .htmlhintrc, checking selected markup rules but not runtime behaviour.",
       "evidence": [
         {
-          "resource": "repo://.htmlhintrc",
-          "version": "repo-file-v1:sha256:d6eab1390edccff69c5355dfc63324452be374aa5bbf419f62bdc933327fd0c9"
+          "resource": "repo://.htmlhintrc#L1-L9",
+          "version": "repo-lines-v1:sha256:d6eab1390edccff69c5355dfc63324452be374aa5bbf419f62bdc933327fd0c9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+          "resource": "repo://package.json#L11-L11",
+          "version": "repo-lines-v1:sha256:e12149997c419fd6f2cf2f18594ef13713f3cd31d8fc55773f4a5eb74dbc9c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEyMTQ5OTk3YzQxOWZkNmYyY2YyZjE4NTk0ZWYxMzcxM2YzY2QzMWQ4ZmM1NTc3M2Y0YTVlYjc0ZGJjOWM1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEyMTQ5OTk3YzQxOWZkNmYyY2YyZjE4NTk0ZWYxMzcxM2YzY2QzMWQ4ZmM1NTc3M2Y0YTVlYjc0ZGJjOWM1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJiNGI2ODYzYjY2MDVhMGFhYzkzMDczZTVkNjk2MzdlNmUwYTAzM2NkZmJlMDFkYWM4YjdiYzFjOGNhNzllNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDcxYjNlMTJiOTJmM2ExMWMxNWY4YWQyNWY0Zjc4NjRmMWEyMDVkMmJlNTE2MTAyZjA3MmVhY2FmYTM4MWZkMCJ9"
         }
       ]
     },
     {
       "id": "claim_54ccbbd492cf48adb1345cd1272c3183",
-      "statement": "The npm test and npm run test:e2e scripts both invoke the Playwright test runner, with the suite located under tests/e2e and limited to a Chromium project.",
+      "statement": "npm test and npm run test:e2e both invoke the Playwright runner over tests/e2e with a single Chromium project, and npm run test:unit runs node --test over tests/unit.",
       "evidence": [
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:bb0987dbaffdfe5b91b405f1cc5962f9b1f96a659cb83273c29a3f64cec3cbb4"
+          "resource": "repo://package.json#L8-L10",
+          "version": "repo-lines-v1:sha256:4bb4b6863b6605a0aac93073e5d69637e6e0a033cdfbe01dac8b7bc1c8ca79e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjExYjZhNWZmZjZjMTdjNWJlZjU4NzFjYWQ2ODQ1MzAxNzcwYTNhODQxZTQ2ZDE5OGY2NThhYmRjN2NkMmIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRhNDE4NmI0ZWY1Y2I1NjhmNTEwMmYwMDA1YjZmMGJiZjcxZjBmZGZmZWY1YzQ1NTViYjBjZDM5MTQ2YzUxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U1MzNmMDA3YTU2ODM1Njg4YjllY2FiYTM5NjM3ZjA2YWFkZmQzZjk3N2FlOTRlNGZiNWIxNmMxOGQ3ZWFhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM2MmI4MWJkZjY2NGJlY2YxNTMyNzE4ZjExOTI2NTk0MGYyODEyMjg5ZTBmOGIwMzU1MDc3YzNmMDMyZDA3OSJ9"
         },
         {
-          "resource": "repo://playwright.config.js",
-          "version": "repo-file-v1:sha256:1bcabfc79f9244c84274f030405aeeb8874b7771d5cf43bd776fd569af2c75ca"
+          "resource": "repo://playwright.config.js#L7-L24",
+          "version": "repo-lines-v1:sha256:7ca230868a23356482cd6a359daa351e6aa5a9d97621dbcea612a43a3fad62d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3OWQyMjM0Nzk1ZDAzMzA1MjlhOTk5MzNiZmI2MzhlZGFhMmFhZmZiOGViOWFmNWZjN2U3OTc5M2MyZDc4ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMzYyNWFiNjI3YWUwMjhkM2E3YWY4MmU4ZWIyMzE5OWY4MjI4YTZlOTE3MDQ5MTQ4MDMzMWFmNTUyYzg0MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhYzZjYzkzNTEzMDJlNWI1NzFkOGVhM2JjNThhYzY2Nzk2YWFiZGExMzZjMjExYTUxN2VlMDg5OWY1YmYzYjUifQ"
         }
       ]
     },
     {
       "id": "claim_7dbc7034235d4294b34adfbde7abb812",
-      "statement": "Playwright launches a local http-server on 127.0.0.1:3000 with caching disabled, uses localhost as its base URL, reuses an existing server only outside CI, and supports a local Chromium executable when present.",
+      "statement": "Playwright starts a local http-server on 127.0.0.1:3000 with caching disabled, uses localhost:3000 as base URL, reuses an existing server only outside CI, and uses a local Chromium through launchOptions when /opt/pw-browsers/chromium exists.",
       "evidence": [
         {
-          "resource": "repo://playwright.config.js",
-          "version": "repo-file-v1:sha256:1bcabfc79f9244c84274f030405aeeb8874b7771d5cf43bd776fd569af2c75ca"
+          "resource": "repo://playwright.config.js#L5-L31",
+          "version": "repo-lines-v1:sha256:20f97629bddc07cdc56d3df1d50e25522634106b7fdf9fe516400ced57c825e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YWE3ZjVmZmRkODEzYTc2ZTcwZmZjNDExMzUzZWU2YmRjMmE2MDY0ZDU4ZTQ4MDUxMGZmNjI5NGIwYjY2M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZmYyYTMwZjIzNjBlOGU1NGFiY2RjZWRiYTQ5MjIzYTQ4ZTU1ZGU2ZjE5NzdmMmE3NmZmMzIxYjMzMzhmZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_de7df39db2b8494ea065b66161149e29",
-      "statement": "Playwright configures 30-second test and server timeouts, one retry with the GitHub reporter in CI and no retry with the list reporter locally, and records traces on the first retry.",
+      "statement": "Playwright uses 30-second test and server timeouts, one retry with the GitHub reporter in CI and none with the list reporter locally, and records traces on the first retry.",
       "evidence": [
         {
-          "resource": "repo://playwright.config.js",
-          "version": "repo-file-v1:sha256:1bcabfc79f9244c84274f030405aeeb8874b7771d5cf43bd776fd569af2c75ca"
+          "resource": "repo://playwright.config.js#L7-L30",
+          "version": "repo-lines-v1:sha256:c78f4b96c8c0aff886ac70cbbe8429297f70accb0d57bb20994bdafaa64f14bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3OWQyMjM0Nzk1ZDAzMzA1MjlhOTk5MzNiZmI2MzhlZGFhMmFhZmZiOGViOWFmNWZjN2U3OTc5M2MyZDc4ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMzYyNWFiNjI3YWUwMjhkM2E3YWY4MmU4ZWIyMzE5OWY4MjI4YTZlOTE3MDQ5MTQ4MDMzMWFmNTUyYzg0MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
         }
       ]
     },
     {
       "id": "claim_bcaed67f5c0e4ccba4d4d55d44e693a5",
-      "statement": "The E2E suite has separate specs for the SPA, root index experience, and phone/legacy behavior, providing browser-level scenario coverage rather than universal browser or remote-host certification.",
+      "statement": "The end-to-end suite is six spec files (SPA, intro splash, phone and legacy, glass widget, playful widgets, logo look) of browser-level scenarios on one Chromium project, with shared set-up in support.js, not a cross-browser matrix.",
       "evidence": [
         {
-          "resource": "repo://tests/e2e/index.spec.js",
-          "version": "repo-file-v1:sha256:afe48943ed54d2341a9c165ef70226d677474b8a7ecc3fbba4528c0f9cbc6f2d"
+          "resource": "repo://tests/e2e/index.spec.js#L1-L10",
+          "version": "repo-lines-v1:sha256:b425d133547da532e065edeffbb3df3c5f0682c3a22f5508cc9fcdbd2424ca89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YWU3NjVlMTE0YmE5Y2VjMGFkNmQ0MzAyMGUzYzFlNmM4OTcwZjczNTdlNmViNjEzYTM1YTk2ZjdkMGNiYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMjAzNTU1M2M4ODdjNWQwZmY3MWZhNjUwNDVkNGY3ZGU5YzBmOTFiMzIwNzgwZmFkY2MzZjExZjg3M2I3ZTUifQ"
         },
         {
-          "resource": "repo://tests/e2e/phone-and-legacy.spec.js",
-          "version": "repo-file-v1:sha256:8fb08b467d5ce530b4765dfaeb66a2743350989ed4a21cfde31bd4b13485627e"
+          "resource": "repo://tests/e2e/phone-and-legacy.spec.js#L1-L10",
+          "version": "repo-lines-v1:sha256:825d2472997b88fb591a6e4df8e26fd36823c6d49e6f07c5e249904fec9dd288:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDEyYzI4YWJjN2ZjNmE2NzE3OGRjYTVjY2JlNWFkNGU0ZTAxZWJmNDYxZmNkY2FhNjI4MGZiZmEyNzI3ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2ZGZmYTliZTI2NTRjNzFlODc5NzkyMTNiZTQ4MzE4MzZlYTAxZmJiOWFhYzQ5OWVhN2Y3ZjIzZjFjOTg5ZjgifQ"
         },
         {
-          "resource": "repo://tests/e2e/spa.spec.js",
-          "version": "repo-file-v1:sha256:66a38c3efefdd8f630ef49eb77efb2139928f2b12acd78c6c73dc1afa2bfc97a"
+          "resource": "repo://tests/e2e/spa.spec.js#L1-L10",
+          "version": "repo-lines-v1:sha256:9ab4b7491c41c77fd91b0a023d27c7e218b2aeb62938a8d484757b490006af75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZWNlNjFlNzkyZjE1OGQzZGFmMzIzYzUyMjJjMmI3YzkwYTEyOWUwMzIwZTJmN2FhOTNmNTBmMTAyYzJjNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MTVkMmQ2NGIwNGM0MjhlMGY2NGU0YWI5ZWFmNDY0MTcyNWVjYWU2MjNjOWJiZTlhZTcwZmEzY2MyMjEyZGQifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/support.js#L1-L61",
+          "version": "repo-lines-v1:sha256:5c9f19b10f680f019fccddcdda02345dd2f510783f8c872382de0d13eebd1937:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_72ff0fe27bd645da917f966a43c5da00",
-      "statement": "README documents CI running HTML lint and Playwright on pushes to main and dev and on pull requests to main, with the intended development path through dev and release into main.",
+      "statement": "CI runs HTML lint, unit tests and Playwright on pushes to main and dev and on pull requests to main and dev, with E2E depending on the lint job, and a separate workflow requires a DEVLOG entry on pull requests.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+          "resource": "repo://.github/workflows/ci.yml#L1-L59",
+          "version": "repo-lines-v1:sha256:37a10634fc9bd1846f66432166cc95532f15501c95bc2807ab7ed145b2338113:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MTM3NDY0M2ZlZmE5NzI3NDZlMjRjZGZmY2VmZDBjMDBkMDY3ZDRjOTE3ZGU5YzllZjM0Yjc1ODQxMDhjNjgifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/devlog.yml#L1-L28",
+          "version": "repo-lines-v1:sha256:8ac73d1920866b73d2fac76971f155e39821745984e3ae60dc9d614eafb39e77:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNDI3NmY2YjBjNDg5OTg2OTM5YzYwNTA0ZTUyZTE1NDdiMTRkZTU1OWNiZThlNzA2Yzc5ZjE5OTgzM2Y0NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1ZDU3MTA2YTM2MmViMDAwZGFmM2RhNDY3NGM4MmI1MThmZjVhMmUyZjY3ZWU4ZTc1N2EzMzNjMmFmNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_188938660420459082bf9134812f4e72",
-      "statement": "README describes GitHub Pages deployment as lint, deploy, and post-deploy smoke test, while Vercel deploys automatically from main; these host-level checks are distinct from local Playwright execution.",
+      "statement": "GitHub Pages deploys through lint, unit tests, deploy and a post-deploy smoke test, while Vercel deploys main automatically; these host-level checks are distinct from the CI jobs.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+          "resource": "repo://.github/workflows/pages.yml#L20-L154",
+          "version": "repo-lines-v1:sha256:36cd7249608147ba6569a703742b7e23699a4b2544d3542a0092259dea56fe3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOWQ4MDE1NGVkNDJmYzVjNzc5YjEzMzE1NzhiNThiODljODAxZWFjZTc0ZjI0Y2Q0OGViNGEyMzU3OTQwYTk1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4Y2JhN2NjNmE0NTUzNDY3ZGQzYmY4MzUxMjRiYmNmNWIyZmVlMGY3MjI1ZWZlZGNjMzQ1ODEyNzlmMTQ1MGQyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYjJmOWU1OWU0NGI1MTFhYTM1NzE0NmQ0NDMzYzdkY2JmMGQ5YTU4ZGMyMjEwNjA3Njk0NzJjNmVkM2FjNjkyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://vercel.json",
-          "version": "repo-file-v1:sha256:d0fd97c2462e03a04321f4feb3e123e7b37d789b71f7c2d9cb3d64bd363814de"
+          "resource": "repo://README.md#L100-L106",
+          "version": "repo-lines-v1:sha256:2c8a3aa0d1f376592bec0cb067aa6a4b1b17e5df44d095b2a500e864a18db6b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4YTE3NGY1MzQ3YTRhNmI1ZTk3YWIzMmFkY2FjODUxZGYwODUyYjg1N2I1M2U2YjJjOTNmNjVhNzAyYjRmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA5Y2ZjMzZjMjczODU1MWZkYjAzNTc5M2VkYjhmNzBhMTIyMGQwZWRlNDJmMmQ5MDg5NDQ0MjhhNTY0OGQwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlkZTY3MjcxM2UxOTc5ZTFiY2U1NTE0ZGUyOTg3OGNmZmMxOGY0NTVmNzIzY2NkMTliOWU1MDkyNDBjMDAzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZmNzBlNTA2NGJhYzIxYzViNmYyYmM5ZjEwZTFlNDM2YWE5MGQ3YWM3NzI5N2ExNzk0MzI2ZWMwMjNjZDZlNSJ9"
         }
       ]
     },
     {
       "id": "claim_3886f0f759ab43cfa1115273ac839cdd",
-      "statement": "Vercel is configured for static output from the repository root with clean URLs and redirects for resume and legacy portfolio routes.",
+      "statement": "Vercel is configured for static output from the repository root with clean URLs, redirects for moved pages and response headers.",
       "evidence": [
         {
-          "resource": "repo://vercel.json",
-          "version": "repo-file-v1:sha256:d0fd97c2462e03a04321f4feb3e123e7b37d789b71f7c2d9cb3d64bd363814de"
+          "resource": "repo://vercel.json#L1-L5",
+          "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I3YTk5ZjJiY2I1YTdlMzc4ZDFkNTViMDhkZTIxNGViYjkwMDBjZjc1MjBjZmQzN2NmZjVkYmVhMGNhMGEwNSJ9"
+        },
+        {
+          "resource": "repo://vercel.json#L72-L94",
+          "version": "repo-lines-v1:sha256:f754732dca22ff55f12c09d4052d890659c1e8587901e997a29a6837ae83cee0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
     {
       "id": "claim_4294e16c01a34846af4e63e2c169fd0e",
-      "statement": "The public site's tests do not establish privacy protection for /me; README specifies that private content is served outside the public deploy behind a Tailscale network-layer gate.",
+      "statement": "The public site's tests do not establish privacy protection for /me; private content is served outside the public deploy behind a Tailscale network gate on the home server.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:5bb7eecf15d0be5e82766d8b0c6e2cb653949b573d58580378b6bd7ef3b3e753"
+          "resource": "repo://CONTEXT.md#L55-L70",
+          "version": "repo-lines-v1:sha256:c793ed2a2784e67cf8b264200e1d2871e3f53642e2698045eada79cbd5263ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYTNmNGFmYjU4OTVlZjgyZjhkOGEyYjQ5ZTNlZTdhMWQyNTE5NGRhYWRhN2UzOWU2MWI3NzljOTJlZTc5MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTMxODFhZGQ5ZWY0ZDYzYzU2MGJiYzMxZTViODY5M2E0YWJiMTI2NjQ5YmM0NGJjYjVkNTJjNzA4YmRkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYzc5YWFhZDJkODk1NDFjOGU2ZjM1M2IwZjZmN2M2YjY2YjEzZDZiY2I4N2Q2Mzg4MTU5NTk0Yzk2YWVhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://README.md#L108-L113",
+          "version": "repo-lines-v1:sha256:bc3e4dd719495e977e28e25b69e7fa58a2d1cf6838deeee9007d76a703914b60:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZlN2MxNmViYzJkN2VlNWRlNWJjYWZhYjFjOWVhNTNhNDhlNWVmMWI3ZDc0ZGVjYTcxZDNjMmExNTg2M2RiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE4NDNhYjBiOWRjMzUxYzliM2NiNzUwZWUxYmJjOTNkM2VmZWFmMTEwNDg5NjMzNzY2ZGE5N2EwMjBhZThiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZhMmViNWFiZjI3OWIyOGZhMTQzYTQ2NmVmYzdkMDYwOTIyYjRhNzJlYTA0YjA1OTE4NGI3NTljNjhhNDEzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE1ZGRkOWNlNjIyYjFiOWEyZDk4OGE0YTkyNzgzYjk3NTU5NzNjYzUyY2NmOTRkNjA5M2Q1YzY5NzM0ODhjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f532f3d5b2e40c8bfa68bec1e7b55b0",
+      "statement": "Unit tests load the shipped inline scripts through loadInlineScript and test them in memory with fake storage, root and synth, so they run the same code the browser runs.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/_loader.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:c6e52a1b05fffc9f95be47104dffdc852a1acaff232686b3c22283eadcb4c4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNjYyZmJjYzBkNGQ4YzExOTY4M2RhMTk0N2IxMjA0NjgwM2Q0OGI0NDc5ODgxOTdlYzMwOTJmZmU1YThiNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb02710f7ce54cdcbbcbb0c311d30362",
+      "statement": "The e2e support module provides one place for visiting the SPA, blocking storage, presetting the theme, going to a page, waiting for a page to settle (with a three-second cap) and resolving a CSS colour, replacing fixed sleeps after navigation.",
+      "evidence": [
+        {
+          "resource": "repo://tests/e2e/support.js#L1-L61",
+          "version": "repo-lines-v1:sha256:5c9f19b10f680f019fccddcdda02345dd2f510783f8c872382de0d13eebd1937:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_388a4ebad1724f578615c3d2654918a2",
+      "statement": "Releases go from feature branches into dev by pull request and from dev into main by pull request; main deploys to Vercel and, when index.html or prototypes change, to GitHub Pages, and commits follow a type(scope) convention with no AI attribution.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/pages.yml#L3-L9",
+          "version": "repo-lines-v1:sha256:7ec8e8fa2fda62d8a0e68f9e62db6111acf5f6073d02727d8580d52c6d30dfe8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyZmE3M2YwNzA0ODlkOTcyNGEwMjlkZmI1MDJhYTA4ODUwN2QwODU3OWJiYmNjOTRlZDkzNWMxYTA1MzMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA2MmM5MTY0NGZiZjUwMmUyNzM5NmMwOTkzNTlhYzk1OTg1ZmZlZjllYzdhOTU4YmM2Yzg5ODA5ZDRmMmZhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L128-L161",
+          "version": "repo-lines-v1:sha256:ccad7406d91afe7e1b75098c44558d0a9bc170043289e4b33cd5777dd43ccd5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjcxNGM1MjA4OTU2NzFmODQzMWFjNjhlZmJiMzRjNzZhNTg5MDVhM2I3NzVkZjA2MTY1YmJkZWQ1OTZiMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZjMyY2NjZTEzNzczZjdmMWI3NjY1YjU3NmU4YTYzMWE0N2ZjZmNhOTU5MmVjNDk3ZDZjYjViZjJmOGUzZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhZjRiYzdiY2Q1NzJlZDQzYjljMTBhNDBkYzk0MzA4ZTE4ZTNjZDAxMDdhOWIwYzU5ODcwZWRjNGE1OTAzMjQifQ"
+        },
+        {
+          "resource": "repo://README.md#L138-L145",
+          "version": "repo-lines-v1:sha256:ba69eb462e1cc26fecc13a7c97201b36704ff0e2ad0f04384f1c37ba04560e8a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRlNmViMjJjOTFhZDQyYzQ4Y2UzNjc5NzRmYjdmYjY3ZWNiYjU4ZTQyMGRjYzQ0NmQzZjQyN2Q0M2U5Njg0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNlZDY5MWYwMDBhOWVmYjhjMzY3MDQ0M2Y2MDZiMzJjZDUzZmIwZjE5NjJiMTlkYzdlNzZhNGZjNGJiNmY5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM3MzU0ZTIxMGFkOGZmYzVlMjI3ZmE1YmM5MTk5NzhiZDk5NTA0OTY1YjE3ZDhkOWI1YjYyZDk2OTFkNjUyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTllMmU0ZWYxMzliYzVkOWM0NzZkZDgyMmFjMjM4Y2JjODc3YzAxMjM4MzlkNTdjYmQ0NDVhMzc5OWY4OWQzNCJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T14:54:45.447Z"
+    "at": "2026-12-06T20:47:10.280Z"
   }
 }

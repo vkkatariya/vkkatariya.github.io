@@ -1,45 +1,60 @@
 ---
-type: concept
-title: Visual design system
-description: Shared visual conventions and their implementations across the portfolio entry screen, combined portfolio, and standalone resume variants. Explains the token overlap, theme behavior, typography, layout, and where the pages diverge rather than sharing a stylesheet.
-tags: [design-system, css, typography, themes, portfolio]
+type: "Reference"
+title: "Visual design system"
+openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T14:54:45.447Z
+    at: 2026-12-06T20:47:10.280Z
 sources:
   - id: openwiki-source-f8d10828394c4129061d5b0e
     resource: repo://index.html
   - id: openwiki-source-c00d0aeb417e6e95db7cab19
     resource: repo://prototypes/portfolio-combined.html
-  - id: openwiki-source-221fbb4f7c039d641575d9f1
-    resource: repo://prototypes/resume/resume-v1.html
+  - id: openwiki-source-eac8842841e0eba9e400dd52
+    resource: repo://prototypes/resume/resume-dark.html
   - id: openwiki-source-18b3e09543d9aec927479a89
     resource: repo://prototypes/resume/resume.html
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T14:54:45.447Z" }
+generated: { by: "claude-code", at: "2026-12-06T20:47:10.280Z" }
 ---
+
 
 # Visual design system
 
-The site has a recognizable shared visual language, but it is implemented in page-local CSS rather than a common stylesheet. The root [`index.html`](../../index.html) splash and [`portfolio-combined.html`](../../prototypes/portfolio-combined.html) each declare their own token sets in embedded `<style>` blocks. Resume documents under `prototypes/resume/` are separate HTML variants with their own CSS and, in some versions, their own palettes. Consequently, changing a token in one file does not update the others; visual consistency is a coordination convention, not a build-time guarantee.
+The site has a consistent look, but it is implemented as page-local CSS rather than one shared stylesheet. The intro splash ([`index.html`](../../index.html)), the combined app ([`portfolio-combined.html`](../../prototypes/portfolio-combined.html)) and the two resume pages each declare their own tokens in embedded `<style>` blocks, so changing a token in one file does not change the others; consistency is a convention, not a build-time guarantee. [index.html](../../index.html#L51-L70) [Portfolio HTML](../../prototypes/portfolio-combined.html#L166-L200)
 
-## Portfolio palette and theme
+## Layers, by purpose
 
-The combined portfolio defines the fullest palette: dark defaults in `:root`, a light palette for `html.light` and `:root[data-theme="light"]`, and an explicit dark override for `:root[data-theme="dark"]`. An opt-in `data-theme="auto"` selector applies system light colors only under `prefers-color-scheme: light`; an unconfigured visitor remains dark by default. The palette includes layered background values (`--bg` through `--bg4`), text contrast levels (`--w` through `--w30`), translucent surfaces, an accent, a set of hue colors, semantic status colors, shadows, scrims, and glass-surface values. Theme variants update these together, including `color-scheme`.
+| Layer | Used for | Technique |
+|---|---|---|
+| Light glassmorphism | the navbar pill and every outer card | one recipe at the end of the stylesheet: translucent fill, `backdrop-filter: blur() saturate(1.2)`, an inset hairline and a soft drop shadow, with a glow behind from `#gl-bg` |
+| The logo look | Home | steel blue and champagne taken from the V/K logo, in a second stylesheet (`lg-css`) |
+| NeoPOP | calls to action, project cards | an offset 3D shadow in plain CSS (`--np-off`) |
+| NothingOS | labels and data widgets | mono labels, dot markers, uppercase tracking |
 
-The entry page deliberately carries only the subset it needs. Its defaults match the combined page for background, primary and muted text, translucent white, accent and hue colors, shadow, display and monospace font stacks, and easing curves. It omits the combined page's extra surface, semantic, and glass tokens. Its light values parallel the combined light palette for shared colors. This overlap is useful when tuning a paired experience, but it is duplicated source, not imported configuration.
+## Tokens and themes
 
-The combined portfolio uses the dark default and supports class/data-attribute theme selection; its CSS also documents the auto mode as opt-in. The splash reads `localStorage` key `vk-theme` before rendering and adds `html.light` only when the saved value is `light`; it does not independently offer a theme selector. It tolerates blocked storage and stays dark in that case. The splash also declares matching theme-color metadata and updates metadata at DOM ready according to the same stored choice.
+The combined app defines the full palette on `:root`: layered backgrounds (`--bg` to `--bg4`), text levels (`--w` to `--w30`), translucent whites, an accent, nine hue colours (blue, teal, cyan, indigo, purple, pink, orange, lime, sand), status colours, shadow and scrim, and glass-surface values. Dark is the default. The light palette applies through the `light` class on `<html>` (what the toggle and the tests use) or `data-theme="light"`; the OS-driven light block only applies under the opt-in `data-theme="auto"`, so visitors whose OS prefers light still get dark unless they choose otherwise. Appearance writes the class and the `theme-color` metas; see [Core modules](../architecture/core-modules.md). [Portfolio HTML](../../prototypes/portfolio-combined.html#L170-L231)
 
-## Typography and composition
+The intro splash carries only the subset it needs (background, text, a golden accent, shadow, display and mono fonts, easing curves) with matching dark and light values; it reads the saved theme itself and adds `html.light` only when the saved value is `light`. Its accent and a faint accent glow (`#gl-bg`) match the portfolio's glass backdrop. [index.html](../../index.html#L51-L82)
 
-The portfolio pages load display and reading families from Google Fonts with system fallbacks. The combined page establishes `--display` as Syne with Space Grotesk/system fallbacks, `--sans` as Space Grotesk, `--read` as Outfit, and `--mono` as JetBrains Mono; `--data` uses DM Mono. Cormorant Garamond supplies italic display accents. The splash narrows this to Syne/Space Grotesk for its wordmark, JetBrains Mono for the uppercase role label, and Cormorant Garamond for the initials. This entry layout is a centered, viewport-filling stage over a fixed dotted radial-gradient texture, with a compact logo, wordmark, role and animated progress hairline.
+## One accent per page
 
-The combined portfolio is a long-form responsive page rather than a centered splash: it establishes a 16px Space Grotesk body, 1.6 line-height, smooth scrolling, and hidden horizontal overflow. Its comments note that some fixed-height tiles intentionally retain normal line height pending a later rebuild, illustrating that local layout constraints can override broad typography rules. Hue classes set a component-level `--h` from the palette, allowing shared components to derive tinted fills, borders and icons without hard-coding each hue.
+Pages are graphite plus one accent: `--c-home`, `--c-projects` (lime), `--c-about` (orange) and `--c-roadmap` (a sand grey, with a darker light-theme value). Each page element points every hue token (`--blue`, `--teal`, … `--acc`, `--h`) at its own `--pc`, so existing `.hue-*` classes collapse to the page colour, and each theme has a darker variant so text keeps contrast. Home's accent starts as sand but the logo look overrides `--c-home` with steel blue (`#B4CBE3` dark, `#2F5272` light) and adds `--lg-steel` and `--lg-warm`. The search overlay sits outside every page, so it recolours itself from `--gl-a` (the active page's accent) and per-result `data-pg` rules. [Portfolio HTML](../../prototypes/portfolio-combined.html#L3531-L3572) [Portfolio HTML](../../prototypes/portfolio-combined.html#L3718-L3722) [Portfolio HTML](../../prototypes/portfolio-combined.html#L3627-L3640)
 
-## Resume variants and practical boundary
+## The glass recipe and its controls
 
-The resume HTML files are standalone variants, not consumers of the portfolio token declarations. For example, `resume.html` and `resume-v1.html` declare a light, warm-neutral palette (`--bg: #F0F0EE`, white and near-white surfaces), while `resume-v1.html` additionally provides dark values inside a system dark-preference media query. This differs from the portfolio's dark-first palette and explicit class/data-driven theme controls. Treat each resume file as its own design artifact: inspect its palette and typography before applying portfolio changes, and update related variants deliberately if consistency is intended.
+Fill, blur and shadow for outer surfaces are set only in the GLASSMORPHISM block: `--gl-fill`, `--gl-blur` (10px, 8px at 560px and below), `--gl-line`, `--gl-hi` and `--gl-drop`, with light-theme values. Nested items get a tint only, never a second blur. The backdrop is a fixed `#gl-bg` layer of four soft shapes coloured by `--gl-a`; it is a direct child of `<body>`, never inside a page, because fixed elements inside transformed pages break. [Portfolio HTML](../../prototypes/portfolio-combined.html#L3591-L3625)
 
-There is no shared CSS package or token-generation step evident in these pages. The safest extension point is the page's existing custom properties: add or adjust a token in each relevant document and verify both its theme variants and consumers. Keep foreground, surface, accent and semantic-color contrast paired across themes; do not assume changing `--bg` alone produces a complete theme. For the splash, preserve its localStorage failure fallback and reduced-motion behavior when editing animated presentation.
+Visitors can change the look through root attributes written by Appearance: `data-gl` on or off, `data-gls` strength (light, medium, strong: more fill and blur) and `data-glb` backdrop (glow, shapes, plain). Glass falls back to a solid `--bg2` surface when switched off, when `prefers-reduced-transparency` is set, or when the browser has no `backdrop-filter`; the control then shows itself as unavailable. [Portfolio HTML](../../prototypes/portfolio-combined.html#L3656-L3680) [Portfolio HTML](../../prototypes/portfolio-combined.html#L7911-L7916)
 
-See [Application and Runtime](../architecture/application-and-runtime.md) for page entry and runtime behavior, and [Editing the Portfolio](../workflows/editing-the-portfolio.md) for the editing workflow.
+## Typography
+
+The app loads fonts from Google Fonts with system fallbacks: Syne for large display titles (`--display`), Space Grotesk for navigation and headings (`--sans`), Outfit for body text (`--read`), JetBrains Mono for labels (`--mono`), DM Mono for numbers (`--data`), and Cormorant Garamond italic for the `V` and `K` initials only. The splash loads only Cormorant Garamond, JetBrains Mono and Syne for its wordmark, role label and initials. [Portfolio HTML](../../prototypes/portfolio-combined.html#L190-L195) [index.html](../../index.html#L50-L50)
+
+## Resume pages
+
+`prototypes/resume/` holds two standalone A4 pages, `resume.html` (light) and `resume-dark.html`, each with its own palette, its own font links and print rules (`@page { size: A4; margin: 0 }` and a print block). They do not consume the portfolio tokens. The older resume versions were removed; `vercel.json` redirects their URLs. [Resume](../../prototypes/resume/resume.html#L26-L48) [Dark resume](../../prototypes/resume/resume-dark.html#L25-L45) [vercel.json](../../vercel.json#L40-L70)
+
+## Changing the design
+
+Adjust the existing custom properties rather than hard-coding colours, and change each file that needs it. Pair foreground, surface and accent changes across both themes. Before editing a CSS property, grep for duplicate selectors at the same specificity, since the later rule wins. Keep `html:root` selectors in the logo-look sheet at the same specificity as before. See [Editing the portfolio](../workflows/editing-the-portfolio.md) and [Application and runtime](../architecture/application-and-runtime.md).
