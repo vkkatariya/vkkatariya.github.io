@@ -8,7 +8,7 @@
 
 **Mode:** Execution
 **Did:**
-- Untracked the `mattpocock/skills` collection (40 skills: `.agents/skills/`, the `.claude/skills/` symlinks and `skills-lock.json`; 160 files) with `git rm --cached` and added the three paths to `.gitignore`. The files stay on disk, so local sessions keep the skills; a fresh clone no longer carries them.
+- Untracked the `mattpocock/skills` collection (40 skills: `.agents/skills/`, the `.claude/skills/` symlinks and `skills-lock.json`; 158 files) with `git rm --cached` and added the three paths to `.gitignore`. The files stay on disk, so local sessions keep the skills; a fresh clone no longer carries them.
 - `.vercelignore` entries for `/.agents` and `/skills-lock.json` are left in place as a harmless second guard.
 
 **State:** repo no longer ships the skills; nothing in the app, tests or CI referenced them.
