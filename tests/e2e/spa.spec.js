@@ -342,13 +342,15 @@ test.describe('final fixes', () => {
 
   test('projects accent bars alternate (desktop): odd items keep the hue edge, the 2-column index is a checkerboard, wide panels have none', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(SPA);
+    await page.goto(SPA + '#projects');
+    await expect.poll(async () => (await projectBars(page))['.pi'][1][1]).toBe(false);
     expectBars(await projectBars(page), { '.pi': checker, '.cs-stat': odd, '.feat': odd, '.pipe-stage': odd, '.plat': odd, '.vis-wrap': () => false, '.cs-skills': () => false });
   });
 
   test('projects accent bars alternate (phone): one-column index is odd/even, 2x2 stat tiles are a checkerboard', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await page.goto(SPA);
+    await page.goto(SPA + '#projects');
+    await expect.poll(async () => (await projectBars(page))['.pi'][1][1]).toBe(false);
     expectBars(await projectBars(page), { '.pi': odd, '.cs-stat': checker, '.feat': odd, '.vis-wrap': () => false, '.cs-skills': () => false });
   });
 
