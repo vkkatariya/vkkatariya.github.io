@@ -1,14 +1,13 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
-
-const SPA = '/prototypes/portfolio-combined.html';
+import { SPA, goToPage, blockStorage, settled } from './support.js';
 
 async function open(page) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(SPA);
   await expect(page.locator('#pg-home')).toHaveClass(/active/);
-  await page.waitForTimeout(700); // page transition
+  await settled(page);
   return errors;
 }
 const tet = page => page.locator('#pz-tet-cv');
@@ -85,7 +84,7 @@ test.describe('playful home widgets', () => {
     await expect(pong).toHaveAttribute('data-state', 'playing');
     await startBlocks(page);
     await expect(pong).toHaveAttribute('data-state', 'paused');
-    await page.evaluate(() => window.showPage('about'));
+    await goToPage(page, 'about');
     await expect(tet(page)).toHaveAttribute('data-state', 'paused');
   });
 
@@ -108,7 +107,7 @@ test.describe('playful home widgets', () => {
   });
 
   test('blocked storage: the widgets still work', async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+    await blockStorage(page);
     const errors = await open(page);
     await startBlocks(page);
     await page.locator('#pz-roll').click();
@@ -120,7 +119,6 @@ test.describe('playful home widgets', () => {
     test(`layout at ${width}px: nothing spills out of a widget and the grid has no holes above About`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await open(page);
-      await page.waitForTimeout(600);
       const res = await page.evaluate(() => {
         const grid = /** @type {HTMLElement} */ (document.querySelector('#pg-home .grid'));
         const tiles = /** @type {HTMLElement[]} */ ([...grid.children]).filter(e => e.offsetWidth);

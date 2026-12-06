@@ -1,8 +1,7 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
+import { SPA, goToPage, settled } from './support.js';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-
-const SPA = '/prototypes/portfolio-combined.html';
 
 test.describe('phone search button', () => {
   test('floating search button opens the dialog on phones and is hidden on desktop', async ({ page }) => {
@@ -21,8 +20,8 @@ test.describe('phone search button', () => {
   test('on the roadmap the nav is in the topbar, so the search button stays at the normal bottom position', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 780 });
     await page.goto(SPA);
-    await page.evaluate(() => showPage('roadmap'));
-    await page.waitForTimeout(800);
+    await goToPage(page, 'roadmap');
+    await settled(page);
     await page.evaluate(() => window.scrollTo(0, 900));
     await expect(page.locator('#roadmap-internal-nav')).toHaveClass(/nav-visible/);
     const fab = await page.locator('#sxFab').boundingBox();
