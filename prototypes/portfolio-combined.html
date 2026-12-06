@@ -3647,10 +3647,10 @@ html:root[data-gl="off"] #gl-bg{display:none}
 .pz-ft{font:11px var(--mono);color:var(--w60);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pz svg.dm{max-width:100%;max-height:100%;height:auto;display:block}
 /* flip board */
-.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto}
+.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto;transform:translateZ(0);backface-visibility:hidden}
 .flap .r{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .flap i{position:relative;aspect-ratio:40/52;border-radius:7px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--w12);display:grid;place-items:center;font:500 clamp(18px,2.2vw,28px) var(--data);font-style:normal;color:var(--w)}
-.flap i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--bg);opacity:.9}
+.flap i::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--bg);opacity:.9}
 .flap .r:last-child i{color:var(--c-home)}
 .flap i.go{animation:flip .12s linear}
 @keyframes flip{50%{transform:scaleY(.15)}}
@@ -3681,6 +3681,9 @@ html:root[data-gl="off"] #gl-bg{display:none}
 /* ══ LOGO LOOK (subtle): the V and K logo's steel blue and champagne, in tiles, pills, buttons, name and toys. Class "lg" is set on <html>. ══ */
 html.lg:root{--c-home:#B4CBE3;--lg-steel:#A9BFD5;--lg-warm:#F2D2AE}
 html.lg:root.light{--c-home:#2F5272;--lg-steel:#4E6F8E;--lg-warm:#8C5E30}
+/* tile outline: the same edge the project cards use (1px border plus a 1px inner ring) */
+html.lg:root{--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14)}
+html.lg:root.light{--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85)}
 /* strengths */
 html.lg{--k:.36;--a1:.34;--a2:.40;--a3:.48;--b1:48,53,60;--b2:35,37,41;--b3:29,29,31;--pill:.40;--corner-c:.17;--corner-w:.11}
 html.lg[data-gls="medium"]{--a1:.26;--a2:.30;--a3:.36}html.lg[data-gls="strong"]{--a1:.18;--a2:.20;--a3:.24}
@@ -3688,7 +3691,7 @@ html.lg.light{--k:.55;--a1:.66;--a2:.52;--a3:.60;--pill:.55}
 html.lg.light[data-gls="medium"]{--a1:.52;--a2:.38;--a3:.44}html.lg.light[data-gls="strong"]{--a1:.40;--a2:.26;--a3:.30}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
 html.lg:has(#pg-home.active) #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
-html.lg.light:has(#pg-home.active) #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.44),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.22),transparent 70%)}
+html.lg.light:has(#pg-home.active) #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
 
 /* the two tilted glass pills, gliding with scroll */
 html.lg:has(#pg-home.active) #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
@@ -3705,31 +3708,15 @@ html.lg[data-glb="shapes"]:has(#pg-home.active) #gl-bg i:nth-child(-n+2){filter:
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
 
-/* tiles: highlight and blue from the top left, champagne from the bottom right; --cool/--warm/--hx/--hy come from screen position */
+/* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
 html.lg #pg-home .grid > :is(.w,.about-contact){--cool:.6;--warm:.4;--hx:16%;--hy:-6%}
-html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{border:1px solid transparent!important;
-  background:
-    radial-gradient(110% 62% at var(--hx) var(--hy),rgba(222,234,245,calc(var(--k)*.11)),rgba(222,234,245,calc(var(--k)*.03)) 38%,transparent 60%) padding-box,
-    radial-gradient(72% 62% at 108% 112%,rgba(246,212,176,calc(var(--warm)*var(--k)*.34)),transparent 100%) padding-box,
-    radial-gradient(86% 80% at -10% -14%,rgba(120,166,206,calc(var(--cool)*var(--k)*.34)),transparent 100%) padding-box,
-    linear-gradient(156deg,rgba(var(--b1),var(--a1)),rgba(var(--b2),var(--a2)) 46%,rgba(var(--b3),var(--a3))) padding-box,
-    linear-gradient(135deg,rgba(228,240,250,calc(.10 + var(--cool)*var(--k)*.62)),rgba(169,191,213,.17) 20%,rgba(140,150,165,.09) 48%,rgba(242,213,182,.13) 74%,rgba(250,228,200,calc(.10 + var(--warm)*var(--k)*.68))) border-box!important;
-  box-shadow:inset 0 1px 0 rgba(228,240,250,calc(var(--k)*.20)),inset 0 -1px 0 rgba(250,228,200,calc(var(--k)*.17)),
-    inset 14px 14px 30px -21px rgba(180,210,238,calc(var(--k)*.55)),
-    inset -16px -16px 34px -21px rgba(250,214,178,calc(var(--warm)*var(--k)*.80)),
-    -13px -11px 38px -22px rgba(104,156,202,calc(var(--cool)*var(--k)*.80)),
-    15px 17px 42px -21px rgba(232,180,132,calc(var(--warm)*var(--k)*.60)),
-    0 26px 48px -26px rgba(0,0,0,.72),0 7px 15px -10px rgba(0,0,0,.55)!important}
+html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
+  border-radius:20px!important;border:1px solid var(--ol)!important;
+  background:var(--gl-fill)!important;
+  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.10),0 10px 32px rgba(0,0,0,.30)!important}
 html.lg.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html.lg.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
-  background:
-    radial-gradient(110% 62% at var(--hx) var(--hy),rgba(255,255,255,.80),rgba(255,255,255,.22) 40%,transparent 62%) padding-box,
-    radial-gradient(76% 66% at 108% 112%,rgba(240,194,148,calc(var(--warm)*var(--k)*.32)),transparent 100%) padding-box,
-    radial-gradient(86% 80% at -10% -14%,rgba(126,170,210,calc(var(--cool)*var(--k)*.62)),transparent 100%) padding-box,
-    linear-gradient(156deg,rgba(255,255,255,var(--a1)),rgba(244,246,249,var(--a2)) 50%,rgba(237,239,242,var(--a3))) padding-box,
-    linear-gradient(135deg,#fff,rgba(110,148,186,calc(.12 + var(--cool)*var(--k)*.55)) 24%,rgba(255,255,255,.85) 52%,rgba(214,160,112,calc(.10 + var(--warm)*var(--k)*.66)) 100%) border-box!important;
-  box-shadow:inset 0 1px 0 #fff,inset 14px 14px 30px -21px #fff,inset -16px -16px 34px -21px rgba(226,170,120,calc(var(--warm)*var(--k)*.36)),
-    -13px -11px 38px -24px rgba(80,132,182,calc(var(--cool)*var(--k)*.55)),15px 17px 42px -22px rgba(190,128,76,calc(var(--warm)*var(--k)*.34)),
-    0 22px 40px -26px rgba(34,52,72,.34),0 5px 12px -9px rgba(34,52,72,.22)!important}
+  background:var(--gl-fill)!important;
+  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.90),0 10px 30px rgba(30,32,36,.10)!important}
 
 /* no left colour bars */
 html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html.lg #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{border-left-width:1px!important;padding-left:20px!important}
@@ -3757,10 +3744,11 @@ html.lg.light .flap i::after{background:rgba(255,255,255,.8)}
 /* selected pills and main button: the V and K gradient */
 html.lg :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2)!important;color:#0B121A!important;border-color:transparent!important;
   box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(190,135,90,.28),-5px -3px 15px -9px rgba(130,180,225,.7),7px 7px 17px -9px rgba(240,190,140,.6),0 9px 16px -11px #000!important}
-html.lg.light :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#3E6385,#22394F 55%,#4A3422)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 9px 18px -11px rgba(30,50,75,.65)!important}
+html.lg.light :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#FFFFFF,#F7E3C6 46%,#E8BC84)!important;color:#1A2430!important;border-color:rgba(170,120,66,.55)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(196,142,92,.30),-4px -2px 12px -8px rgba(120,165,208,.55),6px 6px 14px -8px rgba(214,158,98,.65),0 8px 14px -10px rgba(70,50,30,.45)!important}
 html.lg :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(228,240,250,.10),rgba(120,140,160,.04) 55%,rgba(242,213,182,.10));border-color:rgba(222,234,245,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 12px -9px rgba(0,0,0,.7)}
-html.lg.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(238,243,248,.6) 55%,rgba(248,234,220,.8));border-color:rgba(70,105,140,.22);box-shadow:inset 0 1px 0 #fff,0 6px 12px -9px rgba(30,50,75,.45)}
+html.lg.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(244,242,240,.62) 55%,rgba(246,226,204,.85));border-color:rgba(150,112,76,.30);box-shadow:inset 0 1px 0 #fff,0 6px 12px -9px rgba(70,50,30,.40)}
 html.lg .tet-ctl button:active{background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A}
+html.lg.light .tet-ctl button:active{background:linear-gradient(170deg,#fff,#F7E3C6 46%,#E8BC84)}
 
 /* name and logo */
 html.lg #home-identity .hn-name{filter:drop-shadow(0 6px 13px rgba(104,156,202,calc(var(--k)*.55)))}
@@ -3782,7 +3770,7 @@ html.lg #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px -2
 
 html.lg:not(.light) #pg-home .grid .chip{color:#E6EDF5!important}
 html.lg:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
-html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .72)}
+html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .9)}
 html.lg.light:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-glow:20%}
 html.lg.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
@@ -7857,11 +7845,12 @@ function sfx(n,a){if(window.SFX)window.SFX(n,a)}
 (function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
 var box=$('pz-flap'),n=0,timers=[],html='';
 for(var r=0;r<4;r++){html+='<span class="r">';for(var c=0;c<8;c++)html+='<i></i>';html+='</span>'}box.innerHTML=html;
+box.addEventListener('animationend',function(e){if(e.target&&e.target.classList)e.target.classList.remove('go')});
 var cells=[].slice.call(box.querySelectorAll('i'));
 function target(m){var a=[];m.forEach(function(w){var p=Math.floor((8-w.length)/2),s=Array(p+1).join(' ')+w;while(s.length<8)s+=' ';a=a.concat(s.slice(0,8).split(''))});return a}
 function show(anim){var t=target(msgs[n]);timers.forEach(clearTimeout);timers=[];
 $('pz-flip').setAttribute('aria-label','Flip board: '+msgs[n].join(' ').trim()+'. Press for the next message.');
-cells.forEach(function(el,i){if(!anim||reduce){el.textContent=t[i].trim();return}
+cells.forEach(function(el,i){el.classList.remove('go');if(!anim||reduce){el.textContent=t[i].trim();return}
 var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}.bind(null,s===steps),s*65))})}
 $('pz-flip').addEventListener('click',function(){sfx('flip');n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){show(true)},600)})();
 

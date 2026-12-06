@@ -169,4 +169,31 @@ test.describe('game sounds', () => {
     await page.evaluate(() => window.showPage('home'));
     await expect(fab(page)).toBeVisible();
   });
+
+  for (const theme of ['dark', 'light']) {
+    test(`${theme}: Home tiles carry the same 1px outline and inner ring as the project cards`, async ({ page }) => {
+      await page.addInitScript(th => { try { localStorage.setItem('vk-theme', th); } catch (e) { /* ignore */ } }, theme);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await open(page);
+      const edge = sel => page.locator(sel).first().evaluate(e => { const c = getComputedStyle(e); return { w: c.borderTopWidth, col: [c.borderTopColor, c.borderLeftColor, c.borderRightColor, c.borderBottomColor], ring: c.boxShadow.split(/,(?![^(]*\))/)[0].trim() }; });
+      const card = await page.evaluate(() => { const e = document.querySelector('#pg-home .pcard'); const c = getComputedStyle(e); return { w: c.borderTopWidth, col: c.borderTopColor, ring: c.boxShadow.split(/,(?![^(]*\))/)[0].trim() }; });
+      for (const sel of ['#pg-home .grid > .w.hue-blue', '#pg-home .grid > .about-contact']) {
+        const tile = await edge(sel);
+        expect(tile.w).toBe(card.w);
+        for (const c of tile.col) expect(c, sel).toBe(card.col);
+        expect(tile.ring, sel).toBe(card.ring);
+      }
+    });
+  }
+
+  test('light theme leans warm enough: champagne corner glow is as strong as the blue one', async ({ page }) => {
+    await page.addInitScript(() => { try { localStorage.setItem('vk-theme', 'light'); } catch (e) { /* ignore */ } });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const bg = await page.evaluate(() => getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage);
+    const a = [...bg.matchAll(/rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/g)].map(m => ({ r: +m[1], b: +m[3], a: +m[4] }));
+    const blue = a.find(x => x.b > x.r), warm = a.find(x => x.r > x.b);
+    expect(blue && warm).toBeTruthy();
+    expect(warm.a).toBeGreaterThanOrEqual(blue.a - 0.05);
+  });
 });

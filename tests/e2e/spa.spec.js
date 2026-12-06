@@ -285,19 +285,20 @@ test.describe('final fixes', () => {
 
   test('home widgets are neutral with a hue accent bar', async ({ page }) => {
     await page.goto(SPA);
-    const bg = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => getComputedStyle(e).backgroundImage);
-    expect(bg).toContain('gradient'); // logo look paints the tile light as gradients
+    const cardBg = await page.locator('#pg-home .pcard').first().evaluate(e => getComputedStyle(e).backgroundColor);
+    const bg = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => getComputedStyle(e).backgroundColor);
+    expect(bg).toBe(cardBg); // Home tiles share the flat glass surface of .pcard
     // the accent is a 4px left border (not a flat strip), so it follows the rounded corners; the top is a plain 1px outline again
     const bar = await page.locator('#pg-home .w.hue-blue').first().evaluate(e => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.borderLeftColor !== c.borderTopColor, c.borderTopWidth, c.borderTopLeftRadius]; });
     expect(bar[0]).toBe('1px'); // logo look: no hue bar
     expect(bar[2]).toBe('1px');
-    expect(parseFloat(bar[3])).toBeGreaterThan(20);
+    expect(parseFloat(bar[3])).toBeGreaterThanOrEqual(20);
   });
 
   test('home (logo look): no widget carries a hue bar, every edge is the same 1px outline', async ({ page }) => {
     await page.goto(SPA);
     await page.waitForTimeout(600); // balanceHomeBars() runs on load; the edge colour then fades out over the .w transition
-    const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== 'rgba(0, 0, 0, 0)' }; }));
+    const ws = await page.locator('#pg-home .w[class*="hue-"]').evaluateAll(els => els.map(w => { const c = getComputedStyle(w); return { big: w.matches('.s22, .s32, .s41'), never: w.matches('.hue-sand'), left: c.borderLeftWidth, top: c.borderTopWidth, bar: c.borderLeftColor !== c.borderTopColor }; })); // a hue bar = a left edge that differs from the outline
     expect(ws.length).toBeGreaterThanOrEqual(11);
     expect(ws.some(w => w.big)).toBe(true);
     let i = 0;
@@ -310,13 +311,13 @@ test.describe('final fixes', () => {
   test('home: a widget without a bar stays without one on hover and click', async ({ page }) => {
     await page.goto(SPA);
     const w = page.locator('#pg-home .w[data-nobar]').first();
-    const edge = () => w.evaluate(e => getComputedStyle(e).borderLeftColor);
+    const edge = () => w.evaluate(e => { const c = getComputedStyle(e); return c.borderLeftColor === c.borderTopColor; }); // no bar = left edge is the same outline as the top
     await w.hover();
     await page.waitForTimeout(400); // past the .35s transition
-    expect(await edge()).toBe('rgba(0, 0, 0, 0)');
+    expect(await edge()).toBe(true);
     await w.click({ position: { x: 20, y: 20 } });
     await page.waitForTimeout(400);
-    expect(await edge()).toBe('rgba(0, 0, 0, 0)');
+    expect(await edge()).toBe(true);
   });
 
   // index of each item among its siblings -> does it carry the 4px hue edge?

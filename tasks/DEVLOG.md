@@ -4,6 +4,35 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Antigravity — feat/home-card-depth · card-style flat 20px Home tiles, light warmth & flipboard scroll fix
+
+**Mode:** Execution
+**Did:**
+- Integrated `tile-outline-light-balance.patch` + `#pc-preview` flat-glass 20px-corner styling from `prototypes/home-card-style-preview.html` into `#lg-css` ([prototypes/portfolio-combined.html](prototypes/portfolio-combined.html)):
+  - Added `--ol` / `--ol-in` tokens so Home tiles match `.pcard`'s 1px outer outline, 1px inner ring, 20px corners, flat `var(--gl-fill)` surface (preserving `medium`/`strong` strength and `prefers-reduced-transparency` fallbacks), and soft ambient shadow.
+  - Warmed light-theme corner champagne glow (`0.34` = blue `0.34`), raised lower light pill opacity (`* .9`), and updated light-mode selected pills/CTAs to white-to-champagne gold and unselected pills/chips/Blocks controls to white-to-peach.
+  - Updated [tests/e2e/logo-subtle.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/logo-subtle.spec.js) (outline/ring/warmth tests) and [tests/e2e/spa.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/spa.spec.js) (flat `.pcard` background match + `>= 20px` radius + `borderLeftColor !== borderTopColor`).
+- Rolled `dev` / `origin/dev` back 1 commit to `2b0ca1e` (`--force-with-lease`, with Vishal's approval) so PR #63 also includes the flipboard scroll-flicker fix (`2547f7a`) for review before merging to `dev`.
+- Verified cleanly after final code edit: `npm run lint:html` 0 errors (6 files), `npm run test:unit` 16/16 across 5 suites; `npx playwright test tests/e2e/logo-subtle.spec.js tests/e2e/glass-widget.spec.js tests/e2e/spa.spec.js --workers=1` passed 159/160 (1 timing jitter on #48 `scrolling repaints no tile`, which passed `1/1` with `Probe hits: []` and full `tests/e2e/logo-subtle.spec.js` `15/15`); dark/light screenshots verified at `1440px` and `390px`.
+
+**State:** Clean on `feat/home-card-depth`; PR #63 open against `dev` (`2b0ca1e`), not merged or deployed.
+**Decided:** Used `var(--gl-fill)` instead of hardcoded `rgba(255,255,255,.04/.38)` inside `#lg-css` so `#pc-preview`'s default light look matches pixel-for-pixel while honoring "Try the Glass" strengths and reduced-transparency fallbacks; left untracked preview/patch files (`prototypes/home-card-style-preview.html`, `prototypes/tile-outline-light-balance.patch`) unstaged.
+**Blocked / Next:** PR #63 ready for Vishal's review (no merge/deploy); cleanup of unused `#lg-js` `--cool`/`--warm`/`--hx`/`--hy` writes left for follow-up cleanup.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/spa.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-06] Antigravity — dev · fix flipboard widget compositor flicker on scroll
+
+**Mode:** Execution
+**Did:**
+- Diagnosed flipboard scroll flicker via Chromium CDP `LayerTree`: all 32 `.flap i` cells kept `class="go"` (`@keyframes flip`) permanently after flipping, spawning 10 overlapping `ActiveTransformAnimation` / `Overlap` child compositor layers inside `#home-clock` (`backdrop-filter` + `overflow: hidden`), alongside unpinned `top: 50%` 1px `::after` hairlines over fractional `aspect-ratio` cells.
+- Cleaned `.go` on `animationend` and at `show()` start inside `#pz-js`, promoted `.flap` onto a single composited GPU layer (`transform: translateZ(0); backface-visibility: hidden`), and anchored `.flap i::after` at `top: calc(50% - .5px)` in [prototypes/portfolio-combined.html](prototypes/portfolio-combined.html).
+- Added `#pz-flap i.go` cleanup regression assertion to [tests/e2e/playful-widgets.spec.js](file:///home/radxa/dev-shared/projects/portfolio-website/tests/e2e/playful-widgets.spec.js).
+
+**State:** Verified: CDP `flapSublayers: 0` / `goCount: 0` after flip settles, `npm run lint:html` 0 errors, `npm run test:unit` 16/16, targeted Playwright (`glass-widget.spec.js`, `logo-subtle.spec.js`, `playful-widgets.spec.js`) 68/68 passed. Merged earlier PRs #62 (`8287d82`) and #61 (`2b0ca1e`) into `dev` after parallel Standards, Spec, and Security reviews.
+**Decided:** Committed directly on `dev` ahead of branching `feat/home-card-depth` so PR diffs stay isolated.
+**Blocked / Next:** Branch `feat/home-card-depth` off `dev` and apply `home-card-depth.patch`.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Antigravity — feat/logo-subtle · merge 6 architecture fixes & add flipboard sound
 
 **Mode:** Mixed (Builder + Analytical + Execution)
