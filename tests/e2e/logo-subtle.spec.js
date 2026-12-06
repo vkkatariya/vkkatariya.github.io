@@ -18,7 +18,7 @@ const fab = page => page.locator('.sfx-fab');
 test.describe('logo look (subtle)', () => {
   test('the look is on, with no left colour bars', async ({ page }) => {
     const errors = await open(page);
-    await expect(page.locator('html')).toHaveClass(/\blg\b/);
+    await expect(page.locator('html')).not.toHaveClass(/\blg\b/); // always on: no flag class, the look is plain html:root styling
     expect(await prop(page, '--k')).toBe('.36');
     expect(await prop(page, '--lg-warm')).toBe('#F2D2AE');
     await expect(page.locator('#pz-tet')).toHaveCSS('border-left-width', '1px');
