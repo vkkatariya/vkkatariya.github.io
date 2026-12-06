@@ -4,6 +4,23 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-06] Claude Code (cloud) — claude/pensive-bohr-xusqs3 · architecture pass 2: all six candidates, README rewrite
+
+**Mode:** Builder
+**Did:** (report: `improve-codebase-architecture`, pass 2; one commit per candidate)
+- **1 · The logo look is plain styling (`67ced9a`, `e0c0f74`).** Deleted what the always-on look left dead: unused hue-bar variables, `balanceHomeBars`/`solveHomeBars` and `data-barless`, the lg-js compare/colour code, ten unused sound voices. Then dropped the `lg` class and its head script: selectors start with `html:root` (same specificity as `html.lg`, so the cascade is unchanged), the pill glide factors live in CSS custom properties read by both the keyframes and the JS fallback, and activity squares get their colour when created (no `heat()` pass). Pixel diff against a seeded baseline: identical across 38 views (3 viewports x 2 themes x 5 pages, glass modes, ticked roadmap, modal); the only difference was the live clock.
+- **2 · Roadmap module (`c249d7f`).** `TOPICS`, `CAREERS` and `createProgress(prefs)` live in vk-core (`Roadmap`); progress reports `{done, count, total, percent}`, the "x / N" displays derive N from the list (the five hard-coded `11`s are gone), a topic card has one paint path, and `buildIndex` lost its `typeof` guards. New `roadmap.test.mjs` on the real data and an e2e test that ticks a topic and reloads.
+- **3 · Navigation (`efcdaf6`).** `navigate(id, opts, then)` runs the follow-up once the page has settled (or at once when already there) and `subscribe(fn)` is the fan-out; `onRoute`'s nine concerns are small subscribers; the three copies of the settle wait collapsed; lg-js uses `VKCore.settle` instead of a global from another script. Navigating to the page you are on with a follow-up no longer re-routes it.
+- **4 · Appearance (`b7e19dc`).** `createAppearance(prefs, root, env)` in the head script is the one writer of theme class, `data-gl*` attributes and `theme-color` metas; it holds state (controls render from `state()`, blocked storage still changes the look) and the glass-capability check. `toggleTheme` and the glass widget call it. New `appearance.test.mjs` with a stand-in root; two e2e tests (the theme button had no coverage).
+- **5 · Sound board (`40795c1`).** Policy (`createSoundBoard`: on/off, throttle, hidden-page gating, `Sound.EVENTS`) in vk-core behind a `{ready, unlock, play}` synth seam; `sfx-js` is only the WebAudio adapter; `sound-ui` is the button. `window.vkSfx` log/`debug()` removed from production: unit tests use `createRecordingSynth`, e2e tests inject `window.VKSynth` and a stub `AudioContext`. `sound.test.mjs` also checks every sound the page asks for is in the vocabulary and has a voice.
+- **6 · E2E support module.** `tests/e2e/support.js` (`SPA`, `blockStorage`, `presetTheme`, `goToPage`, `settled`, `resolveColour`); the five specs use it, and fixed sleeps that waited for a page to ease in became `settled(page)`.
+- **Repo tidy:** README rewritten from scratch (accurate pages, modules, tests, deploys); GLOSSARY refreshed (Roadmap, Navigation, Appearance, Sound Board; the removed Accent-Bar Grid replaced by Checkerboard Grid).
+
+**State:** all on `claude/pensive-bohr-xusqs3`, not merged, no PR, no deploy. `lint:html` clean, `test:unit` and Playwright results in `tasks/todo.md`. `openwiki/` is generated and now stale (not hand-edited): regenerate with the OpenWiki workflow.
+**Decided:** `html.lg` became `html:root` rather than a hand-merge into base rules: identical specificity makes the change provably pixel-neutral, and the 35 `!important`s can be removed rule by rule later with the pixel harness. The sound test seam is an injected synth (`window.VKSynth`), not a debug object. Same-page navigate-then-act skips a redundant re-route.
+**Blocked / Next:** owner items from the previous entry are unchanged (OpenWiki credential, branch protection, real-phone scroll test). Optional follow-ups: drop the remaining `!important`s in lg-css; move the topic modal and Site Search UI out of the main script.
+**Modified:** `prototypes/portfolio-combined.html`, `tests/unit/{roadmap,appearance,sound}.test.mjs` (new), `tests/unit/{coordinator,grid-alternation}.test.mjs`, `tests/e2e/support.js` (new), `tests/e2e/*.spec.js`, `README.md`, `GLOSSARY.md`, `tasks/{DEVLOG,todo}.md`.
+
 ## [2026-12-06] Claude Code (cloud) — claude/pensive-bohr-xusqs3 · pre-release review (code + security + refactor) and fixes
 
 **Mode:** Mixed (Analytical + Execution)
