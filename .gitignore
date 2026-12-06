@@ -62,3 +62,6 @@ prototypes/me/
 
 # Local symlink to ~/dev-shared/workflow/agents_workflow/AGENTS-WORKFLOW.md (never commit)
 AGENTS-WORKFLOW.md
+
+# OpenWiki transient run state (the update workflow deletes it; never commit it)
+openwiki/.run*.json

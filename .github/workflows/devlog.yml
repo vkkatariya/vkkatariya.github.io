@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   devlog:
+    # The scheduled OpenWiki bot only touches openwiki/**, so it can never satisfy this check.
+    if: github.head_ref != 'openwiki/update'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

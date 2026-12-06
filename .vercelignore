@@ -15,3 +15,6 @@
 /playwright.config.js
 /openwiki
 /GLOSSARY.md
+/prototypes/assets/new-logos
+/.gitignore
+/.htmlhintrc

@@ -61,4 +61,14 @@ describe('BlocksGame and PongGame (Candidate 5)', () => {
     assert.ok(events.includes('pmiss'));
     assert.ok(events.includes('plose'));
   });
+
+  it('PongGame never steps backwards on a negative frame time (first rAF timestamp can precede start)', () => {
+    const pong = createPongGame({ rng: () => 0.5 });
+    pong.start();
+    const before = pong.getSnapshot().ball;
+    pong.step(-0.05, 200, 300);
+    const after = pong.getSnapshot().ball;
+    assert.equal(after.x, before.x);
+    assert.equal(after.y, before.y);
+  });
 });

@@ -6,6 +6,19 @@
 
 ---
 
+## L-073 — Playwright `executablePath` belongs in `launchOptions`; a top-level `use.executablePath` is silently ignored
+
+**What failed:** `playwright.config.js` put `executablePath: '/opt/pw-browsers/chromium'` directly under `use`. Playwright does not read that key, so on a machine with a different bundled browser every test died with "Executable doesn't exist ... chromium_headless_shell-1194". CI never noticed because `existsSync(localChromium)` is false there and it downloads its own browser.
+
+**Root cause:** a config branch that only runs off CI was never exercised on the machines it was written for, and the wrong key fails soft (ignored) instead of loud.
+
+**Prevention rule:**
+- Browser overrides go in `use.launchOptions` (`{ executablePath, args: ['--no-sandbox'] }`).
+- After touching `playwright.config.js`, run one spec locally with the repo config (not a scratch copy) and confirm it launches.
+- Treat "works in CI" as no evidence for the local-only branch of a config.
+
+---
+
 ## L-072 — Run targeted specs after small isolated follow-up edits, not full 192-test sequential runs
 
 **What failed:** Restarted the full 192-test sequential Playwright suite (~6.5m) after adding a single isolated sound effect (`flip` in `#sfx-js` / `#pz-flip`), even though full-suite coverage is only needed once for the underlying cross-cutting merge/refactor.

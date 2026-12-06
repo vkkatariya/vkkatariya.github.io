@@ -24,6 +24,18 @@ jobs:
       - name: Lint HTML prototypes
         run: npm run lint:html
 
+  unit:
+    name: Unit Tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Run unit tests
+        run: npm run test:unit
+
   e2e:
     name: E2E Tests (Playwright)
     runs-on: ubuntu-24.04
