@@ -197,7 +197,7 @@ test.describe('roadmap modal', () => {
 
 test.describe('robustness', () => {
   test('stylesheet braces balance (htmlhint does not parse CSS)', () => {
-    const html = readFileSync('prototypes/portfolio-combined.html', 'utf8');
+    const html = readFileSync('index.html', 'utf8');
     for (const m of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
       const css = m[1].replace(/\/\*[\s\S]*?\*\//g, '');
       expect(css.split('{').length).toBe(css.split('}').length);
@@ -502,7 +502,7 @@ test.describe('site search', () => {
   test('the private /me page is never indexed', async ({ page }) => {
     await open(page);
     // the /me gate copy lives only in #pg-me, which is never indexed; the public SPA names no tailnet host at all
-    expect(readFileSync('prototypes/portfolio-combined.html', 'utf8')).not.toContain('ts.net');
+    expect(readFileSync('index.html', 'utf8')).not.toContain('ts.net');
     for (const q of ['open it from your bookmarks']) {
       await page.fill('#sxQ', q);
       await expect(page.locator('.sx-item')).toHaveCount(0);
@@ -969,7 +969,7 @@ test.describe('review fixes', () => {
   });
 
   test('every target=_blank link has rel noopener noreferrer, and no javascript: hrefs remain', () => {
-    const html = readFileSync('prototypes/portfolio-combined.html', 'utf8');
+    const html = readFileSync('index.html', 'utf8');
     const blank = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || [];
     expect(blank.length).toBeGreaterThan(0);
     expect(blank.filter(a => !/rel="[^"]*noopener[^"]*noreferrer/.test(a))).toEqual([]);
@@ -981,7 +981,7 @@ test.describe('review fixes', () => {
     expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
     const ignore = readFileSync('.vercelignore', 'utf8');
     const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
-    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'prototypes/assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report']) expect(ignore).toContain('/' + p);
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report']) expect(ignore).toContain('/' + p);
     expect(pages).toContain('.vercelignore'); // Pages deletes exactly what .vercelignore lists
     expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
   });

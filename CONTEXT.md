@@ -21,7 +21,7 @@ A personal portfolio web app at `vishal-katariya.com`.
 ## Current status
 
 **Phase 0 — HTML Prototypes:** in progress
-- `prototypes/portfolio-combined.html` — single-file SPA, all 5 pages (home, projects, roadmap, about, me). Primary source of truth.
+- `index.html` — single-file SPA, all 5 pages (home, projects, roadmap, about, me). Primary source of truth.
 - `prototypes/resume/resume.html` — aesthetic resume using the portfolio design system (plus a dark variant; `vercel.json` redirects the old `/prototypes/resume` URLs).
 
 **Phase 1 — SvelteKit production scaffold:** NOT STARTED
@@ -67,7 +67,7 @@ A personal portfolio web app at `vishal-katariya.com`.
 
 3. **Explicitly not allowed:** page-level passwords, client-side auth checks, or exposing `/me` content on `vishal-katariya.com`.
 
-The `/me` page in `portfolio-combined.html` is only an informational placeholder used inside the prototype; the real gate lives at the reverse proxy / network layer on athena.
+The `/me` page in `index.html` is only an informational placeholder used inside the prototype; the real gate lives at the reverse proxy / network layer on athena.
 
 ---
 
@@ -80,7 +80,7 @@ The `/me` page in `portfolio-combined.html` is only an informational placeholder
 | Fonts | Cormorant Garamond + Space Grotesk + Outfit + DM Mono | Google Fonts CDN |
 | Backend | None for portfolio itself | Vercel serverless functions for contact form + GitHub contribution grid proxy; private `/me` backend on athena |
 | DB | None planned | Project metadata hardcoded or fetched at build time; private data stays on athena |
-| Auth (for `/me`) | Tailscale-gated access on athena | Tailscale IP allowlist or Caddy `remote_ip` matcher; no public auth surface. The `/me` page in `portfolio-combined.html` is just a static info card — real enforcement is at the reverse proxy / network layer. |
+| Auth (for `/me`) | Tailscale-gated access on athena | Tailscale IP allowlist or Caddy `remote_ip` matcher; no public auth surface. The `/me` page in `index.html` is just a static info card — real enforcement is at the reverse proxy / network layer. |
 
 ---
 
@@ -109,7 +109,7 @@ The `/me` page in `portfolio-combined.html` is only an informational placeholder
 
 ## Design system
 
-**Palette (from `portfolio-combined.html`):**
+**Palette (from `index.html`):**
 ```css
 --bg:   #080808;          /* near-black base */
 --bg2:  #0f0f0f;
@@ -147,7 +147,7 @@ The `/me` page in `portfolio-combined.html` is only an informational placeholder
 
 ### HTML prototype behavior (Phase 0)
 
-`portfolio-combined.html` uses an inline SPA switch via `showPage(slug)`:
+`index.html` uses an inline SPA switch via `showPage(slug)`:
 - The active page gets `.active` (`opacity:1; pointer-events:auto; transform:translateY(0) scale(1)`).
 - Inactive pages keep `.page` (`opacity:0; pointer-events:none; transform:translateY(10px) scale(.99)`).
 - Transition: `opacity .45s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1)`.
@@ -219,7 +219,7 @@ const pageTransition = (node, { y = 16, duration = 350 }) =>
 
 ## Current focus
 
-`Phase 0: portfolio-combined.html SPA is live; Phase 1 SvelteKit scaffold not started.`
+`Phase 0: index.html SPA is live (served at `/`); Phase 1 SvelteKit scaffold not started.`
 
 ---
 

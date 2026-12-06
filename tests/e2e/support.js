@@ -3,7 +3,7 @@
 // theme, block storage, wait for a page to settle and resolve a CSS colour. Specs state intent only.
 import { expect } from '@playwright/test';
 
-export const SPA = '/prototypes/portfolio-combined.html';
+export const SPA = '/';
 
 /** Run before the page's own scripts: make localStorage throw, like a browser with storage blocked. */
 export function blockStorage(page, { session = false } = {}) {

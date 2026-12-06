@@ -39,7 +39,8 @@ Repository: vkkatariya/vkkatariya.github.io
 | URL | Backend | Status |
 |---|---|---|
 | `https://vishal-katariya.com/` | Vercel prod | ✅ 200 |
-| `https://vishal-katariya.com/prototypes/portfolio-combined` | Vercel prod (cleanUrls) | ✅ 200 |
+| `https://vishal-katariya.com/` | Vercel prod (the SPA, `index.html`) | ✅ 200 |
+| `https://vishal-katariya.com/prototypes/portfolio-combined` | Old app URL, permanent redirect to `/` | ➡️ 308 |
 | `https://vkkatariya.github.io/` | GitHub Pages fallback | ✅ 200 |
 | `https://portfolio-website-XXX-orlon-team.vercel.app/` | Vercel preview | ✅ 200 |
 
@@ -115,7 +116,7 @@ Vercel preview (vishalkatariya.dev)         ← preview deployment URL
 ### Analytics coverage
 The two pages that matter include **both** Speed Insights + Web Analytics:
 - `index.html` (root intro splash)
-- `prototypes/portfolio-combined.html` (live SPA, holds every page)
+- `index.html` (live SPA, holds every page; was `prototypes/portfolio-combined.html` until it moved to the root)
 
 The resume pages live in `prototypes/resume/`. The old standalone pages (`about`, `projects`, `cs-roadmap`, `portfolio-v4`, the two `portfolio-prototype` files) were removed; `vercel.json` redirects their URLs to the SPA.
 
@@ -144,11 +145,11 @@ See L-059.
 - `vercel.json` with `framework: null` + `rewrites`: deploy succeeds but **rewrites don't apply** (`/projects`, `/about`, `/roadmap` return 404)
 - `vercel.json` with `framework: "static"` + `rewrites`: **build fails** because Vercel expects a build output that doesn't exist
 
-**Workaround:** Visitors must use direct URLs (`/prototypes/portfolio-combined.html` with cleanUrls: `/prototypes/portfolio-combined`). The root URL works via `index.html` redirect splash.
+**Resolved:** the SPA now lives at the root as `index.html` and the assets at `/assets/` (option 2 below), so `/` serves it directly on Vercel and Pages with no redirect or rewrite. The old `/prototypes/portfolio-combined` and `/prototypes/assets/*` URLs redirect permanently.
 
 **Permanent fix options:**
 1. Upgrade to Vercel Pro plan — different routing behavior, may support rewrites for static projects
-2. Move all HTML files to root (rename `prototypes/portfolio-combined.html` to `index.html`) — clean URLs work natively
+2. Move all HTML files to root (rename `prototypes/portfolio-combined.html` to `index.html`) — clean URLs work natively **(done)**
 3. Accept the limitation — visitors bookmark the SPA URL
 
 Currently using workaround #3. Documented as a known limitation of static-HTML-on-Hobby-plan.
@@ -223,7 +224,7 @@ https://vkkatariya.github.io updates
 5. **Merge `feat/phase-1-sveltekit` → `dev`** → Vercel preview updates
 6. **Merge `dev` → `main`** → Vercel production deploys to `vishal-katariya.com`
 7. **GitHub Pages falls back to "this site has moved"** splash (or keep archived)
-8. **After 30 days of stable Phase 1**: delete `portfolio-combined.html`, archive old prototypes
+8. **After 30 days of stable Phase 1**: delete `index.html` (the Phase 0 SPA), archive old prototypes
 
 ## DNS Strategy
 
@@ -242,7 +243,7 @@ https://vkkatariya.github.io updates
 - **Speed Insights:** enabled
 - **Build:** `npm run build` (echoes "No build step for HTML")
 - **Output:** `.`
-- **Rewrites:** single catch-all `/(.*) → /prototypes/portfolio-combined.html`
+- **Rewrites:** single catch-all `/(.*) → /index.html` (Phase 0 SPA; no longer needed, `/` is served directly)
 
 ### Preview Environment
 - **Branch:** `dev` (and all `feat/*`)

@@ -45,15 +45,15 @@ test.describe('home all-projects footer tags', () => {
 
 test.describe('legacy standalone prototypes', () => {
   test('no page still advertises availability', () => {
-    const files = ['prototypes', 'prototypes/resume'].flatMap(d => readdirSync(d).filter(f => f.endsWith('.html')).map(f => `${d}/${f}`));
-    expect(files.length).toBeGreaterThanOrEqual(3); // the SPA + the two resume pages
+    const files = ['index.html', ...readdirSync('prototypes/resume').filter(f => f.endsWith('.html')).map(f => `prototypes/resume/${f}`)];
+    expect(files.length).toBeGreaterThanOrEqual(3); // the app + the two resume pages
     for (const f of files) {
       const html = readFileSync(f, 'utf8');
       expect(html, f).not.toMatch(/open to work|available for internships|offen für praktikum/i);
     }
   });
 
-  test('the moved resume pages load their images, favicons and manifest from ../assets', async ({ page }) => {
+  test('the resume pages load their images, favicons and manifest from /assets', async ({ page }) => {
     const failed = [];
     page.on('response', r => { if (r.status() >= 400) failed.push(`${r.status()} ${new URL(r.url()).pathname}`); });
     for (const f of readdirSync('prototypes/resume').filter(f => f.endsWith('.html'))) {
@@ -85,19 +85,12 @@ test.describe('release review fixes', () => {
   });
 
   test('the SPA and resume pages use an absolute og:image (scrapers do not resolve relative paths)', () => {
-    const files = ['prototypes/portfolio-combined.html', ...readdirSync('prototypes/resume').filter(f => f.endsWith('.html')).map(f => `prototypes/resume/${f}`)];
+    const files = ['index.html', ...readdirSync('prototypes/resume').filter(f => f.endsWith('.html')).map(f => `prototypes/resume/${f}`)];
     for (const f of files) {
       const html = readFileSync(f, 'utf8');
       expect(html, f).toMatch(/og:image" content="https:\/\/vishal-katariya\.com\//);
       expect(html, f).toMatch(/twitter:image" content="https:\/\/vishal-katariya\.com\//);
     }
-    expect(readFileSync('prototypes/portfolio-combined.html', 'utf8')).toMatch(/<link rel="canonical" href="https:\/\/vishal-katariya\.com\//);
-  });
-
-  test('the splash fallback refresh lives in <noscript>, so /#stay is not cut short', async ({ page }) => {
-    expect(readFileSync('index.html', 'utf8')).toMatch(/<noscript><meta http-equiv="refresh"/);
-    await page.goto('/index.html#stay');
-    await page.waitForTimeout(2600);
-    expect(page.url()).toContain('/index.html');
+    expect(readFileSync('index.html', 'utf8')).toMatch(/<link rel="canonical" href="https:\/\/vishal-katariya\.com\//);
   });
 });
