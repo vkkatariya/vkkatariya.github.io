@@ -1,0 +1,172 @@
+// @ts-check
+import { test, expect } from '@playwright/test';
+
+const SPA = '/prototypes/portfolio-combined.html';
+
+async function open(page) {
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(SPA);
+  await expect(page.locator('#pg-home')).toHaveClass(/active/);
+  await page.waitForTimeout(700); // page transition + first light pass
+  return errors;
+}
+const prop = (page, name) => page.evaluate(n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
+const sfxLog = page => page.evaluate(() => window.vkSfx.log.slice());
+const fab = page => page.locator('.sfx-fab');
+
+test.describe('logo look (subtle)', () => {
+  test('the look is on, with no compare switch and no left colour bars', async ({ page }) => {
+    const errors = await open(page);
+    await expect(page.locator('html')).toHaveClass(/\blg\b/);
+    await expect(page.locator('html')).not.toHaveClass(/\bmd\b/);
+    await expect(page.locator('#lg-cmp')).toHaveCount(0);
+    expect(await prop(page, '--k')).toBe('.36');
+    expect(await prop(page, '--lg-warm')).toBe('#F2D2AE');
+    await expect(page.locator('#pz-tet')).toHaveCSS('border-left-width', '1px');
+    expect(errors).toEqual([]);
+  });
+
+  test('the home name is gradient text but keeps a legible colour for contrast checks', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const name = page.locator('#home-identity .hn-name > div');
+    const read = prop => name.evaluateAll((els, p) => els.map(e => getComputedStyle(e)[p]), prop);
+    for (const g of await read('backgroundImage')) expect(g).toContain('linear-gradient');
+    for (const c of await read('color')) expect(c).toBe('rgb(234, 241, 248)');
+    await page.evaluate(() => document.documentElement.classList.add('light'));
+    for (const c of await read('color')) expect(c).toBe('rgb(20, 32, 44)');
+  });
+
+  test('light theme switches to the darker blue and brown', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => document.documentElement.classList.add('light'));
+    expect(await prop(page, '--lg-steel')).toBe('#4E6F8E');
+    expect(await prop(page, '--lg-warm')).toBe('#8C5E30');
+  });
+
+  test('the two background pills glide with scroll, and stay still under reduced motion', async ({ page, browser }) => {
+    const pillTransform = p => p.evaluate(() => getComputedStyle(document.querySelector('#gl-bg i')).transform);
+    await open(page);
+    const before = await pillTransform(page);
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(() => pillTransform(page)).not.toBe(before);
+    const calm = await browser.newContext({ reducedMotion: 'reduce' });
+    const p2 = await calm.newPage();
+    await p2.goto(SPA);
+    await p2.waitForTimeout(700);
+    const still = await pillTransform(p2);
+    await p2.evaluate(() => window.scrollTo(0, 600));
+    await p2.waitForTimeout(500);
+    expect(await pillTransform(p2)).toBe(still);
+    await calm.close();
+  });
+
+  test('scrolling repaints no tile: tile styles are not written while scrolling, and no fixed-attachment body background', async ({ page }) => {
+    await open(page);
+    await page.waitForTimeout(1500); // the one late light pass at 900ms is done, even under parallel load
+    await page.evaluate(() => {
+      window.__writes = 0;
+      const mo = new MutationObserver(l => { window.__writes += l.length; });
+      document.querySelectorAll('#pg-home .grid > *').forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['style'] }));
+    });
+    for (let y = 0; y <= 1800; y += 100) { await page.evaluate(v => window.scrollTo(0, v), y); await page.waitForTimeout(20); }
+    expect(await page.evaluate(() => window.__writes)).toBe(0);
+    await expect(page.locator('body')).not.toHaveCSS('background-attachment', 'fixed');
+  });
+
+  test('on a phone the Identity tile is hidden and Contact fills the row; on desktop Contact keeps its 260px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await expect(page.locator('#home-identity')).toBeHidden();
+    const grid = await page.locator('#pg-home .grid').boundingBox();
+    const contact = await page.locator('#pg-home .about-contact').boundingBox();
+    expect(Math.abs(contact.width - grid.width)).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(300);
+    await expect(page.locator('#home-identity')).toBeVisible();
+    expect(Math.round((await page.locator('#pg-home .about-contact').boundingBox()).width)).toBe(260);
+  });
+});
+
+test.describe('game sounds', () => {
+  test('sound is off by default: nothing plays and no audio engine starts', async ({ page }) => {
+    await open(page);
+    expect(await page.evaluate(() => window.vkSfx.isOn())).toBe(false);
+    await expect(fab(page)).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#pz-tet-cv').scrollIntoViewIfNeeded();
+    await page.locator('#pz-tet-cv').click();
+    await expect(page.locator('#pz-tet-cv')).toHaveAttribute('data-state', 'playing');
+    expect(await sfxLog(page)).toEqual([]);
+    expect(await page.evaluate(() => window.vkSfx.debug().ac)).toBeNull();
+  });
+
+  test('the button turns sound on and off, and the choice survives a reload', async ({ page }) => {
+    await open(page);
+    await fab(page).click();
+    await expect(fab(page)).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => localStorage.getItem('vk-sound'))).toBe('1');
+    expect(await sfxLog(page)).toContain('soundon');
+    await page.reload();
+    await expect(fab(page)).toHaveAttribute('aria-pressed', 'true');
+    await fab(page).click();
+    await expect(fab(page)).toHaveAttribute('aria-pressed', 'false');
+    expect(await page.evaluate(() => localStorage.getItem('vk-sound'))).toBe('0');
+  });
+
+  test('flipboard, blocks, pong, eyes and dice each make their sound once sound is on', async ({ page }) => {
+    await open(page);
+    await fab(page).click();
+    await page.evaluate(() => { window.vkSfx.log.length = 0; });
+    await page.locator('#pz-flip').scrollIntoViewIfNeeded();
+    await page.locator('#pz-flip').click();
+    await expect.poll(() => sfxLog(page)).toContain('flip');
+    await page.locator('#pz-tet-cv').scrollIntoViewIfNeeded();
+    await page.locator('#pz-tet-cv').click();
+    await expect.poll(() => sfxLog(page)).toContain('tstart');
+    await page.locator('#pz-tet-cv').focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press(' ');
+    await expect.poll(() => sfxLog(page)).toEqual(expect.arrayContaining(['tmove', 'trot', 'tdrop']));
+    await page.locator('#pz-pong-w').scrollIntoViewIfNeeded();
+    await page.locator('#pz-pong-w canvas').click();
+    await expect.poll(() => sfxLog(page)).toContain('pstart');
+    await page.locator('#pz-eyes-hit').scrollIntoViewIfNeeded();
+    await page.locator('#pz-eyes-hit').click();
+    await expect.poll(() => sfxLog(page)).toContain('wink');
+    await page.locator('#pz-roll').scrollIntoViewIfNeeded();
+    await page.locator('#pz-roll').click();
+    await expect.poll(() => sfxLog(page)).toEqual(expect.arrayContaining(['roll', 'rollend']));
+  });
+
+  test('the automatic blink of the eyes stays silent', async ({ page }) => {
+    await open(page);
+    await fab(page).click();
+    await page.evaluate(() => { window.vkSfx.log.length = 0; });
+    await page.waitForTimeout(4500);
+    expect(await sfxLog(page)).not.toContain('wink');
+  });
+
+  test('blocked storage does not break the page or the sound button', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
+      Object.defineProperty(window, 'sessionStorage', { get() { throw new Error('blocked'); } });
+    });
+    const errors = await open(page);
+    await expect(fab(page)).toBeVisible();
+    await fab(page).click();
+    await expect(fab(page)).toHaveAttribute('aria-pressed', 'true');
+    expect(errors).toEqual([]);
+  });
+
+  test('the sound button shows only on the home page', async ({ page }) => {
+    await open(page);
+    await expect(fab(page)).toBeVisible();
+    await page.evaluate(() => window.showPage('projects'));
+    await expect(fab(page)).toBeHidden();
+    await page.evaluate(() => window.showPage('home'));
+    await expect(fab(page)).toBeVisible();
+  });
+});

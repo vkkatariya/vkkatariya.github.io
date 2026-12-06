@@ -7,7 +7,8 @@ describe('BlocksGame and PongGame (Candidate 5)', () => {
 
   it('BlocksGame clears a line with two 4-wide pieces, persists best, rotates, and detects game over', () => {
     const saved = [];
-    const game = createBlocksGame({ rng: () => 0, best: 0, onBestChange: (b) => saved.push(b) });
+    const events = [];
+    const game = createBlocksGame({ rng: () => 0, best: 0, onBestChange: (b) => saved.push(b), onEvent: (n, a) => events.push(a !== undefined ? `${n}:${a}` : n) });
     assert.equal(game.start(), true);
     assert.equal(game.getSnapshot().state, 'playing');
 
@@ -25,12 +26,19 @@ describe('BlocksGame and PongGame (Candidate 5)', () => {
     // Fill remaining rows until game over, then restart resets lines
     for (let i = 0; i < 20 && game.getSnapshot().state === 'playing'; i++) game.drop();
     assert.equal(game.getSnapshot().state, 'over');
+    assert.ok(events.includes('tstart'));
+    assert.ok(events.includes('tmove'));
+    assert.ok(events.includes('tdrop'));
+    assert.ok(events.includes('tline:1'));
+    assert.ok(events.includes('trot'));
+    assert.ok(events.includes('tover'));
     assert.equal(game.start(), true);
     assert.equal(game.getSnapshot().lines, 0);
   });
 
   it('PongGame pauses/resumes, bounces walls, and ends at first to 5', () => {
-    const pong = createPongGame({ rng: () => 0.5, winScore: 5 });
+    const events = [];
+    const pong = createPongGame({ rng: () => 0.5, winScore: 5, onEvent: (n) => events.push(n) });
     assert.equal(pong.start(), true);
     assert.equal(pong.getSnapshot().state, 'playing');
 
@@ -49,5 +57,8 @@ describe('BlocksGame and PongGame (Candidate 5)', () => {
     assert.equal(snap.state, 'over');
     assert.equal(snap.score[0], 5);
     assert.equal(snap.msg, 'cpu wins · again?');
+    assert.ok(events.includes('pstart'));
+    assert.ok(events.includes('pmiss'));
+    assert.ok(events.includes('plose'));
   });
 });

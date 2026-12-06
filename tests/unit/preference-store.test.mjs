@@ -38,6 +38,7 @@ describe('PreferenceStore (Candidate 6)', () => {
       assert.equal(store.getTetrisBest(), 0);
       assert.deepEqual(store.getProgress(), {});
       assert.deepEqual(store.getRecentSearches(), []);
+      assert.equal(store.getSound(), false);
     }
   });
 
@@ -65,5 +66,17 @@ describe('PreferenceStore (Candidate 6)', () => {
       'cs-roadmap-progress': JSON.stringify({ '1': true, '2': false, '3': 'yes' }),
     }));
     assert.deepEqual(prefs.getProgress(), { '1': true });
+  });
+
+  it('persists vk-sound as "1"/"0" and defaults false for any non-"1" value', () => {
+    const s = memoryStorage({ 'vk-sound': 'yes' });
+    const prefs = createPreferenceStore(s);
+    assert.equal(prefs.getSound(), false);
+    assert.equal(prefs.setSound(true), true);
+    assert.equal(s.dump()['vk-sound'], '1');
+    assert.equal(prefs.getSound(), true);
+    assert.equal(prefs.setSound(false), false);
+    assert.equal(s.dump()['vk-sound'], '0');
+    assert.equal(prefs.getSound(), false);
   });
 });

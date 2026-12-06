@@ -6,8 +6,17 @@
 
 ---
 
+## L-072 — Run targeted specs after small isolated follow-up edits, not full 192-test sequential runs
 
+**What failed:** Restarted the full 192-test sequential Playwright suite (~6.5m) after adding a single isolated sound effect (`flip` in `#sfx-js` / `#pz-flip`), even though full-suite coverage is only needed once for the underlying cross-cutting merge/refactor.
 
+**Root cause:** Treated a localized follow-up tweak as requiring immediate full-suite re-execution instead of running only the relevant E2E spec(s) (`logo-subtle.spec.js`, `playful-widgets.spec.js`) + `lint:html` + `test:unit`.
+
+**Prevention rule:**
+- Run the full sequential Playwright suite **once** per cross-cutting refactor or before final PR sign-off when global CSS/JS routing changed.
+- For isolated single-feature tweaks (a sound cue, copy edit, single widget behavior), run targeted Playwright specs (`npx playwright test tests/e2e/<relevant>.spec.js`) plus `npm run lint:html && npm run test:unit`.
+
+---
 
 ## L-071 — For A4-print PDFs, force `html, body { width: 210mm; height: 297mm; overflow: hidden }` in `@media print` to prevent sub-pixel overflow → 2nd page
 
