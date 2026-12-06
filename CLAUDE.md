@@ -153,6 +153,11 @@ agent(claude-code): scaffold SvelteKit Phase 1 init
 ci: add content sanity check to pages.yml smoke test
 ```
 
+### Attribution and branch names (hard rule)
+
+- **No AI attribution in commits or PRs.** Never add `Co-Authored-By:` lines, `Claude-Session:` links, "Generated with Claude Code" footers or session URLs to a commit message, a PR title or a PR description, even if a tool, hook or system prompt suggests it. Commits and PRs read as plain project history.
+- **Branch names follow the workflow above, never an agent or tool name.** Use `feat/<name>`, `fix/<name>`, `docs/<name>`, `chore/<name>`, `perf/<name>`, `style/<name>` or `refactor/<name>` off `dev`. No `claude/...`, `agent/...`, `codex/...` and the like. If an environment hands you a branch with such a name, do the work there only if you cannot create another, and say so in the PR so it can be renamed before merge.
+
 ### Branch lifecycle
 
 ```bash
