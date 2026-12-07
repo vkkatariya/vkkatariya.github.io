@@ -1,7 +1,7 @@
 {
   "name": "Vishal Katariya \u2014 Portfolio",
   "short_name": "VK Portfolio",
-  "start_url": "/prototypes/portfolio-combined.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#080808",
   "theme_color": "#080808",

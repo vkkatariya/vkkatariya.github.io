@@ -1,114 +1,117 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { SPA } from './support.js';
 
-const STAY = '/index.html#stay'; // #stay: show the splash without redirecting
+// `/` is the app itself: no splash page, no redirect and no intro, so a visitor lands on the Home page at once.
+const asVisitor = page => page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
 
-test.describe('index.html splash (design system)', () => {
-  test('shows the logo (as the way in), the wordmark, the role line, a golden progress bar and soft glow', async ({ page }) => {
-    await page.goto(STAY);
-    await expect(page.locator('h1')).toHaveAttribute('aria-label', 'Vishal Katariya');
-    await expect(page.locator('.mark img')).toHaveAttribute('src', 'prototypes/assets/logo-192.webp');
-    await expect(page.locator('#enter')).toHaveAttribute('href', '/prototypes/portfolio-combined');
-    await expect(page.locator('.role')).toHaveText('ML · Infra · Full-stack');
-    await expect(page.locator('.bar i')).toHaveCSS('background-image', 'none');
-    await expect(page.locator('.bar i')).toHaveCSS('background-color', 'rgb(224, 192, 138)');
-    await expect(page.locator('body > #gl-bg > i')).toHaveCount(4);
-  });
-
-  test('stays minimal: small file, no destination chips, no CTA, one font request', async () => {
-    const html = readFileSync('index.html', 'utf8');
-    expect(html.length).toBeLessThan(10000);
-    expect(html).not.toMatch(/class="dest"|class="np"|class="tag"/);
-    expect(html.match(/fonts\.googleapis\.com\/css2/g)).toHaveLength(1);
-  });
-
-  test('uses the design-system fonts and tokens', async ({ page }) => {
-    await page.goto(STAY);
-    expect(await page.locator('h1').evaluate(e => getComputedStyle(e).fontFamily)).toContain('Syne');
-    expect(await page.locator('.role').evaluate(e => getComputedStyle(e).fontFamily)).toContain('JetBrains Mono');
-    expect(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgb(27, 28, 29)'); // --bg
-  });
-
-  test('follows the site theme switch (vk-theme = light)', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('vk-theme', 'light'));
-    await page.goto(STAY);
-    expect(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgb(236, 236, 236)'); // light --bg
-    await expect(page.locator('.bar i')).toHaveCSS('background-image', 'none');
-    await expect(page.locator('.bar i')).toHaveCSS('background-color', 'rgb(133, 96, 31)');
-  });
-
-  test('plays the intro, then redirects to the portfolio', async ({ page }) => {
-    await page.goto('/index.html');
-    await page.waitForTimeout(250);
-    expect(page.url()).toContain('/index.html'); // still on the splash while it animates
-    await page.waitForURL(/\/prototypes\/portfolio-combined/, { timeout: 6000 });
+test.describe('opening the site', () => {
+  test('/ is the app and the Home page is active at once, with nothing covering it', async ({ page }) => {
+    const response = await page.goto(SPA);
+    expect(response?.status()).toBe(200);
+    expect(new URL(page.url()).pathname).toBe('/'); // no redirect to another page
     await expect(page.locator('#pg-home')).toHaveClass(/active/);
+    await expect(page.locator('#intro')).toHaveCount(0);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
   });
 
-  test('the intro is short: the page leaves within ~1.2s of its own navigation start', async ({ page }) => {
-    // measured inside the page (performance.now() at pagehide), so a slow runner or server does not skew it
-    await page.addInitScript(() => {
-      if (!location.pathname.endsWith('index.html')) return;
-      addEventListener('pagehide', () => localStorage.setItem('vk-left-at', String(performance.now())));
-    });
-    await page.goto('/index.html');
-    await page.waitForURL(/\/prototypes\/portfolio-combined/, { timeout: 8000 });
-    const leftAt = Number(await page.evaluate(() => localStorage.getItem('vk-left-at')));
-    expect(leftAt).toBeGreaterThan(500); // it did play
-    expect(leftAt).toBeLessThan(1200);
+  test('a real visitor (not automation) gets the same: no intro on a first visit, a reload or a former control hash', async ({ page }) => {
+    await asVisitor(page);
+    for (const url of [SPA, `${SPA}#stay`, `${SPA}#intro`]) {
+      await page.goto(url);
+      await expect(page.locator('#pg-home')).toHaveClass(/active/);
+      await expect(page.locator('#intro')).toHaveCount(0);
+      await expect(page.locator('#shared-nav')).toBeVisible();
+    }
   });
 
-  test('a repeat visit in the same tab session skips the intro', async ({ page }) => {
-    await page.addInitScript(() => {
-      if (!location.pathname.endsWith('index.html')) return;
-      addEventListener('pagehide', () => localStorage.setItem('vk-left-at', String(performance.now())));
-    });
-    await page.goto('/index.html');
-    await page.waitForURL(/\/prototypes\/portfolio-combined/, { timeout: 8000 });
-    await page.goto('/index.html');
-    await page.waitForURL(/\/prototypes\/portfolio-combined/, { timeout: 8000 });
-    expect(Number(await page.evaluate(() => localStorage.getItem('vk-left-at')))).toBeLessThan(300); // the second visit left at once
-  });
-
-  test('reduced motion: finished screen, quick redirect', async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
-    const page = await ctx.newPage();
-    await page.goto('/index.html');
-    const t0 = Date.now();
-    await page.waitForURL(/\/prototypes\/portfolio-combined/, { timeout: 4000 });
-    expect(Date.now() - t0).toBeLessThan(1500);
-    await ctx.close();
-  });
-
-  test('section hashes are forwarded (/#projects lands on Projects)', async ({ page }) => {
-    await page.goto('/index.html#projects');
-    await page.waitForURL(/portfolio-combined.*#projects/, { timeout: 6000 });
+  test('a section hash lands on its page straight away (/#projects)', async ({ page }) => {
+    await asVisitor(page);
+    await page.goto(`${SPA}#projects`);
     await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    expect(new URL(page.url()).hash).toBe('#projects');
   });
 
-  test('the /#me hash is forwarded too', async ({ page }) => {
-    await page.goto('/index.html#me');
-    await page.waitForURL(/portfolio-combined.*#me/, { timeout: 6000 });
-    await expect(page.locator('#pg-me')).toHaveClass(/active/);
-  });
-
-  test('tapping the logo enters the portfolio immediately', async ({ page }) => {
-    await page.goto(STAY);
-    await page.locator('#enter').click();
-    await expect(page.locator('#pg-home')).toHaveClass(/active/);
-  });
-
-  test('fits a 320px phone without horizontal scroll', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto(STAY);
-    await page.waitForTimeout(1800);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  });
-
-  test('social meta uses absolute image URLs', () => {
+  test('the page is not hidden behind scripts: no intro markup, styles or storage flag are left in the file', () => {
     const html = readFileSync('index.html', 'utf8');
-    expect(html).toMatch(/og:image" content="https:\/\/vishal-katariya\.com\/prototypes\/assets\/og-image\.png"/);
-    expect(html).toMatch(/twitter:image" content="https:\/\/vishal-katariya\.com\//);
+    expect(html).not.toMatch(/id="intro"|intro-on|intro-css|vk-intro|intro-end/);
+  });
+});
+
+test.describe('serving at /', () => {
+  test('social meta and canonical point at the site root with absolute image URLs', () => {
+    const html = readFileSync('index.html', 'utf8');
+    expect(html).toMatch(/og:image" content="https:\/\/vishal-katariya\.com\/assets\/og-image\.png"/);
+    expect(html).toMatch(/twitter:image" content="https:\/\/vishal-katariya\.com\/assets\/og-image\.png"/);
+    expect(html).toMatch(/<link rel="canonical" href="https:\/\/vishal-katariya\.com\/">/);
+    expect(html).toMatch(/og:url" content="https:\/\/vishal-katariya\.com\/">/);
+  });
+
+  test('the old app and asset URLs redirect permanently, so shared links and cached og:image URLs keep working', () => {
+    const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects;
+    const find = s => redirects.find(r => r.source === s);
+    expect(find('/prototypes/portfolio-combined')).toMatchObject({ destination: '/', permanent: true });
+    expect(find('/prototypes/portfolio-combined.html')).toMatchObject({ destination: '/', permanent: true });
+    expect(find('/prototypes/assets/:path*')).toMatchObject({ destination: '/assets/:path*', permanent: true });
+    for (const r of redirects) expect(r.destination, r.source).not.toContain('portfolio-combined');
+  });
+
+  test('assets are cacheable for a day, and the versioned font files for a year', () => {
+    const headers = JSON.parse(readFileSync('vercel.json', 'utf8')).headers;
+    const cache = src => (headers.find(h => h.source === src) || { headers: [] }).headers.find(x => x.key === 'Cache-Control')?.value;
+    expect(cache('/assets/:file')).toContain('max-age=86400');
+    expect(cache('/assets/fonts/:file')).toMatch(/max-age=31536000.*immutable/);
+  });
+
+  test('every local asset the app, the manifest and the resume pages reference exists', async () => {
+    const { existsSync } = await import('node:fs');
+    const refs = new Set();
+    for (const f of ['index.html', 'prototypes/resume/resume.html', 'prototypes/resume/resume-dark.html']) {
+      for (const m of readFileSync(f, 'utf8').matchAll(/(?:src|href)="\/?(assets\/[^"#?]+)"/g)) refs.add(m[1]);
+    }
+    expect(refs.size).toBeGreaterThan(5);
+    for (const r of refs) expect(existsSync(r), r).toBe(true);
+    expect(JSON.parse(readFileSync('assets/site.webmanifest', 'utf8')).start_url).toBe('/');
+  });
+
+  test('the document is cached for a minute and may be served stale for an hour while it revalidates', () => {
+    const rule = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.find(h => h.source === '/');
+    expect(rule && rule.headers.find(x => x.key === 'Cache-Control')?.value).toBe('public, max-age=60, stale-while-revalidate=3600');
+  });
+
+  test('the fonts are self-hosted: no third-party hosts in the CSP or the markup, every font file exists and the inline faces match fonts.css', async () => {
+    const { existsSync } = await import('node:fs');
+    const csp = JSON.parse(readFileSync('vercel.json', 'utf8')).headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
+    expect(csp).toContain("font-src 'self';");
+    expect(csp).not.toMatch(/googleapis|gstatic/);
+    const css = readFileSync('assets/fonts/fonts.css', 'utf8');
+    for (const f of ['index.html', 'prototypes/resume/resume.html', 'prototypes/resume/resume-dark.html']) expect(readFileSync(f, 'utf8'), f).not.toMatch(/googleapis|gstatic/);
+    const files = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map(m => m[1]);
+    expect(files.length).toBeGreaterThanOrEqual(7);
+    for (const f of files) expect(existsSync(`assets/fonts/${f}`), f).toBe(true);
+    const { readdirSync } = await import('node:fs');
+    expect(readdirSync('assets/fonts').filter(f => f.endsWith('.woff2')).sort(), 'no orphaned font file').toEqual([...new Set(files)].sort());
+    const total = files.reduce((n, f) => n + readFileSync(`assets/fonts/${f}`).length, 0);
+    expect(total, 'font payload in bytes').toBeLessThan(140000);
+    // every web font used in a stack is followed by its size-matched fallback
+    const names = [...css.matchAll(/@font-face\{font-family:'([^']+) Fallback'/g)].map(m => m[1]);
+    expect(names.sort()).toEqual(['DM Mono', 'JetBrains Mono', 'Outfit', 'Space Grotesk', 'Syne']);
+    const html = readFileSync('index.html', 'utf8');
+    for (const n of names) expect(html, n).toContain(`'${n} Fallback'`);
+    const faces = c => c.split('\n').filter(l => l.startsWith('@font-face')).map(l => l.replace(/url\((?:assets\/fonts\/)?/, 'url(')).join('\n');
+    expect(faces(readFileSync('index.html', 'utf8').match(/<style id="fonts-css">([\s\S]*?)<\/style>/)[1].trim())).toBe(faces(css));
+  });
+});
+
+test.describe('fonts at runtime', () => {
+  test('the page loads its fonts from its own origin and makes no third-party font request', async ({ page }) => {
+    const hosts = new Set();
+    page.on('request', r => { const u = new URL(r.url()); if (u.protocol.startsWith('http')) hosts.add(u.host); });
+    await page.goto(SPA);
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/['"]/g, '')));
+    expect(loaded).toEqual(expect.arrayContaining(['Outfit', 'Space Grotesk']));
+    expect([...hosts]).toEqual(['localhost:3000']);
   });
 });

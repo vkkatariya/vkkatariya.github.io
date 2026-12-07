@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'assets/**'
       - 'prototypes/**'
   workflow_dispatch:
 
@@ -98,7 +99,7 @@ jobs:
 
       - name: Fetch SPA content once
         run: |
-          curl -sL 'https://vkkatariya.github.io/prototypes/portfolio-combined.html' > /tmp/spa.html
+          curl -sL 'https://vkkatariya.github.io/' > /tmp/spa.html
           BYTES=$(wc -c < /tmp/spa.html)
           echo "Fetched $BYTES bytes"
           if [ "$BYTES" -lt 100000 ]; then

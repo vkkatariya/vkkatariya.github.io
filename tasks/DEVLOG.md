@@ -4,6 +4,133 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — refactor/leaner-surface · dead CSS out, the page on the root, fewer glass overrides
+
+**Mode:** Builder
+**Did:**
+- Dead surface: 96 CSS rules/parts, the `ico-draw` keyframe and five unreferenced files in `assets/` (514,727 B) removed. `tests/e2e/dead-surface.spec.js` guards it: every tracked top-level asset is referenced, every class or id in a selector exists in the markup or script, and a rule scoped to a page (`#pg-x .cls`) only names classes that page has or the script builds. The page-scoped check found more after the reviewer pointed at the guard: `#pg-home .timeline`, `.cs-tech`, `#pg-projects .pcard-*`, `.pfoot-type`, `.phase-card`, `.stat-badge`, `#pg-home .lbl`, all removed.
+- Route state as one attribute: Navigation writes `data-page` on `<html>` (present as `home` in the markup); the 26 `:has(#pg-x.active)` selectors read it instead (`tests/e2e/route-attribute.spec.js`, 9 tests). The sound and search buttons read `data-page` and `data-search` the same way. The per-page accent (`--gl-a`) now beats the default by specificity (`html:root[data-page=…]`) instead of by source order.
+- Glass overrides: 24 `!important`s that the cascade decides by itself and 5 redundant or dead blur declarations removed; `html:root:root` is gone. `tests/e2e/css-budget.spec.js` ratchets it: `!important` outside reduced-motion at most 44, blur declarations at most 7, no `html:root:root`, no rule that sets a property an inline style already sets without `!important`, no comment that names an `!important` that is gone. The review found three no-ops this pass had created (a light-mode `[style*=color]` rule, the Projects bar `background`, a reduced-motion repeat of the global reset), removed.
+- Mount-on-first-visit (candidate 3) measured and ruled no-go: removing the three hidden pages at load saves 7 to 35 ms of main-thread time, 9% (390px) to 23% (1440px), under the 25% bar; `<template>` content is downloaded and parsed anyway.
+- Measured (dev 479be47 vs this branch; main-thread numbers median of 3 runs, 1440px, 48 page switches): style blocks 210,242 B to 196,644 B, `index.html` 502,650 B to 489,435 B, `!important` 89 to 61, style recalculation per page switch 19.8-21.0 ms to 16.5-16.9 ms (-15 to -21%), total over the 48 switches 1,258-1,269 ms to 770-834 ms, load-time recalculation 86-111 ms to 32-39 ms. All 30 screenshot views identical (0 differing pixels above the noise floor), computed styles of every element identical in 25 views (36 properties, reduced motion).
+
+**State:** branch `refactor/leaner-surface` off `dev` (PR into `dev`), lint, unit and full e2e suite green. Nothing is on `main`; the live site still serves the old splash until release PR #70 is merged.
+**Decided:** `.glass-card` keeps its own blur (clearing it changed pixels) so the blur budget is 7, not 5. The glass recipe is not collapsed further: the per-page and logo-look overrides cascade differently in states the screenshots do not render, and there is no real-phone test yet. `assets/new-logos/` stays (the logo source set). The hue lists `#pg-x .hue-*` stay written out for all nine hues on every page. Hover and focus were checked by reading the cascade, not in a browser.
+**Blocked / Next:** merge the PR into `dev` on the owner's word, then release #70; real-phone scroll test; OpenWiki refresh after release.
+**Modified:** `index.html`, `tests/e2e/dead-surface.spec.js`, `tests/e2e/route-attribute.spec.js`, `tests/e2e/css-budget.spec.js`, `assets/` (five files deleted), `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Antigravity — refactor/architecture-pass-3 · deepen Overlay, Navigation, Catalog/Search, Playable Widgets, Appearance & Preference Store
+
+**Mode:** Mixed (Analytical + Builder + Execution)
+**Did:**
+- Audited post-PR #69 codebase (`index.html`, `GLOSSARY.md`, `tests/`), identified 5 deepening candidates across core modules, implemented all 5 on `refactor/architecture-pass-3` off `dev`, merged `origin/dev` (`479be47`, PR #71 font diet + intro overlay removal), and applied PR #72 code/security review fixes (`pauseRoll` button reset, `#pg-projects` `.pi-tags` Catalog sync, `OverlayManager` non-top focus guard + `Escape`/`Tab` on blocking overlays, `SearchSession` render escaping, dead export/query cleanup):
+  - **1 · Overlay (`createOverlayManager`):** Replaced `createOverlayStack` and duplicated modal/search keydown + focus handlers; `#modal-overlay` and `#sxOv` share one stack, scroll lock, symmetric `Tab`/`Shift+Tab` trap (catching out-of-box focus forward and back), `document.contains(opener)` check, and lower-shortcut gating (`blocksLowerShortcuts`).
+  - **2 · Navigation (`createNavigation`):** Absorbed initial/unknown hash resolution, automatic `scrollTop: false` when `scrollTo` is supplied, `hashchange`/`syncHash`, and subscriber fan-out into `#vk-core`; removed duplicate `CustomEvent('vk-route')` channel and wrapped main `<script>` in an IIFE (exposing `VKNav`, `VKOverlay`, `VKWidgets` instead of leaking `showPage`/`TOPICS`/`openModal`).
+  - **3 · Catalog & Search (`createSearchSession`):** Fixed `01 / 04`..`04 / 04` case study numbering and stale `Portfolio Website` / `Finance Buddy` tag drift in `index.html` + `Catalog.PROJECTS` (syncing DOM counters from `Catalog`), and collapsed 13 low-level `SearchEngine` helpers behind one `createSearchSession` interface owning indexing, group caps, highlights, cursor wrap, and recents.
+  - **4 · Playable Widgets & Dice (`createWidgetHost`, `createProjectDice`, `createBlocksDragTracker`):** Unified all 6 Home widgets (`Live Clock`, `Flip Board`, `Blocks`, `Pong`, `Eyes`, `Project Dice`) so timers/motion pause off-Home or when hidden and canvases redraw through `VKAppearance.subscribe`; moved Dice lock state and Blocks pointer-drag geometry into tested `#vk-core` modules.
+  - **5 · Appearance & Preference Store:** Replaced `Appearance.watchGlass` with a unified `subscribe` seam notifying theme icon, `#home-glass`, and widgets (deleting `MutationObserver` + 60ms delay in `mountCanvasHost`); dropped intro flags when reconciling PR #71.
+- Replaced shallow unit tests with interface-level Node tests (`tests/unit/`), updated E2E `support.js` / `spa.spec.js` alongside PR #71's `index.spec.js` and `playful-widgets.spec.js`, and updated `GLOSSARY.md`.
+
+**State:** Clean merge with `origin/dev` (`479be47`) plus review-fix pass on `refactor/architecture-pass-3`; verified `lint:html`, `test:unit`, and targeted/full Playwright specs ahead of merge to `dev`.
+**Decided:** Exposed intentional globals `VKNav`, `VKOverlay`, `VKWidgets` alongside `VKPrefs`/`VKAppearance`/`VKCore`/`VKSound`; kept Home's featured quartet (`01 / 04`..`04 / 04`) distinct from the 8-project catalog (`01 / 08`..`08 / 08`).
+**Blocked / Next:** Merge PR #72 into `dev`, then leave release PR #70 (`dev` -> `main`) for the owner.
+**Modified:** `GLOSSARY.md`, `index.html`, `tasks/DEVLOG.md`, `tasks/todo.md`, `tests/e2e/spa.spec.js`, `tests/e2e/support.js`, `tests/unit/appearance.test.mjs`, `tests/unit/coordinator.test.mjs`, `tests/unit/games.test.mjs`, `tests/unit/search-and-dice.test.mjs`
+
+## [2026-12-07] Claude Code (cloud) — perf/font-diet · intro removed, the site opens straight on Home
+
+**Mode:** Builder
+**Did:**
+- At the owner's request removed the intro overlay completely: the head decision script, the scoped CSS, the overlay markup and its script, the `performance.mark`, the sessionStorage flag and the `/#intro`, `/#stay` control hashes. `/` is the app and Home is active from the first paint.
+- `tests/e2e/index.spec.js`: the 14 intro tests are replaced by four "opening the site" tests (`/` returns 200 and stays on `/` with Home active and nothing covering it; a real visitor gets the same on a first visit, with the old control hashes; `/#projects` lands on Projects at once; no intro markup, styles or flag is left in the file). The serving and font tests stay.
+- README, CLAUDE.md, the design doc and `todo.md` no longer mention the intro; the todo records the decision.
+- Re-measured (emulated 4G, median of 7): first visit Home visible 1677ms (old `main`) to 316ms (-81%), first paint 1532ms to 282ms; repeat visit 364ms to 317ms.
+
+**State:** branch `perf/font-diet` (PR #71 into `dev`); the live site still serves the old splash until release PR #70 (which will carry this) is merged.
+**Decided:** no intro at all rather than a shorter one; the earlier in-app overlay measurement is superseded.
+**Blocked / Next:** merge #71 into `dev`, then #70 into `main` (owner or an allowed merge); live check; OpenWiki refresh.
+**Modified:** `index.html`, `tests/e2e/index.spec.js`, `README.md`, `CLAUDE.md`, `docs/design-dual-deployment.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — dev · deflake the Blocks gesture spec
+
+**Mode:** Execution
+**Did:**
+- The `blocks: buttons and gestures work` spec failed twice in a row on two push runs of `dev` (pull-request runs of the same commits passed), which turned the checks on release PR #70 red. Reproduced locally under CPU load (1 failure in 14): the swipe never moved the piece because the board was not under the pointer (the layout had shifted after a font swap, or Playwright's button clicks had scrolled the board away).
+- `tests/e2e/playful-widgets.spec.js`: `open()` waits for `document.fonts.ready` before the page is measured; the gesture scrolls the board to the centre and aims at the middle of the canvas, waiting until `elementFromPoint` returns the canvas; the hard-drop loop refocuses the canvas before each press and allows 40 drops. 40 repeats under load: 40 passed.
+
+**State:** test-only; `dev` carries it, so #70 picks it up.
+**Decided:** fix the measuring/aiming rather than add retries or loosen the assertion.
+**Blocked / Next:** font-diet PR; release #70 on the owner's word.
+**Modified:** `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — perf/font-diet · fonts trimmed, size-matched fallbacks
+
+**Mode:** Builder
+**Did:**
+- Measured what the pages really use (family, weight and characters on all five pages, both themes, 390 and 1440px) and trimmed the self-hosted fonts with `fonttools` (in a throwaway virtualenv, not a repo dependency): Cormorant Garamond is the 700 italic cut to capital letters (39KB to 3.7KB), Syne is pinned to 800 (35KB to 13.7KB), DM Mono 300 is dropped (unused). Limiting the weight axis of Outfit, Space Grotesk and JetBrains Mono saved under 1KB (Outfit grew), so those stay as they were. Total 204KB to 133KB in 7 files; the four preloaded faces 124KB to 72KB. The ~80KB target would need glyph cuts on the variable fonts; not done.
+- Size-matched fallback faces (`* Fallback`: local Arial or Courier New with `size-adjust` and ascent/descent overrides computed from each font's metrics against Liberation Sans/Mono) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, added after the web font in every CSS font stack (134 stacks in `index.html`, 29 in each resume page) and in `fonts.css`.
+- Visual check: 20 screenshots (5 pages x 2 themes x 2 widths) old vs new: 12 identical; Home differs only in the random decorative activity grid; Roadmap differs by under 150px of arrow glyphs that now come from the fallback face. 
+- Tests: the font test now also fails on an orphaned font file, a payload over 140KB or a stack without its fallback.
+
+**State:** branch `perf/font-diet`, PR into `dev`; lint clean, 50 unit tests; full e2e result in the PR.
+**Decided:** kept the three variable fonts untouched rather than ship a larger or marginally smaller file; fallback after the web fonts so missing glyphs still reach the generic family.
+**Blocked / Next:** release #70; live check; OpenWiki refresh.
+**Modified:** `assets/fonts/**`, `index.html`, `prototypes/resume/resume.html`, `prototypes/resume/resume-dark.html`, `tests/e2e/index.spec.js`, `README.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — dev · owner decisions on the speed plan
+
+**Mode:** Execution
+**Did:**
+- Owner decisions recorded in `tasks/todo.md`: canonical host stays the apex (owner action: make the apex the primary domain in Vercel, so `www` redirects to it; the page tags already name the apex); HTML cache is 60 s + stale-while-revalidate 1 h; the font diet (and size-adjusted fallback) is deferred; release PR #70 is held.
+- `vercel.json`: `Cache-Control: public, max-age=60, stale-while-revalidate=3600` for `/`; test in `index.spec.js`.
+
+**State:** `dev` only; #70 still open and unmerged (it will pick this commit up). After a deploy returning visitors see the new HTML on their second load within the hour, new visitors within a minute.
+**Decided:** SWR window 1 h (not a day) so a stale document is never old for long; assets keep their own rules.
+**Blocked / Next:** Vercel primary-domain switch (owner); release #70 when the owner says; live check after the release.
+**Modified:** `vercel.json`, `tests/e2e/index.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — dev · todo.md tidied
+
+**Mode:** Execution
+**Did:**
+- Moved the eight dated sections that sat above Phase 0 (architecture pass 2 down to one accent colour per page) under the Phase 0 heading as subsections, and moved the status legend to the top of the file.
+- Rewrote the done items and their narrative paragraphs more concisely (533 to 380 lines); the Phase 1 onwards tail is untouched.
+- Open, in-progress and blocked items keep their exact text: a before/after diff of all 119 `[ ]`, `[~]` and `[!]` lines is empty in both directions.
+
+**State:** docs only. Stale items then cleaned up at the owner's request: the six "Try the glass" items ticked as two (PR #59 merged), "self-host fonts" dropped from the optional list (PR #69), the three "release `dev` to `main`" items ticked (done in #66, the real-phone scroll test stays open) and the three section headings that said "not yet released" or "PR open" updated. The Phase 0 header stays "in progress" (open items remain).
+**Decided:** merged related done items into fewer bullets and dropped file-path detail that has since moved (`prototypes/assets/` is now `assets/`); did not touch Phase 1 and later.
+**Blocked / Next:** tick or reword the stale open items when you decide to.
+**Modified:** `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — dev · todo.md performance plan checked against what shipped
+
+**Mode:** Analytical
+**Did:**
+- Compared the 2026-10-26 performance plan in `tasks/todo.md` with PR #69 and measured old (`main`) against new (`dev`) under emulated 4G (medians of 7): first visit 1615ms → 1232ms to a visible app, first paint 1515ms → 290ms; repeat visits unchanged (318ms → 322ms) because the old splash already skipped itself and prefetched the app.
+- Ticked what is done (physical move to `/`, overlay intro, image diet, fonts self-hosted and preloaded, immutable font cache, no `.html` links) and wrote down what is not: one canonical host (apex 308s to `www` but the page's canonical/og still say apex), HTML cache policy, font size (204KB vs ~80KB target: Cormorant 39KB should be a V/K subset, Syne a static 800), size-adjusted fallback, the live check after release and a re-measure on the ARM board.
+**State:** docs only; release PR #70 still unmerged.
+**Decided:** no speedup is claimed for repeat visits; first-visit gain is from the removed second document.
+**Blocked / Next:** release #70 (owner's approval), then the live check; subset the fonts; decide canonical host and HTML caching.
+**Modified:** `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-06] Claude Code (cloud) — perf/serve-at-root · the app moves to `/`, intro folded in, quick speed wins
+
+**Mode:** Builder
+**Did:**
+- **Moved the app to the site root.** `prototypes/portfolio-combined.html` is now `index.html`, `prototypes/assets/` is now `assets/` (git renames, history kept). The old splash page is gone. `/` serves the app directly on Vercel and on the Pages mirror (no redirect, no rewrite; Pages cannot rewrite). Resume pages stay in `prototypes/resume/` and link `/assets/...` (and the absolute og:image).
+- **Intro is an overlay inside the app** (`#intro`, CSS scoped to it, `html.intro-on` set by a tiny head script before first paint). Plays once per tab session and only where `sessionStorage` works; a tap or any key skips it; automation (`navigator.webdriver`) skips it so crawlers and the 150-test suite never wait; `/#intro` replays it, `/#stay` keeps it up; reduced motion shows a finished frame for 0.3 s. The app is routed underneath, so `/#projects` lands on Projects when it fades. Overlay is `aria-hidden` with nothing focusable. Writes `performance.mark('intro-end')` for the timing test.
+- **Redirects (`vercel.json`):** `/prototypes/portfolio-combined` and `.html` → `/` and `/prototypes/assets/:path*` → `/assets/:path*`, all permanent (shared links and cached og:image URLs keep working); the 13 older redirects now target `/` or `/#section`.
+- **Fonts self-hosted** (`assets/fonts/`: 8 latin woff2 files, 204 KB, only the ones a page uses are fetched; versioned names so `/assets/fonts/:file` is cached for a year as `immutable`). No more render-blocking request to Google and two extra connections; CSP is now `style-src 'self' 'unsafe-inline'; font-src 'self'`. `index.html` inlines the `@font-face` rules and preloads Syne, Cormorant Garamond, Space Grotesk and Outfit; the resume pages link `assets/fonts/fonts.css`. A test keeps the inline copy and `fonts.css` identical and asserts the page makes no request outside its own origin.
+- **Root cause of the CI-only phone overflow found and fixed.** Self-hosting the fonts made the failure deterministic locally (real fonts always loaded now), which allowed bisecting: on the Roadmap page at phone widths the document reported ~17-20px of scrollable overflow that no layout box accounts for (header geometry identical in passing and failing runs; every element within the viewport except the clipped background blobs; the progress bar is 0px wide; hiding almost any element made it vanish, so it is a phantom/stale scrollable-overflow, not a real overflowing box). Making the root the clipper fixes it 6/6 loads: `html { overflow-x: hidden }` (the viewport takes it) and `body { overflow-x: clip }` (clips but is not a scroll container, so the sticky topbar keeps sticking). Test added for both. My first hypothesis (unclamped progress bar) was wrong and was reverted.
+- **Speed:** logo PNGs (28 KB + 81 KB) replaced by WebPs (3 KB + 5 KB); `/assets/*` gets `max-age=86400, stale-while-revalidate=604800` (names are not hashed, so no `immutable`); one document load fewer for every visit (no splash page, no redirect, no 0.85 s wait before the app can start).
+- Canonical, og:url, og:image, twitter:image and the manifest `start_url` point at `/` and `/assets/...`; added `<meta name="description">` (it only existed on the splash). `pages.yml` watches `assets/**` and smoke-tests `/`; `lint:html`, `.vercelignore`, `.gitignore` follow the new paths.
+- Tests: `SPA` is now `/`; unit loader and file-reading specs read `index.html`; `index.spec.js` rewritten for the overlay (19 tests: content, a11y, theme, automation skip, once-per-session, blocked storage, reduced motion, hash landing, tap/key skip, `#stay`, 320 px, redirects, cache header, every referenced asset exists); the obsolete noscript-refresh test was removed.
+- Docs: README, CLAUDE.md, CONTEXT.md and `docs/design-dual-deployment.md` describe the new layout; two in-app sentences that named the old file reworded.
+
+**State:** lint clean, 50 unit tests pass; e2e result recorded in the PR.
+**Decided:** physical move rather than a Vercel rewrite (Pages has none); permanent redirects for the old app and asset URLs; skip the intro for automation rather than adding a flag to every test; no `immutable` caching because asset names are unhashed.
+**Blocked / Next:** `openwiki/` pages still describe the old layout and Google Fonts (generated; refresh with the OpenWiki workflow). The `blocks: buttons and gestures work` spec still flakes occasionally (passes on retry).
+**Modified:** `index.html` (was `prototypes/portfolio-combined.html`), `assets/**` (was `prototypes/assets/**`; `logo-84.webp`, `logo-128.webp` added, `logo-128.png`, `logo-256.png` removed), `assets/fonts/**` (new), `assets/site.webmanifest`, `prototypes/resume/resume.html`, `prototypes/resume/resume-dark.html`, `vercel.json`, `.vercelignore`, `.gitignore`, `package.json`, `.github/workflows/pages.yml`, `tests/e2e/*.js`, `tests/unit/_loader.mjs`, `tests/unit/sound.test.mjs`, `README.md`, `CLAUDE.md`, `CONTEXT.md`, `docs/design-dual-deployment.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Claude Code (cloud) — dev · stop tracking the third-party skills collection
 
 **Mode:** Execution

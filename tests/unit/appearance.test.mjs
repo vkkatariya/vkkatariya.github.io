@@ -111,11 +111,17 @@ describe('Appearance (the one writer of theme and glass onto the root)', () => {
     assert.equal(metas[0].content, '#ECECEC');
   });
 
-  it('watchGlass() hands the callback to the environment', () => {
-    let registered;
-    const { appearance } = build(memoryStorage(), { watchGlass: fn => { registered = fn; } });
-    const cb = () => {};
-    appearance.watchGlass(cb);
-    assert.equal(registered, cb);
+  it('subscribe() notifies listeners on theme changes, glass changes, environment updates, and supports unsubscribe', () => {
+    let fireEnv = null;
+    const { appearance } = build(memoryStorage(), { watchGlass: fn => { fireEnv = fn; } });
+    const seen = [];
+    const off = appearance.subscribe(st => seen.push([st.theme, st.glass.gls]));
+    appearance.toggleTheme();
+    appearance.setGlass({ gls: 'strong' });
+    fireEnv();
+    assert.deepEqual(seen, [['light', 'light'], ['light', 'strong'], ['light', 'strong']]);
+    off();
+    appearance.setTheme('dark');
+    assert.equal(seen.length, 3);
   });
 });

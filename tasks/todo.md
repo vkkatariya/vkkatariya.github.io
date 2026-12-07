@@ -4,124 +4,6 @@
 
 ---
 
-## Architecture pass 2 (2026-12-06)
-
-Branch `refactor/architecture-pass-2` (PR #65 into `dev`). Source: `improve-codebase-architecture` report, candidates 1 to 6.
-
-- [x] 1. Delete what the always-on logo look left dead; drop the `lg` class (`html:root`, same specificity); one source for pill glide factors; activity-cell colour at creation
-- [x] 2. Roadmap module: topics, careers and progress in vk-core; total derived; one paint path
-- [x] 3. Navigation: `navigate(id, opts, then)`, `subscribe`, `VKCore.settle`; onRoute split into subscribers
-- [x] 4. Appearance: one writer of theme and glass onto the root, state held in the module
-- [x] 5. Sound board: policy in vk-core, WebAudio adapter, no test hooks in production
-- [x] 6. Shared e2e support module, settle-based waits after navigation
-- [x] README rewritten, GLOSSARY refreshed
-- [x] Regenerate `openwiki/` (done through the OpenWiki MCP integration, `docs/openwiki-refresh`; new `core-modules` page, 12 pages, all stale claims reconciled)
-- [ ] Optional: remove the remaining `!important`s in lg-css with the pixel harness; move the topic modal and Site Search UI out of the main script
-
-**Results:** `lint:html` clean; `test:unit` 50 tests; Playwright 200 of 201 before the review fixes (the failure is the intro-splash timing test, which passes 13/13 alone); seeded screenshot diff identical across 38 views. Each candidate is its own commit.
-
-**Review of PR #65 (code + security agent):** fixed `settled()` (it waited a flat 3 s), roadmap progress with blocked storage, `toggleTheme` relying on `this`, CI now runs on PRs into `dev`, `.vercelignore` covers gitignored private paths, doc corrections, a test for the lg-js scroll fallback. Left as is: `window.VKSynth` override and `createRecordingSynth` shipping (needed by tests), `pages.yml` permissions scoping and `devlog.yml` comment (pre-existing).
-
-## Pre-release review fixes: `dev` -> `main` (2026-12-06)
-
-Branch `refactor/architecture-pass-2` (renamed from an agent-named branch). Goal: refactor + code + security review of the whole codebase before the `main` release; apply what is safe.
-
-- [x] Security review of the release delta: no findings at >=80% confidence
-- [x] Nav links keep the URL on the visible page (Back / Forward / reload)
-- [x] Restore the five `resume-v*` redirects in `vercel.json`
-- [x] CI: `unit` job, `pages.yml` runs unit tests, DEVLOG check skips the OpenWiki bot branch, stray `openwiki/.run 2.json` removed
-- [x] Pong `dt` clamp, `esc()` escapes `'`, `playwright.config.js` `launchOptions`, deploy exclusions (`new-logos`, dotfiles)
-- [x] OpenWiki workflow: `schedule` dropped, manual dispatch only (`chore/ci-hygiene`); restore the cron once CI credentials exist
-- [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
-- [ ] Optional: hash-based CSP, self-host fonts, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
-- [ ] Real-phone scroll test of the glass tiles, then release `dev` -> `main`
-
-## Subtle logo look + game sounds (2026-12-06)
-
-Source: `tasks/handover-logo-subtle.md` + `tasks/logo-subtle/` (local, untracked). Branch `feat/logo-subtle` off `dev`.
-Goal: V/K steel blue and champagne at subtle strength, scroll-gliding glass pills, 8-bit game sounds behind an off-by-default button, full-width Contact on phones, Identity hidden on phones.
-
-- [x] 1. Run `python3 tasks/logo-subtle/apply.py` (look, sounds, Contact fix, spec copy, spec updates)
-- [x] 2. Verify `npm run lint:html` and full Playwright suite (192 tests)
-- [x] 3. Visual QA at 1440/800/390/360, dark + light; sound on/off/reload; reduced motion
-- [x] 4. Merge `fix/codebase-architecture-improvment` and conform `#sfx-js`, `#lg-css`, `#lg-js`, `.about-contact`, `#home-identity`, and game `onEvent` SFX hooks to all 6 deepening fixes
-- [x] 5. Add flipboard click sound (`sfx('flip')`), verify `npm run lint:html`, `npm run test:unit`, Playwright (`--workers=1`), DEVLOG update, and push updated `feat/logo-subtle` (no merge or deploy)
-
-**Results:** Merged `fix/codebase-architecture-improvment` (`611192e`) into `feat/logo-subtle` and added synthesized split-flap sound (`flip`) on `#pz-flip` click; `npm run lint:html` 0 errors (5 files); `npm run test:unit` 16/16 across 5 suites; `npx playwright test --workers=1` 192/192 passed (`7.9m`, including flipboard sound assertion in `logo-subtle.spec.js`); dark/light screenshots at `1440px` (`contactWidth: 260`, `idDisplay: flex`, `scrollOverflow: 0`) and `390px` (`contactWidth: 366 === gridWidth`, `idDisplay: none`, `scrollOverflow: 0`) visually verified cleanly.
-
-## Deepen SPA Architecture (2026-12-06)
-
-Branch: `fix/codebase-architecture-improvment` off `dev`. Goal: implement and verify all 6 deepening candidates from the architecture review while preserving Phase 0 single-file self-containment and zero external dependencies.
-
-- [x] Stage 1: `PreferenceStore` module (`vk-theme`, `vk-glass`, `vk-tetris` non-negative clamped, `cs-roadmap-progress`, `pf-search-recent`, `vk-sound`) + `node --test` unit tests
-- [x] Stage 2: `GridAlternation` pure solver unifying Home, Projects, Roadmap, and About (drop Projects `:nth-child` approximations) + unit tests
-- [x] Stage 3: `Catalog` + `SearchEngine` + `ProjectDice` pure `in-process` modules (remove DOM scraping) + unit tests
-- [x] Stage 4: `NavigationCoordinator` (declarative `data-nav`/`data-scroll`, unified `Overlay` stack, post-transition scroll, game/progress hooks, `window.showPage`/`openModal` aliases)
-- [x] Stage 5: `BlocksGame` + `PongGame` pure state machines behind shared `CanvasWidgetHost` adapter + unit tests
-- [x] Stage 6: Collapse chronological CSS override stack, remove dead `.clock-*`/`.skill-row`/`.si-*` rules, remove inline career colors, fix light-mode dot fills
-- [x] Verify: `npm run lint:html`, `npm run test:unit`, full Playwright suite (`--workers=1`)
-
-**Results:** `npm run lint:html` 0 errors (4 files scanned); `npm run test:unit` 15/15 across 5 suites; Playwright 180/180 passed (`--workers=1`, isolated port `3006` in `/tmp/pw-arch-verify` after another session switched the main checkout to `feat/logo-subtle`). Note: `index.html` and `prototypes/resume/*.html` left standalone per Q1; dark/light visual contrast covered by the 18 automated pixel-contrast checks in `glass-widget.spec.js`.
-
-## Playful home widgets (2026-12-05)
-
-Source: `tasks/handover-playful-widgets.md` + `tasks/playful/` (local, untracked). Branch `feat/playful-widgets` off `dev` (PR #59 `#home-glass` already merged).
-Goal: swap System Time, Skills, Stack, Projects count, and Hermes OAuth on the home grid for Flip board (`#home-clock`), Blocks (`#pz-tet`), Pong (`#pz-pong-w`), Eyes (`#pz-eyes`), and Project dice (`#pz-dice`).
-
-- [x] 1. Run `python3 tasks/playful/apply.py` (5 tiles swapped, CSS/JS appended, specs updated)
-- [x] 2. Verify `npm run lint:html` and full Playwright suite (180 tests)
-- [x] 3. Visual & interactive QA at 1440, 800, 390px (dark + light): flip board, blocks, pong, eyes, dice, and glass toggle
-- [x] 4. Write DEVLOG entry, commit allowed files, push `feat/playful-widgets`, and open PR to `dev` (no merge or deploy)
-
-## "Try the glass" widget (2026-12-05)
-
-Source: `tasks/handover-glass-widget.md` (local, untracked). Branch `feat/glass-widget` from `origin/dev` (glass work is merged: `#gl-bg` and `--gl-fill/blur/line/hi/sub/a` exist under the expected names; CSP already allows inline scripts, so `vercel.json` is untouched).
-Goal: one homepage widget (`#home-glass`, 2x1) replaces the "now" and "homelab" tiles; it sets `data-gl`, `data-gls`, `data-glb` on `<html>` (defaults on / light / glow), saved as `vk-glass`.
-
-- [ ] T1.1 Failing tests in `tests/e2e/glass-widget.spec.js` (replace tiles, defaults, whole-site change, off, reload, head restore, junk storage, blocked storage)
-- [ ] T1.2 Markup: replace the two tiles; head restore script next to the theme restore; CSS after the glass block; body controls script
-- [ ] T1.3 Check the new icon in light mode (L-061); `lint:html` + `npm test`; commit `feat(homepage): add try-the-glass widget`
-- [ ] T2.1 Failing tests: phone rows, fits at 5 widths, touch size, reduced transparency, theme keeps choice, readable (pixel-measured, 2 themes x 3 x 3)
-- [ ] T2.2 Phone CSS, fallback CSS, contrast fixes (labels first, then shape alpha; stop and ask if a combination needs a redesign)
-- [ ] T2.3 Screenshots desktop / tablet / 390px, dark + light; CONTEXT/CLAUDE widget lists; DEVLOG; commit `style(homepage): widget layout, fallbacks and contrast`; push; PR against `dev`. No merge or deploy without go-ahead.
-
-Risks: removing 2 s11 tiles changes the home grid flow (check rows at all widths); odd/even bar rule must still work (widget gets no special bar); real-phone scroll test with `strong` needs a device.
-
-## Glassmorphism surfaces (2026-12-04)
-
-Source: `tasks/handover-glass.md` (local only, not committed). Reference: `prototypes/glass-preview.html` (throwaway, never committed). Branch `feat/glassmorphism` from `origin/dev` (has `--c-roadmap`).
-Goal: soft glow behind, light-strength glass on outer surfaces of `prototypes/portfolio-combined.html`. Not liquid glass. No layout, type or palette changes.
-
-- [x] 1. Markup: `<div id="gl-bg" aria-hidden="true">` as a direct child of `<body>` (outside every `.page`, L-015)
-- [x] 2. Fold the block in as one source of truth (L-023/L-024), replacing, not stacking on:
-  - `body::after` (L172) and the three `body:has(#pg-*.active)::after` rules from the two-tone block
-  - "Homepage: Widget zone" block (L2771) and the "No glass, no blur" comments (L433, L2773): bg2 fill + `backdrop-filter:none` on `.w`/`.about-contact`
-  - `#pg-home .pcard` gradient glass (blur 28px, saturate 1.6)
-  - `.pill` liquid-glass (blur 40/28px, saturate 180%/1.6); same for `#roadmap-internal-nav` if the preview treats it so
-  - `#pg-home .w:hover` `!important` shadow, and any other hover rule that sets a solid background or its own shadow on the listed surfaces (checked with computed styles, not by eye)
-  - `--glass-top/bottom/border`: grep usages first; remove only if unused (many uses today, so likely stay)
-- [x] 3. Keep: coloured left bars + odd/even bar rule; Roadmap `#timeline` and `#careers` keep their hues; `/me` untouched (ask first)
-- [x] 4. Readability: `--w60` lift in both themes; `.ph-label` colour in light. Fix the three light-theme contrast misses: home "01 / 04", home "system time", about "currently enrolled"
-- [x] 5. Docs: CLAUDE.md "Design layers" table (and stale `--bg` tokens), CONTEXT.md
-- [x] 6. Tests: update specs that assert old surfaces (do not delete); add: outer cards have backdrop blur on all four pages, `#gl-bg` is outside every `.page`
-- [~] 7. Perf: count blurred elements (expect ~79 Projects, ~65 Roadmap); if scroll stutters keep blur only on outermost containers there and report
-- [x] 8. Verify: `npm run lint:html`, `npm test`; screenshots desktop / tablet / 390px, dark + light, compared against the preview; contrast scan of text at the top of each page
-- [x] 9. DEVLOG entry, `git add -p`, commit `style(portfolio): glassmorphism surfaces`, push, PR against `dev`. No merge, no deploy without go-ahead
-
-Not covered by the mockup, to check: tablet widths, scrolled content, search palette, modals, progress widget. `/me`: ask before changing.
-
-**Results:** 117/117 + 6 new/updated pass, lint clean. Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test NOT done (needs Vishal). Contrast: the 3 named light misses fixed; 2 pre-existing misses remain (roadmap "learning path overview", about "Education").
-
-## One accent colour per page (2026-12-04)
-
-Goal: graphite + one accent per page. Home `--sand`, Projects `--lime`, About `--orange`; Roadmap unchanged; nav links in page colours, Roadmap link grey `#888780`.
-- [x] Scoped token remap (`#pg-home`, `#pg-projects`, `#pg-about`), via `--c-*` on `:root` so it follows the theme
-- [x] Hardcoded colours: timeline, badges, contribution grid, homelab LEDs, finance bars, top glow (per active page), `--nothing-red`
-- [x] Tests: two rewritten (timeline icons, project icons), new two-tone test (both themes) and nav test
-- [x] README Colour paragraph
-- [ ] Not checked: focus ring / search palette / pop-ups outside the pages, SVG icons with hardcoded `rgba()` strokes
-- [ ] Decision: status colours (`.skill-row.pct-low` amber, `.resource-level`) are now the page colour on Home/Projects/About
-
 ## Status legend
 - `[ ]` — queued
 - `[~]` — in progress
@@ -132,239 +14,225 @@ Goal: graphite + one accent per page. Home `--sand`, Projects `--lime`, About `-
 
 ## Phase 0 — HTML Prototypes (in progress)
 
+### Architecture pass 3 (2026-12-07)
+Branch `refactor/architecture-pass-3` off `dev` (`9ce052a`, merged `origin/dev` `479be47` after PR #71 removed the intro); all 5 architecture deepening candidates.
+
+- [x] 1. Deepen `Overlay` (`createOverlayManager` in `#vk-core`): unify `#modal-overlay` and `#sxOv` behind one adapter seam (symmetric Tab wrap, attached-opener focus restoration, `inert`, shortcut gating, single global keydown handler)
+- [x] 2. Deepen `Navigation` (`createNavigation` in `#vk-core`): absorb initial/unknown hash resolution, `syncHash`, scroll-target top-scroll suppression, single subscriber seam (drop `vk-route` CustomEvent and leaked `showPage`)
+- [x] 3. Deepen `Catalog` & `Search`: sync drifted `01 / 04`..`04 / 04` & project tags in `index.html` with `Catalog.PROJECTS`; collapse 13 `SearchEngine` helpers into `createSearchSession` (grouping, `LIMIT` caps, recents, cursor wrap)
+- [x] 4. Deepen `Playable Widget` runtime & `ProjectDice`: `createProjectDice` state machine, `createBlocksDragTracker`, and `createWidgetHost` enforcing page/tab hide pauses across all 6 timed Home widgets (`Flip Board`, `Blocks`, `Pong`, `Eyes`, `Dice`, `Live Clock`)
+- [x] 5. Deepen `Appearance` & `Preference Store`: replace `watchGlass` with unified `subscribe` seam (theme + glass, deleting `MutationObserver` + 60ms delay); align storage ownership after intro removal
+- [x] 6. Replace shallow unit tests with interface-level Node tests, update E2E tests cleanly, sharpen `GLOSSARY.md`, run `lint:html`, `test:unit`, and Playwright suite
+
+**Results:** Merged `origin/dev` (`479be47`, PR #71 font diet + intro removal) cleanly into `refactor/architecture-pass-3`; removed intro-specific bridges/flags from `index.html`, `GLOSSARY.md`, and unit tests while keeping all 5 deepenings intact. Verified `npm run lint:html`, `npm run test:unit`, and `npx playwright test --workers=1`.
+
+### Architecture pass 2 (2026-12-06) — PR #65, merged
+Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` report, candidates 1 to 6.
+
+- [x] Dead logo-look code deleted (`lg` class dropped); one source for pill glide factors; activity-cell colour set at creation
+- [x] Roadmap module in vk-core: topics, careers, progress; total derived; one paint path
+- [x] Navigation: `navigate(id, opts, then)`, `subscribe`, `VKCore.settle`; onRoute split into subscribers
+- [x] Appearance: one writer of theme and glass onto the root
+- [x] Sound board: policy in vk-core, WebAudio adapter, no test hooks in production
+- [x] Shared e2e support module; settle-based waits after navigation
+- [x] README rewritten, GLOSSARY refreshed, `openwiki/` regenerated through the OpenWiki MCP integration (12 pages, stale claims reconciled)
+- [x] Remaining `!important`s in lg-css trimmed with the pixel harness (89 to 61 raw, 44 outside reduced-motion; `css-budget.spec.js` keeps it there); dead CSS and five unused assets removed; the active page is one `data-page` attribute on `<html>`, not 26 `:has(#pg-…)` selectors (`refactor/leaner-surface`)
+- [ ] Optional: move the topic modal and Site Search UI out of the main script
+
+**Results:** lint clean, 50 unit tests, seeded screenshot diff identical across 38 views, each candidate its own commit. Review fixes: `settled()` no longer waits a flat 3 s, roadmap progress with blocked storage, `toggleTheme` without `this`, CI on PRs into `dev`, `.vercelignore` covers gitignored private paths, lg-js scroll-fallback test. Left as is: `window.VKSynth` override and `createRecordingSynth` (tests need them), `pages.yml` permissions scoping and the `devlog.yml` comment (pre-existing).
+
+### Pre-release review fixes: `dev` -> `main` (2026-12-06) — released in #66
+- [x] Security review of the release delta: no findings at >=80% confidence
+- [x] Nav links keep the URL on the visible page (Back / Forward / reload)
+- [x] Five `resume-v*` redirects restored in `vercel.json`
+- [x] CI: `unit` job, `pages.yml` runs unit tests, DEVLOG check skips the OpenWiki bot branch
+- [x] Pong `dt` clamp, `esc()` escapes `'`, `launchOptions` in the Playwright config, deploy exclusions (`new-logos`, dotfiles, private paths)
+- [x] OpenWiki workflow is manual dispatch only (`chore/ci-hygiene`); restore the cron once CI credentials exist
+- [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
+- [ ] Optional: hash-based CSP, Dependabot, pin Actions by SHA, reformat dense inline scripts
+- [x] `dev` released to `main` in #66 (carried #36, #37, #40, #41, #46 and everything since)
+- [ ] Real-phone scroll test of the glass tiles
+
+### Subtle logo look + game sounds (2026-12-06) — merged (#61)
+Source: `tasks/handover-logo-subtle.md` (local, untracked); branch `feat/logo-subtle`.
+
+- [x] V/K in steel blue and champagne at subtle strength, scroll-gliding glass pills, 8-bit game sounds behind an off-by-default button, full-width Contact and hidden Identity on phones
+- [x] Architecture fixes merged in and the logo, sound and contact code conformed to them; flipboard click sound added
+- [x] Verified: lint, 192 Playwright tests, visual QA at 1440/800/390/360 in both themes, sound on/off/reload, reduced motion
+
+### Deepen SPA architecture (2026-12-06) — merged (#62)
+Branch `fix/codebase-architecture-improvment`; all six deepening candidates, keeping the single file and zero dependencies.
+
+- [x] PreferenceStore module (theme, glass, Blocks best, roadmap progress, recent searches, sound) with unit tests
+- [x] GridAlternation solver unifying the accent-bar alternation on Home, Projects, Roadmap and About
+- [x] Catalog, SearchEngine and ProjectDice as pure modules (no DOM scraping)
+- [x] Navigation coordinator: declarative `data-nav` / `data-scroll`, one overlay stack, post-transition scroll, `window.showPage` / `openModal` aliases
+- [x] BlocksGame and PongGame state machines behind a shared canvas host
+- [x] CSS override stack collapsed; dead `.clock-*`, `.skill-row`, `.si-*` rules and inline career colours removed; light-mode dot fills fixed
+
+**Results:** lint clean, 15 unit tests, Playwright 180/180. `prototypes/resume/*.html` stay standalone.
+
+### Playful home widgets (2026-12-05) — merged (#60)
+Flip board (`#home-clock`), Blocks (`#pz-tet`), Pong (`#pz-pong-w`), Eyes (`#pz-eyes`) and Project dice (`#pz-dice`) replace System Time, Skills, Stack, Projects count and Hermes OAuth.
+
+- [x] Five tiles swapped, CSS and JS added, specs updated; 180 tests and lint green
+- [x] QA at 1440, 800 and 390px in both themes (widgets and glass toggle); PR to `dev`
+
+### "Try the glass" widget (2026-12-05) — merged (#59)
+Source: `tasks/handover-glass-widget.md` (local, untracked); branch `feat/glass-widget`. One 2x1 homepage widget (`#home-glass`) replaces the "now" and "homelab" tiles and sets `data-gl`, `data-gls`, `data-glb` on `<html>` (defaults on / light / glow), saved as `vk-glass`.
+
+- [x] T1: failing tests first (`glass-widget.spec.js`), then markup (two tiles replaced, head restore script, CSS after the glass block, controls script), light-mode icon check (L-061), lint and `npm test`
+- [x] T2: phone rows, fallback CSS and contrast fixes (labels first, then shape alpha), pixel-measured readability tests at 5 widths in both themes, screenshots, docs, PR #59 merged
+
+Risks: removing 2 s11 tiles changes the home grid flow (check rows at all widths); odd/even bar rule must still work (widget gets no special bar); real-phone scroll test with `strong` needs a device.
+
+### Glassmorphism surfaces (2026-12-04) — merged (#56)
+Source: `tasks/handover-glass.md` (local only); branch `feat/glassmorphism`. Soft glow behind and light-strength glass on the outer surfaces; not liquid glass; no layout, type or palette changes.
+
+- [x] `#gl-bg` as a direct child of `<body>`, outside every `.page` (L-015)
+- [x] One glass recipe replacing the stacked rules (body glow, Home widget zone, `.pcard`, `.pill`, hover shadows); `--glass-*` tokens kept (many uses)
+- [x] Kept: coloured left bars with the odd/even rule, Roadmap `#timeline` and `#careers` hues; `/me` untouched
+- [x] Readability: `--w60` lifted in both themes, `.ph-label` in light; the three named light-theme contrast misses fixed
+- [x] Docs (CLAUDE.md design layers, CONTEXT.md) and specs updated; new tests: outer cards blur on all four pages, `#gl-bg` outside every `.page`
+- [~] 7. Perf: count blurred elements (expect ~79 Projects, ~65 Roadmap); if scroll stutters keep blur only on outermost containers there and report
+- [x] Verified: lint, tests, screenshots desktop / tablet / 390px in both themes against the preview; DEVLOG and PR
+
+Not covered by the mockup, to check: tablet widths, scrolled content, search palette, modals, progress widget. `/me`: ask before changing.
+
+**Results:** 117/117 plus 6 new or updated pass, lint clean. Blurred elements: Home 15, Projects 79, Roadmap 65, About 17. Real-phone scroll test not done (needs a device). Two older contrast misses remain (roadmap "learning path overview", about "Education").
+
+### One accent colour per page (2026-12-04)
+Graphite plus one accent per page: Home `--sand`, Projects `--lime`, About `--orange`; Roadmap unchanged; nav links in page colours, Roadmap link grey `#888780`.
+
+- [x] Scoped `--c-*` token remap on `:root` so it follows the theme; hardcoded colours converted (timeline, badges, contribution grid, homelab LEDs, finance bars, top glow, `--nothing-red`)
+- [x] Tests: two rewritten, new two-tone test in both themes plus a nav test; README colour paragraph
+- [ ] Not checked: focus ring / search palette / pop-ups outside the pages, SVG icons with hardcoded `rgba()` strokes
+- [ ] Decision: status colours (`.skill-row.pct-low` amber, `.resource-level`) are now the page colour on Home/Projects/About
+
 ### Visual polish / interaction pass
-- [x] Pop-out hover effect on all widgets/blocks across all pages
-- [x] Font stack update — vendor NDOT + fix DM Mono readability
-- [x] **Remove NDOT font entirely** (2026-06-27): user feedback after deploy; reverted to Space Grotesk
-- [x] NDOT accent font rollout (Branches 1-7): topbar, widget titles, project titles, display accents
+- [x] Pop-out hover on all widgets and blocks; the topbar liquid-glass effect applied to every widget; top-right nav pill fully rounded
+- [x] Roadmap header matches Projects and About; timeline fonts bigger
+- [x] Font stack: DM Mono readability fixed; NDOT accent font rolled out (Branches 1-7), then removed entirely (2026-06-27) after deploy feedback and reverted to Space Grotesk
   - [ ] Branch 8 (deferred): NDOT to `.tl-title`? Needs separate decision
-- [x] Redesign top-right nav pill: fully rounded + liquid glass
-- [x] Roadmap page header — match Projects/About aesthetic
-- [x] Timeline fonts bigger — `.tl-title` NDOT 700 clamp(16-20px), `.tl-desc` 13px, `.tl-year` 12px, `.tl-badge` 11px
-- [x] Apply topbar liquid-glass effect to all widgets on all pages
 
 ### Design System Migration — Final Fixes (2026-10-25) ✅ COMPLETE
-- [x] Page titles legacy font size — `.ph-title` `clamp(28px, 4.4vw, 46px)`; hero `clamp(48px, 8vw, 96px)`
-- [x] Homepage topbar icons — distinct hues (home=blue, projects=teal, roadmap=indigo, about=purple)
-- [x] Search collapsed by default — icon (≤42px) on load; expands on scroll/focus; Ctrl+K works
-- [x] Home widgets: coloured → title + bar — neutral `--bg2` + 3px top accent bar + hue label/icon
-- [x] Project titles legacy font size — `.pi-title` 19px Space Grotesk; `.cs-title` `--display` 700 `clamp(32px, 5vw, 56px)`
-- [x] Remove widget outline from projects, free widgets — 4px hue left border + spring hover
-- [x] Roadmap mind map under timeline + 11 CORE TOPICS — radial SVG ≥900px + phase cards + modal tree
-- [x] Roadmap pop-up aligned — `.tl-header:hover`, `.resource-item:hover` use `.w:hover` spring
-- [x] Remove widget outline around about description — `.intro` loses card wrapper
-- [x] CS Roadmap internal nav SVG icons — map/grad/briefcase/book with hue styling
-- [x] Roadmap internal nav no longer overlaps brand/tools pills — smaller type/padding/icons
-- [x] Search focus: inner box removed, ring softened to 35% accent
-- [x] Working site search — Ctrl/⌘+K and `/` dialog, client-side index, filters, typo tolerance
-- [x] Home widget accent: curved 3px top border; skill bars compact; label spacing fixed
-- [x] Roadmap timeline bar lifts without scaling; project titles Space Grotesk; case studies free-floating
-- [x] Topbar breathing room: gap above home widgets 8px→28px (32px phones); removed inline padding override
-- [x] Home all-projects card icons hued per project; `/me` bare logo (5KB webp)
-- [x] Hermes OAuth / About / Contact widgets get hue — every home widget coloured
-- [x] Merged `fix/*` branches deleted; `dev` and `main` only branches
-- [x] Phone search: floating glass button ≤560px; footer tags follow card hue; availability text removed
-- [x] `index.html` migrated to design system — tokens, fonts, 0.85s intro (first visit per tab session; repeat visits skip it), reduced-motion, section-hash forwarding
-- [x] Kickoff `tasks/kickoff-fix-design-system-migration.md` Box 2 reworded and ticked
-- [x] Test suite: 73 tests (spa.spec.js, phone-and-legacy.spec.js, index.spec.js), all green; lint covers index.html
+- [x] Type: `.ph-title` and hero sizes restored, `.pi-title` 19px and `.cs-title` display 700 in Space Grotesk, case studies free-floating
+- [x] Hue system: distinct topbar icon hues; every home widget coloured (neutral `--bg2` with a 3px curved top accent bar, hue label and icon); project and free widgets lose the outline for a 4px hue left border with spring hover
+- [x] Roadmap: radial mind map under the timeline plus 11 core topics (phase cards, modal tree), pop-ups use the `.w:hover` spring, internal nav with SVG icons that no longer overlaps the brand and tools pills, timeline bar lifts without scaling
+- [x] Search: collapsed to an icon by default (floating glass button at 560px and below); working site search on Ctrl/⌘+K and `/` (client-side index, filters, typo tolerance); focus ring softened to 35% accent
+- [x] Topbar breathing room (home gap 8px to 28px, 32px on phones); home all-projects icons hued per project; `/me` bare logo (5KB webp); About description loses its card wrapper; availability text removed
+- [x] `index.html` moved onto the design system (tokens, fonts, 0.85s intro once per tab session, reduced motion, section-hash forwarding); merged `fix/*` branches deleted
+- [x] Test suite 73 tests (spa, phone-and-legacy, index specs), all green, lint covers `index.html`; 40/40 visual audit passed and deployed
 
-**Verification:** 40/40 Playwright (then 73/73); `lint:html` 0 errors; 40/40 visual audit PASS; production deployed.
-
-### Accent bar rebalance (2026-10-31) — merged to `dev` (PR #40), not yet released to `main`
-**Ask:** the hue accent bar is overused. Move the home widgets' bar from the top edge to the left edge; on the Projects page strip the bars down to an odd/even pattern.
-
-**Scope (measured on the live SPA at 1280px):**
-- Home: 12 `.w[class*="hue-"]` widgets carry a 3px curved `border-top` (`#pg-home .w[class*="hue-"]`, ~line 2813) plus a hover override. Moves to a 4px `border-left`; padding re-balanced so content stays put.
-- Projects: 95 elements carry a 4px hue left edge: 8 `.pi` index cards, 32 `.cs-stat`, 23 `.feat`, 8 `.vis-wrap`, 8 `.cs-skills`, 10 `.pipe-stage`, 6 `.plat`. The panels (`.vis-wrap`, `.cs-skills`) also nest cards that carry their own bar.
-- Out of scope: Roadmap and About keep their left bars; hue stays on labels, icons, bar fills and the hover ring.
-- Files: `prototypes/portfolio-combined.html` (CSS only) and `tests/e2e/spa.spec.js` (assertions on the old top bar, ~lines 297, 309-314, 506).
-
-**Decision:** odd/even = items 1, 3, 5... keep the bar, items 2, 4, 6... get a transparent left border (same width, so text stays aligned and nothing shifts). The two wide panels (`.vis-wrap`, `.cs-skills`) lose the bar entirely. The hover ring still shows the hue on every card. In the two 2-column cases (index cards above 700px, stat tiles at 600px and below) the pattern flips each row (checkerboard) so it does not stripe whole columns. Bars on Projects: 95 -> 43. If plain odd/even is preferred everywhere, drop the four `@media` blocks under "accent bars, stripped down".
+### Accent bar rebalance (2026-10-31) — merged (PR #40), released in #66
+The hue accent bar was overused: Home widgets moved it from the top edge to a 4px left border, and Projects (95 bars before) went to an odd/even pattern (43 after): items 1, 3, 5 keep the bar, items 2, 4, 6 get a transparent left border of the same width; the two wide panels (`.vis-wrap`, `.cs-skills`) lose it; the pattern flips per row in the two-column cases so it does not stripe columns. The hover ring still shows the hue on every card.
 
 - [x] Home widgets: top bar to left bar (CSS, hover, padding)
 - [x] Projects: odd/even bars on `.pi`, `.cs-stat`, `.feat`, `.pipe-stage`, `.plat`; none on `.vis-wrap`, `.cs-skills`
-- [x] Update + add Playwright assertions (home bar on the left; odd has a bar, even has none)
-- [x] Verify: `npm test` 74/74, `lint:html` clean, screenshots dark + light at 1280/390, geometry diff on all 12 home widgets (no horizontal shift, no new overflow)
+- [x] Playwright assertions updated and added; `npm test` 74/74, lint clean, screenshots in both themes at 1280/390, no horizontal shift on the 12 home widgets
 - [x] Merged PR #40 to `dev` (7263c84) after an independent review (no blocking defects)
 - [ ] Follow-up (cosmetic): between about 460px and 600px the 3 `.plat` cards wrap to 2 columns (`auto-fit, minmax(170px, 1fr)`), so plain odd/even puts the bar on cards 1 and 3 in the same column. Fix by moving Projects onto `balanceBars()` (also unifies the two approaches)
 
-### Accent bar rebalance, part 2: Roadmap + About (2026-10-31) — merged to `dev` (PR #41, 1f79363), not yet released to `main`
-**Ask:** apply the same changes to the Roadmap and About pages.
+### Accent bar rebalance, part 2: Roadmap + About (2026-10-31) — merged (PR #41), released in #66
+Same treatment for Roadmap (14 top bars to the left; 26 left bars alternate) and About (8 left bars). The grids are `auto-fit` and the topic filter hides cards, so CSS-only `:nth-child` would stripe columns; a small `balanceBars()` reads the real layout and tags every other visible card `data-nobar` (re-runs on resize, filter click, modal open; without JS every card keeps its bar).
 
-**Scope (measured at 1280 / 860 / 390):**
-- Roadmap: 14 cards carry a 3px **top** bar (4 `.phase-card`, 10 `.career-card`) and 26 a 4px left bar (11 `.topic-card`, 9 `.resource-item`, 4 `.mcard` (<900px only), 2 `.guide-col`). The topic modal adds `.modal-learn-cat` and `.modal-resource-link` left bars.
-- About: 8 left bars (4 `.skill-group`, 4 `.int-card`, both 2-column grids).
-- Top bars move to the left (as on Home); every group then alternates (as on Projects).
-- Complication: these grids are `auto-fit` (1-4 columns depending on width) and the roadmap topic filter hides cards with `.hidden`, so CSS-only `:nth-child` would stripe columns and break after filtering. Instead a small `balanceBars()` reads the real layout (visible items, row + column) and tags every other one `data-nobar`; CSS makes tagged cards' left edge transparent. Re-runs on resize/visibility (ResizeObserver), after a filter click and when the topic modal opens. No JS = every card keeps its bar.
-- Files: `prototypes/portfolio-combined.html` (CSS + ~35 lines JS), `tests/e2e/spa.spec.js`.
-- Out of scope: Projects and Home (PR #40) keep their CSS-only rules; unifying them on `balanceBars()` is a possible follow-up.
+- [x] Roadmap `.phase-card` / `.career-card` top bar to left bar; `balanceBars()` and `[data-nobar]` CSS for Roadmap and About
+- [x] +11 Playwright tests (no neighbouring cards share a bar state at 1280/860/390, after each filter, after a desktop-to-phone resize); `npm test` 85/85 on the merged result, lint clean
+- [x] Independent review of #41: two small issues fixed (the `ResizeObserver` now watches the JS-rendered grids; groups with no visible card are skipped); merged to `dev` after merging `origin/dev` into the branch
+- [x] Released to `main` in #66
 
-- [x] Roadmap `.phase-card` / `.career-card`: top bar to left bar (padding re-balanced)
-- [x] `balanceBars()` + `[data-nobar]` CSS for Roadmap (cards, resources, guide, mind-map cards) and About (skill groups, interest cards). The topic modal's `.modal-learn-cat` / `.modal-resource-link` rules have no markup (dead CSS), so nothing to do there.
-- [x] Playwright: no neighbouring cards share a bar state at 1280/860/390, after each topic filter, and after a desktop-to-phone resize (+9 tests, 79 total)
-- [x] Verify: `npm test` 79/79, `lint:html` clean, screenshots dark + light, geometry diff of the converted cards (no horizontal shift, no new overflow)
-- [x] PR #41 to `dev`
-- [x] Independent review of #41: no defects, two small issues fixed before merging: the `ResizeObserver` never watched the JS-rendered topic/career/mind-map grids (`balanceBars()` now registers each parent itself), and a rebalance while a page was hidden cleared its tags (groups with no visible card are now skipped). +2 tests; the first draft of the observer test passed on the old code (3 -> 1 columns keeps the pattern valid by luck), so it now goes to 2 columns
-- [x] Merged #41 to `dev` after merging `origin/dev` into the branch (DEVLOG conflict, both entries kept). `npm test` 85/85 on the combined result
-- [ ] Release `dev` to `main` (carries #36, #37, the standalone-page cleanup, README, #40, #41); look at it on a phone first
+### Roadmap mobile nav + card surfaces (2026-10-31) — merged and released in #66
+From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on phones and several widgets were near-black.
 
-### Roadmap mobile nav + card surfaces (2026-10-31) — PR open against `dev`, not yet merged
-**Ask (from a phone screenshot of the dev preview):** the roadmap nav is at the bottom on a phone; it should be at the top. And some widgets are near-black instead of grey.
-
-**Scope:**
-- Nav: `#roadmap-internal-nav` is a bottom bar at 1000px and below (the grouped topbar has no free centre slot for its labelled links). On a phone (<=559px) the shared links pill is only 134-198px wide and is hidden on the roadmap, so there is room in the topbar row: put the nav there as an icons-only pill (the active tab is the highlighted one). 560-1000px keeps the bottom pill (its labelled 516px bar does not fit the 258px slot). Things that assume a bottom bar and must follow: the search FAB lift (`bottom: 84px`), the progress widget (`bottom: 80px`), `alignRoadmapNav()` (only aligns above 1000px), and the phone test that checks the FAB clears the bar.
-- Surfaces: `.guide-col` (Getting started), `.topic-card` (11 core topics), `.resource-item` (curated resources) on Roadmap and `.int-card` (Interests) on About use `--bg3` (near-black in dark theme); the other widgets use `--bg2`. Switch to `--bg2`, with the hover going to `--bg3` like the phase and career cards.
-- Same pattern, asked for afterwards: `.skill-group` (About) and `.mcard` (Roadmap mind-map cards) were also `--bg3`; both moved to `--bg2`.
-- Phone title gap: the roadmap header is inside `<main>` (76px) plus `.ph` 120px = title at 196px vs 120px on Projects/About. At <=559px `.ph` gets `padding-top: 44px`.
-
-- [x] Phone: roadmap nav in the topbar row, icons only; FAB and progress widget back to their normal positions
-- [x] Four card types on `--bg2`, hover `--bg3` (topic cards and resources)
-- [x] Playwright: nav at the top and inside the topbar row on phones (320/360/390/430/559), bottom pill kept at 560-1000; card backgrounds equal the other widgets'
-- [x] Verify: `npm test` 96/96, `lint:html` clean, phone screenshots, no overlap with the brand and tools pills at 320
-- [x] PR to `dev`
-- [x] `.skill-group` (About) and `.mcard` (Roadmap) moved to `--bg2` too
-- [x] Roadmap title starts at 120px on phones, like Projects and About (`npm test` 99/99)
-- [x] Roadmap hero: dead space before "Learning path overview" on phones/tablets (home `.hero` min-height 75-80vh leaked in) removed
+- [x] Phone (559px and below): roadmap nav is an icons-only pill in the topbar row; 560-1000px keeps the bottom pill; the search FAB and progress widget are back in their normal positions
+- [x] `.guide-col`, `.topic-card`, `.resource-item`, `.int-card`, `.skill-group` and `.mcard` moved from `--bg3` to `--bg2`, hover `--bg3`
+- [x] Roadmap title starts at 120px on phones like Projects and About; dead space before "Learning path overview" removed
+- [x] Playwright: nav in the topbar row at 320/360/390/430/559, bottom pill at 560-1000, card backgrounds equal the other widgets'; `npm test` 99/99, lint clean, no overlap at 320
 - [ ] Review follow-ups (PR #46): unify the Projects `:nth-child` bar CSS with `balanceBars()`; replace the one-pixel `@media (min-width:560px) and (max-width:560px)` FAB lift by unifying the 559/560 breakpoints; move the Hermes/Contact inline `padding-left` into CSS; check FAB focus return on iOS Safari
 - [ ] Open: at 560px and above the roadmap title still starts at 196px (Projects 120px, About 120-130px): same 76px double padding on tablet and desktop. Decide whether to align those too
 
-### Performance — cut the root-load cost (scoped 2026-10-26, not started)
-**Goal:** root URL adds ~0ms over direct portfolio; first paint ~350-400ms (was ~560ms).
+### Performance — cut the root-load cost (scoped 2026-10-26; Phases 1 and 2 built 2026-12-07 in PR #69, live once release PR #70 is merged)
+**Goal:** root URL adds ~0ms over direct portfolio; first paint ~350-400ms (was ~560ms). **Baseline (ARM board, median of 7):** direct app 559ms, root `/` 634ms (+75ms), apex (308 + root) 789ms (+230ms).
 
-**Baseline (ARM board, median 7 runs):**
-- Direct `/prototypes/portfolio-combined`: 559ms
-- Root `/` (meta refresh): 634ms (+75ms)
-- Apex (308 + root): 789ms (+230ms)
+**Decisions:** (1) splash removed entirely (owner decision 2026-12-07): the site opens straight on Home, no splash page, redirect or intro; (2) self-hosted fonts approved; (3) canonical host: apex `vishal-katariya.com` (owner decision 2026-12-07); (4) HTML staleness: 60s + stale-while-revalidate 1h (owner decision 2026-12-07).
 
-**Decisions needed before starting:**
-1. ~~Fate of splash~~ — decided: kept, cut from ~1.9s to ~0.85s, skipped on repeat visits in a tab session (sessionStorage `vk-intro`). Revisit if root-load still misses the budget
-2. OK to add self-hosted font files (binary assets, subset via `fonttools`)
-3. Canonical host (apex or `www`) and Vercel redirect permission
-4. HTML staleness tolerance: 0 / 60s / 1h (drives cache headers)
-
-- [ ] **Phase 1 — remove hops, cache assets** (expected −75ms www / −230ms apex)
-  - [ ] Vercel rewrite `{"source": "/", "destination": "/prototypes/portfolio-combined"}`
-  - [ ] Move splash to `/intro` or drop; update canonical, og:url, e2e tests
-  - [ ] One canonical host: redirect apex ↔ `www` at edge; use in og:*, canonical, links
-  - [ ] Cache headers: immutable for fonts/images; short max-age + stale-while-revalidate for HTML
-  - [ ] Image diet: logo-128/256 to WebP at display size x2 (~5KB each)
-  - [ ] Link to extension-less URLs everywhere
-- [ ] **Phase 2 — fonts off critical path** (expected −100–250ms first visit)
-  - [ ] Self-host Latin-subset woff2 for Syne 800, Space Grotesk, Outfit, JetBrains Mono, DM Mono (~80KB target)
-  - [ ] Cormorant: subset to 2 glyphs (<3KB) or replace
-  - [ ] Inline `@font-face`, preload above-the-fold faces, remove Google Fonts preconnects, `font-display: swap` + size-adjusted fallback
+- [x] **Phase 1 — remove hops, cache assets**
+  - [x] `/` serves the app as a physical move (`index.html`, `assets/`), not a rewrite, because the Pages mirror cannot rewrite; old `/prototypes/portfolio-combined`, `.html` and `/prototypes/assets/*` redirect permanently
+  - [x] Splash page and intro removed (it briefly existed as an in-app overlay before the owner dropped it); canonical, og:url and e2e tests updated
+  - [ ] One canonical host: decided apex, which the page's canonical, og:url and og:image already name. Owner action: in Vercel make the apex the primary domain, so `www` redirects to it (today the apex 308s to `www`, so the canonical URL redirects)
+  - [x] Cache headers: fonts `immutable` for a year, `/assets/:file` one day + stale-while-revalidate, the document `max-age=60, stale-while-revalidate=3600` (decision 4)
+  - [x] Logos: 3KB and 5KB WebPs replace 28KB and 81KB PNGs; no internal `.html` links left
+- [~] **Phase 2 — fonts off critical path**
+  - [x] Self-hosted latin woff2 for all six families, inlined `@font-face` (`font-display: swap`), four faces preloaded, Google preconnects and CSP hosts removed
+  - [x] Fonts trimmed with `fonttools` (PR `perf/font-diet`): 204KB to 133KB in 7 files, preloaded four 124KB to 72KB (Cormorant 39KB to 3.7KB capitals only, Syne 35KB to 13.7KB static 800, DM Mono 300 dropped); the ~80KB target is not reachable without cutting glyphs from the variable fonts, which saved under 1KB per family when the weight axis was limited
+  - [x] Size-adjusted fallback faces (Arial / Courier New with `size-adjust` and ascent/descent overrides) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, in every font stack
 - [ ] **Phase 3 — optional** (only if Phases 1–2 insufficient)
-  - [ ] Lazy-load non-home DOM as fragments
+  - [x] ~~Lazy-load non-home DOM as fragments~~ measured, no-go: with `#pg-projects`, `#pg-roadmap`, `#pg-about` removed at load the main thread saves 7 to 35 ms (9% at 390px, 23% at 1440px), and `<template>` content is downloaded and parsed anyway; revisit only if a real phone shows load cost
   - [ ] Service worker for near-instant repeat visits
 - [ ] **Not worth doing** (measured): removing glass/shadows/animations, `content-visibility`, trimming JS, more preconnects
 
 **Re-measure:** Playwright 7 runs median; FCP via `timeOrigin + paint['first-contentful-paint']`; main-thread via Performance.getMetrics.
+
+**Verified 2026-12-07** (cloud sandbox, not the ARM board; gzipped `http-server`, emulated 4G with 60ms latency and 3MB/s, 390px, median of 7; Google Fonts were unreachable there, so the old version's font cost is understated): old (`main`) vs new (`dev` plus the font diet and no intro): first visit first paint 1532ms to 282ms and Home visible 1677ms to 316ms (-81%); repeat visit 307ms to 298ms and 364ms to 317ms. The gain is the removed splash page, its 0.85s wait, the redirect and the second document. An earlier measurement with the in-app intro overlay still in (1615ms to 1232ms) is superseded.
+
+- [ ] After release PR #70 (held at the owner's request, 2026-12-07): verify on `vishal-katariya.com` and the Pages mirror: `/`, `/prototypes/portfolio-combined` (308 to `/`), `/prototypes/assets/og-image.png`, `/assets/fonts/*` cache header, CSP; re-measure with the same method as the baseline
+- [ ] Refresh `openwiki/` (describes the old layout and Google Fonts)
 
 ### Follow-ups (open, optional)
 - [ ] 860px home grid leaves empty third column
 - [ ] Consider raising search focus ring above 35% if keyboard visibility a concern
 - [ ] `.srch-label` uses undefined `var(--w40)` — define or use `--w60`
 
----
-
 ### Core prototype tasks
-- [x] Design system defined: NothingOS + Liquid Glass + Neomorphism + NeoPOP
-- [x] Font stack: Cormorant Garamond + Space Grotesk + Outfit + DM Mono
-- [x] Portfolio v4 homepage — 3-pill glass topbar, widget grid, hero removed
-- [x] `/projects` prototype — 4 case studies with inline visualizations
-- [x] `/about` prototype — bio, education, skills, 4 languages, contact
-- [x] `/roadmap` prototype — cs-roadmap.html
-- [x] Combined single-file SPA spike
-- [x] Reconcile portfolio-combined.html: shared 3-pill topbar + all page sections + SPA switching
-- [x] Fix structural bugs, restore background design tokens
-- [x] Fix roadmap page: slide-over topbar + render invisible topic/career cards
-- [x] Project dev setup: AGENTS.md, CONTEXT.md, README.md, DEVLOG.md, todo.md, lessons.md
-- [x] Finalize roadmap page — match cs-roadmap.html content + style
-- [x] Generate CV/resume PDF via Playwright + Chromium
-- [x] Gate `/me` behind Tailscale on athena — network-layer only, public Vercel excludes `/me`
+- [x] Design system defined (NothingOS, Liquid Glass, Neomorphism, NeoPOP); font stack Cormorant Garamond + Space Grotesk + Outfit + DM Mono
+- [x] Portfolio v4 homepage (3-pill glass topbar, widget grid), `/projects` (4 case studies with inline visualizations), `/about`, `/roadmap`, then the combined single-file SPA with the shared topbar, all sections and SPA switching; structural bugs fixed, background tokens restored
+- [x] Roadmap page finished to match `cs-roadmap.html` (slide-over topbar fixed, invisible topic/career cards rendered)
+- [x] Project dev setup (AGENTS.md, CONTEXT.md, README.md, DEVLOG.md, todo.md, lessons.md); CV PDF generated with Playwright
+- [x] `/me` gated behind Tailscale on athena at the network layer; public Vercel excludes it
 
 ### Roadmap page (#pg-roadmap) — mobile/JS bugfix pass — 2026-06-19
-- [x] Fix JS crash from modal-overlay/modal-close referenced before DOM
-- [x] Relocate modal + progress-widget markup to safe body-level position
-- [x] Fix progress-widget visibility race in updateProgressWidget()
-- [x] Fix "dark rectangle/ghost pill" — rescope leaked nav rules to #roadmap-internal-nav
-- [x] Fix cascade specificity blocking targeted top:auto rule
-- [x] Verify topics grid (11 cards) + careers grid (10 cards) render
-- [x] Verify filters, timeline accordion, checkbox→progress-widget, modal open/close
-- [x] Verify desktop/tablet/mobile — no regressions, console clean
-- [x] Fix #pg-about missing closing </div>, unblocking /me page
-- [x] Shared-nav mobile layout fixed via 3-tier responsive plan (≤860/560/380px)
+- [x] Fixed the JS crash (modal-overlay and modal-close referenced before the DOM), relocated modal and progress-widget markup to the body level, fixed the progress-widget visibility race
+- [x] Fixed the "dark rectangle / ghost pill" (leaked nav rules rescoped to `#roadmap-internal-nav`) and the cascade specificity blocking `top:auto`; `#pg-about` missing `</div>` fixed, unblocking `/me`
+- [x] Shared-nav mobile layout via a 3-tier responsive plan (860/560/380px)
+- [x] Verified: topics grid (11), careers grid (10), filters, timeline accordion, checkbox to progress widget, modal open/close, desktop/tablet/mobile, clean console
 
 ### Polish task #3 follow-up — project skill bars
-- [x] Add scored skill bars to each `.cs-section` (8 sections, 38 bars, color bands: ≥70/≥50/<50)
+- [x] Scored skill bars on each of the 8 `.cs-section`s (38 bars, colour bands at 70/50)
 
 ### Content + structure cleanup (2026-06-23)
-- [x] Content cleanup across all pages — 8+ commits on `feat/content-cleanup`
-- [x] Add 4 new projects to /projects page — `feat/add-4-projects` (Portfolio Website, Hermes OAuth, OpenClaw Dashboard, Unilox Fitness AI)
-- [x] Redesign projects 5–8 artifacts to match quality of 1–4 (node-diagram, pipeline, platform-grid)
-- [x] Add new projects as homepage widgets — **DECIDED**: only FEATURED Hermes OAuth widget added
-- [x] Fix redirecting links across all pages
-- [x] Fix duplication on homepage about + contact widgets
-- [x] Add SVG icons to widgets missing them — ~122 widgets across 5 pages, per-context sizes 12-28px
-- [x] Homepage content cleanup v2 — DevOps time chip, Darmstadt x6, STACK moved, headings bigger
-- [x] Contact widget cleanup — `open to werkstudent jobs`; kept Email + GitHub only; removed avail-block
-- [x] Projects stat fix — `12 shipped` → `8 shipped`
-- [x] Photo widget swap — real photo in /about (680×761, object-fit:cover)
-- [x] Topbar centered grouping + status "Not available" — pills grouped, language toggle synced, 29/29 tests pass
+- [x] Content cleaned across all pages (`feat/content-cleanup`); 4 new projects added to `/projects` (Portfolio Website, Hermes OAuth, OpenClaw Dashboard, Unilox Fitness AI) and projects 5-8 artifacts redesigned to match 1-4; only the Hermes OAuth project became a homepage widget (decided)
+- [x] Redirecting links fixed; duplicate homepage about and contact widgets removed; homepage content cleanup v2 (DevOps time chip, Darmstadt x6, STACK moved, bigger headings); contact widget keeps Email + GitHub and `open to werkstudent jobs`; projects stat `12 shipped` to `8 shipped`
+- [x] About photo swapped for the real one (680×761, `object-fit: cover`); SVG icons added to ~122 widgets at 12-28px
+- [x] Topbar centered grouping with the "Not available" status, language toggle synced; 29/29 tests passing
 
 ### Theme + color
-- [x] Dark/light mode toggle with localStorage persistence
-- [x] Finish light mode — fix remaining dark rectangles/buttons/widgets
-- [x] Extend roadmap color profile to home/projects/about/me
+- [x] Dark/light toggle persisted in localStorage; light mode finished (remaining dark rectangles, buttons and widgets); SVG icon visibility in light mode fixed (`html.light svg.ico` for all 113+ icons)
+- [x] Roadmap colour profile extended to home, projects, about and me
 - [ ] Contact form with email endpoint (Resend or Nodemailer)
-- [x] CV/resume PDF download link — cv.pdf generated, links in About + homepage contact
-- [x] Real GitHub contribution grid — manual count `51` in HTML; API approaches abandoned
+- [x] CV PDF linked from About and the homepage contact; GitHub contribution grid as a manual count (`51`), API approaches abandoned
 - [ ] DE translation strings — choose tier: (a) Minimal, (b) Partial, (c) Full coverage
-- [x] Fix SVG icon visibility in light mode — added `html.light svg.ico` selectors for all 113+ icons
 
 ### Brand assets (2026-06-30 → updated 2026-11-07)
-- [x] Favicon derived from glass VK logo across all browsers + devices (PR #8 `fix/favicon-borders`)
-- [x] Topbar logo rollout across 6 sub-places: left brand pill scroll-swap, right profile icon, OG social banner (1200×630), homepage `#home-identity` mark, `index.html` splash mark, `/me` auth card (PR #9 `feat/logo-everywhere`, PR #33 `fix/home-bottom-me-logo`)
+- [x] Favicon from the glass VK logo across browsers and devices (PR #8)
+- [x] Logo rolled out in six places: left brand pill scroll-swap, right profile icon, OG banner (1200×630), homepage `#home-identity` mark, intro mark, `/me` auth card (PRs #9, #33)
 
-### Logo Redesign Rollout (2026-11-07) — done, merged in #49 (`tasks/kickoff-redesign-logo-update.md`)
-**Branch:** `feat/redesign-logo-update` (off `dev`)
-**Source:** `prototypes/assets/new-logos/` (`logo.png` primary + `logo-blue.png`, `logo-brown.png`, `logo-mono.png` variants; 5016×5016 RGB PNGs with ~330px outer black margin around squircle bbox `x:329..4657, y:328..4715`)
-- [x] **Step 1: Tight-crop source master** — crop `new-logos/logo.png` to the squircle edges (1:1 square, removing the ~330px outer black border per L-068) and save canonical master to `prototypes/assets/logo.png` (1024×1024 optimized PNG)
-- [x] **Step 2: Regenerate site mark derivatives** in `prototypes/assets/`:
-  - [x] `logo-128.png` (128×128) — topbar `.nav-logo-mark` (28×28) & `.nav-profile-mark` (26×26)
-  - [x] `logo-192.webp` (192×192, <15KB) — `index.html` `.mark img` (76×76) & `#pg-me .me-logo img` (64×64)
-  - [x] `logo-256.png` (256×256) — homepage `#home-identity .home-identity-mark` (42×42)
-  - [x] `logo-512.png` & `logo-cropped.png` (512×512)
-- [x] **Step 3: Regenerate favicon & PWA icon suite** (apply contrast/brightness boost or tight inner crop so `VK` is crisp at 16×16 per L-068):
-  - [x] `prototypes/assets/favicon.ico` + repo root `/favicon.ico` (16+32+48 multi-size ICO)
-  - [x] `prototypes/assets/favicon.svg` (64×64 embedded PNG + dark/light media query)
-  - [x] `prototypes/assets/favicon-16x16.png` & `favicon-32x32.png`
-  - [x] `prototypes/assets/apple-touch-icon.png` (180×180)
-  - [x] `prototypes/assets/icon-192.png`, `icon-512.png`, `icon-mask.png` (PWA manifest icons)
-- [x] **Step 4: Regenerate Open Graph social banner** — render `prototypes/assets/_og-template.html` at 1200×630 via Playwright to update `prototypes/assets/og-image.png`
-- [x] **Step 5: Staging directory** — left out of #49, then committed on purpose as sources in #50 (`prototypes/assets/new-logos/`, 3.9MB, publicly served)
-- [x] **Step 6: Visual QA & E2E verification** — verify via Playwright screenshots (`index.html#stay`, homepage topbar at scroll=0 & scroll=200, `#home-identity`, `#pg-me`, `og-image.png`, favicons at 16×16 & 32×32 in dark + light themes); run `npm test` and `npm run lint:html`
+### Logo Redesign Rollout (2026-11-07) — merged in #49 (`tasks/kickoff-redesign-logo-update.md`)
+Branch `feat/redesign-logo-update`; source: the `new-logos/` set (`logo.png` primary plus blue, brown and mono variants, 5016×5016 with a ~330px black margin).
+
+- [x] Source master tight-cropped to the squircle (1024×1024, L-068) and every derivative regenerated: site marks (`logo-128.png`, `logo-192.webp`, `logo-256.png`, `logo-512.png`, `logo-cropped.png`), favicon and PWA suite (`favicon.ico` also at the repo root, SVG, 16/32px PNGs, `apple-touch-icon`, `icon-192/512/mask`), and the 1200×630 Open Graph banner rendered from `_og-template.html`
+- [x] Staging directory `new-logos/` (3.9MB) left out of #49, then committed on purpose as sources in #50
+- [x] Visual QA via Playwright screenshots (intro, homepage topbar at scroll 0 and 200, `#home-identity`, `#pg-me`, OG image, favicons at 16 and 32px in both themes); `npm test` and `lint:html` green
 
 ### Resume redesign ✅ COMPLETE (2026-07-01)
-**Goal:** rebuild `prototypes/resume.html` using portfolio design system (Light Grey + Dark themes, widget-block glass, SVG icons, 4-font stack). A4 print stylesheet.
-- [x] All 15 sub-tasks complete. PR #15 merged to dev.
-- [x] Renders 1-page A4: photo + VISHAL KATARIYA + 4 status pills; 4 contact pills; Skills (Technical 8 bars + Soft); Languages; Interests; Education (about-page layout, 8 modules); Projects (5); Work Experience (1 Amazon DNW4)
-- [x] Single corner-to-corner widget wrapper; bottom divider only
-- [x] `cv.pdf` regenerated (148KB → 974KB, 1-page A4) with visual QA at A4 + screen + print preview
-- [x] Original `resume.html` preserved; print-only CSS handles 1-page compression
+- [x] `prototypes/resume.html` rebuilt on the portfolio design system (light grey and dark themes, glass widgets, SVG icons, 4-font stack): one A4 page with photo, name, status pills, contact pills, skills, languages, interests, education, 5 projects and the Amazon DNW4 experience, print stylesheet, single corner-to-corner wrapper; original preserved; PR #15
+- [x] `cv.pdf` regenerated (1-page A4, 974KB) with visual QA at A4, screen and print preview
 
 ### New widgets
-- [x] Add FEATURED: Hermes One OAuth Fork widget on homepage — col4 row5, VIEW → projects page, GITHUB → repo
-- [x] Decide `/me` auth — Tailscale network-layer gate on athena (Caddy allowlist or Tailscale IP bind)
+- [x] Featured Hermes One OAuth Fork widget on the homepage (VIEW to projects, GITHUB to the repo); `/me` auth decided: Tailscale network-layer gate on athena
 
 ### Live deployment (2026-06-27)
-- [x] GitHub Pages workflow — auto-deploys on push to main; live at `vkkatariya.github.io`
-- [x] Root redirect splash — `index.html` meta refresh + JS fallback + "ENTER PORTFOLIO" link
-- [x] CNAME removed — GitHub Pages serves directly
-- [x] Vercel production — `vishal-katariya.com` auto-deploys on push to main
-- [x] Vercel preview deployments — auto-generated URLs, Deployment Protection OFF
-- [x] Speed Insights + Web Analytics on all 6 live HTML files
-- [x] `vercel.json` minimal config; package.json build script
+- [x] GitHub Pages auto-deploys on push to `main` (live at `vkkatariya.github.io`, CNAME removed); Vercel production auto-deploys `vishal-katariya.com` with preview deployments (Deployment Protection off at the time)
+- [x] Root redirect splash (meta refresh, JS fallback, "ENTER PORTFOLIO" link; since replaced by the in-app intro); Speed Insights and Web Analytics on the live HTML files; minimal `vercel.json` and package.json build script
 - [!] Subpath rewrites — `/projects`, `/about`, `/roadmap` 404 on Vercel (Hobby plan limitation)
 - [!] Custom preview domain `vishalkatariya.dev` — redirect loop on Hobby plan
 - [~] `vishalkatariya.dev` — registrar-level 308 to www (separate DNS issue)

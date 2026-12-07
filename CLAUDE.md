@@ -60,14 +60,14 @@ ln -sf ~/dev-shared/workflow/agents_workflow/AGENTS-WORKFLOW.md ./AGENTS-WORKFLO
 
 ### Running locally (Phase 0 — HTML prototypes)
 ```bash
-# No build step. Open files directly in browser:
-open prototypes/portfolio-combined.html   # main SPA (all pages)
+# No build step. Serve the repo root (the assets are linked from the site root):
+python3 -m http.server 8080               # then open http://localhost:8080/ (main SPA, all pages)
 ```
 
 ### Local HTTP server (for CI-parity testing)
 ```bash
 python3 -m http.server 8080
-# Then open http://localhost:8080/prototypes/portfolio-combined.html
+# Then open http://localhost:8080/
 ```
 
 ### Vercel deploy
@@ -240,7 +240,7 @@ After completing:
 
 ### Current phase: Phase 0 (HTML prototypes)
 
-The entire live portfolio is a **single 6000+ line self-contained HTML file**: `prototypes/portfolio-combined.html`. It is a hand-rolled SPA — multiple "pages" (homepage, projects, about, roadmap, me) live as `<div class="page" id="pg-*">` siblings. Navigation between them calls `showPage(slug)` which toggles the `.active` class with a CSS fade/lift transition.
+The entire live portfolio is a **single 6000+ line self-contained HTML file**: `index.html`. It is a hand-rolled SPA — multiple "pages" (homepage, projects, about, roadmap, me) live as `<div class="page" id="pg-*">` siblings. Navigation between them calls `showPage(slug)` which toggles the `.active` class with a CSS fade/lift transition.
 
 There is **no build step** for Phase 0. The source file is the deployed artifact.
 
@@ -248,9 +248,9 @@ There is **no build step** for Phase 0. The source file is the deployed artifact
 
 | File | Role |
 |---|---|
-| `prototypes/portfolio-combined.html` | **Primary source of truth** — the live SPA (all 5 pages) |
-| `index.html` | Root intro splash on the design-system tokens (logo, wordmark, role line, golden progress hairline and soft glow; tapping the logo skips it; first visit per tab session only), then redirects to `/prototypes/portfolio-combined`. `/#stay` shows it without redirecting; `/#projects` etc. forward the section |
-| `vercel.json` | `framework: null`, `outputDirectory: "."`, `cleanUrls`, and 307 redirects for moved or removed pages (old standalone pages go to the SPA section, resume pages to `prototypes/resume/`) |
+| `index.html` | **Primary source of truth** — the live SPA (all 5 pages), served at `/`. The site opens straight on Home: no splash page, redirect or intro |
+| `assets/` | Logos, favicons, og-image, cv.pdf, manifest (served at `/assets/`; `.vercelignore` keeps `assets/new-logos` out) |
+| `vercel.json` | `framework: null`, `outputDirectory: "."`, `cleanUrls`, and redirects for moved or removed pages (the old `/prototypes/portfolio-combined` and `/prototypes/assets/*` URLs go permanently to `/` and `/assets/`; other old standalone pages go to the SPA section, resume pages to `prototypes/resume/`) and a one-day cache header for `/assets/` |
 | `homelab-configs/me-tailscale-caddy.conf` | Caddy config for `/me` private gate |
 
 ### Deployment split
@@ -289,7 +289,7 @@ showPage(slug)   // toggles .active on #pg-{slug} divs
 | CTAs, project cards | NeoPOP | offset 3D shadow, vanilla CSS |
 | Labels, data widgets | NothingOS | DM Mono, dot labels, uppercase letter-spacing |
 
-### Color tokens (defined in `<style>` at top of `portfolio-combined.html`)
+### Color tokens (defined in `<style>` at top of `index.html`)
 
 ```css
 --bg:   #080808;      --bg2: #0f0f0f;     --bg3: #141414;

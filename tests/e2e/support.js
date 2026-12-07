@@ -3,7 +3,7 @@
 // theme, block storage, wait for a page to settle and resolve a CSS colour. Specs state intent only.
 import { expect } from '@playwright/test';
 
-export const SPA = '/prototypes/portfolio-combined.html';
+export const SPA = '/';
 
 /** Run before the page's own scripts: make localStorage throw, like a browser with storage blocked. */
 export function blockStorage(page, { session = false } = {}) {
@@ -20,7 +20,7 @@ export function presetTheme(page, theme) {
 
 /** Show a page the way the app does (not by clicking a link that may be hidden) and wait until it is active. */
 export async function goToPage(page, id) {
-  await page.evaluate(p => window.showPage(p), id);
+  await page.evaluate(p => window.VKNav.navigate(p), id);
   await expect(page.locator('#pg-' + id)).toHaveClass(/active/);
 }
 
