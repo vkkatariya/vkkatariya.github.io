@@ -4,6 +4,18 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — dev · deflake the Blocks gesture spec
+
+**Mode:** Execution
+**Did:**
+- The `blocks: buttons and gestures work` spec failed twice in a row on two push runs of `dev` (pull-request runs of the same commits passed), which turned the checks on release PR #70 red. Reproduced locally under CPU load (1 failure in 14): the swipe never moved the piece because the board was not under the pointer (the layout had shifted after a font swap, or Playwright's button clicks had scrolled the board away).
+- `tests/e2e/playful-widgets.spec.js`: `open()` waits for `document.fonts.ready` before the page is measured; the gesture scrolls the board to the centre and aims at the middle of the canvas, waiting until `elementFromPoint` returns the canvas; the hard-drop loop refocuses the canvas before each press and allows 40 drops. 40 repeats under load: 40 passed.
+
+**State:** test-only; `dev` carries it, so #70 picks it up.
+**Decided:** fix the measuring/aiming rather than add retries or loosen the assertion.
+**Blocked / Next:** font-diet PR; release #70 on the owner's word.
+**Modified:** `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — perf/font-diet · fonts trimmed, size-matched fallbacks
 
 **Mode:** Builder
