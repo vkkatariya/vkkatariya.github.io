@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
 <script id="glass-restore">
 (function(rootScope){
@@ -450,7 +450,7 @@ html.light body::before {
   .pill.sx-fab:focus-visible { outline: 2px solid color-mix(in srgb, var(--acc) 35%, transparent); outline-offset: 3px; }
 }
 @media (min-width: 560px) and (max-width: 560px) {
-  html:has(#roadmap-internal-nav.nav-visible) .pill.sx-fab { bottom: 84px; }
+  html[data-page="roadmap"] .pill.sx-fab { bottom: 84px; }
 }
 .sx-flash { outline: 2px solid var(--acc); outline-offset: 5px; border-radius: 14px; transition: outline-color .6s; }
 @media (max-width: 560px) { .sx-ft span:not(:last-child) { display: none; } }
@@ -3377,9 +3377,9 @@ html:root.light{--gl-fill:rgba(255,255,255,.38);--gl-sub:rgba(255,255,255,.45);-
 @media (max-width:560px){html:root{--gl-blur:8px}}
 
 /* background layer (#gl-bg, direct child of <body>, never inside a .page: L-015); colour follows the active page */
-html:has(#pg-projects.active){--gl-a:var(--c-projects)}
-html:has(#pg-about.active){--gl-a:var(--c-about)}
-html:has(#pg-roadmap.active){--gl-a:var(--c-roadmap)}
+html[data-page="projects"]{--gl-a:var(--c-projects)}
+html[data-page="about"]{--gl-a:var(--c-about)}
+html[data-page="roadmap"]{--gl-a:var(--c-roadmap)}
 body{isolation:isolate}
 #gl-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #gl-bg i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gl-a) var(--gl-glow),transparent) 0%,transparent 68%)}
@@ -3506,23 +3506,23 @@ html:root:root.light{--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85)}
 html:root{--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
 html:root.light{--k:.55;--pill:.55}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
-html:root:has(#pg-home.active) #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
-html:root.light:has(#pg-home.active) #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
+html:root[data-page="home"] #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
+html:root.light[data-page="home"] #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
 
 /* the two tilted glass pills, gliding with scroll */
-html:root:has(#pg-home.active) #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
+html:root[data-page="home"] #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
   transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(calc(var(--rot) + var(--dr,0deg)))}
-html:root:has(#pg-home.active) #gl-bg i:nth-child(1){--rot:-21deg;width:min(860px,112vw);height:min(330px,52vw);left:calc(50% - min(610px,66vw));top:100px;
+html:root[data-page="home"] #gl-bg i:nth-child(1){--rot:-21deg;width:min(860px,112vw);height:min(330px,52vw);left:calc(50% - min(610px,66vw));top:100px;
   background:linear-gradient(112deg,rgba(150,188,222,.40),rgba(60,92,120,.30) 34%,rgba(40,50,62,.06) 76%,rgba(169,191,213,.14));
   box-shadow:inset 2px 2px 2px -1px rgba(222,234,245,.60),inset 0 0 46px rgba(120,160,198,.24),inset -2px -2px 3px -2px rgba(242,213,182,.35),0 0 70px rgba(94,123,148,.20)}
-html:root:has(#pg-home.active) #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,116vw);height:min(360px,58vw);left:calc(50% - min(280px,42vw));top:min(480px,56vh);
+html:root[data-page="home"] #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,116vw);height:min(360px,58vw);left:calc(50% - min(280px,42vw));top:min(480px,56vh);
   background:linear-gradient(292deg,rgba(242,205,165,.36),rgba(140,112,90,.18) 30%,rgba(50,56,64,.10) 70%,rgba(120,150,178,.24));
   box-shadow:inset -2px -2px 2px -1px rgba(250,232,202,.62),inset 0 0 46px rgba(220,180,140,.18),inset 2px 2px 3px -2px rgba(169,191,213,.45),0 0 80px rgba(210,165,125,.16)}
-html:root:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
-html:root:has(#pg-home.active) #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
-html:root[data-glb="shapes"]:has(#pg-home.active) #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
-html:root.light:has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
-html:root.light:has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
+html:root[data-page="home"] #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
+html:root[data-page="home"] #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
+html:root[data-glb="shapes"][data-page="home"] #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
+html:root.light[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
+html:root.light[data-page="home"] #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
 
 /* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
 html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
@@ -3542,8 +3542,8 @@ html:root:not(.light) #pg-home .grid .wlbl-row svg.ico [stroke]{stroke:#CFE0F1!i
 html:root.light #pg-home .grid .wlbl-row svg.ico [stroke]{stroke:#2F5272!important}
 
 /* nav: same two lights on the pill edges, home page only */
-html:root body:has(#pg-home.active) .top .pill{border-top-color:rgba(190,218,244,.34)!important;border-left-color:rgba(190,218,244,.22)!important;border-bottom-color:rgba(242,210,174,.34)!important;border-right-color:rgba(242,210,174,.22)!important}
-html:root.light body:has(#pg-home.active) .top .pill{border-top-color:rgba(70,112,150,.30)!important;border-left-color:rgba(70,112,150,.20)!important;border-bottom-color:rgba(196,142,94,.36)!important;border-right-color:rgba(196,142,94,.24)!important}
+html:root[data-page="home"] body .top .pill{border-top-color:rgba(190,218,244,.34)!important;border-left-color:rgba(190,218,244,.22)!important;border-bottom-color:rgba(242,210,174,.34)!important;border-right-color:rgba(242,210,174,.22)!important}
+html:root.light[data-page="home"] body .top .pill{border-top-color:rgba(70,112,150,.30)!important;border-left-color:rgba(70,112,150,.20)!important;border-bottom-color:rgba(196,142,94,.36)!important;border-right-color:rgba(196,142,94,.24)!important}
 
 /* frosted flip keys, softened */
 html:root .flap i{background:linear-gradient(166deg,rgba(228,240,250,calc(.08 + var(--k)*.34)),rgba(100,122,144,.18) 48%,rgba(70,80,92,.30) 64%,rgba(242,213,182,calc(.06 + var(--k)*.34)));
@@ -3585,17 +3585,17 @@ html:root #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px 
 
 html:root:not(.light) #pg-home .grid .chip{color:#E6EDF5!important}
 html:root:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
-html:root.light:has(#pg-home.active) #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .9)}
-html:root.light:has(#pg-home.active) #gl-bg i:nth-child(3){--gl-glow:20%}
+html:root.light[data-page="home"] #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .9)}
+html:root.light[data-page="home"] #gl-bg i:nth-child(3){--gl-glow:20%}
 html:root.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
 @media (max-width:560px){
   html:root:not(.light){--pill:.66}
   html:root.light{--pill:.8}
-  html:root:has(#pg-home.active) #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
-  html:root:has(#pg-home.active) #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
-  html:root:not(.light):has(#pg-home.active) #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
-  html:root:not(.light):has(#pg-home.active) #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
+  html:root[data-page="home"] #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
+  html:root[data-page="home"] #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
+  html:root:not(.light)[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
+  html:root:not(.light)[data-page="home"] #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
   html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:16px!important}
   html:root #pg-home #home-identity{display:none}
   #pg-home .grid > .about-contact{width:auto;grid-column:1/-1;grid-row:auto;justify-self:stretch}
@@ -3604,17 +3604,17 @@ html:root.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#f
 @media (prefers-reduced-transparency:reduce){html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)!important}html:root #gl-bg{display:none}}
 /* pills glide with scroll on the compositor (no script runs per scroll frame); --sp is the scrollable distance in px, set by the script. Browsers without scroll-driven animation use the script fallback. */
 @supports (animation-timeline:scroll()){
-html:root:has(#pg-home.active) #gl-bg i:nth-child(1){animation:lg-pill linear both;animation-timeline:scroll(root block)}
-html:root:has(#pg-home.active) #gl-bg i:nth-child(2){animation:lg-pill linear both;animation-timeline:scroll(root block)}
+html:root[data-page="home"] #gl-bg i:nth-child(1){animation:lg-pill linear both;animation-timeline:scroll(root block)}
+html:root[data-page="home"] #gl-bg i:nth-child(2){animation:lg-pill linear both;animation-timeline:scroll(root block)}
 @keyframes lg-pill{to{transform:translate3d(calc(var(--sp,0)*var(--fx)*1px),calc(var(--sp,0)*var(--fy)*1px),0) rotate(calc(var(--rot) + var(--sp,0)*var(--fr)*1deg))}}
-@media (prefers-reduced-motion:reduce){html:root:has(#pg-home.active) #gl-bg i:nth-child(-n+2){animation:none}}
+@media (prefers-reduced-motion:reduce){html:root[data-page="home"] #gl-bg i:nth-child(-n+2){animation:none}}
 }
 
 /* sound button: bottom right, home page only; hidden while the search dialog is open */
 .sfx-fab{position:fixed;right:20px;bottom:20px;z-index:150;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px;border-radius:99px;cursor:pointer;font:11.5px var(--mono);color:var(--w);border:1px solid rgba(242,210,174,.55);background:var(--bg2);box-shadow:0 4px 0 rgba(0,0,0,.28),0 12px 22px rgba(0,0,0,.3)}
 .sfx-fab:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
 .sfx-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-html:has(#pg-home:not(.active)) .sfx-fab,html:has(.sx-ov:not([hidden])) .sfx-fab{display:none}
+html:not([data-page="home"]) .sfx-fab,html[data-search] .sfx-fab{display:none}
 @media (max-width:560px){.sfx-fab{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 58px);width:48px;height:48px;padding:0;justify-content:center}.sfx-fab span{display:none}}
 </style>
 <script id="sfx-js">
@@ -7427,6 +7427,9 @@ const routeCoordinator = window.VKCore.createRouteCoordinator({ routes: ROUTES, 
 const settle = window.VKCore.settle;
 
 // Route effects, one small subscriber each, run in this order after every route change.
+routeCoordinator.subscribe(id => {   // the active page on the root: CSS reads this instead of matching :has(#pg-x.active) across the document
+  document.documentElement.dataset.page = id;
+});
 routeCoordinator.subscribe(id => {   // show the page
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'page-visible'));
   const page = document.getElementById('pg-' + id);
@@ -7615,12 +7618,14 @@ document.addEventListener('click', (e) => {
     if (!DOCS) DOCS = buildIndex();
     const opener = document.activeElement;
     ov.hidden = false;
+    document.documentElement.dataset.search = ''; // CSS reads it: the sound button steps aside while the dialog is open
     overlayStack.open('search', opener, closeDlg);
     chips(); inp.value = ''; render(); setTimeout(() => inp.focus(), 0);
   }
   function closeDlg() {
     if (ov.hidden) return;
     ov.hidden = true;
+    delete document.documentElement.dataset.search;
     const opener = overlayStack.close('search');
     if (opener && opener.focus) opener.focus();
   }
