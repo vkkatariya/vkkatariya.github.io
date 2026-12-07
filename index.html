@@ -133,53 +133,6 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
-/* intro overlay: plays once per tab session, and only where sessionStorage works (a visitor who blocks storage would
-   otherwise see it on every reload). Automation (navigator.webdriver) skips it so crawlers and tests never wait on it;
-   /#intro plays it anyway and /#stay keeps it up (previews, screenshots, tests). */
-(function () {
-  var d = document.documentElement, ask = location.hash === '#intro' || location.hash === '#stay', first = false;
-  try { first = sessionStorage.getItem('vk-intro') !== '1'; sessionStorage.setItem('vk-intro', '1'); } catch (e) { first = false; }
-  if (ask || (first && !navigator.webdriver)) d.classList.add('intro-on');
-})();
-</script>
-<style id="intro-css">
-/* intro overlay: everything is scoped to #intro, so it cannot touch the app; hidden unless html.intro-on is set above */
-#intro { display: none; }
-html.intro-on { overflow: hidden; }
-html.intro-on #intro {
-  display: grid; place-items: center; position: fixed; inset: 0; z-index: 100000; overflow: hidden; isolation: isolate; cursor: pointer;
-  --i-bg:#1B1C1D; --i-w:#F4F4F5; --i-w60:#A4A7AB; --i-w06:rgba(255,255,255,.06); --i-acc:#E0C08A; --i-glow:26%;
-  --i-shadow:0 12px 32px rgba(0,0,0,.42); --i-ease:cubic-bezier(.2,.7,.2,1); --i-spring:cubic-bezier(.34,1.46,.64,1);
-  background: var(--i-bg); color: var(--i-w);
-}
-html.light.intro-on #intro { --i-bg:#ECECEC; --i-w:#0D0D0F; --i-w60:#54575B; --i-w06:rgba(13,13,15,.06); --i-acc:#85601F; --i-glow:34%; --i-shadow:0 12px 32px rgba(13,13,15,.16); }
-#intro::before { content:''; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(circle,var(--i-w06) 1px,transparent 1px); background-size:20px 20px; }
-#intro .in-glow { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
-#intro .in-glow i { position:absolute; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--i-acc) var(--i-glow),transparent) 0%,transparent 68%); }
-#intro .in-glow i:nth-child(1){width:560px;height:560px;left:calc(50% - 720px);top:-80px}
-#intro .in-glow i:nth-child(2){width:460px;height:460px;right:calc(50% - 640px);top:240px}
-#intro .in-glow i:nth-child(3){width:380px;height:380px;left:calc(50% - 300px);bottom:-110px}
-#intro .in-glow i:nth-child(4){width:200px;height:200px;left:calc(50% + 40px);top:90px}
-#intro .in-stage { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 20px; animation:in-leave .18s var(--i-ease) both paused; }
-#intro .in-stage.leave { animation-play-state:running; }
-@keyframes in-leave { to { opacity:0; transform:translateY(-8px) scale(.985); } }
-@keyframes in-pop { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:scale(1); } }
-@keyframes in-rise { from { opacity:0; transform:translateY(14px); filter:blur(6px); } to { opacity:1; transform:none; filter:blur(0); } }
-@keyframes in-fade { from { opacity:0; } to { opacity:1; } }
-@keyframes in-sweep { from { transform:scaleX(0); } to { transform:scaleX(1); } }
-#intro .in-mark { position:relative; display:block; width:76px; height:76px; margin-bottom:26px; border-radius:22%; animation:in-pop .45s var(--i-spring) both; }
-#intro .in-mark::before { content:''; position:absolute; inset:-22px; border-radius:50%; z-index:-1; background:radial-gradient(circle,color-mix(in srgb,var(--i-acc) 28%,transparent),transparent 68%); }
-#intro .in-mark img { width:100%; height:100%; display:block; border-radius:inherit; box-shadow:var(--i-shadow); }
-#intro .in-wm { font-family:'Syne','Space Grotesk','Syne Fallback','Space Grotesk Fallback',system-ui,sans-serif; font-weight:800; font-size:clamp(26px,8vw,56px); line-height:1.05; letter-spacing:-.03em; white-space:nowrap; }
-#intro .in-wm .hn-script { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:1.15em; letter-spacing:-.02em; line-height:.8; }
-#intro .in-wm span { display:inline-block; animation:in-rise .45s var(--i-ease) both; }
-#intro .in-wm .w1{animation-delay:.06s} #intro .in-wm .w2{animation-delay:.12s} #intro .in-wm .w3{animation-delay:.19s} #intro .in-wm .w4{animation-delay:.26s}
-#intro .in-role { margin-top:14px; font-family:'JetBrains Mono','JetBrains Mono Fallback',ui-monospace,'SFMono-Regular',Menlo,monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--i-w60); animation:in-fade .4s var(--i-ease) .3s both; }
-#intro .in-bar { width:min(200px,60vw); height:2px; margin-top:30px; border-radius:2px; background:var(--i-w06); overflow:hidden; }
-#intro .in-bar i { display:block; height:100%; transform-origin:left; background:var(--i-acc); animation:in-sweep .6s cubic-bezier(.4,0,.2,1) .2s both; }
-@media (prefers-reduced-motion: reduce) { #intro .in-stage, #intro .in-mark, #intro .in-mark::before, #intro .in-wm span, #intro .in-role, #intro .in-bar i { animation:none !important; } }
-</style>
-<script>
 window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -3944,31 +3897,6 @@ root.VKWebAudio=createWebAudioSynth();
 </script>
 </head>
 <body>
-<div id="intro" aria-hidden="true">
-  <div class="in-glow"><i></i><i></i><i></i><i></i></div>
-  <div class="in-stage" id="intro-stage">
-    <div class="in-mark"><img src="assets/logo-192.webp" alt="" width="76" height="76"></div>
-    <p class="in-wm"><span class="hn-script w1">V</span><span class="w2">ishal</span> <span class="hn-script w3">K</span><span class="w4">atariya</span></p>
-    <p class="in-role">ML · Infra · Full-stack</p>
-    <div class="in-bar"><i></i></div>
-  </div>
-</div>
-<script>
-/* intro: ~0.65s of animation, then a .19s fade; a tap or any key skips it. The app below is already loaded and routed. */
-(function () {
-  var d = document.documentElement, el = document.getElementById('intro');
-  if (!d.classList.contains('intro-on')) { el.remove(); return; }
-  var stage = document.getElementById('intro-stage'), stay = location.hash === '#stay', done = false,
-      reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function end() {
-    d.classList.remove('intro-on'); el.remove(); performance.mark('intro-end');
-    if (location.hash === '#intro' || location.hash === '#stay') history.replaceState(null, '', location.pathname + location.search);
-  }
-  function leave() { if (done) return; done = true; if (!reduce) stage.classList.add('leave'); setTimeout(end, reduce ? 0 : 190); }
-  el.addEventListener('pointerdown', leave); addEventListener('keydown', leave);
-  if (!stay) setTimeout(leave, reduce ? 300 : 650);
-})();
-</script>
 <div id="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8 12 3l9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></symbol>

@@ -43,7 +43,6 @@ Also:
 - **Dark and light themes**, remembered across visits.
 - **The glass control**: turn the glass look off, change its strength (light, medium, strong) or the backdrop (glow, shapes, plain). It switches itself off where the browser can't draw it or asks for reduced transparency.
 - **Game sounds**: 8-bit sounds synthesised in the browser (no audio files). Off until you press the sound button; the choice is remembered.
-- **Intro**: a short overlay inside the app (logo, wordmark, golden progress hairline), shown once per browser tab and skipped by a tap or any key, by reduced-motion visitors after a moment, and by automation. `/#intro` plays it again, `/#stay` keeps it up. The app is already loaded and routed underneath, so `/#projects` lands on Projects when it fades.
 - **Resume**: a one-page A4 resume with a print stylesheet at `prototypes/resume/resume.html` (dark variant beside it); the PDF is `assets/cv.pdf`.
 - **Responsive and accessible**: checked from 320 px to 1920 px in both themes, visible focus rings, `prefers-reduced-motion` and `prefers-reduced-transparency` respected, modals inert while closed and focus-trapped while open.
 - **Light on dependencies**: inline SVG icons (no icon CDN); the fonts are self-hosted (133KB, size-matched fallbacks), so the only third-party requests are Vercel Analytics and Speed Insights (served from the site's own origin by Vercel).
@@ -54,7 +53,7 @@ Also:
 
 | Script | Owns |
 |---|---|
-| `glass-restore` (head) | The **Preference Store** (everything the app saves in `localStorage`, safe when storage is blocked or corrupt; only the intro overlay reads its own visit flag directly) and **Appearance**, the one writer of theme and glass onto `<html>` and the `theme-color` metas. |
+| `glass-restore` (head) | The **Preference Store** (everything the app saves in `localStorage`, safe when storage is blocked or corrupt; nothing else reads storage directly) and **Appearance**, the one writer of theme and glass onto `<html>` and the `theme-color` metas. |
 | `sfx-js` (head) | The **WebAudio adapter**: the sound voices. It makes noise only when asked. |
 | `vk-core` | The pure modules, no DOM needed: the **Catalog** (pages, projects), the **Roadmap** (topics, career paths, progress over the Preference Store), **SearchEngine**, **ProjectDice**, the **route coordinator** (navigate-then-act, route subscribers) and **overlay stack** (modals, scroll lock, focus return), the **Blocks** and **Pong** state machines, **GridAlternation** and the **Sound board** (on/off, throttle, hidden-page gating, the sound vocabulary). |
 | `sound-ui` | The sound button, wired to the Sound board. |
@@ -116,7 +115,7 @@ public host are not allowed. The `#pg-me` card in the app only points at that ga
 
 ```
 .
-├── index.html                   the app: all five sections and the intro, CSS and JS in one file
+├── index.html                   the app: all five sections, CSS and JS in one file
 ├── assets/                      logos, favicons, og-image, cv.pdf
 ├── prototypes/
 │   └── resume/                  A4 resume and its dark variant

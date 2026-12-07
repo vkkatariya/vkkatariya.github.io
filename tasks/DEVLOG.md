@@ -4,6 +4,20 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — perf/font-diet · intro removed, the site opens straight on Home
+
+**Mode:** Builder
+**Did:**
+- At the owner's request removed the intro overlay completely: the head decision script, the scoped CSS, the overlay markup and its script, the `performance.mark`, the sessionStorage flag and the `/#intro`, `/#stay` control hashes. `/` is the app and Home is active from the first paint.
+- `tests/e2e/index.spec.js`: the 14 intro tests are replaced by four "opening the site" tests (`/` returns 200 and stays on `/` with Home active and nothing covering it; a real visitor gets the same on a first visit, with the old control hashes; `/#projects` lands on Projects at once; no intro markup, styles or flag is left in the file). The serving and font tests stay.
+- README, CLAUDE.md, the design doc and `todo.md` no longer mention the intro; the todo records the decision.
+- Re-measured (emulated 4G, median of 7): first visit Home visible 1677ms (old `main`) to 316ms (-81%), first paint 1532ms to 282ms; repeat visit 364ms to 317ms.
+
+**State:** branch `perf/font-diet` (PR #71 into `dev`); the live site still serves the old splash until release PR #70 (which will carry this) is merged.
+**Decided:** no intro at all rather than a shorter one; the earlier in-app overlay measurement is superseded.
+**Blocked / Next:** merge #71 into `dev`, then #70 into `main` (owner or an allowed merge); live check; OpenWiki refresh.
+**Modified:** `index.html`, `tests/e2e/index.spec.js`, `README.md`, `CLAUDE.md`, `docs/design-dual-deployment.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — dev · deflake the Blocks gesture spec
 
 **Mode:** Execution
