@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f6ceea8434350c3aad191eaec4ab46f77dac758c6429af1e06a754a166c26ac7",
+  "pageVersion": "sha256:06b577c91e14f45b6f1fd40f50062e68a4d92a2b667e12430061706430aa7546",
   "claims": [
     {
       "id": "claim_29110b4b217847d780fcde9e6bcd6d78",
-      "statement": "The Preference Store is the only code in the app (besides the intro splash) that reads or writes visitor storage; every access is wrapped so missing, blocked or corrupt storage returns a safe default, and values are validated against whitelists (theme light or dark, glass values, only true progress entries, at most five recent searches).",
+      "statement": "The Preference Store is the only code in the app that reads or writes visitor storage; every access is wrapped so missing, blocked or corrupt storage returns a safe default, and values are validated against whitelists (theme light or dark, glass values, only true progress entries, at most five recent searches).",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6-L80",
-          "version": "repo-lines-v1:sha256:1b0bb013cdb38d84353129cc22bdea9551aa43f60904069a5fcd5f1a8269c22a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNWE0NjZjZGI2M2YxOGZkMzM1NmIyZjA2ZmM1OTRmZThmOGVhZjIzNjg2OTc2YmVlNTg3NDQ4ZTFhNjI0OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NmRhNDQ0YzAxYzk1OGRiYWQ0Njk5NjI0MjJkNGQ0M2UyYjZiMzk1YjQ5NzFjNDRmOTFjMjQ1OTE1ZjYwZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4YmMzNjM5NTU2Y2FiMGRlZjE1YzQ1ZmNjODMwZWU5MzdkZjAwY2ZjYTk3MDFhNDMzN2E5YmMyNzAyZDM0MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZDMwYjkwNzJkMWRkMmY2YzAzNGNiNzY4NWY2Njc4MWYxYjhmMTY3MWRlZDI2MDM4NzI3NTg5ZTAyNzBhNmQifQ"
+          "resource": "repo://index.html#L9-L80",
+          "version": "repo-lines-v1:sha256:84fa97dd82c1f0383f8f07e04abe0ba42a3848d5a6e3affdaaac40ab47dba515:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmYTcxMTFjM2Q4NGNlNmRjOTQyZjViMDhlY2VlMWM3YjdjM2EwZjhhMGVmYTE1YWFmOWI5MWYyOTM3NzI2ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NmRhNDQ0YzAxYzk1OGRiYWQ0Njk5NjI0MjJkNGQ0M2UyYjZiMzk1YjQ5NzFjNDRmOTFjMjQ1OTE1ZjYwZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNmQyNGE1YzY0M2FkZDcwZDVhNjE1ODFkYWI1MmRjMWM5YzdiYWQxYmYzODhjMmZmNTA3ODZlY2JkY2Y1YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZDMwYjkwNzJkMWRkMmY2YzAzNGNiNzY4NWY2Njc4MWYxYjhmMTY3MWRlZDI2MDM4NzI3NTg5ZTAyNzBhNmQifQ"
         },
         {
           "resource": "repo://tests/unit/preference-store.test.mjs",
@@ -18,33 +18,37 @@
     },
     {
       "id": "claim_f0281b9d3bd9442ca3a0ae324313f918",
-      "statement": "Appearance is the one writer of theme and glass onto the root element and theme-color metas; it holds the current state in memory so controls render from state and a blocked storage still changes the look, and it reports whether glass can be drawn.",
+      "statement": "Appearance is the one writer of theme and glass onto the root element and theme-color metas; it holds the current state in memory so controls render from state and a blocked storage still changes the look, reports whether glass can be drawn, and offers subscribe so other modules (the glass control, the widget host) react to theme, glass and environment changes.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L82-L134",
-          "version": "repo-lines-v1:sha256:6bc08f863da6e3160b55121fc05a18098f307f66f2463d4b8eec4b9a12c11a31:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjM5M2NjNzhjZWUxNTJjYmFkYmJiMTY3OGRkMjE3NDk1NjhlNzVjNGIxY2E2YzlkN2EzNjFlZWQ5NTA3NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNzUwN2NjNTU1NjA2ZDM1ODk5MTc2MGJmOTYxMzhhZDRkNzA5NWYzMjJjNzI1YjJlMTYxODU1YjJmMDVjMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiY2ZmNGE2NzRmMDE1ODcwZWVkMDUxYWQ4MzNmNTEwNjdhZjRkNjMwYTllMmIwNmQ0NzViNjhjNDNjNjM2ZjMifQ"
+          "resource": "repo://index.html#L82-L125",
+          "version": "repo-lines-v1:sha256:5dbb080c6200fc5e564f6f5d6adce722949e1d82a834459cfec125a4abc43046:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjM5M2NjNzhjZWUxNTJjYmFkYmJiMTY3OGRkMjE3NDk1NjhlNzVjNGIxY2E2YzlkN2EzNjFlZWQ5NTA3NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYTQ1NWU2MDQ4NjU3M2EyZjFjYTlhMjNmMWMwMTA1OTU3MDdkNmQ4MGJlNTA1OGQ0MWQxMzE3ZGJhZmI2NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNzUwN2NjNTU1NjA2ZDM1ODk5MTc2MGJmOTYxMzhhZDRkNzA5NWYzMjJjNzI1YjJlMTYxODU1YjJmMDVjMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNjAxZjg5ZWMwNTYxMWNiZDhjMjJjNGIzYmI2MjE1ODMzMmI4M2JkNTZmYzY3MjNmNzBjZjQ0ZDJhYmRjYTYifQ"
         },
         {
-          "resource": "repo://tests/unit/appearance.test.mjs#L21-L121",
-          "version": "repo-lines-v1:sha256:a68672ab0c10b3c1b4b39cc4d0929909416bf19738b513ea43d9c3e447f1badd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZjk0ZmIwNjZjMDI2ZGIzMmExNGZhZjcxYTc4ODBlY2VmYzdiMmEzMDc3MjRhNTRhZjZlZDI3Mjc0NmExNGVjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhYTVjNDkzMWRiNTUwNWE0N2U4MTczYWI5YWQ4NzAxNTRlZDQyNjM0MmQyYzgwMjMyYjM1NDkyODk4N2Y5ZGQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://tests/unit/appearance.test.mjs#L21-L127",
+          "version": "repo-lines-v1:sha256:32e183c3c8bd313b58898aa28221cf481d12cfa353498130ed103f8fa04ecabf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZjk0ZmIwNjZjMDI2ZGIzMmExNGZhZjcxYTc4ODBlY2VmYzdiMmEzMDc3MjRhNTRhZjZlZDI3Mjc0NmExNGVjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhYTVjNDkzMWRiNTUwNWE0N2U4MTczYWI5YWQ4NzAxNTRlZDQyNjM0MmQyYzgwMjMyYjM1NDkyODk4N2Y5ZGQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
     {
       "id": "claim_5776b9a5264e492b80b00c93b59bf2b6",
-      "statement": "The Catalog excludes the private me page from search twice: PUBLIC_PAGES omits it and prepareDocs drops any document for it; buildDocs combines page, project, topic and career-path documents into the search corpus.",
+      "statement": "The Catalog excludes the private me page from search twice: PUBLIC_PAGES omits it and prepareDocs drops any document for it; buildDocs combines page, project, topic and career-path documents into the search corpus, and a unit test keeps the project list in step with the markup.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6266-L6289",
-          "version": "repo-lines-v1:sha256:3ac73d08471194d2970cd4f3afc75f96b85def40c1046c57d7b022bff69dd794:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNTgyNDMyNDgyZmE1NzgyNDA1MmQyNWI3NTdmNTIyYmI1NmRkM2U5YWFlMGE0MDIxNWRhNmZlNzZkNDcyZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4YzgyNTgxOGJmZDc0YTQwNDhlMDFkOGZhODhlMWE1YmYxMjM3ZTUzYjU5Y2QxYWIyZjYzNmY5NmRkODMyODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0Y2NmYTcxYjI2ODVmZGQwYTMxNzMyNDUyMTUyZDM5MGNkMjBhMzk2ZTRkYjMwNWM1ZmFlMDIxN2Y1ZjlhMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxYTVlOWFiMGE0YTllMTdlMzUzYjhjOTBhZGRhMjFhNDVhYzRiMzE3NDFjZTUzZjgxNWEwZmJjZGYzYmRkYjIifQ"
+          "resource": "repo://index.html#L6005-L6006",
+          "version": "repo-lines-v1:sha256:05784133dcbfb8391b62f7f988f28cbb100b13dc7e55153254b9286f24b76e37:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1ODI0MzI0ODJmYTU3ODI0MDUyZDI1Yjc1N2Y1MjJiYjU2ZGQzZTlhYWUwYTQwMjE1ZGE2ZmU3NmQ0NzJmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNmNjQwNjE3ZTgwMDYzNDg3MDA4MjY2OTQyMDFhZTUwODk5ZmEyY2RjNDJkNTg3ZTFjYjg4MzNlMzRjZmVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjY2ZhNzFiMjY4NWZkZDBhMzE3MzI0NTIxNTJkMzkwY2QyMGEzOTZlNGRiMzA1YzVmYWUwMjE3ZjVmOWEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYyZWIxZTZkNDFjNTQ4NjliMDliNTY2ZmEzN2Q3NjUzMjE1ZDRlYzc4MjUwMDg2MjkzMmJiMDQ5MjgxMzUzZCJ9"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6325-L6341",
-          "version": "repo-lines-v1:sha256:5edf9581e2b1578b0e594fced4f4db097535545951b7dc1e3147de75912d594e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNDAyOTAwNDVhM2E1YTM0ZDg0NzZlYTQ1MjZhNDA4N2VlM2RhN2FlNWY1N2FjYTBkYmQ5YmU5ZDFhNjhjM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMDBjYjNmZjY5ZmEzYWUwYWZkYmUzNmE1M2Y0ZDAwMGZmNzg2OTgyZjZjMmU1N2RmNTc2M2FjN2UzMDk5OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYjJhZjEzODY2ZTYzZTk1YzY0YWVkNTAyYzQxMWVlMTI1NWNlOTJlMjRkNjViZjQ3Yzg1ZGJhOGJiY2YxNzAifQ"
+          "resource": "repo://index.html#L6067-L6070",
+          "version": "repo-lines-v1:sha256:5e951379658de12fc9be5017404928bfe70ee773712e90fb22739fa71237c5fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE0MDI5MDA0NWEzYTVhMzRkODQ3NmVhNDUyNmE0MDg3ZWUzZGE3YWU1ZjU3YWNhMGRiZDliZTlkMWE2OGMzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk3MWQ5MGQ1NGZhMDIwNDU3ZDFkNTFiNThlMDkzZGQwODAyMzljNDhlMmYxOWMxYTdmY2YzOTI0NTc0NTQ2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMwMGNiM2ZmNjlmYTNhZTBhZmRiZTM2YTUzZjRkMDAwZmY3ODY5ODJmNmMyZTU3ZGY1NzYzYWM3ZTMwOTk5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUxNTkzOTQ5YWE2YmIwZTkzYjA4YjQzYjBmYzAxZTE4ZTRiZGVkYWFkMzBhOGFlZGVlZjliZDI3NjEzZjk2OCJ9"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6389-L6422",
-          "version": "repo-lines-v1:sha256:8333755ebe5f61d853e1ed2fb9c86f22826c20406543290d31e23e57f4a8582d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYjg5ZTk3Y2NhN2FiOTIxNzI2NDhiMjc3YmE3M2Y4MGY3MjlkMjc1ZmM0MjMyYjc0YjE5OGE3NTg4YjFiOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMTRhMGMzM2UwODU0NzBhMGZlYWUzMjFmODRiN2ZkODQ3ZjdhYTBiMTIwM2RhNTQ3ZDhiYmUyYTUwNzFmNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkNjY1MTM1ZTUxYmJiMDc1NTJhOGM1NjI1MGIzODk0YjZiYTNiZDI0MDEyYzk5MTIwOGU5MWY4OGI3MDllY2MifQ"
+          "resource": "repo://index.html#L6131-L6165",
+          "version": "repo-lines-v1:sha256:d707897b0f724bd51ad35470bc1804e1f9bb51c778d0474a05791b21460e4045:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYjg5ZTk3Y2NhN2FiOTIxNzI2NDhiMjc3YmE3M2Y4MGY3MjlkMjc1ZmM0MjMyYjc0YjE5OGE3NTg4YjFiOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMTRhMGMzM2UwODU0NzBhMGZlYWUzMjFmODRiN2ZkODQ3ZjdhYTBiMTIwM2RhNTQ3ZDhiYmUyYTUwNzFmNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YjJkYzY3NDM5NDk3ZDcxYTE3MGFiOGJhMjgyMDBjMGMxNjRjZmI3YjNjZTBlMTVmMTE2NGJmNjk3MjY0OGMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/search-and-dice.test.mjs#L33-L47",
+          "version": "repo-lines-v1:sha256:0152bd8c0109a0c8f16f621bb6915a6ae08b00f0a68e760c5a39c3673caeffcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MjdkNTQzZGIwNTM4MGEyYWVmOTdhNjAyZjQwNGVlOTE1NzFjYTQ5ZmVjMGI4OTZjZjQ5YTgxMTg0Njc1NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxOTE1MDdmMWRkYmE3ZWFmN2FkNmFjMzI4NzU5MDA0OGIzZmY5NDI4OGVlNGFiMTU5MTRmOTBhMmYwYWFhNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExN2NlYTUzYjA0MDVmZWZhOWVkYjgxNTU1ZjkxZTA2NjBkM2RiZTgyOGZhY2M5MDg4NTAyOTU1NGUyYmQ4ZGUifQ"
         }
       ]
     },
@@ -53,16 +57,12 @@
       "statement": "Search scores query tokens against document title and text with fixed weights (exact title 10, title prefix 6, exact text 4, text prefix 3, folded substring 2.5 and 1.5, one-edit fuzzy 1 for long tokens), requires every token to match, adds phrase bonuses and per-type multipliers, and returns escaped HTML for highlights and snippets.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6285-L6288",
-          "version": "repo-lines-v1:sha256:e1a9f908aee4f27a9fc47b28301bdac3306c792f139c9a415718d67327e59871:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VlMzEwZDAzZjRmODMwYmU4MDNjZWU1ZDMyYjlhNTdlMWNmNzI2YjZiMjM5Y2I5YzkyNjNmODA4ZTYxMmM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk2YWVhNzI1YjMxMGJmZDM4YTdjNWUyZTQ0YWJkZThhY2UwYTEwMzgwMjE5MmU5NDRmNWZmMmYxZDg2NGE2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFmNjUwNTUzZDUxZTM1MWY3ODU5NTQzNDFlMzVjMGY1NGMzOTY2MmY2MDQ3YmZkZTgxYWZmZjI1ODE2MjI0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTgwNmNmODM2ZTRmZTk2NDFhMTkyZWYwYzgwMTM3OWU0ZGY0Njk4MmJiODJiYjMzNjM2MmRkZjJjMDg3YzhlOSJ9"
-        },
-        {
-          "resource": "repo://prototypes/portfolio-combined.html#L6315-L6388",
-          "version": "repo-lines-v1:sha256:bd0e646b5a6731158640cc1e18c03e8b0520987def85360197224e6d16cf0e33:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZjA2ZjkyNjU3MDJiZjhkNTRjZmRmYzkwNTRhYWIwODFiNjMzZjBhZjM1NWRkY2IxZTM4ZWE5NzZmMWI1YzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ZmFmOTI0ZGRhZDg2NzM3MDU2ZmFiMmM4MjI1YzczNmNiZWEwMGQ1ZmYwZDg5NmRlY2QyYjc0ZWRlZjllOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxZWY5YmIyNjY3NWEyNWIyM2IxNDdkYWQ2MzM3Y2U5MDVjMmQ3YzZjNWU4OTc2ZTJlNzA5MGE3MmVjZGE5MzkifQ"
+          "resource": "repo://index.html#L6031-L6130",
+          "version": "repo-lines-v1:sha256:31819e889e22eccbcc43b6d1649422755d968ab8b8da2c15bc53d2befe94cd55:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4OGM4MjU4MThiZmQ3NGE0MDQ4ZTAxZDhmYTg4ZTFhNWJmMTIzN2U1M2I1OWNkMWFiMmY2MzZmOTZkZDgzMjgyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0MGM2ZTBmNDFhNTNhNGQ2YmJhM2I0ZWUzZGQ0NzIzN2Y5MThkYmVkZWExMjExNmNiMDZiZTYzZmFkYTlkNDA3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMWVmOWJiMjY2NzVhMjViMjNiMTQ3ZGFkNjMzN2NlOTA1YzJkN2M2YzVlODk3NmUyZTcwOTBhNzJlY2RhOTM5In0"
         },
         {
           "resource": "repo://tests/unit/search-and-dice.test.mjs",
-          "version": "repo-file-v1:sha256:004fcff320e2bfd25fd0c3c06be54fd27fd41979991762c688e52a10c1ab7406"
+          "version": "repo-file-v1:sha256:053e2eaffbf5c2d1d89e017bc7e48f757b6afcf1ab2542ac566e5fc3f4e4195b"
         }
       ]
     },
@@ -71,8 +71,8 @@
       "statement": "Roadmap progress keeps its own copy of saved ticks so they count when storage is blocked, merges ticks another tab saved before each write, derives total from the topic list, and ignores but preserves saved ids that no longer exist.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6941-L6961",
-          "version": "repo-lines-v1:sha256:0295775177a09922c8b3cc30596215e5dd24ead9fa082de5a2bd101d1d997149:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZTFhMjY1MTc3YWQxNDFkODFhMzljNmUwOWQ3NzFkNGM4MmNjYzZjM2YwNDNlZTM5NDFlYmUwZDdiYmUzM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZWRhZWYwMDQyOWEyMzkyZjdjZjMwOGMxMzFjOWRlMmMzNzRmODc5MzliYTQ5ZGVlODQwMDZmMjZkNzlhM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiOWM5ZDZjMGQzOTgwOTU2ZjM2MzM2NGQ3NTk0YjcxNDE0N2ZhZjA0NjE4Y2QwZGI0YjY0YzJiNTBiYjM1OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZDI2N2Y0MmIyN2ViMWU4NDcyOTI4NWIyYmYwZTU3MTAyZjQ0Y2FhODEzODhmNDI1YTNmZDBiZTYzZTk1YjUifQ"
+          "resource": "repo://index.html#L6999-L7020",
+          "version": "repo-lines-v1:sha256:920f8c919a3ca42bd3610b8e7d794bd2cd85d1f1e24318dbb35a756a5842d491:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZTFhMjY1MTc3YWQxNDFkODFhMzljNmUwOWQ3NzFkNGM4MmNjYzZjM2YwNDNlZTM5NDFlYmUwZDdiYmUzM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlM2NhZGM2MGI3NDlmMTk0NzkwYjMwMDNhYmRiMDNkNDg5OGNiNTM4NGQ5NThhY2NiOTQ0MDllOGM5ZjRkNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiOWM5ZDZjMGQzOTgwOTU2ZjM2MzM2NGQ3NTk0YjcxNDE0N2ZhZjA0NjE4Y2QwZGI0YjY0YzJiNTBiYjM1OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3MWJhY2E1MDczMGY3NzdkN2Y0YjkxN2JjMzVhZDNjZmQ5OGNlMmM3MDdiZjdhMmE4NGI3NjdmYzk5MmE1NmEifQ"
         },
         {
           "resource": "repo://tests/unit/roadmap.test.mjs#L14-L86",
@@ -82,25 +82,29 @@
     },
     {
       "id": "claim_a4be7c37caaf4a4d96b0c70cf530e908",
-      "statement": "The route coordinator rejects unknown ids, notifies subscribers in subscription order, runs a follow-up after a two-frame settle, and runs the follow-up alone without notifying subscribers when the page is already showing.",
+      "statement": "createNavigation rejects unknown ids, notifies subscribers in subscription order, can push a #section history entry, runs a follow-up after a two-frame settle, and runs the follow-up alone without notifying subscribers when the page is already showing.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6435-L6467",
-          "version": "repo-lines-v1:sha256:656103aaade191d43fc423dc60784d109ed777c745638710cf006c70060a6d4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNjc4Njk4ZjdjOTE2NjY5NzhjOGU1NjZmOWNmZWNhMjhhMjE0NGQ3OGM2MjQ4YjkxYjhjOWIyMWIwMzRjYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OGRiOGUzYmFhZThmNDZhMjAzNjM4YzUwYWE0YjZlYzdiYWMzMDE4YTllZDNhZTdhODAwOWVkNjgxNjhlNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlN2RhM2UyODFhMzFmMTRmZDhkN2E4NzlhZGMxZmRiN2U4MmQ2ZGYyNTU1MGYwOGM1M2ViMmEyMTc4OWFjYTYifQ"
+          "resource": "repo://index.html#L6338-L6390",
+          "version": "repo-lines-v1:sha256:1bd5eec8ad1318820ab2769a5ceb5630123cb9e2b91b5793efe941e0d3277529:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxOTk4MDg5MzkxZWQ3MGVhNzk3OWE1OTk5ZjRmYjRjZDc1NDgyOWRkMTdiNTMwYjM4NzYwNDM0OTE0NmNiM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNzMyYjVhYTY3ODllMTMyNDI0MjM5ZjdlNjZjOTc2ZDE2MTJiMTRhMTUzZTlkNjYxNTY4NTAwMWY4YTFjYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzOTdlMTcwNzI5ZTMwNjliM2VmZjViYTAzY2EwOTJjYjQ2YjMzNmViZTM1NGNkZmVkMjAwNzJhNmE1MTA0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkYzRkNDY0N2Y1M2M2ODBjYWQ3MTE5ZTk1NGE4Mzg5ZjUzZWNhZDg2Njk1YWRjM2NkMTE0OWVjY2E5Y2MyY2IifQ"
         },
         {
           "resource": "repo://tests/unit/coordinator.test.mjs",
-          "version": "repo-file-v1:sha256:cc3ab3b0c40cd05626d6e6a393b997447ba6ba08170420b0065e6c00fd8b6f8f"
+          "version": "repo-file-v1:sha256:fffb73e3a04e8af06b79c9b8e474e493d8b3fa6d9bc92824c3d8f628613c51e0"
         }
       ]
     },
     {
       "id": "claim_a643454e1db5469989fae2fb2a84a815",
-      "statement": "The overlay stack tracks open modals with their openers, locks background scrolling when the first opens and unlocks when the last closes, returns the opener on close for focus restoration, and lets closeTop dismiss the topmost overlay.",
+      "statement": "The overlay manager keeps a stack of open overlays with their openers, locks background scrolling when the first opens and unlocks when the last closes, shows and hides each surface, traps focus in the top overlay, restores focus to a still-attached opener, lets Escape dismiss the top overlay, and runs global shortcuts only when no blocking overlay is on top.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6469-L6499",
-          "version": "repo-lines-v1:sha256:9bfe41ffe6a555712261a8d92eee528cafa33886b98bb7e10b32574af7664657:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZjFjYTIzMGMwODc3NWFlZDMwYWVhNTZjZDU3ODgwZGU3YWRkNGVhNmM2NGY1NDEwOTFlY2ZiNDM3NGI3ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZWVmZGQ1MTEzZDk5MDU2ZjFlMTlkZTFiN2Q1YmVkZTZlMGEzMDFmOWU4ZjdiZTRlYWQzZjhmOGRhODY2YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViM2JlMTg5OTlkMWU5OGU1ZjdmYjU3NDRjZWQyNjE5NjVlZjNiODM3N2RiMzdlMDI3NWUwMmJkNDJhMGQ3YmQifQ"
+          "resource": "repo://index.html#L6391-L6506",
+          "version": "repo-lines-v1:sha256:1d230e567126fc11a593a45331cb0b29675e65b201a017430e851485b8d2a987:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzOWFmMjZkYzdiNjRkNWYyMTMxYjUzODAxYmU3OTBhMzk5YmE4MTdkYTZhYzAyNDdkMWFmYTdlYzdmZDQzOGQyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzOWU1YjIyMjMyODQ4MDIwZTdlMGVlY2IwNmQzYzMxYzlhODdmNTBjZjkwN2JmNzE4NTE3N2JhY2Q1MThlNTQwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NDFjMGU4OTU1MjUzYTc2NTdhYTg5ZDAwNjZlNTcwNjBmYzI2OWM1NGE5YTUwYTRlYmNhN2U1YTJlZTcwN2E0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmZDk3ZmM1YjFlNGNmMDQ0Y2FhNzNlMDg1NTU2NjM4MTEwZDZiMmI0ODM5ZGVlYTM4YzRkMGExNGExN2E5ZmU1In0"
+        },
+        {
+          "resource": "repo://tests/unit/coordinator.test.mjs",
+          "version": "repo-file-v1:sha256:fffb73e3a04e8af06b79c9b8e474e493d8b3fa6d9bc92824c3d8f628613c51e0"
         }
       ]
     },
@@ -109,16 +113,20 @@
       "statement": "Blocks and Pong are DOM-free state machines with injectable randomness and event callbacks that report sounds by name, and the grid solver alternates an edge treatment by the parity of measured column plus row slot so wrapped grids alternate at any column count.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6244-L6260",
-          "version": "repo-lines-v1:sha256:79de1b214f4489179a41925c4a8a267abc6534944ad6ca7a37b7e16a3dd45cbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNTcyYTRmNzk0OTdmMjQyOGEwZmI5OGJiOTA5MzY4OThhM2QyOGFhMDZmMzg1YzVjZTVlNTMwNjkyOTVhYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNmRhNjdmYzlmNDFhZmNkODE4MjBjYzU5MzI0OGRiMmJjYTU0N2EzNzUzZmYzMGQyZDA2MGQ1YzQ3NjdkMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZjFmMTJmMTE1NTRiOTFlYjI5Mjc0NzQ0MTk2OTczODc4YTZlM2EyOTIxNjk1MTQwZTNiYzZjMmZiNTJhZjcifQ"
+          "resource": "repo://index.html#L5988-L6000",
+          "version": "repo-lines-v1:sha256:29b9bc9b5f09d8af310daa2f6980535f2a8a185b9226c13bd5bda0eed9128f34:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NDNjMTIwZGRjNGM3YjljMWE1M2NiNDdlZGJiNzhlOGZmOGU1Y2MyZmVjN2M3ZGFjMTVlZmRiYmFhZjYxOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MDY5ZWM4MDk3ZmUzYzYxMTU1MjBhNzlmMDBiZGQ4ZmJhZWVjZmU5ZjYxMGE5YTExMDllMTExYjIyODM2MGUifQ"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6501-L6600",
-          "version": "repo-lines-v1:sha256:629166528d9346a80b9f6510192dac01bca5ead95ddeb0c4ae59c3f5b57e2df0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZWFiODdhNzIyMTA3MjcyOTk4NTRmZDhkYmNiYWRkMzc3MWNkMDBhMWMzNzkxNTMyMzNmM2Y4ZjYxYTE3OWVmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiZWVlZmRkNTExM2Q5OTA1NmYxZTE5ZGUxYjdkNWJlZGU2ZTBhMzAxZjllOGY3YmU0ZWFkM2Y4ZjhkYTg2NmM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0NmI5MjA3MmFjMDllNTY0YTFiZWNkNGY1MWFhOTBlYjQ5ZTMwZTllMTRhMTllYmJkZWNlY2UyYzZhYTNmOWY1In0"
+          "resource": "repo://index.html#L6569-L6711",
+          "version": "repo-lines-v1:sha256:ea799626780c6667daa3c10cbe539266f3185d8d3cd4607f1d0ad3b9197edb07:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWY1YmMwNWNlMDc5MjYyMjAxOGZjMGZlN2E1ZDYyYjA3NDk5NmNjNjA2ZDA5NjUxNWYzZmUzYmIxNjM4ODg1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5MDA2MmFmOWUzOGQ2OThkYWI1NDExMTU5ZmNlYzI5NGJhY2Q5MDRlNjlmMzVhYzE2YTM3NzhjOTY3OGQ2NjM5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NmFjZGJmNGU1MGU1ODM4YjliYWQ5ZTk3NDExMWI0ZWM4NTI3YTkxYzZjY2FmMzEyODEzNzY1YzM0ZTA4NzkwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYWY2MGI4YjVjMjhmNTI0M2UxNjNjMjhiYmQwOGJlZjBjOTkyMmQyNTc1Y2VlYTMxOWU2YzQzNDFiYjBiZjJiIn0"
         },
         {
           "resource": "repo://tests/unit/games.test.mjs",
-          "version": "repo-file-v1:sha256:7ab78f59d873b18c345218f8908472befc0af1a58e1ae90c416892132abe12a4"
+          "version": "repo-file-v1:sha256:cddd7f16f9111ac817ce54efe89173bef944c7ce03788ddf559227d6dd46ec3c"
+        },
+        {
+          "resource": "repo://tests/unit/grid-alternation.test.mjs",
+          "version": "repo-file-v1:sha256:78b9aec08ada6a6a1f5da5ac29b6470f1724550eaefcad30dbaa0d64ead2ba26"
         }
       ]
     },
@@ -127,36 +135,60 @@
       "statement": "The Sound Board allows a sound only when it is on, a synth exists and is ready, the page is visible, the name is in the fixed vocabulary, and the per-name gap has passed; the synth is a swappable seam implemented by a WebAudio adapter that creates its AudioContext on a user gesture and by a recording synth for tests.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L3840-L3878",
-          "version": "repo-lines-v1:sha256:9d07d978cd02784ef5486f83c0ccdfc0bde5c252e897bcfaf5f1f0c7a1f6d858:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiODFhNTVhYjJhYzM3NTU5N2UyNDYyM2JkYWM5MzMxMzUwZWFkNTAwYjQ5NTg3NjI1YjQ4YmIzOGFhZjBhOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ODczMjAzNmMyZmVjNWYzNzVlY2RiYjk3YWE5NGI0OTRmMTNmOThlNDg0MmQyYTc4MTgzNWM2ZDg3ZmQwMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZTU3MGQ3NmU5NzMxMjE1YTgxZDBmNzk0M2YxZGRjYmY1NWFjNDAxYzNjOGM5NGZmODg0NzEzOGIyMzM3MzEifQ"
+          "resource": "repo://index.html#L3577-L3615",
+          "version": "repo-lines-v1:sha256:9d07d978cd02784ef5486f83c0ccdfc0bde5c252e897bcfaf5f1f0c7a1f6d858:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiODFhNTVhYjJhYzM3NTU5N2UyNDYyM2JkYWM5MzMxMzUwZWFkNTAwYjQ5NTg3NjI1YjQ4YmIzOGFhZjBhOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0YmZkMmIxMWFiMjk5NmZkNzk3MDIwY2MwNDAwZmNlMTFlZTVhYjE4ZjJhYTYwZTNkZGE5YWQ0ZGVmMWE5NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZTU3MGQ3NmU5NzMxMjE1YTgxZDBmNzk0M2YxZGRjYmY1NWFjNDAxYzNjOGM5NGZmODg0NzEzOGIyMzM3MzEifQ"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6963-L7000",
-          "version": "repo-lines-v1:sha256:1fc01aaac9b571c541c9fcc653091a9894e884e94c317f21f53a7f22614e3934:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzOWY0OWRiNjQ4ODhiNzhiNDM4OWZiNzc1OGZkY2E2ZDcwNWZjMDE0YmY1MTk5MDlkMTRjNTA4YWU4YTlkMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0Y2Y0MDAyNzg3YzFhYTBmYjc2M2FhMzNmMzg3MWZmNmQ1OTk3ZjYyYjE2MzQyZTlkMDYwZTAxOWRkNDQxZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZDcyYzkxNjY1MGE4ZmQxMTIxMTI2ZTA2NjI2ODgwY2UwYzc1NTdiZWU3ZTI5NDgyZTM0NjFmMzA5OTk3NGYifQ"
-        },
-        {
-          "resource": "repo://prototypes/portfolio-combined.html#L7049-L7062",
-          "version": "repo-lines-v1:sha256:2517a8d8efea15009fd0a6495121502a4bcaaab5cd063370fce3d65876b4d395:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxOWIyZjdjYmViZWFhM2Y0MmM4Yzc1NjYxZGExZmZmNDUzNjJhYjUxMDJjMGNjMjAzMThhYjU0NTQxZjIyNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNjFhMTcyZTI4YTljYjllODI0ZGEzYjQ4YzZmMWE0ZDQxZjAxMDI2ZTgxODE3NWQ0YjBlNzcyYzdmOTk1ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZGM0ZTI2NmQ4MzBmYWZiMGFiOWNmMDgwZmI4NmU3M2JhMTdjMzk5MWU0YzNhMmIyMWExNjMxOTRkZmQ1ZjIifQ"
+          "resource": "repo://index.html#L7021-L7060",
+          "version": "repo-lines-v1:sha256:0ed9f36b838e9fa1ccaf39d46aee4c08a26b39d09eb7e46b73fd56339577d305:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzOWY0OWRiNjQ4ODhiNzhiNDM4OWZiNzc1OGZkY2E2ZDcwNWZjMDE0YmY1MTk5MDlkMTRjNTA4YWU4YTlkMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiOWYwNzYxZmQwMzY3MDA5NWI0ZDI4NmU1ZTI5OTkyMzBhM2U1YTZhZmNiNjYxZWJkZjM5M2FjYTVmMWI1MzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0Y2Y0MDAyNzg3YzFhYTBmYjc2M2FhMzNmMzg3MWZmNmQ1OTk3ZjYyYjE2MzQyZTlkMDYwZTAxOWRkNDQxZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZjgwNjY3Yzg3NzlhYTI2ZjFmYTE5ZWM1ZjM2NzU3MmU1N2I1ODdjODIwYTU0NDdkZWU5MzBiY2RkMGMxZDIifQ"
         },
         {
           "resource": "repo://tests/unit/sound.test.mjs",
-          "version": "repo-file-v1:sha256:73c9fba4ef43b2d54ccdde374e7d27b2910713fe37c298b744d07d66540be11f"
+          "version": "repo-file-v1:sha256:c59ae08229a5195cbd1e71ac610bff1932468182c66f0f5ff6c59c7b9f2b6ac4"
         }
       ]
     },
     {
       "id": "claim_63dec170ea124e6bab86dfb092a68b2c",
-      "statement": "Unit tests load the shipped scripts by extracting a script element by id from the HTML and evaluating it with a fake module object, so tests run the same code the browser runs.",
+      "statement": "Unit tests load the shipped scripts by extracting a script element by id from index.html and evaluating it with a fake module object, so tests run the same code the browser runs.",
       "evidence": [
         {
           "resource": "repo://tests/unit/_loader.mjs#L1-L14",
-          "version": "repo-lines-v1:sha256:c6e52a1b05fffc9f95be47104dffdc852a1acaff232686b3c22283eadcb4c4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNjYyZmJjYzBkNGQ4YzExOTY4M2RhMTk0N2IxMjA0NjgwM2Q0OGI0NDc5ODgxOTdlYzMwOTJmZmU1YThiNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:36867cfa8c9b9ee7078e1a0d404f4b18f0297fbd1d2b0143da0000c008726c84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNjYyZmJjYzBkNGQ4YzExOTY4M2RhMTk0N2IxMjA0NjgwM2Q0OGI0NDc5ODgxOTdlYzMwOTJmZmU1YThiNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1165fe7e58a54830b6b244917a188e50",
+      "statement": "The widget host pauses every registered timed widget when the visitor leaves Home or the tab is hidden and resumes them on return, pauses all other interactive widgets when one starts playing, and asks widgets to redraw on an Appearance change.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L6506-L6568",
+          "version": "repo-lines-v1:sha256:7b4f3316ce2cdf7ea409281118956f83987daa2edf24de93860cd6361a17eaeb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZTViMjIyMzI4NDgwMjBlN2UwZWVjYjA2ZDNjMzFjOWE4N2Y1MGNmOTA3YmY3MTg1MTc3YmFjZDUxOGU1NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZGQxZjZmZDk4ZjJiNGZiMWRkMmUwODhlYjdhNmI5NzZiZDQ0YzJjZTVkMDE0NjVmZWJmYTg5ZjY4NWJhZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhZDgxZDYzNzQ3ZjNlMWU3ZDcxMGE0MzU5NTk3ZTkyODAxMWI5YjQ0OTM2NDlmMTQyYzA1NDQ1MmI4NDhlMGMifQ"
+        },
+        {
+          "resource": "repo://index.html#L7701-L7708",
+          "version": "repo-lines-v1:sha256:6ac6f63715d3c1d5e5d86c7ef387677ff1b46ab49c3f567593d8ae80231cdc12:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk0ZmQyNjhjMTNlMWVkY2I0YTllNGVhNjYyMGFjNmZmMmU0OGY2ZGJiMWFhNTU3NjBmZjNhZjEzOTAyNDhhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y1ZTkxNmY5MjRhOTJjZDFkZGFhMzdjMjJiNDg0NmMxZDkyZDM5OGViYjY2YzE1ZGMxYzliYzA2ODg3YTM3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRhNDE2ZmI4ZTdiYjEyNWYwNDFhYTRjMDZkMTJlMmU4MmRjNDZmYzNiN2RmMDYyM2ZiYzVlZDgwZjQwM2U4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYyNTZmNjkzM2RhNzliNWMxYzEwODc3MDJmYWM0Yzc1OTc3YTQ4ZTY1ODNmMTkzMTVkZDk4OWYyNDhhOWFiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f38650c135af4b82ac9737776bba67d5",
+      "statement": "createSearchSession owns the whole search lifecycle behind one interface (filters, grouped capped results or the page list plus recents for an empty query, a wrapping cursor, and pick, which records a recent search), so the search dialog only renders what it returns.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L6166-L6269",
+          "version": "repo-lines-v1:sha256:493efdf9b908841bca5aede0aae179aeeff805f979f7fb24371a5fa4543a759b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyODZiOTg3N2NkOTg4M2UxNDM4ZWJiZDgxZTNkNjY5M2E0ODA3MmM2YTkzOGYzOGU0ODk4YWY2Y2UyMjBmNTFjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlNDM1YzBmOWFhOTViNzU1ZmM1MTcwZWJlMDk4NGZmYTA0NmIxNWVhMzk1MDgxNWIxNTk2MjFiMjE5ZGIzNzlmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0MzczYmQwYzM2ZDZmNGQ5OGY2MmRhMzdlMDQ1ODVlMzBjMGMwNDA1NzRmZWZhOTM5N2QxMTIxOTQxNzgyYTdiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlODQ4OTllODZjY2Q0MTA2MTAwYzY4NGMxZmViZWJjY2Y5YTA5NDIyNGE2OTNhMGYwYjRjYjBkMjM5OThhNTBkIn0"
+        },
+        {
+          "resource": "repo://tests/unit/search-and-dice.test.mjs#L48-L90",
+          "version": "repo-lines-v1:sha256:3df3304d21e444e5c964b8373115f2557b28e4fb7e97b685aac35ce9cac270cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkN2E1OGY5ZDM3MDE4MTRiODRiYjM2ZmRmNzI2MDMzNzc1MDRlYjkwYzEyNDdhMWE0OGRkZDNkNmIzMTc1MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MjhhYjhiZDJmNmNkMjE5MzVjN2U0NDI5ODE3MDBlMDAwOTJhYmNjZmVhYThlYzY1MjIxMmI4YzJiZmExMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMDY4NmI2N2ZmYzFiNjJhM2QwZjdlMzUzZTg3ZGFjZDMxN2IxMWYyNjNlNjUxNDgxMTgwMTE5OTg1NGExYzgifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T20:47:10.280Z"
+    "at": "2026-12-07T20:22:03.742Z"
   }
 }
