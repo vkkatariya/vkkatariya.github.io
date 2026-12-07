@@ -191,7 +191,7 @@ test.describe('glass widget: readable on every combination', () => {
     test(`${theme} / ${gls} / ${glb}: no visible home text below 4.5:1`, async ({ page }) => {
       await page.addInitScript(([t, v]) => { localStorage.setItem('vk-theme', t); localStorage.setItem('vk-glass', JSON.stringify(v)); }, [theme, { gl: 'on', gls, glb }]);
       await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto('/prototypes/portfolio-combined.html#home'); await page.waitForTimeout(1400);
+      await page.goto('/#home'); await page.waitForTimeout(1400);
       const items = await page.evaluate(() => {
         const out = [], seen = new Set(), w = document.createTreeWalker(document.getElementById('pg-home'), NodeFilter.SHOW_TEXT);
         while (w.nextNode()) { const t = w.currentNode; if (!t.textContent.trim()) continue; const e = t.parentElement; if (seen.has(e)) continue; seen.add(e);

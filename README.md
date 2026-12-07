@@ -6,7 +6,7 @@ The personal site of **Vishal Katariya**, a computer science student at Hochschu
 Live at **[vishal-katariya.com](https://vishal-katariya.com)**, mirrored on GitHub Pages at `vkkatariya.github.io`.
 
 It is a hand-built **single-file app**: no framework, no bundler, no build step. The file you edit
-(`prototypes/portfolio-combined.html`) is the file that ships. Real projects (a homelab dashboard, a finance
+(`index.html`) is the file that ships. Real projects (a homelab dashboard, a finance
 tracker) run on their own private hosts and are described here, not embedded.
 
 ## Quick start
@@ -15,15 +15,15 @@ Node 20 or newer.
 
 ```bash
 npm ci                          # Playwright, htmlhint, http-server
-npx http-server . -p 8080 -c-1  # then open http://localhost:8080/prototypes/portfolio-combined
+npx http-server . -p 8080 -c-1  # then open http://localhost:8080/
 npm run lint:html               # htmlhint over the HTML files
 npm run test:unit               # node:test, no browser
 npx playwright install chromium # once, for the e2e suite
 npm test                        # Playwright e2e (starts its own server on 127.0.0.1:3000)
 ```
 
-Serve with `http-server`, not by opening the file or `python3 -m http.server`: the intro splash redirects to the
-extensionless URL `/prototypes/portfolio-combined`, which `http-server` resolves and Python's server does not.
+Any static server works (`python3 -m http.server` too). Serve over HTTP rather than opening the file: the app links its
+assets by relative path and the resume pages by absolute `/assets/...`, which only resolve from the site root.
 
 ## What's on the site
 
@@ -43,18 +43,18 @@ Also:
 - **Dark and light themes**, remembered across visits.
 - **The glass control**: turn the glass look off, change its strength (light, medium, strong) or the backdrop (glow, shapes, plain). It switches itself off where the browser can't draw it or asks for reduced transparency.
 - **Game sounds**: 8-bit sounds synthesised in the browser (no audio files). Off until you press the sound button; the choice is remembered.
-- **Intro splash** (`index.html`): a short animation, then a redirect to the portfolio. `/#stay` shows it without redirecting; `/#projects` and the other section hashes are forwarded.
-- **Resume**: a one-page A4 resume with a print stylesheet at `prototypes/resume/resume.html` (dark variant beside it); the PDF is `prototypes/assets/cv.pdf`.
+- **Intro**: a short overlay inside the app (logo, wordmark, golden progress hairline), shown once per browser tab and skipped by a tap or any key, by reduced-motion visitors after a moment, and by automation. `/#intro` plays it again, `/#stay` keeps it up. The app is already loaded and routed underneath, so `/#projects` lands on Projects when it fades.
+- **Resume**: a one-page A4 resume with a print stylesheet at `prototypes/resume/resume.html` (dark variant beside it); the PDF is `assets/cv.pdf`.
 - **Responsive and accessible**: checked from 320 px to 1920 px in both themes, visible focus rings, `prefers-reduced-motion` and `prefers-reduced-transparency` respected, modals inert while closed and focus-trapped while open.
-- **Light on dependencies**: inline SVG icons (no icon CDN); the only third-party requests are Google Fonts and Vercel Analytics and Speed Insights.
+- **Light on dependencies**: inline SVG icons (no icon CDN); the fonts are self-hosted, so the only third-party requests are Vercel Analytics and Speed Insights (served from the site's own origin by Vercel).
 
 ## How it is built
 
-`prototypes/portfolio-combined.html` holds the markup, the styles and a handful of inline scripts, in this order:
+`index.html` holds the markup, the styles and a handful of inline scripts, in this order:
 
 | Script | Owns |
 |---|---|
-| `glass-restore` (head) | The **Preference Store** (everything the app saves in `localStorage`, safe when storage is blocked or corrupt; only the intro splash reads the theme and its own visit flags directly) and **Appearance**, the one writer of theme and glass onto `<html>` and the `theme-color` metas. |
+| `glass-restore` (head) | The **Preference Store** (everything the app saves in `localStorage`, safe when storage is blocked or corrupt; only the intro overlay reads its own visit flag directly) and **Appearance**, the one writer of theme and glass onto `<html>` and the `theme-color` metas. |
 | `sfx-js` (head) | The **WebAudio adapter**: the sound voices. It makes noise only when asked. |
 | `vk-core` | The pure modules, no DOM needed: the **Catalog** (pages, projects), the **Roadmap** (topics, career paths, progress over the Preference Store), **SearchEngine**, **ProjectDice**, the **route coordinator** (navigate-then-act, route subscribers) and **overlay stack** (modals, scroll lock, focus return), the **Blocks** and **Pong** state machines, **GridAlternation** and the **Sound board** (on/off, throttle, hidden-page gating, the sound vocabulary). |
 | `sound-ui` | The sound button, wired to the Sound board. |
@@ -81,7 +81,7 @@ Terms are defined in [`GLOSSARY.md`](GLOSSARY.md); background and decisions are 
 About orange, Roadmap grey). Inside a page every hue token is remapped to that page's colour, and each has a
 darker light-theme variant so text keeps WCAG AA contrast.
 
-**Type** (Google Fonts): Space Grotesk for display and nav, Outfit for body text, JetBrains Mono for labels, DM Mono
+**Type** (self-hosted in `assets/fonts/`, latin subsets, SIL Open Font License): Space Grotesk for display and nav, Outfit for body text, JetBrains Mono for labels, DM Mono
 for numbers and data, Syne for large titles, Cormorant Garamond italic for the `V` and `K` initials only.
 
 ## Tests
@@ -116,11 +116,10 @@ public host are not allowed. The `#pg-me` card in the app only points at that ga
 
 ```
 .
-├── index.html                   intro splash, redirects to the portfolio
+├── index.html                   the app: all five sections and the intro, CSS and JS in one file
+├── assets/                      logos, favicons, og-image, cv.pdf
 ├── prototypes/
-│   ├── portfolio-combined.html  the app: all five sections, CSS and JS in one file
-│   ├── resume/                  A4 resume and its dark variant
-│   └── assets/                  logos, favicons, og-image, cv.pdf
+│   └── resume/                  A4 resume and its dark variant
 ├── tests/
 │   ├── unit/                    node:test, loads the pure modules from the HTML
 │   └── e2e/                     Playwright specs and support.js
