@@ -228,7 +228,7 @@ Goal: graphite + one accent per page. Home `--sand`, Projects `--lime`, About `-
 - [ ] Review follow-ups (PR #46): unify the Projects `:nth-child` bar CSS with `balanceBars()`; replace the one-pixel `@media (min-width:560px) and (max-width:560px)` FAB lift by unifying the 559/560 breakpoints; move the Hermes/Contact inline `padding-left` into CSS; check FAB focus return on iOS Safari
 - [ ] Open: at 560px and above the roadmap title still starts at 196px (Projects 120px, About 120-130px): same 76px double padding on tablet and desktop. Decide whether to align those too
 
-### Performance — cut the root-load cost (scoped 2026-10-26, not started)
+### Performance — cut the root-load cost (scoped 2026-10-26; Phases 1 and 2 built 2026-12-07 in PR #69, live once release PR #70 is merged)
 **Goal:** root URL adds ~0ms over direct portfolio; first paint ~350-400ms (was ~560ms).
 
 **Baseline (ARM board, median 7 runs):**
@@ -236,29 +236,40 @@ Goal: graphite + one accent per page. Home `--sand`, Projects `--lime`, About `-
 - Root `/` (meta refresh): 634ms (+75ms)
 - Apex (308 + root): 789ms (+230ms)
 
-**Decisions needed before starting:**
-1. ~~Fate of splash~~ — decided: kept, cut from ~1.9s to ~0.85s, skipped on repeat visits in a tab session (sessionStorage `vk-intro`). Revisit if root-load still misses the budget
-2. OK to add self-hosted font files (binary assets, subset via `fonttools`)
-3. Canonical host (apex or `www`) and Vercel redirect permission
-4. HTML staleness tolerance: 0 / 60s / 1h (drives cache headers)
+**Decisions:** (1) splash kept, now an in-page overlay inside the app (once per tab session, skipped for automation); (2) self-hosted fonts approved; (3) canonical host: still open; (4) HTML staleness tolerance: still open.
 
-- [ ] **Phase 1 — remove hops, cache assets** (expected −75ms www / −230ms apex)
-  - [ ] Vercel rewrite `{"source": "/", "destination": "/prototypes/portfolio-combined"}`
-  - [ ] Move splash to `/intro` or drop; update canonical, og:url, e2e tests
-  - [ ] One canonical host: redirect apex ↔ `www` at edge; use in og:*, canonical, links
-  - [ ] Cache headers: immutable for fonts/images; short max-age + stale-while-revalidate for HTML
-  - [ ] Image diet: logo-128/256 to WebP at display size x2 (~5KB each)
-  - [ ] Link to extension-less URLs everywhere
-- [ ] **Phase 2 — fonts off critical path** (expected −100–250ms first visit)
-  - [ ] Self-host Latin-subset woff2 for Syne 800, Space Grotesk, Outfit, JetBrains Mono, DM Mono (~80KB target)
-  - [ ] Cormorant: subset to 2 glyphs (<3KB) or replace
-  - [ ] Inline `@font-face`, preload above-the-fold faces, remove Google Fonts preconnects, `font-display: swap` + size-adjusted fallback
+- [x] **Phase 1 — remove hops, cache assets**
+  - [x] `/` serves the app: done as a physical move (`index.html`, `assets/`), not a rewrite, because the Pages mirror cannot rewrite; no hop left. Old `/prototypes/portfolio-combined`, `.html` and `/prototypes/assets/*` redirect permanently
+  - [x] Splash folded into the app as an overlay (`/#intro` replays, `/#stay` keeps it); canonical, og:url, e2e tests updated
+  - [ ] One canonical host: Vercel already 308s apex to `www`, but canonical, og:url and og:image in the page still name the apex `https://vishal-katariya.com/` (a URL that redirects). Pick the host and align them (decision 3)
+  - [~] Cache headers: fonts `immutable` for a year and `/assets/:file` one day + stale-while-revalidate are done; the HTML is still `max-age=0, must-revalidate` (decision 4)
+  - [x] Image diet: logo-84.webp (3KB) and logo-128.webp (5KB) replace 28KB + 81KB PNGs
+  - [x] Extension-less URLs: no internal `.html` link is left
+- [~] **Phase 2 — fonts off critical path**
+  - [x] Self-hosted latin woff2 for all six families, inlined `@font-face` (`font-display: swap`), four faces preloaded, Google preconnects and CSP hosts removed
+  - [ ] **Size is off target:** 204KB in 8 files vs the ~80KB target (Cormorant 39KB, Syne 35KB, Outfit 32KB, JetBrains 31KB, Space Grotesk 22KB, DM Mono 3 x 15KB); the four preloaded faces are 124KB. Subset with `fonttools`: Cormorant to the V and K glyphs (<3KB), Syne to a static 800, drop unused weights
+  - [ ] Size-adjusted fallback (`size-adjust` / `ascent-override`) to cut the swap shift: not done
 - [ ] **Phase 3 — optional** (only if Phases 1–2 insufficient)
   - [ ] Lazy-load non-home DOM as fragments
   - [ ] Service worker for near-instant repeat visits
 - [ ] **Not worth doing** (measured): removing glass/shadows/animations, `content-visibility`, trimming JS, more preconnects
 
 **Re-measure:** Playwright 7 runs median; FCP via `timeOrigin + paint['first-contentful-paint']`; main-thread via Performance.getMetrics.
+
+**Verified 2026-12-07** (cloud sandbox, not the ARM board; both versions served gzipped over `http-server`, emulated 4G: 60ms latency, 3MB/s, 390px viewport, medians of 7; Google Fonts were unreachable in the sandbox browser, so the old version's font cost is understated):
+
+| | old (`main`) | new (`dev`) |
+|---|---|---|
+| First visit, app visible without overlay | 1615ms | 1232ms (−380ms) |
+| First visit, first paint | app document 1515ms (after the splash and redirect) | 290ms (the intro paints at once) |
+| Repeat visit in the tab, first contentful paint | 318ms | 322ms (no change) |
+| Repeat visit, app visible | 360ms | 346ms |
+| Requests / transfer for the app document | 22 / 517KB | 14 / 321KB (first visit) |
+
+Reading: the first-visit gain is the removed second document and a faster path to the app, not a faster intro (still ~0.85s by design). Repeat visits were already cheap because the old splash skipped itself and prefetched the app, so no gain is claimed there. The live check (redirects, headers, CSP) and a re-measure on the same ARM board and real network are still to do after the release.
+
+- [ ] After release PR #70: verify on `vishal-katariya.com` and the Pages mirror: `/`, `/prototypes/portfolio-combined` (308 to `/`), `/prototypes/assets/og-image.png`, `/assets/fonts/*` cache header, CSP; re-measure with the same method as the baseline
+- [ ] Refresh `openwiki/` (describes the old layout and Google Fonts)
 
 ### Follow-ups (open, optional)
 - [ ] 860px home grid leaves empty third column

@@ -4,6 +4,17 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — dev · todo.md performance plan checked against what shipped
+
+**Mode:** Analytical
+**Did:**
+- Compared the 2026-10-26 performance plan in `tasks/todo.md` with PR #69 and measured old (`main`) against new (`dev`) under emulated 4G (medians of 7): first visit 1615ms → 1232ms to a visible app, first paint 1515ms → 290ms; repeat visits unchanged (318ms → 322ms) because the old splash already skipped itself and prefetched the app.
+- Ticked what is done (physical move to `/`, overlay intro, image diet, fonts self-hosted and preloaded, immutable font cache, no `.html` links) and wrote down what is not: one canonical host (apex 308s to `www` but the page's canonical/og still say apex), HTML cache policy, font size (204KB vs ~80KB target: Cormorant 39KB should be a V/K subset, Syne a static 800), size-adjusted fallback, the live check after release and a re-measure on the ARM board.
+**State:** docs only; release PR #70 still unmerged.
+**Decided:** no speedup is claimed for repeat visits; first-visit gain is from the removed second document.
+**Blocked / Next:** release #70 (owner's approval), then the live check; subset the fonts; decide canonical host and HTML caching.
+**Modified:** `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-06] Claude Code (cloud) — perf/serve-at-root · the app moves to `/`, intro folded in, quick speed wins
 
 **Mode:** Builder
