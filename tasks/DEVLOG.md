@@ -4,6 +4,34 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — perf/flip-and-font-preloads · flip board without forced layouts, font preloads per viewport
+
+**Mode:** Builder
+**Did:**
+- Checked the PageSpeed Insights report (mobile 96, desktop 100) against the code and measured it locally (Lighthouse 13.7 in a scratch folder, brotli server, 5 runs; Playwright at 4x CPU reading Chrome's layout counters). The 4.5 s mobile Speed Index does not reproduce (1.1 s locally, 1.9 s on the live site) and removing the flip-board autoplay moves it by 3%; the layout cost and the preload findings do reproduce.
+- Flip board (`pz-js`): each cell change restarted its CSS animation by removing the `go` class, reading `offsetWidth` and adding it back (about 210 forced layouts per play). `flipOnce(cell)` now starts a Web Animation with the same keyframes and 120 ms duration; the `go` class, `@keyframes flip` and the animationend handlers are gone. Layouts in the first 4 s after load: 232 to 22 (desktop), 236 to 34 (phone), layout time 324 to 108 ms and 440 to 154 ms at 4x CPU. The computed `clip-path` is identical to the old CSS at five points of the animation.
+- Font preloads: at 560 px and below Syne and the Cormorant initials were preloaded but never drawn, while DM Mono 400 and 500 and JetBrains Mono were found late through the CSS. Syne and Cormorant now carry `media="(min-width:561px)"`; DM Mono 400/500 and JetBrains Mono are preloaded everywhere. Mobile LCP (simulated) 2927 to 2777 ms, score 95 to 96 on five runs; desktop stays 100.
+- `tasks/todo.md` cleaned up on the owner's word: real-phone scroll test and apex-as-primary-domain marked done (owner confirmed 2026-12-07), the blur-count item closed, the OpenWiki refresh item marked done with a new item for the design-system page, and stale entries removed or rewritten (the Ndot branch, the skill-row status-colour decision, the DE translation tier, the `vishalkatariya.dev` items, Phase 1g latency, the Phase 2 list that named deleted prototype files, and Google Fonts / `portfolio-combined.html` references in the SvelteKit plan).
+- Tests: `tests/e2e/font-preload.spec.js` (the preloaded files at 390 and 1440 px equal the files the first screen loads) and a flip-board spec that bounds layouts per tap; both watched failing first.
+
+**State:** branch `perf/flip-and-font-preloads` off `dev`, PR into `dev`; lint, unit and the full e2e suite green; 30 of 30 screenshot views identical.
+**Decided:** only the two strong candidates were done. Not done: the first-route replay of the page fade (no measurable effect, cleanup only), a Home-only document (about 45 KiB less before first paint, estimated), `immutable` logo caching (unversioned names), build-time minification (no build step).
+**Blocked / Next:** merge on the owner's word; run PSI three times after the deploy and compare medians; real-phone check still open.
+**Modified:** `index.html`, `tests/e2e/font-preload.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — docs/openwiki-refresh-2 · OpenWiki refreshed for the app at /
+
+**Mode:** Execution
+**Did:**
+- Ran the OpenWiki update through the MCP lifecycle (12 pages, 90 stale or unresolved claims reconciled): the wiki now describes `index.html` served at `/` with no splash or intro, the `data-page` route attribute, `createNavigation`, the overlay manager and widget host, self-hosted fonts with size-matched fallbacks, the cache headers and permanent redirects in `vercel.json`, the nine e2e specs including the dead-surface, route-attribute and css-budget guards, and the untracked skills collection.
+- Retracted the claims about the entry splash and Google Fonts; evidence now cites `index.html` lines instead of the old prototype path. `openwiki/INSTRUCTIONS.md` brief line 3 now names `index.html`.
+- Learned: the evidence resolver rejects a span whose last line is blank or beyond the file (README L12-L26, CONTEXT L31-L70, fonts.css L1-L14); end spans on a non-blank line.
+
+**State:** wiki regenerated and finished (`openwiki_finish` complete); no tailnet hostnames in it; branch merged into `dev`.
+**Decided:** hand-edited only the `INSTRUCTIONS.md` brief line, not generated pages.
+**Blocked / Next:** real-phone scroll test is the one open item from the leaner-surface work; the next release PR (`dev` into `main`) carries this wiki.
+**Modified:** `openwiki/**`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — refactor/leaner-surface · dead CSS out, the page on the root, fewer glass overrides
 
 **Mode:** Builder

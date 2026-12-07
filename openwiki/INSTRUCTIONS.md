@@ -13,7 +13,7 @@ A code wiki for this repository with Mermaid diagrams, a mind map, a tree and me
 
 1. Mental model: public edge on Vercel, private and backend-heavy parts on athena over Tailscale; the portfolio links to standalone apps rather than containing them (CONTEXT.md, docs/design-dual-deployment.md).
 2. Route map: which routes are public vs private and where each is hosted.
-3. The prototype: prototypes/portfolio-combined.html (pages, structure, design tokens) and prototypes/resume variants plus the vercel.json redirects.
+3. The app: index.html served at / (pages, structure, design tokens, the data-page route attribute), the resume pages in prototypes/resume and the vercel.json redirects.
 4. Private /me gating: how access is enforced at the network layer (homelab-configs/me-tailscale-caddy.conf), and what is explicitly not allowed.
 5. Design system: shared CSS tokens, fonts, visual styles used.
 6. Tooling: package.json scripts, Playwright tests and config, .htmlhintrc, Vercel setup.

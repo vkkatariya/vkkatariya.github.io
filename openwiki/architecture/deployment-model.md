@@ -1,11 +1,11 @@
 ---
 type: deployment architecture
 title: Hybrid deployment model
-description: How the public portfolio is served from Vercel and mirrored on GitHub Pages while the private /me section is gated at the network layer on the home server through Tailscale and Caddy, what keeps private files out of public deploys, and what the repository cannot prove about live state.
-tags: [deployment, hybrid-hosting, vercel, github-pages, tailscale, caddy, network-security]
+description: What is deployed where (Vercel, a GitHub Pages mirror, a private /me on a home server), how vercel.json and .vercelignore shape the public deploy, and what the repository does not prove about live infrastructure.
+tags: [deployment, vercel, github pages, vercelignore, tailscale, caddy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T20:47:10.280Z
+    at: 2026-12-07T20:22:03.742Z
 sources:
   - id: openwiki-source-5f219f204b3e870beec929d9
     resource: repo://.github/workflows/pages.yml
@@ -19,7 +19,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-55831e92f29f8b3e9d43f58b
     resource: repo://vercel.json
-generated: { by: "claude-code", at: "2026-12-06T20:47:10.280Z" }
+generated: { by: "claude-code", at: "2026-12-07T20:22:03.742Z" }
 ---
 
 # Hybrid deployment model
@@ -28,11 +28,11 @@ generated: { by: "claude-code", at: "2026-12-06T20:47:10.280Z" }
 
 | Path | Serves | Deploys how |
 |---|---|---|
-| Vercel (`vishal-katariya.com`) | the public site: `index.html` and `prototypes/` | automatically on push to `main`; `vercel.json` sets clean URLs, redirects and security headers |
-| GitHub Pages (`vkkatariya.github.io`) | a mirror of the same files | `.github/workflows/pages.yml` on push to `main` |
+| Vercel (`vishal-katariya.com`; the apex is the canonical host, a Vercel domain setting recorded in `tasks/todo.md`, not in `vercel.json`) | the public site: `index.html` at `/`, `assets/` and `prototypes/resume/` | automatically on push to `main`; `vercel.json` sets clean URLs, redirects, security headers and cache headers |
+| GitHub Pages (`vkkatariya.github.io`) | a mirror of the same files, with no rewrite or header support | `.github/workflows/pages.yml` on push to `main` (validate, deploy, smoke test) |
 | Home server (athena), Tailscale only | the private `/me` section | not part of any public deploy |
 
-The split is a routing and network boundary, not a proxy: Vercel does not forward requests into the home server. The private boundary is enforced at the homelab edge, not by a login screen or JavaScript. The repository describes this design and ships a Caddy reference snippet; it does not prove that the live services, DNS or access controls match it. [CONTEXT](../../CONTEXT.md#L31-L70) [README](../../README.md#L100-L113)
+The split is a routing and network boundary, not a proxy: Vercel does not forward requests into the home server. The private boundary is enforced at the homelab edge, not by a login screen or JavaScript. The repository describes this design and ships a Caddy reference snippet; it does not prove that the live services, DNS or access controls match it. [CONTEXT](../../CONTEXT.md#L31-L70) [README](../../README.md#L99-L113)
 
 ```mermaid
 flowchart LR
@@ -46,7 +46,7 @@ flowchart LR
 
 ## What keeps private files out of public deploys
 
-`vercel.json` uses `outputDirectory: "."`, so Vercel would serve the whole tree. `.vercelignore` is therefore the allow-list's inverse: it lists everything that is not the public site (tasks, tests, CI config, docs, agent files and skills, `openwiki/`, the unused logo set, and the git-ignored private `prototypes/me/`, `.env`, test output). GitHub Pages ignores that file, so the Pages workflow removes the same paths with a `grep '^/' .vercelignore | sed … | xargs rm -rf` step before uploading the artifact; both hosts publish the same set. An end-to-end test checks the exclusion list. [.vercelignore](../../.vercelignore#L1-L27) [Pages workflow](../../.github/workflows/pages.yml#L53-L62) [vercel.json](../../vercel.json#L1-L4)
+`vercel.json` uses `outputDirectory: "."`, so Vercel would serve the whole tree. `.vercelignore` is therefore the allow-list's inverse: it lists everything that is not the public site (tasks, tests, CI config, docs, agent files and skills, `openwiki/`, the logo source set `assets/new-logos`, and the git-ignored private `prototypes/me/`, `.env`, test output). GitHub Pages ignores that file, so the Pages workflow removes the same paths with a `grep '^/' .vercelignore | sed … | xargs rm -rf` step before uploading the artifact; both hosts publish the same set. An end-to-end test checks the exclusion list. [.vercelignore](../../.vercelignore#L1-L27) [Pages workflow](../../.github/workflows/pages.yml#L57-L58) [vercel.json](../../vercel.json#L1-L4)
 
 ## Private request gate on athena
 
@@ -56,7 +56,7 @@ The file's alternative skips the matcher and binds the upstream to the machine's
 
 ## Public configuration
 
-`vercel.json` sets `framework` to `null`, serves the repository root, enables clean URLs, redirects moved pages (see [Routes and site map](../concepts/routes-and-site-map.md)) and adds response headers: a Content-Security-Policy, `X-Content-Type-Options: nosniff`, a `strict-origin-when-cross-origin` referrer policy and a Permissions-Policy that disables camera, microphone and geolocation. It contains no `/me` route and no proxy rule. Headers are Vercel-only; GitHub Pages cannot set them. See [Hosting and network gating](../integrations/hosting-and-network-gating.md). [vercel.json](../../vercel.json#L1-L5) [vercel.json](../../vercel.json#L72-L94)
+`vercel.json` sets `framework` to `null`, serves the repository root, enables clean URLs and redirects moved pages (see [Routes and site map](../concepts/routes-and-site-map.md)): the old `/prototypes/portfolio-combined(.html)` and `/prototypes/assets/*` URLs go permanently to `/` and `/assets/*`, so the app is served at `/` on both hosts with no rewrite. It adds response headers: a Content-Security-Policy with no third-party font or style hosts, `X-Content-Type-Options: nosniff`, a `strict-origin-when-cross-origin` referrer policy and a Permissions-Policy that disables camera, microphone and geolocation. Cache headers are per path: the document `/` gets `max-age=60, stale-while-revalidate=3600` (short, so a deploy shows within a minute), `/assets/:file` one day plus a week of stale-while-revalidate, and the versioned self-hosted fonts in `/assets/fonts/` an immutable year. It contains no `/me` route and no proxy rule. Headers and redirects are Vercel-only; GitHub Pages cannot set them. See [Hosting and network gating](../integrations/hosting-and-network-gating.md). [vercel.json](../../vercel.json#L1-L20) [vercel.json](../../vercel.json#L87-L137)
 
 ## What repository evidence does not establish
 

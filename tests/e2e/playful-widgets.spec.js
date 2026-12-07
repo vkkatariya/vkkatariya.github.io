@@ -40,6 +40,19 @@ test.describe('playful home widgets', () => {
     await expect(page.locator('#cd')).not.toBeEmpty();
   });
 
+  test('flip board: a tap flips the cells without forcing a layout per letter change', async ({ page }) => {
+    await open(page);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const layouts = async () => (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount').value;
+    const before = await layouts();
+    await page.locator('#pz-flip').click();
+    await expect.poll(() => page.locator('#pz-flap i').first().evaluate(el => el.getAnimations().length)).toBeGreaterThan(0); // it does flip
+    await expect.poll(() => page.locator('#pz-flap i').evaluateAll(els => els.reduce((n, el) => n + el.getAnimations().length, 0))).toBe(0); // and settles
+    // 32 cells change 3 to 10 times each: reading offsetWidth to restart the CSS class cost about 200 layouts here
+    expect((await layouts()) - before).toBeLessThan(60);
+  });
+
   test('blocks: keys move the piece, two long pieces clear a line, best score survives a reload', async ({ page }) => {
     await page.addInitScript(() => { Math.random = () => 0; }); // every piece is the long one
     const errors = await open(page);
