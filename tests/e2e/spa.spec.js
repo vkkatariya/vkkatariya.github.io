@@ -837,6 +837,16 @@ test.describe('roadmap nav on phones and card surfaces', () => {
     });
   }
 
+  test('the root clips sideways overflow and the body is not a scroll container, so the sticky topbar still sticks', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(SPA);
+    const [html, body] = await page.evaluate(() => [getComputedStyle(document.documentElement).overflowX, getComputedStyle(document.body)].map((v, i) => i ? v.overflowX + '/' + v.overflowY : v));
+    expect(html).toBe('hidden');
+    expect(body).toBe('clip/visible');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('#shared-nav').getBoundingClientRect().top))).toBeLessThanOrEqual(20);
+  });
+
   test('between 560px and 1000px the labelled nav stays a bottom pill (it does not fit the topbar slot)', async ({ page }) => {
     for (const width of [560, 860]) {
       await page.setViewportSize({ width, height: 800 });

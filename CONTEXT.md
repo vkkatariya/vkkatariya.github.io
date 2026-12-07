@@ -77,7 +77,7 @@ The `/me` page in `index.html` is only an informational placeholder used inside 
 |---|---|---|
 | Frontend | SvelteKit + TypeScript | Vercel deploy, `vishal-katariya.com` |
 | Styling | Vanilla CSS with shared tokens | NothingOS + light Glassmorphism + NeoPOP |
-| Fonts | Cormorant Garamond + Space Grotesk + Outfit + DM Mono | Google Fonts CDN |
+| Fonts | Cormorant Garamond + Space Grotesk + Outfit + DM Mono + JetBrains Mono + Syne | Self-hosted in `assets/fonts/` (latin woff2, versioned names, cached for a year); rules inlined in `index.html`, shared via `fonts.css` by the resume pages |
 | Backend | None for portfolio itself | Vercel serverless functions for contact form + GitHub contribution grid proxy; private `/me` backend on athena |
 | DB | None planned | Project metadata hardcoded or fetched at build time; private data stays on athena |
 | Auth (for `/me`) | Tailscale-gated access on athena | Tailscale IP allowlist or Caddy `remote_ip` matcher; no public auth surface. The `/me` page in `index.html` is just a static info card — real enforcement is at the reverse proxy / network layer. |

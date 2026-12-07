@@ -46,7 +46,7 @@ Also:
 - **Intro**: a short overlay inside the app (logo, wordmark, golden progress hairline), shown once per browser tab and skipped by a tap or any key, by reduced-motion visitors after a moment, and by automation. `/#intro` plays it again, `/#stay` keeps it up. The app is already loaded and routed underneath, so `/#projects` lands on Projects when it fades.
 - **Resume**: a one-page A4 resume with a print stylesheet at `prototypes/resume/resume.html` (dark variant beside it); the PDF is `assets/cv.pdf`.
 - **Responsive and accessible**: checked from 320 px to 1920 px in both themes, visible focus rings, `prefers-reduced-motion` and `prefers-reduced-transparency` respected, modals inert while closed and focus-trapped while open.
-- **Light on dependencies**: inline SVG icons (no icon CDN); the only third-party requests are Google Fonts and Vercel Analytics and Speed Insights.
+- **Light on dependencies**: inline SVG icons (no icon CDN); the fonts are self-hosted, so the only third-party requests are Vercel Analytics and Speed Insights (served from the site's own origin by Vercel).
 
 ## How it is built
 
@@ -81,7 +81,7 @@ Terms are defined in [`GLOSSARY.md`](GLOSSARY.md); background and decisions are 
 About orange, Roadmap grey). Inside a page every hue token is remapped to that page's colour, and each has a
 darker light-theme variant so text keeps WCAG AA contrast.
 
-**Type** (Google Fonts): Space Grotesk for display and nav, Outfit for body text, JetBrains Mono for labels, DM Mono
+**Type** (self-hosted in `assets/fonts/`, latin subsets, SIL Open Font License): Space Grotesk for display and nav, Outfit for body text, JetBrains Mono for labels, DM Mono
 for numbers and data, Syne for large titles, Cormorant Garamond italic for the `V` and `K` initials only.
 
 ## Tests

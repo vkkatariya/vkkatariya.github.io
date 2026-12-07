@@ -150,9 +150,11 @@ test.describe('serving at /', () => {
     for (const r of redirects) expect(r.destination, r.source).not.toContain('portfolio-combined');
   });
 
-  test('assets are cacheable for a day and revalidated in the background', () => {
-    const rule = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.find(h => h.source === '/assets/(.*)');
-    expect(rule && rule.headers[0].value).toContain('max-age=86400');
+  test('assets are cacheable for a day, and the versioned font files for a year', () => {
+    const headers = JSON.parse(readFileSync('vercel.json', 'utf8')).headers;
+    const cache = src => (headers.find(h => h.source === src) || { headers: [] }).headers.find(x => x.key === 'Cache-Control')?.value;
+    expect(cache('/assets/:file')).toContain('max-age=86400');
+    expect(cache('/assets/fonts/:file')).toMatch(/max-age=31536000.*immutable/);
   });
 
   test('every local asset the app, the manifest and the resume pages reference exists', async () => {
@@ -164,5 +166,31 @@ test.describe('serving at /', () => {
     expect(refs.size).toBeGreaterThan(5);
     for (const r of refs) expect(existsSync(r), r).toBe(true);
     expect(JSON.parse(readFileSync('assets/site.webmanifest', 'utf8')).start_url).toBe('/');
+  });
+
+  test('the fonts are self-hosted: no third-party hosts in the CSP or the markup, every font file exists and the inline faces match fonts.css', async () => {
+    const { existsSync } = await import('node:fs');
+    const csp = JSON.parse(readFileSync('vercel.json', 'utf8')).headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
+    expect(csp).toContain("font-src 'self';");
+    expect(csp).not.toMatch(/googleapis|gstatic/);
+    const css = readFileSync('assets/fonts/fonts.css', 'utf8');
+    for (const f of ['index.html', 'prototypes/resume/resume.html', 'prototypes/resume/resume-dark.html']) expect(readFileSync(f, 'utf8'), f).not.toMatch(/googleapis|gstatic/);
+    const files = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map(m => m[1]);
+    expect(files.length).toBeGreaterThanOrEqual(8);
+    for (const f of files) expect(existsSync(`assets/fonts/${f}`), f).toBe(true);
+    const faces = c => c.split('\n').filter(l => l.startsWith('@font-face')).map(l => l.replace(/url\((?:assets\/fonts\/)?/, 'url(')).join('\n');
+    expect(faces(readFileSync('index.html', 'utf8').match(/<style id="fonts-css">([\s\S]*?)<\/style>/)[1].trim())).toBe(faces(css));
+  });
+});
+
+test.describe('fonts at runtime', () => {
+  test('the page loads its fonts from its own origin and makes no third-party font request', async ({ page }) => {
+    const hosts = new Set();
+    page.on('request', r => { const u = new URL(r.url()); if (u.protocol.startsWith('http')) hosts.add(u.host); });
+    await page.goto(SPA);
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/['"]/g, '')));
+    expect(loaded).toEqual(expect.arrayContaining(['Outfit', 'Space Grotesk']));
+    expect([...hosts]).toEqual(['localhost:3000']);
   });
 });
