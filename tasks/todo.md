@@ -51,7 +51,7 @@ Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` r
 - [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
 - [ ] Optional: hash-based CSP, Dependabot, pin Actions by SHA, reformat dense inline scripts
 - [x] `dev` released to `main` in #66 (carried #36, #37, #40, #41, #46 and everything since)
-- [ ] Real-phone scroll test of the glass tiles
+- [x] Real-phone scroll test of the glass tiles (owner confirmed done 2026-12-07)
 
 ### Subtle logo look + game sounds (2026-12-06) — merged (#61)
 Source: `tasks/handover-logo-subtle.md` (local, untracked); branch `feat/logo-subtle`.
@@ -94,7 +94,7 @@ Source: `tasks/handover-glass.md` (local only); branch `feat/glassmorphism`. Sof
 - [x] Kept: coloured left bars with the odd/even rule, Roadmap `#timeline` and `#careers` hues; `/me` untouched
 - [x] Readability: `--w60` lifted in both themes, `.ph-label` in light; the three named light-theme contrast misses fixed
 - [x] Docs (CLAUDE.md design layers, CONTEXT.md) and specs updated; new tests: outer cards blur on all four pages, `#gl-bg` outside every `.page`
-- [~] 7. Perf: count blurred elements (expect ~79 Projects, ~65 Roadmap); if scroll stutters keep blur only on outermost containers there and report
+- [x] 7. Perf: blurred elements counted (Home 15, Projects 79, Roadmap 65, About 17, see Results); the real-phone scroll test is done (owner, 2026-12-07)
 - [x] Verified: lint, tests, screenshots desktop / tablet / 390px in both themes against the preview; DEVLOG and PR
 
 Not covered by the mockup, to check: tablet widths, scrolled content, search palette, modals, progress widget. `/me`: ask before changing.
@@ -107,13 +107,11 @@ Graphite plus one accent per page: Home `--sand`, Projects `--lime`, About `--or
 - [x] Scoped `--c-*` token remap on `:root` so it follows the theme; hardcoded colours converted (timeline, badges, contribution grid, homelab LEDs, finance bars, top glow, `--nothing-red`)
 - [x] Tests: two rewritten, new two-tone test in both themes plus a nav test; README colour paragraph
 - [ ] Not checked: focus ring / search palette / pop-ups outside the pages, SVG icons with hardcoded `rgba()` strokes
-- [ ] Decision: status colours (`.skill-row.pct-low` amber, `.resource-level`) are now the page colour on Home/Projects/About
 
 ### Visual polish / interaction pass
 - [x] Pop-out hover on all widgets and blocks; the topbar liquid-glass effect applied to every widget; top-right nav pill fully rounded
 - [x] Roadmap header matches Projects and About; timeline fonts bigger
 - [x] Font stack: DM Mono readability fixed; NDOT accent font rolled out (Branches 1-7), then removed entirely (2026-06-27) after deploy feedback and reverted to Space Grotesk
-  - [ ] Branch 8 (deferred): NDOT to `.tl-title`? Needs separate decision
 
 ### Design System Migration — Final Fixes (2026-10-25) ✅ COMPLETE
 - [x] Type: `.ph-title` and hero sizes restored, `.pi-title` 19px and `.cs-title` display 700 in Space Grotesk, case studies free-floating
@@ -151,7 +149,7 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
 - [ ] Review follow-ups (PR #46): unify the Projects `:nth-child` bar CSS with `balanceBars()`; replace the one-pixel `@media (min-width:560px) and (max-width:560px)` FAB lift by unifying the 559/560 breakpoints; move the Hermes/Contact inline `padding-left` into CSS; check FAB focus return on iOS Safari
 - [ ] Open: at 560px and above the roadmap title still starts at 196px (Projects 120px, About 120-130px): same 76px double padding on tablet and desktop. Decide whether to align those too
 
-### Performance — cut the root-load cost (scoped 2026-10-26; Phases 1 and 2 built 2026-12-07 in PR #69, live once release PR #70 is merged)
+### Performance — cut the root-load cost (scoped 2026-10-26; Phases 1 and 2 built 2026-12-07 in PR #69, live since release PR #70)
 **Goal:** root URL adds ~0ms over direct portfolio; first paint ~350-400ms (was ~560ms). **Baseline (ARM board, median of 7):** direct app 559ms, root `/` 634ms (+75ms), apex (308 + root) 789ms (+230ms).
 
 **Decisions:** (1) splash removed entirely (owner decision 2026-12-07): the site opens straight on Home, no splash page, redirect or intro; (2) self-hosted fonts approved; (3) canonical host: apex `vishal-katariya.com` (owner decision 2026-12-07); (4) HTML staleness: 60s + stale-while-revalidate 1h (owner decision 2026-12-07).
@@ -159,24 +157,28 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
 - [x] **Phase 1 — remove hops, cache assets**
   - [x] `/` serves the app as a physical move (`index.html`, `assets/`), not a rewrite, because the Pages mirror cannot rewrite; old `/prototypes/portfolio-combined`, `.html` and `/prototypes/assets/*` redirect permanently
   - [x] Splash page and intro removed (it briefly existed as an in-app overlay before the owner dropped it); canonical, og:url and e2e tests updated
-  - [ ] One canonical host: decided apex, which the page's canonical, og:url and og:image already name. Owner action: in Vercel make the apex the primary domain, so `www` redirects to it (today the apex 308s to `www`, so the canonical URL redirects)
+  - [x] One canonical host: the apex `vishal-katariya.com` is the primary domain in Vercel (owner confirmed 2026-12-07); `www` 308s to it and the page's canonical, og:url and og:image already name it
   - [x] Cache headers: fonts `immutable` for a year, `/assets/:file` one day + stale-while-revalidate, the document `max-age=60, stale-while-revalidate=3600` (decision 4)
   - [x] Logos: 3KB and 5KB WebPs replace 28KB and 81KB PNGs; no internal `.html` links left
 - [~] **Phase 2 — fonts off critical path**
   - [x] Self-hosted latin woff2 for all six families, inlined `@font-face` (`font-display: swap`), four faces preloaded, Google preconnects and CSP hosts removed
   - [x] Fonts trimmed with `fonttools` (PR `perf/font-diet`): 204KB to 133KB in 7 files, preloaded four 124KB to 72KB (Cormorant 39KB to 3.7KB capitals only, Syne 35KB to 13.7KB static 800, DM Mono 300 dropped); the ~80KB target is not reachable without cutting glyphs from the variable fonts, which saved under 1KB per family when the weight axis was limited
   - [x] Size-adjusted fallback faces (Arial / Courier New with `size-adjust` and ascent/descent overrides) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, in every font stack
+  - [x] Preloads follow the viewport (`perf/flip-and-font-preloads`): Syne and the Cormorant initials only above 560px (phones hide that widget), DM Mono 400/500 and JetBrains Mono preloaded everywhere; mobile LCP (simulated) 2927 to 2777ms, `font-preload.spec.js` keeps the list equal to what the first screen loads
+  - [x] Flip board restarts a cell with the Web Animations API instead of a class toggle around a forced layout: 232 to 22 layouts in the first 4s on desktop, 236 to 34 on a phone
+  - [ ] PageSpeed review leftovers (measured 2026-12-07, not done): the first route replays the page fade at DOMContentLoaded (no metric effect); a Home-only document with other pages fetched on first visit (~45KiB less before first paint, estimated); PSI mobile Speed Index 4.5s did not reproduce locally (1.1s), re-run PSI 3x after the deploy and compare medians
 - [ ] **Phase 3 — optional** (only if Phases 1–2 insufficient)
   - [x] ~~Lazy-load non-home DOM as fragments~~ measured, no-go: with `#pg-projects`, `#pg-roadmap`, `#pg-about` removed at load the main thread saves 7 to 35 ms (9% at 390px, 23% at 1440px), and `<template>` content is downloaded and parsed anyway; revisit only if a real phone shows load cost
   - [ ] Service worker for near-instant repeat visits
-- [ ] **Not worth doing** (measured): removing glass/shadows/animations, `content-visibility`, trimming JS, more preconnects
+- Not worth doing (measured): removing glass/shadows/animations, `content-visibility`, trimming JS, more preconnects
 
 **Re-measure:** Playwright 7 runs median; FCP via `timeOrigin + paint['first-contentful-paint']`; main-thread via Performance.getMetrics.
 
 **Verified 2026-12-07** (cloud sandbox, not the ARM board; gzipped `http-server`, emulated 4G with 60ms latency and 3MB/s, 390px, median of 7; Google Fonts were unreachable there, so the old version's font cost is understated): old (`main`) vs new (`dev` plus the font diet and no intro): first visit first paint 1532ms to 282ms and Home visible 1677ms to 316ms (-81%); repeat visit 307ms to 298ms and 364ms to 317ms. The gain is the removed splash page, its 0.85s wait, the redirect and the second document. An earlier measurement with the in-app intro overlay still in (1615ms to 1232ms) is superseded.
 
-- [x] Release #70 merged; live check 2026-12-07 on `vishal-katariya.com`: `/` 200 with `max-age=60, stale-while-revalidate=3600` and the CSP without Google hosts, `/prototypes/portfolio-combined` and `/prototypes/assets/og-image.png` 308 to `/` and `/assets/og-image.png`, `www` 308 to the apex, fonts `max-age=31536000, immutable`, deleted assets 404, `/me/` 404 on the public host, Pages mirror serves `data-page="home"`. Real-phone scroll test still open (needs a phone).
-- [ ] Refresh `openwiki/` (describes the old layout and Google Fonts)
+- [x] Release #70 merged; live check 2026-12-07 on `vishal-katariya.com`: `/` 200 with `max-age=60, stale-while-revalidate=3600` and the CSP without Google hosts, `/prototypes/portfolio-combined` and `/prototypes/assets/og-image.png` 308 to `/` and `/assets/og-image.png`, `www` 308 to the apex, fonts `max-age=31536000, immutable`, deleted assets 404, `/me/` 404 on the public host, Pages mirror serves `data-page="home"`.
+- [x] `openwiki/` refreshed for the app served at `/` (merged in 41166de)
+- [ ] Refresh the `openwiki/` design-system page after `perf/flip-and-font-preloads` merges (it says four faces are preloaded; now seven, three of them per viewport)
 
 ### Follow-ups (open, optional)
 - [ ] 860px home grid leaves empty third column
@@ -210,7 +212,6 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
 - [x] Roadmap colour profile extended to home, projects, about and me
 - [ ] Contact form with email endpoint (Resend or Nodemailer)
 - [x] CV PDF linked from About and the homepage contact; GitHub contribution grid as a manual count (`51`), API approaches abandoned
-- [ ] DE translation strings — choose tier: (a) Minimal, (b) Partial, (c) Full coverage
 
 ### Brand assets (2026-06-30 → updated 2026-11-07)
 - [x] Favicon from the glass VK logo across browsers and devices (PR #8)
@@ -232,10 +233,9 @@ Branch `feat/redesign-logo-update`; source: the `new-logos/` set (`logo.png` pri
 
 ### Live deployment (2026-06-27)
 - [x] GitHub Pages auto-deploys on push to `main` (live at `vkkatariya.github.io`, CNAME removed); Vercel production auto-deploys `vishal-katariya.com` with preview deployments (Deployment Protection off at the time)
-- [x] Root redirect splash (meta refresh, JS fallback, "ENTER PORTFOLIO" link; since replaced by the in-app intro); Speed Insights and Web Analytics on the live HTML files; minimal `vercel.json` and package.json build script
-- [!] Subpath rewrites — `/projects`, `/about`, `/roadmap` 404 on Vercel (Hobby plan limitation)
-- [!] Custom preview domain `vishalkatariya.dev` — redirect loop on Hobby plan
-- [~] `vishalkatariya.dev` — registrar-level 308 to www (separate DNS issue)
+- [x] Root redirect splash (meta refresh, JS fallback, "ENTER PORTFOLIO" link; replaced by the in-app intro, then removed entirely 2026-12-07); Speed Insights and Web Analytics on the live HTML files; minimal `vercel.json` and package.json build script
+- [x] Subpath rewrites are moot: the app is one document at `/` with `#section` navigation, and old paths redirect through `vercel.json`
+- [x] `vishalkatariya.dev` is not used (see `docs/design-dual-deployment.md`); the site lives on the apex `vishal-katariya.com`
 
 ---
 
@@ -249,14 +249,13 @@ Branch `feat/redesign-logo-update`; source: the `new-logos/` set (`logo.png` pri
 - [ ] `pnpm create svelte@latest web` — Svelte 5 + TS + ESLint + Prettier + Vitest
 - [ ] Install `@sveltejs/adapter-static`, configure `svelte.config.js`
 - [ ] `tsconfig.json` — strict mode, noImplicitAny, strictNullChecks, noUncheckedIndexedAccess
-- [ ] Design tokens: `src/lib/styles/tokens.css` — `--w`, `--w30`, `--w60`, `--green`, `--blue`, `--acc`, `--font-ndot`, `--bg` + light-mode overrides
-- [ ] Google Fonts import in `+layout.svelte`: Cormorant Garamond + Space Grotesk + Outfit + DM Mono (preconnect + display=swap)
-- [ ] `@font-face` for Ndot (NDOT55Caps.woff2) — copy from `assets/fonts/` to `static/fonts/`
+- [ ] Design tokens: `src/lib/styles/tokens.css` — `--w`, `--w30`, `--w60`, `--green`, `--blue`, `--acc`, `--bg` + light-mode overrides
+- [ ] Self-hosted fonts: copy `assets/fonts/` to `static/fonts/` and port the inlined `@font-face` rules and preloads (no Google Fonts, no Ndot)
 - [ ] `src/app.css` — global reset, dot-matrix body bg, CSS variables, base typography
-- [ ] `src/lib/styles/glass.css` — extract `.glass` and `.liquid-glass` from portfolio-combined.html
+- [ ] `src/lib/styles/glass.css` — extract `.glass` and `.liquid-glass` from `index.html`
 
 ### 1b — Layout + shared components
-- [ ] `src/routes/+layout.svelte` — 3-pill glass topbar (port from portfolio-combined.html)
+- [ ] `src/routes/+layout.svelte` — 3-pill glass topbar (port from `index.html`)
 - [ ] `src/lib/components/PillTopbar.svelte` — props: `currentRoute`, `available`; active state via store
 - [ ] `src/lib/components/NavLink.svelte` — single nav link with hover/active states
 - [ ] `src/lib/components/WidgetGrid.svelte` — CSS grid container
@@ -325,37 +324,19 @@ Branch `feat/redesign-logo-update`; source: the `new-logos/` set (`logo.png` pri
 - [ ] Deployed to `/v2` subpath on Vercel, accessible for 1 week parity testing
 
 ### 1f — Cutover
-- [ ] Day 0: Deploy SvelteKit to apex `vishalkatariya.dev/v2/*`
+- [ ] Day 0: Deploy SvelteKit to `vishal-katariya.com/v2/*`
 - [ ] Days 1-7: User reviews daily, reports regressions
 - [ ] Day 7: Flip Vercel config to serve SvelteKit from apex
 - [ ] Day 7+30: Keep old HTML archived in `archive/`
-- [ ] Day 37: Delete old `portfolio-combined.html` from repo
+- [ ] Day 37: Delete old `index.html` from repo
 
-### 1g — Site opening latency optimization (deferred per user)
-**Goal:** cold load <200ms (currently ~400ms).
-**Priority:** 1) Eliminate meta refresh redirect (save 200-300ms) 2) Cache-Control on HTML 3) preconnect/dns-prefetch 4) Minify HTML 5) Lazy-load SVG icons 6) Extract/minify CSS.
-**Decisions needed:** Option A (move HTML to root) vs Option B (Vercel rewrites); update cadence; URL pattern change OK?
+### 1g — Site opening latency
+Done: see the Performance section above (splash and redirect removed, cache headers, self-hosted fonts, flip board without forced layouts).
 
 ---
 
 ## Phase 2 — Public Routes
-
-### 2a — Homepage (`/`)
-- [ ] Port widget grid from portfolio-v4.html
-- [ ] Add career timeline
-- [ ] Add "now" widget
-
-### 2b — Projects (`/projects`)
-- [ ] Port project cards from projects.html
-- [ ] Cards link to standalone apps (studio, buddy, TypeShift, orlon-bot, etc.)
-
-### 2c — Roadmap (`/roadmap`)
-- [ ] Port cs-roadmap.html as real route with clean topbar morph
-- [ ] Self-contained RoadmapPage component
-- [ ] Link from topbar and homepage widget
-
-### 2d — About (`/about`)
-- [ ] Port about.html content (bio, h_da education, skills, 4 languages, interests, contact)
+Covered by Phase 1d (the routes are ported there in order); the old per-page prototype files this list named no longer exist.
 
 ---
 
@@ -379,11 +360,10 @@ Or bind upstream to Tailscale IP: `python3 -m http.server 8900 --bind "$(tailsca
 ---
 
 ## Phase 4 — Deploy
-- [ ] Vercel project connected to `vkkatariya/vkkatariya.github.io` — public routes only
-- [ ] Custom domain: `vishalkatariya.dev`
+- [x] Vercel project connected to `vkkatariya/vkkatariya.github.io` (apex `vishal-katariya.com` is canonical; `www` redirects to it)
+- [x] GitHub Pages mirror deployed by `pages.yml`, smoke-tested after each deploy
 - [ ] Private `/me/*` served from athena via Tailscale MagicDNS (`auxois-wyrm.ts.net`)
-- [ ] GitHub Pages mirror configured (optional)
-- [ ] Smoke test all public routes
+- [ ] Smoke test the SvelteKit routes once Phase 1 exists
 
 ---
 

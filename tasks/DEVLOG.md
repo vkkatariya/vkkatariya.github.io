@@ -4,6 +4,21 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — perf/flip-and-font-preloads · flip board without forced layouts, font preloads per viewport
+
+**Mode:** Builder
+**Did:**
+- Checked the PageSpeed Insights report (mobile 96, desktop 100) against the code and measured it locally (Lighthouse 13.7 in a scratch folder, brotli server, 5 runs; Playwright at 4x CPU reading Chrome's layout counters). The 4.5 s mobile Speed Index does not reproduce (1.1 s locally, 1.9 s on the live site) and removing the flip-board autoplay moves it by 3%; the layout cost and the preload findings do reproduce.
+- Flip board (`pz-js`): each cell change restarted its CSS animation by removing the `go` class, reading `offsetWidth` and adding it back (about 210 forced layouts per play). `flipOnce(cell)` now starts a Web Animation with the same keyframes and 120 ms duration; the `go` class, `@keyframes flip` and the animationend handlers are gone. Layouts in the first 4 s after load: 232 to 22 (desktop), 236 to 34 (phone), layout time 324 to 108 ms and 440 to 154 ms at 4x CPU. The computed `clip-path` is identical to the old CSS at five points of the animation.
+- Font preloads: at 560 px and below Syne and the Cormorant initials were preloaded but never drawn, while DM Mono 400 and 500 and JetBrains Mono were found late through the CSS. Syne and Cormorant now carry `media="(min-width:561px)"`; DM Mono 400/500 and JetBrains Mono are preloaded everywhere. Mobile LCP (simulated) 2927 to 2777 ms, score 95 to 96 on five runs; desktop stays 100.
+- `tasks/todo.md` cleaned up on the owner's word: real-phone scroll test and apex-as-primary-domain marked done (owner confirmed 2026-12-07), the blur-count item closed, the OpenWiki refresh item marked done with a new item for the design-system page, and stale entries removed or rewritten (the Ndot branch, the skill-row status-colour decision, the DE translation tier, the `vishalkatariya.dev` items, Phase 1g latency, the Phase 2 list that named deleted prototype files, and Google Fonts / `portfolio-combined.html` references in the SvelteKit plan).
+- Tests: `tests/e2e/font-preload.spec.js` (the preloaded files at 390 and 1440 px equal the files the first screen loads) and a flip-board spec that bounds layouts per tap; both watched failing first.
+
+**State:** branch `perf/flip-and-font-preloads` off `dev`, PR into `dev`; lint, unit and the full e2e suite green; 30 of 30 screenshot views identical.
+**Decided:** only the two strong candidates were done. Not done: the first-route replay of the page fade (no measurable effect, cleanup only), a Home-only document (about 45 KiB less before first paint, estimated), `immutable` logo caching (unversioned names), build-time minification (no build step).
+**Blocked / Next:** merge on the owner's word; run PSI three times after the deploy and compare medians; real-phone check still open.
+**Modified:** `index.html`, `tests/e2e/font-preload.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — docs/openwiki-refresh-2 · OpenWiki refreshed for the app at /
 
 **Mode:** Execution
