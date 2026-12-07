@@ -4362,7 +4362,9 @@ root.VKWebAudio=createWebAudioSynth();
       <div class="pi-sub">Personal finance tracker</div>
       <div class="pi-tags">
         <span class="pi-tag">SvelteKit</span>
-        <span class="pi-tag">PostgreSQL</span>
+        <span class="pi-tag">Fastify</span>
+        <span class="pi-tag">Postgres</span>
+        <span class="pi-tag">Drizzle</span>
         <span class="pi-tag">Chart.js</span>
       </div>
       <div class="pi-status"><span class="status-badge v-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Prototype complete</div>
@@ -6481,7 +6483,6 @@ root.VKWebAudio=createWebAudioSynth();
     var session = {
       filters: function () { return SEARCH_FILTERS.slice(); },
       filter: function () { return filter; },
-      totalIndexed: function () { return docs.length; },
       setFilter: function (next) {
         filter = validFilters.indexOf(next) > -1 ? next : 'all';
         return filter;
@@ -6549,7 +6550,6 @@ root.VKWebAudio=createWebAudioSynth();
         activeIndex = idx;
         return { activeIndex: activeIndex, item: flat[activeIndex] };
       },
-      getActive: function () { return activeIndex > -1 ? flat[activeIndex] : null; },
       pick: function (idxOpt) {
         var idx = idxOpt != null ? idxOpt : activeIndex;
         var doc = flat[idx] || null;
@@ -6725,12 +6725,13 @@ root.VKWebAudio=createWebAudioSynth();
         var idx = -1;
         for (var i = stack.length - 1; i >= 0; i--) { if (stack[i].id === id) { idx = i; break; } }
         if (idx === -1) return null;
+        var isTop = idx === stack.length - 1;
         var removed = stack.splice(idx, 1)[0];
         var spec = removed.spec;
         setSurfaceOpen(spec, false);
         if (stack.length === 0) onLockChange(false);
         if (removed.onClose && removed.onClose !== spec.onClose) removed.onClose();
-        if (removed.opener && isAttached(removed.opener) && spec.restoreFocus !== false) focusEl(removed.opener);
+        if (isTop && removed.opener && isAttached(removed.opener) && spec.restoreFocus !== false) focusEl(removed.opener);
         return removed.opener;
       },
       closeTop: function () {
@@ -6745,7 +6746,6 @@ root.VKWebAudio=createWebAudioSynth();
       },
       topId: function () { return stack.length ? stack[stack.length - 1].id : null; },
       isOpen: function (id) { return stack.some(function (item) { return item.id === id; }); },
-      size: function () { return stack.length; },
       isBlockingShortcuts: function () {
         if (!stack.length) return false;
         return !!stack[stack.length - 1].spec.blocksLowerShortcuts;
@@ -6753,15 +6753,15 @@ root.VKWebAudio=createWebAudioSynth();
       addShortcut: function (shortcut) { shortcuts.push(shortcut); return mgr; },
       handleKeydown: function (e) {
         var top = stack.length ? stack[stack.length - 1] : null;
-        if (top && top.spec.blocksLowerShortcuts) {
-          if (top.spec.onKeydown) return !!top.spec.onKeydown(e, top);
-          return false;
-        }
-        for (var s = 0; s < shortcuts.length; s++) {
-          if (shortcuts[s].match(e, mgr)) {
-            if (e.preventDefault) e.preventDefault();
-            shortcuts[s].run(e, mgr);
-            return true;
+        var blocking = !!(top && top.spec.blocksLowerShortcuts);
+        if (blocking && top.spec.onKeydown && top.spec.onKeydown(e, top)) return true;
+        if (!blocking) {
+          for (var s = 0; s < shortcuts.length; s++) {
+            if (shortcuts[s].match(e, mgr)) {
+              if (e.preventDefault) e.preventDefault();
+              shortcuts[s].run(e, mgr);
+              return true;
+            }
           }
         }
         if (!top) return false;
@@ -7368,7 +7368,6 @@ var CAREERS = [
       PUBLIC_PAGES: PUBLIC_PAGES,
       PROJECTS: PROJECTS,
       cleanText: cleanText,
-      formatProjectNum: formatProjectNum,
       buildDocs: buildCatalogDocs
     },
     Roadmap: {
@@ -7914,12 +7913,17 @@ observeAnimElements();
 /* === shared SPA helpers === */
 const CAT = window.VKCore.Catalog;
 
-// Keep DOM project counters synced with Catalog.PROJECTS as single source of truth.
+// Keep DOM project counters and index tags synced with Catalog.PROJECTS as single source of truth.
 CAT.PROJECTS.forEach(p => {
   const cs = document.querySelector('#' + p.id + ' .cs-number');
   if (cs) cs.textContent = p.num;
-  const pi = document.querySelector('#pg-projects .pi[data-scroll="' + p.id + '"] .pi-num');
-  if (pi) pi.textContent = p.num;
+  const pi = document.querySelector('#pg-projects .pi[data-scroll="' + p.id + '"]');
+  if (pi) {
+    const num = pi.querySelector('.pi-num');
+    if (num) num.textContent = p.num;
+    const tags = pi.querySelector('.pi-tags');
+    if (tags) tags.innerHTML = p.tags.map(t => '<span class="pi-tag">' + window.VKCore.esc(t) + '</span>').join('');
+  }
 });
 
 const nav = window.VKCore.createNavigation({
@@ -8115,8 +8119,6 @@ document.addEventListener('click', (e) => {
         }
       }
     });
-    const docs = session.query('', 'all').flat; // wire runtime callbacks cleanly
-    void docs;
     return session;
   }
 
@@ -8149,11 +8151,11 @@ document.addEventListener('click', (e) => {
     let h = '';
     if (view.groups.length) {
       view.groups.forEach(grp => {
-        h += '<div class="sx-grp"' + (grp.page ? ' data-pg="' + grp.page + '"' : '') + '>' + grp.label + '</div>';
+        h += '<div class="sx-grp"' + (grp.page ? ' data-pg="' + esc(grp.page) + '"' : '') + '>' + esc(grp.label) + '</div>';
         grp.items.forEach(it => {
           const meta = it.metaLabels.map(m => '<span>' + esc(m) + '</span>').join('');
-          h += '<div class="sx-item hue-' + esc(it.hue) + '" data-pg="' + esc(it.page) + '" role="option" id="' + it.id + '" data-i="' + it.flatIndex + '" aria-selected="false">' +
-            '<span class="sx-ri"><svg aria-hidden="true"><use href="#' + it.icon + '"/></svg></span>' +
+          h += '<div class="sx-item hue-' + esc(it.hue) + '" data-pg="' + esc(it.page) + '" role="option" id="' + esc(it.id) + '" data-i="' + it.flatIndex + '" aria-selected="false">' +
+            '<span class="sx-ri"><svg aria-hidden="true"><use href="#' + esc(it.icon) + '"/></svg></span>' +
             '<span><div class="sx-rt">' + it.titleHtml + '</div>' + (it.snippetHtml ? '<div class="sx-rx">' + it.snippetHtml + '</div>' : '') + '<div class="sx-rm">' + meta + '</div></span></div>';
         });
       });
@@ -8391,7 +8393,7 @@ var spots={1:[[5,5]],2:[[2,2],[8,8]],3:[[2,2],[5,5],[8,8]],4:[[2,2],[8,2],[2,8],
 var cnt=$('pz-proj-count');if(cnt)cnt.textContent=CAT.PROJECTS.length+' projects shipped';
 function face(n){$('pz-die').innerHTML=dots(11,11,6,function(x,y){if(spots[n].some(function(p){return Math.abs(x-p[0])+Math.abs(y-p[1])<=1}))return L;if((x===0||x===10||y===0||y===10)&&!((x===0||x===10)&&(y===0||y===10)))return W;return null})}
 var go=$('pz-open'),rollBtn=$('pz-roll');
-function pauseRoll(){clearTimeout(rollTimer);rollTimer=0;rollBtn.classList.remove('roll');dice.cancel()}
+function pauseRoll(){clearTimeout(rollTimer);rollTimer=0;rollBtn.classList.remove('roll');dice.cancel();var st=dice.getState();go.disabled=!st.selected;go.textContent=st.selected?st.selected.indexTitle+' →':'tap the die'}
 if(WH)WH.register('dice',{interactive:false,pause:pauseRoll});
 rollBtn.addEventListener('click',function(){var started=dice.startRoll();if(!started)return;
 go.disabled=true;go.textContent='rolling…';

@@ -133,8 +133,18 @@ describe('Deep Navigation and Overlay Manager (Pass 3)', () => {
       assert.equal(opener.focused, 0);
       assert.deepEqual(locks, [true, false]);
 
-      // Attached opener IS restored
+      // Attached opener IS restored when closing top overlay; closing non-top does not steal focus
       opener.attached = true;
+      mgr.open('modal', opener);
+      const topOpener = fakeEl('topOpener');
+      const topSurface = fakeEl('topSurface');
+      mgr.register('topSurface', { el: topSurface });
+      mgr.open('topSurface', topOpener);
+      mgr.close('modal');
+      assert.equal(opener.focused, 0);
+      mgr.close('topSurface');
+      assert.equal(topOpener.focused, 1);
+
       mgr.open('modal', opener);
       mgr.handleKeydown({ key: 'Escape', preventDefault() {} });
       assert.equal(opener.focused, 1);
@@ -170,6 +180,12 @@ describe('Deep Navigation and Overlay Manager (Pass 3)', () => {
 
       mgr.handleKeydown({ key: 'k', ctrlKey: true, preventDefault() {} });
       assert.equal(openedSearch, 1);
+
+      // Blocking overlay without custom Escape handler still closes on Escape
+      mgr.register('escBlocker', { blocksLowerShortcuts: true });
+      mgr.open('escBlocker', null);
+      mgr.handleKeydown({ key: 'Escape', preventDefault() {} });
+      assert.equal(mgr.topId(), null);
     });
   });
 });

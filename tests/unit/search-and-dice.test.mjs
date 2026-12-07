@@ -109,5 +109,6 @@ describe('Catalog, SearchSession, and ProjectDice (Pass 3)', () => {
     assert.notEqual(second.index, first.index);
     dice.cancel();
     assert.equal(dice.getState().busy, false);
+    assert.equal(dice.getState().selected.id, first.project.id);
   });
 });

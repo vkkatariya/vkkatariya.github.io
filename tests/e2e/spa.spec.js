@@ -51,11 +51,11 @@ test.describe('SPA navigation', () => {
     // Reset to home first (test #44 may have left us on roadmap with nav-links hidden)
     await goToPage(page, 'home');
     await expect(page.locator('#pg-home')).toHaveClass(/active/);
-    // Use showPage directly — once on roadmap the nav links are visibility:hidden
+    // Navigate via VKNav — once on roadmap the nav links are visibility:hidden
     // and Playwright clicks on hidden links timeout inconsistently (test flake root cause)
     await goToPage(page, 'roadmap');
     await expect(page.locator('#shared-nav')).toHaveClass(/nav-hidden/);
-    // nav-links are visibility:hidden while roadmap is active; call showPage directly
+    // nav-links are visibility:hidden while roadmap is active; call goToPage directly
     await goToPage(page, 'home');
     // Wait for the page transition to complete (pg-home gets .active + page-visible)
     await expect(page.locator('#pg-home')).toHaveClass(/active/);

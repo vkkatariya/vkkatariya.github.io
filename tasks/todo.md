@@ -15,7 +15,7 @@
 ## Phase 0 — HTML Prototypes (in progress)
 
 ### Architecture pass 3 (2026-12-07)
-Branch `refactor/architecture-pass-3` off `dev` (`9ce052a`, merged `origin/dev` `479be47` after PR #71 removed the intro); source: `/tmp/architecture-review-20261207-124936.html` (all 5 candidates).
+Branch `refactor/architecture-pass-3` off `dev` (`9ce052a`, merged `origin/dev` `479be47` after PR #71 removed the intro); all 5 architecture deepening candidates.
 
 - [x] 1. Deepen `Overlay` (`createOverlayManager` in `#vk-core`): unify `#modal-overlay` and `#sxOv` behind one adapter seam (symmetric Tab wrap, attached-opener focus restoration, `inert`, shortcut gating, single global keydown handler)
 - [x] 2. Deepen `Navigation` (`createNavigation` in `#vk-core`): absorb initial/unknown hash resolution, `syncHash`, scroll-target top-scroll suppression, single subscriber seam (drop `vk-route` CustomEvent and leaked `showPage`)
