@@ -7,6 +7,7 @@ async function open(page) {
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(SPA);
   await expect(page.locator('#pg-home')).toHaveClass(/active/);
+  await page.evaluate(() => document.fonts.ready); // a font swap moves the board; measure only after it
   await settled(page);
   return errors;
 }
@@ -63,15 +64,16 @@ test.describe('playful home widgets', () => {
     expect(await pieceX(page)).toBe(2);
     await page.locator('#pz-tet [data-act="rot"]').click();
     expect((await tet(page).getAttribute('data-piece'))?.endsWith(',1')).toBe(true); // upright: one column wide
-    const box = await tet(page).boundingBox();
-    if (!box) throw new Error('no board');
-    const cx = box.x + box.width / 2, cy = box.y + 40;
+    // aim at the board only once the canvas really is under that point (the layout can still shift on a slow runner)
+    const aim = async () => { await page.locator('#pz-tet').evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'center' })); const box = await tet(page).boundingBox(); if (!box) throw new Error('no board'); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; };
+    await expect.poll(async () => { const p = await aim(); return page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.id, [p.x, p.y]); }, { message: 'the board is under the pointer' }).toBe('pz-tet-cv');
+    const { x: cx, y: cy } = await aim();
     const x0 = await pieceX(page);
     await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 60, cy, { steps: 8 }); await page.mouse.up();
     expect(await pieceX(page)).toBeGreaterThan(x0);
-    await tet(page).focus();
-    for (let i = 0; i < 20 && (await tet(page).getAttribute('data-state')) === 'playing'; i++) await page.keyboard.press(' ');
+    for (let i = 0; i < 40 && (await tet(page).getAttribute('data-state')) === 'playing'; i++) { await tet(page).focus(); await page.keyboard.press(' '); } // hard drops until the stack reaches the top
     await expect(tet(page)).toHaveAttribute('data-state', 'over');
+    await tet(page).focus();
     await page.keyboard.press('Enter');
     await expect(tet(page)).toHaveAttribute('data-state', 'playing');
   });
