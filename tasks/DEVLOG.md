@@ -4,6 +4,22 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Antigravity — refactor/architecture-pass-3 · deepen Overlay, Navigation, Catalog/Search, Playable Widgets, Appearance & Preference Store
+
+**Mode:** Mixed (Analytical + Builder + Execution)
+**Did:**
+- Audited post-PR #69 codebase (`index.html`, `GLOSSARY.md`, `tests/`), identified 5 deepening candidates across core modules, implemented all 5 on `refactor/architecture-pass-3` off `dev`, merged `origin/dev` (`479be47`, PR #71 font diet + intro overlay removal), and applied PR #72 code/security review fixes (`pauseRoll` button reset, `#pg-projects` `.pi-tags` Catalog sync, `OverlayManager` non-top focus guard + `Escape`/`Tab` on blocking overlays, `SearchSession` render escaping, dead export/query cleanup):
+  - **1 · Overlay (`createOverlayManager`):** Replaced `createOverlayStack` and duplicated modal/search keydown + focus handlers; `#modal-overlay` and `#sxOv` share one stack, scroll lock, symmetric `Tab`/`Shift+Tab` trap (catching out-of-box focus forward and back), `document.contains(opener)` check, and lower-shortcut gating (`blocksLowerShortcuts`).
+  - **2 · Navigation (`createNavigation`):** Absorbed initial/unknown hash resolution, automatic `scrollTop: false` when `scrollTo` is supplied, `hashchange`/`syncHash`, and subscriber fan-out into `#vk-core`; removed duplicate `CustomEvent('vk-route')` channel and wrapped main `<script>` in an IIFE (exposing `VKNav`, `VKOverlay`, `VKWidgets` instead of leaking `showPage`/`TOPICS`/`openModal`).
+  - **3 · Catalog & Search (`createSearchSession`):** Fixed `01 / 04`..`04 / 04` case study numbering and stale `Portfolio Website` / `Finance Buddy` tag drift in `index.html` + `Catalog.PROJECTS` (syncing DOM counters from `Catalog`), and collapsed 13 low-level `SearchEngine` helpers behind one `createSearchSession` interface owning indexing, group caps, highlights, cursor wrap, and recents.
+  - **4 · Playable Widgets & Dice (`createWidgetHost`, `createProjectDice`, `createBlocksDragTracker`):** Unified all 6 Home widgets (`Live Clock`, `Flip Board`, `Blocks`, `Pong`, `Eyes`, `Project Dice`) so timers/motion pause off-Home or when hidden and canvases redraw through `VKAppearance.subscribe`; moved Dice lock state and Blocks pointer-drag geometry into tested `#vk-core` modules.
+  - **5 · Appearance & Preference Store:** Replaced `Appearance.watchGlass` with a unified `subscribe` seam notifying theme icon, `#home-glass`, and widgets (deleting `MutationObserver` + 60ms delay in `mountCanvasHost`); dropped intro flags when reconciling PR #71.
+- Replaced shallow unit tests with interface-level Node tests (`tests/unit/`), updated E2E `support.js` / `spa.spec.js` alongside PR #71's `index.spec.js` and `playful-widgets.spec.js`, and updated `GLOSSARY.md`.
+
+**State:** Clean merge with `origin/dev` (`479be47`) plus review-fix pass on `refactor/architecture-pass-3`; verified `lint:html`, `test:unit`, and targeted/full Playwright specs ahead of merge to `dev`.
+**Decided:** Exposed intentional globals `VKNav`, `VKOverlay`, `VKWidgets` alongside `VKPrefs`/`VKAppearance`/`VKCore`/`VKSound`; kept Home's featured quartet (`01 / 04`..`04 / 04`) distinct from the 8-project catalog (`01 / 08`..`08 / 08`).
+**Blocked / Next:** Merge PR #72 into `dev`, then leave release PR #70 (`dev` -> `main`) for the owner.
+**Modified:** `GLOSSARY.md`, `index.html`, `tasks/DEVLOG.md`, `tasks/todo.md`, `tests/e2e/spa.spec.js`, `tests/e2e/support.js`, `tests/unit/appearance.test.mjs`, `tests/unit/coordinator.test.mjs`, `tests/unit/games.test.mjs`, `tests/unit/search-and-dice.test.mjs`
 ## [2026-12-07] Claude Code (cloud) — perf/font-diet · intro removed, the site opens straight on Home
 
 **Mode:** Builder
