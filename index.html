@@ -183,7 +183,6 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 <style>
 /* === portfolio-v4 base + 3-pill topbar === */
 
-
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 /* === design-system tokens (source: tasks/germany-tax-map.html lines 9-59) ===
@@ -459,7 +458,6 @@ html.light body::before {
 .tbtn.nav-profile:hover { transform: scale(1.07); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent); }
 .nav-profile-mark { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; }
 
-
 @media (max-width: 1100px) { .tbtn.srch kbd { display: none; } }
 @media (max-width: 1000px) {
   .links a { padding: 10px 12px; }
@@ -493,11 +491,6 @@ html.light body::before {
   width: 40px; height: 40px; border-radius: 8px; object-fit: cover; opacity: .45; margin-bottom: 4px;
 }
 
-/* ── About photo mark ── */
-.about-photo-mark {
-  width: 28px; height: 28px; border-radius: 8px; object-fit: cover; opacity: .65;
-}
-
 /* ── NAME WORDMARK — full name wordmark ── */
 .wm-cap {
   font-family: 'DM Mono','DM Mono Fallback', monospace;
@@ -517,7 +510,6 @@ html.light body::before {
   font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif;
   font-weight: 800; color: var(--w);
 }
-.hn-gap { display: inline-block; width: .18em; }
 
 /* ── main no longer needs huge top padding — hero handles it ── */
 main {
@@ -543,7 +535,6 @@ main {
 .s12 { grid-column: span 1; grid-row: span 2; }
 .s22 { grid-column: span 2; grid-row: span 2; }
 .s32 { grid-column: span 3; grid-row: span 2; }
-.s41 { grid-column: span 4; grid-row: span 1; }
 
 /* ══════════════════════════════════════════
    BASE WIDGET — neomorphic dark surface
@@ -582,23 +573,6 @@ main {
   flex-shrink: 0;
 }
 
-.lbl-inv {
-  font-family: var(--font-ndot);
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: rgba(8,8,8,.3);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-  display: flex; align-items: center; gap: 5px;
-}
-.lbl-inv::before {
-  content: '';
-  width: 4px; height: 4px;
-  border-radius: 50%;
-  background: rgba(8,8,8,.3);
-  flex-shrink: 0;
-}
-
 .sub {
   font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 11px; letter-spacing: 0.4px;
@@ -623,7 +597,6 @@ main {
   background: var(--w06);
 }
 
-
 /* ── tag chip ── */
 .chip {
   display: inline-block;
@@ -634,15 +607,6 @@ main {
   font-size: 11px; letter-spacing: 0.4px;
   color: var(--w60);
   letter-spacing: .3px;
-}
-.chip-inv {
-  display: inline-block;
-  padding: 3px 8px;
-  border: 1px solid rgba(8,8,8,.2);
-  border-radius: 5px;
-  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
-  font-size: 11px; letter-spacing: 0.4px;
-  color: rgba(8,8,8,.45);
 }
 
 @keyframes grow {
@@ -708,33 +672,6 @@ main {
 .cc.l2 { background: rgba(255,255,255,.30); }
 .cc.l3 { background: rgba(255,255,255,.55); }
 .cc.l4 { background: rgba(255,255,255,.88); }
-
-/* ══════════════════════════════════════════
-   NEO RING (neomorphic progress ring)
-══════════════════════════════════════════ */
-.ring-wrap {
-  position: relative;
-  width: 78px; height: 78px;
-  flex-shrink: 0;
-}
-.ring-wrap svg { transform: rotate(-90deg); }
-.ring-bg { fill: none; stroke: rgba(255,255,255,.05); stroke-width: 5; }
-.ring-fill { fill: none; stroke-width: 5; stroke-linecap: round; }
-.ring-inner {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-}
-.ring-val {
-  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
-  font-size: 16px; font-weight: 500;
-  line-height: 1;
-}
-.ring-unit {
-  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
-  font-size: 11px; color: var(--w60);
-  letter-spacing: 1px;
-}
 
 /* ══════════════════════════════════════════
    PROJECT CARD WIDE
@@ -858,7 +795,6 @@ main {
 /* ── Tablet: 3-column grid ── */
 @media (max-width: 860px) {
   .hero { min-height: 80vh; }
-  .hero-name { letter-spacing: -3px; }
 
   main {
     padding: 32px 16px 100px;
@@ -876,7 +812,6 @@ main {
   .s12 { grid-column: span 1; grid-row: span 2; }
   .s11 { grid-column: span 1; grid-row: span 1; }
   .s32 { grid-column: span 2; grid-row: span 2; }
-  .s41 { grid-column: span 3; grid-row: span 1; }
 
   .proj-title { font-size: 19px; }
 
@@ -898,7 +833,6 @@ main {
 /* ── Mobile: 2-column iPhone widget grid ── */
 @media (max-width: 560px) {
   .hero { min-height: 75vh; padding: 70px 16px 0; }
-  .hero-role { font-size: 10px; letter-spacing: 1.5px; gap: 8px 10px; }
 
   /* ── Homepage: identity-first hero layout ── */
   #home-identity { order: -1 !important; grid-row: span 2 !important; }
@@ -925,7 +859,6 @@ main {
   .s12 { grid-column: span 1; grid-row: span 2; }
   .s11 { grid-column: span 1; grid-row: span 1; }
   .s32 { grid-column: span 2; grid-row: span 2; }
-  .s41 { grid-column: span 2; grid-row: span 1; }
 
   /* Identity widget — tighter */
   .w .proj-title { font-size: 16px; }
@@ -966,7 +899,7 @@ main {
 /* ── Very small phones ── */
 @media (max-width: 380px) {
   .grid { grid-template-columns: 1fr; grid-auto-rows: minmax(148px, auto); gap: 9px; }
-  .s22, .s21, .s12, .s11, .s32, .s41 { grid-column: span 1; grid-row: span 1; }
+  .s22, .s21, .s12, .s11, .s32 { grid-column: span 1; grid-row: span 1; }
   .w { padding: 14px; }
 }
 
@@ -1004,30 +937,18 @@ footer {
 :not(.wlbl-row)>.ico{margin-right:6px}
 .ico svg{display:block}
 @keyframes ico-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes ico-spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes ico-pulse-glow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,255,255,.15))}50%{filter:drop-shadow(0 0 12px rgba(255,255,255,.45))}}
-@keyframes ico-blink-led{0%,85%,100%{opacity:1}92%{opacity:.12}}
+
 @keyframes ico-throb{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-@keyframes ico-draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-@keyframes ico-wander{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+
 .ico-float{animation:ico-float 3.6s ease-in-out infinite}
 .ico-float2{animation:ico-float 3.6s ease-in-out infinite .9s}
-.ico-spin{animation:ico-spin-slow 9s linear infinite}
-.ico-pulse{animation:ico-pulse-glow 2.8s ease-in-out infinite}
-.ico-blink{animation:ico-blink-led 3s ease-in-out infinite}
-.ico-blink2{animation:ico-blink-led 3s ease-in-out infinite .7s}
-.ico-blink3{animation:ico-blink-led 3s ease-in-out infinite 1.4s}
+
 .ico-throb{animation:ico-throb 2s ease-in-out infinite}
-.ico-wander{animation:ico-wander 4s ease-in-out infinite}
+
 /* decorative icon transforms inside Home backdrop-filter cards trigger compositor mask flicker on macOS Chromium */
 #pg-home :is(.ico-float,.ico-float2,.ico-throb){animation:none}
 /* label row with icon */
 .wlbl-row{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px;letter-spacing:3px;color:var(--w60);text-transform:uppercase;margin-bottom:10px}
-/* social icon links in footer */
-.soc{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--w60);transition:color .24s cubic-bezier(.2,.7,.2,1);font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:11px;letter-spacing:1px}
-.soc:hover{color:var(--w)}
-.soc svg{transition:transform .24s cubic-bezier(.2,.7,.2,1)}
-.soc:hover svg{transform:scale(1.2)}
 
 /* ══════════════════════════════════════════
    TIMELINE — homepage center-spine alternating layout
@@ -1125,31 +1046,7 @@ footer {
 /* ══════════════════════════════════════════
    ABOUT + CONTACT SECTION
 ══════════════════════════════════════════ */
-.about-section{
-  margin-top:56px;padding-top:40px;
-  border-top:1px solid var(--w06);
-  background:var(--bg2);
-  border-radius:20px;
-  border:1px solid var(--w10);
-  box-shadow: var(--shadow), inset 0 1px 0 var(--w06);
-  padding:24px 8px 16px;
-}
 
-#pg-home .about-section {
-  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-  backdrop-filter: blur(28px) saturate(1.6);
-  -webkit-backdrop-filter: blur(28px) saturate(1.6);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow);
-}
-
-.about-grid{
-  display:grid;
-  grid-template-columns:1fr 260px;
-  gap:20px;
-  align-items:start;
-  margin-top:16px;
-}
 .about-bio{
   font-size:15px;line-height:1.85;
   color:var(--w60);
@@ -1169,14 +1066,7 @@ footer {
 .cw-icon{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--w06);display:flex;align-items:center;justify-content:center;color:var(--w60);flex-shrink:0}
 .cw-label{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:10px;letter-spacing:2px;color:var(--w60);text-transform:uppercase;margin-bottom:1px}
 .cw-val{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:11px;color:var(--w60)}
-.contact-row{
-  display:flex;align-items:center;gap:10px;
-  font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;
-  font-size: 11px; letter-spacing: 0.4px;color:var(--w60);
-  text-decoration:none;
-  transition:color .24s cubic-bezier(.2,.7,.2,1);
-}
-.contact-row:hover{color:var(--w)}
+
 .loc-label{
   display:inline-flex;align-items:center;gap:6px;
   font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;
@@ -1205,16 +1095,13 @@ footer {
     padding-left:28px;
     padding-bottom:22px;
   }
-  .about-grid{grid-template-columns:1fr}
+  
   .about-contact{width:auto}
 }
-
 
 /* === projects page === */
 
 #pg-projects { font-family: "Syne", sans-serif; }
-
-
 
 /* ── NAV (same as homepage) ── */
 /* ── PAGE HEADER ── */
@@ -1335,10 +1222,6 @@ footer {
   border:1px solid;display:inline-flex;align-items:center;gap:5px;
 }
 .cs-badge::before{content:'';width:4px;height:4px;border-radius:50%}
-.cb-green{border-color:rgba(61,220,132,.25);color:var(--green)}
-.cb-green::before{background:var(--green)}
-.cb-amber{border-color:rgba(255,187,51,.2);color:var(--amber)}
-.cb-amber::before{background:var(--amber)}
 
 /* stats row */
 .cs-stats{
@@ -1375,18 +1258,6 @@ footer {
 }
 .cs-p:last-child{margin-bottom:0}
 .cs-p strong{color:var(--w);font-weight:500}
-
-/* tech stack pills */
-.cs-stack{
-  display:flex;flex-wrap:wrap;gap:6px;
-  margin-top:12px;
-}
-.cs-tech{
-  font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px; letter-spacing: 0.4px;
-  padding:5px 10px;border-radius:5px;
-  background:var(--bg2);border:1px solid var(--w06);
-  color:var(--w60);letter-spacing:.3px;
-}
 
 /* scored skill bars */
 .cs-skills{
@@ -1437,15 +1308,7 @@ footer {
   font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px;letter-spacing:3px;
   color:var(--w60);text-transform:uppercase;margin-bottom:20px;
 }
-.routing-flow, .phase-timeline, .route-flow, .module-pipeline {
-  padding: 20px 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.routing-flow svg, .phase-timeline svg, .route-flow svg, .module-pipeline svg {
-  height: auto;
-}
+
 .bar-chart{display:flex;flex-direction:column;gap:10px}
 .bar-row{display:flex;align-items:center;gap:12px}
 .bar-lbl{
@@ -1471,17 +1334,6 @@ footer {
   font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px; letter-spacing: 0.4px;color:var(--w60);
   width:60px;text-align:right;flex-shrink:0;
 }
-
-/* donut chart (CSS) */
-.donut-wrap{
-  display:flex;align-items:center;gap:32px;
-  padding:24px;
-}
-@media(max-width:500px){.donut-wrap{flex-direction:column}}
-.donut-svg{flex-shrink:0}
-.donut-legend{display:flex;flex-direction:column;gap:10px}
-.dl-item{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px; letter-spacing: 0.4px;color:var(--w60)}
-.dl-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
 
 /* homelab node diagram */
 .node-diagram{
@@ -1575,7 +1427,6 @@ footer {
   .nav-links li:last-child a{border-right:none}
 }
 
-
 /* === about page === */
 
 #pg-about { font-family: "Syne", sans-serif; }
@@ -1646,28 +1497,16 @@ footer {
   position:relative;overflow:hidden;
   box-shadow: var(--shadow);
 }
-.photo-initials{
-  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;
-  font-size:72px;color:var(--w12);letter-spacing:-4px;user-select:none;
-  line-height:1;
-}
+
 .photo-img{
   width:100%;height:100%;object-fit:cover;object-position:top center;
   display:block;
-}
-.photo-placeholder{
-  position:absolute;bottom:0;left:0;right:0;
-  background:linear-gradient(to top,var(--bg3),transparent);
-  font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px;letter-spacing:2px;
-  color:var(--w60);text-align:center;padding:10px 0;
 }
 
 /* bio text */
 .bio{display:flex;flex-direction:column;gap:20px}
 .bio-p{font-size:16px;color:var(--w60);line-height:1.85}
 .bio-p strong{color:var(--w);font-weight:600}
-.bio-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
-.bchip{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px; letter-spacing: 0.4px;padding:4px 10px;border-radius:5px;border:1px solid var(--w12);color:var(--w60);letter-spacing:.3px}
 
 /* ── SECTION WRAPPER ── */
 .section{margin-bottom:72px}
@@ -1746,10 +1585,6 @@ footer {
   margin-top:10px;padding-top:10px;border-top:1px solid var(--w06);
   font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size: 11px; letter-spacing: 0.4px;color:var(--w60);letter-spacing:.3px;line-height:1.6;
 }
-.lang-flag{
-  position:absolute;top:16px;right:18px;
-  font-size:22px;opacity:.25;
-}
 
 /* native lang highlight */
 .lang-card.native{border-color:rgba(61,220,132,.15)}
@@ -1800,7 +1635,6 @@ footer {
   .wrap{padding:120px 16px 100px}
 }
 
-
 /* ══════════════════════════════════════════
    POP-OUT HOVER (Roadmap Page)
    The 4 widget families that already lift via the GLOBAL widget-hover rule
@@ -1835,12 +1669,9 @@ footer {
   transform: translateY(-3px);
 }
 
-
 /* === cs-roadmap page (scoped to #pg-roadmap) === */
 
 #pg-roadmap { font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif; }
-
-
 
 /* ── scroll progress ── */
 #progress-bar {
@@ -1920,7 +1751,6 @@ footer {
   padding: 76px 20px 80px;
 }
 
-
 /* ── pcard ── */
 .pcard {
   padding: 22px; border-radius: 20px; background: var(--bg2);
@@ -1967,15 +1797,12 @@ footer {
   font-size: 11px; letter-spacing: 0.4px; color: var(--w60); letter-spacing: .3px;
 }
 
-
 /* ── stat badges (hero) ── */
 .stat-badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
   border-radius: 20px; font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace; font-size: 11px; letter-spacing: .8px;
 }
 .stat-badge.blue { border: 1px solid rgba(91,156,246,.25); background: rgba(91,156,246,.08); color: var(--blue); }
-.stat-badge.amber { border: 1px solid rgba(255,187,51,.25); background: rgba(255,187,51,.08); color: var(--amber); }
-.stat-badge.green { border: 1px solid rgba(61,220,132,.2); background: rgba(61,220,132,.07); color: var(--green); }
 
 /* ── sec-head ── */
 .sec-head {
@@ -2029,10 +1856,7 @@ footer {
   font-size: clamp(38px, 6vw, 72px); letter-spacing: -2px;
   line-height: 1.05;
 }
-.hero-sub {
-  font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif; font-weight: 400; font-size: 18px;
-  color: var(--w60); line-height: 1.5; max-width: 600px;
-}
+
 .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 
@@ -2235,13 +2059,6 @@ footer {
 html.light .pfoot-type.ai { color: color-mix(in srgb, var(--green) 85%, #000); }
 html.light .pfoot-type.app { color: color-mix(in srgb, var(--blue) 88%, #000); }
 html.light #pg-home .pcard-num { color: var(--w80); }
-/* cs-badge tints: private→blue, open→green, collab→purple, year→acc */
-.cb-blue { border-color: rgba(91,156,246,.25); background: rgba(91,156,246,.08); color: var(--blue); }
-.cb-blue::before { background: var(--blue); }
-.cb-purple { border-color: rgba(167,139,250,.25); background: rgba(167,139,250,.08); color: var(--purple); }
-.cb-purple::before { background: var(--purple); }
-.cb-acc { border-color: rgba(0,212,170,.25); background: rgba(0,212,170,.08); color: var(--acc); }
-.cb-acc::before { background: var(--acc); }
 
 /* ── topic hidden ── */
 .topic-card.hidden { display: none; }
@@ -2486,7 +2303,7 @@ html.light #pg-home .pcard-num { color: var(--w80); }
 @media (max-width: 560px) {
   #pg-roadmap main { padding: 76px 16px 100px; }
   .hero h1 { font-size: clamp(32px, 9vw, 56px); }
-  .hero-sub { font-size: 15px; }
+  
 }
 @media (max-width: 480px) {
   .phases-grid { grid-template-columns: 1fr; }
@@ -2497,7 +2314,6 @@ html.light #pg-home .pcard-num { color: var(--w80); }
   .modal-title { font-size: 22px; }
   .modal-learn-grid { grid-template-columns: 1fr; }
 }
-
 
 /* === SPA shell === */
 
@@ -2526,22 +2342,19 @@ html.light .cc.l2 { background: rgba(0,0,0,.28); }
 html.light .cc.l3 { background: rgba(0,0,0,.45); }
 html.light .cc.l4 { background: rgba(0,0,0,.72); }
 html.light .modal-overlay { background: rgba(255,255,255,.72); backdrop-filter: blur(12px); }
-html.light .modal-card { background: var(--bg2); color: var(--w); border-color: rgba(0,0,0,.08); }
+
 html.light .lbl { background: rgba(0,0,0,.05); color: var(--w60); border-color: rgba(0,0,0,.08); }
 html.light .chip { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.08); color: var(--w60); }
 html.light .pcard { background: var(--bg2); border-color: rgba(0,0,0,.08); }
 html.light .pcard-desc { color: var(--w60); }
 html.light .tl-year { color: var(--w60); }
 html.light .tl-badge { background: rgba(0,0,0,.05); color: var(--w60); }
-html.light .tl-stat { background: var(--bg2); border-color: rgba(0,0,0,.08); }
-html.light .about-section { background: var(--bg2); border: 1px solid rgba(0,0,0,.08); border-radius: 24px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,.08); }
+
 html.light .about-bio { color: var(--w60); }
-html.light .contact-row { background: var(--bg2); border-color: rgba(0,0,0,.08); }
+
 html.light .np { background: var(--w); color: var(--bg); }
 html.light .np-ghost { border-color: rgba(0,0,0,.2); color: var(--w); }
 html.light .np-ghost:hover { background: rgba(0,0,0,.05); }
-html.light .roadmap-hero .np { background: var(--w); color: var(--bg); }
-html.light .roadmap-hero .np:hover { background: var(--w60); }
 
 html.light .w { color: var(--w); }
 html.light .w .sub { color: var(--w60); }
@@ -2575,58 +2388,15 @@ html.light svg.ico [stroke*="rgba(61,220,132"],
 html.light svg.ico [fill*="rgba(61,220,132"] { stroke: var(--green); fill: var(--green); }
 
 /* Standalone .ico-X SVGs (SVG is the root element, not a child of .ico) */
-html.light svg.ico-blink [stroke*="rgba(255,255,255"],
-html.light svg.ico-blink2 [stroke*="rgba(255,255,255"],
-html.light svg.ico-blink3 [stroke*="rgba(255,255,255"],
 html.light svg.ico-float [stroke*="rgba(255,255,255"],
 html.light svg.ico-float2 [stroke*="rgba(255,255,255"],
-html.light svg.ico-pulse [stroke*="rgba(255,255,255"],
-html.light svg.ico-throb [stroke*="rgba(255,255,255"],
-html.light svg.ico-spin [stroke*="rgba(255,255,255"] { stroke: rgba(13,13,15,.25); }
-html.light svg.ico-blink [fill*="rgba(255,255,255"],
-html.light svg.ico-blink2 [fill*="rgba(255,255,255"],
-html.light svg.ico-blink3 [fill*="rgba(255,255,255"],
+html.light svg.ico-throb [stroke*="rgba(255,255,255"] { stroke: rgba(13,13,15,.25); }
 html.light svg.ico-float [fill*="rgba(255,255,255"],
 html.light svg.ico-float2 [fill*="rgba(255,255,255"],
-html.light svg.ico-pulse [fill*="rgba(255,255,255"],
-html.light svg.ico-throb [fill*="rgba(255,255,255"],
-html.light svg.ico-spin [fill*="rgba(255,255,255"] { fill: rgba(13,13,15,.06); }
-html.light svg.ico-spin [stroke="white"] { stroke: rgba(13,13,15,.15); }
-html.light svg.ico-spin [fill="white"] { fill: rgba(13,13,15,.1); }
+html.light svg.ico-throb [fill*="rgba(255,255,255"] { fill: rgba(13,13,15,.06); }
 
 /* Project visualization SVGs — override white-ish connector lines */
-html.light .routing-flow svg [stroke*="rgba(255,255,255"],
-html.light .phase-timeline svg [stroke*="rgba(255,255,255"],
-html.light .route-flow svg [stroke*="rgba(255,255,255"],
-html.light .module-pipeline svg [stroke*="rgba(255,255,255"] { stroke: rgba(13,13,15,.4); }
-html.light .routing-flow svg [fill*="rgba(255,255,255"],
-html.light .phase-timeline svg [fill*="rgba(255,255,255"],
-html.light .route-flow svg [fill*="rgba(255,255,255"],
-html.light .module-pipeline svg [fill*="rgba(255,255,255"] { fill: rgba(13,13,15,.06); }
 
-html.light .ico-blink2,
-html.light .ico-blink3 { filter: brightness(.8); }
-
-html.light .modal-card h2,
-html.light .modal-card p,
-html.light .modal-card .modal-body,
-html.light .modal-card label,
-html.light .modal-card input,
-html.light .modal-card textarea,
-html.light .modal-card select { color: var(--w); }
-html.light .modal-card input,
-html.light .modal-card textarea,
-html.light .modal-card select {
-  background: rgba(0,0,0,.04);
-  border-color: rgba(0,0,0,.08);
-}
-
-html.light .contact-row { color: var(--w60); }
-html.light .contact-row:hover { color: var(--w); }
-
-html.light .roadmap-hero h1,
-html.light .roadmap-hero p,
-html.light .roadmap-hero .sub,
 html.light .phase-card,
 html.light .phase-card h3,
 html.light .phase-card p,
@@ -2635,37 +2405,27 @@ html.light .topic-card h3,
 html.light .topic-card p,
 html.light .career-card,
 html.light .career-card h3,
-html.light .career-card p,
-html.light footer.roadmap-footer,
-html.light footer.roadmap-footer a { color: var(--w); }
+html.light .career-card p { color: var(--w); }
 /* ══════════════════════════════════════════
    GLOBAL WIDGET HOVER EFFECT (All Pages)
 ══════════════════════════════════════════ */
-.widget, .pcard, .skill-group, .lang-card, .lcard, .edu-card, .tl-badge, .card, .panel, .w {
+.widget, .pcard, .skill-group, .lang-card, .edu-card, .tl-badge, .card, .panel, .w {
   transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1) !important;
 }
 /* this rule's !important beats the global reduced-motion reset (specificity), so repeat it here */
 @media (prefers-reduced-motion: reduce) {
-  .widget, .pcard, .skill-group, .lang-card, .lcard, .edu-card, .tl-badge, .card, .panel, .w {
+  .widget, .pcard, .skill-group, .lang-card, .edu-card, .tl-badge, .card, .panel, .w {
     transition-duration: .001ms !important;
   }
 }
 
 /* Cards and panels lift 3px (standard easing). Only Widgets (.w) get the spring + scale, set per page.
    No box-shadow / border-color here: cards carry hue edges and glass tokens that a blanket !important would erase. */
-.widget:hover, .pcard:hover, .skill-group:hover, .lang-card:hover, .lcard:hover, .edu-card:hover, .tl-badge:hover, .card:hover, .panel:hover {
+.widget:hover, .pcard:hover, .skill-group:hover, .lang-card:hover, .edu-card:hover, .tl-badge:hover, .card:hover, .panel:hover {
   transform: translateY(-3px) !important;
 }
 .w:hover {
   transform: translateY(-3px) scale(1.015) !important;
-}
-
-/* Pop-out hover on the homepage bottom block (.about-section) */
-#pg-home .about-section {
-  transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
-}
-#pg-home .about-section:hover {
-  transform: translateY(-3px);
 }
 
 /* Pop-out hover on the small contact widget inside .about-section.
@@ -2747,7 +2507,6 @@ html.light footer.roadmap-footer a { color: var(--w); }
 #pg-home .timeline,
 #pg-projects .pi,
 #pg-projects .vis-wrap,
-#pg-projects .chart-wrap,
 #pg-projects .nd-node,
 #pg-projects .plat,
 #pg-roadmap .phase-card,
@@ -2896,13 +2655,21 @@ html.light #pg-home .pcard[class*="hue-"] svg [fill^="rgba(255,255,255"]:not([st
 /* --- About page widgets: surfaces live in the PHASE 4 · ABOUT block at the end of the stylesheet --- */
 
 /* Make sure chips/badges/text inside glass widgets stay opaque and readable */
-#pg-home .chip, #pg-home .chip-inv,
+#pg-home .chip,
 #pg-projects .pi-tag,
-#pg-roadmap .chip, #pg-roadmap .badge,
-#pg-about .sk, #pg-about .bchip, #pg-about .edu-tag, #pg-about .edu-badge,
-#pg-about .cc-icon, #pg-about .cc-label, #pg-about .cc-val,
-#pg-about .lang-level, #pg-about .lang-note,
-#pg-about .int-icon, #pg-about .int-title, #pg-about .int-desc,
+#pg-roadmap .chip,
+#pg-roadmap .badge,
+#pg-about .sk,
+#pg-about .edu-tag,
+#pg-about .edu-badge,
+#pg-about .cc-icon,
+#pg-about .cc-label,
+#pg-about .cc-val,
+#pg-about .lang-level,
+#pg-about .lang-note,
+#pg-about .int-icon,
+#pg-about .int-title,
+#pg-about .int-desc,
 #pg-about .sg-label {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -2913,18 +2680,15 @@ html.light #pg-home .pcard[class*="hue-"] svg [fill^="rgba(255,255,255"]:not([st
 #pg-about .cc-icon,
 #pg-about .int-icon,
 #pg-roadmap .career-bar-track,
-#pg-projects .bar-track,
-#pg-projects .donut-wrap .donut-legend .dl-dot {
+#pg-projects .bar-track {
   background: rgba(0,0,0,.22);
 }
 html.light #pg-about .cc-icon,
 html.light #pg-about .int-icon,
 html.light #pg-roadmap .career-bar-track,
-html.light #pg-projects .bar-track,
-html.light #pg-projects .donut-wrap .donut-legend .dl-dot {
+html.light #pg-projects .bar-track {
   background: rgba(0,0,0,.08);
 }
-
 
 /* ══════════════════════════════════════════
    SKILLBAR — chart row (reference .crow/.bline/.fill): label | hue bar + DM Mono value
@@ -2946,7 +2710,7 @@ html.light #pg-projects .donut-wrap .donut-legend .dl-dot {
   transform-origin: left center;
   animation: grow 1.4s cubic-bezier(.4,0,.2,1) both;
 }
-.skill-bar-fill.ref { background: var(--bar-ref); }
+
 .skill-bar-value { font-family: var(--data); font-size: 13px; color: var(--w80); font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .skill-bar { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .skill-bar-fill { animation: none; } }
@@ -2993,9 +2757,8 @@ html.light #pg-projects .donut-wrap .donut-legend .dl-dot {
 .status-badge { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
   border: 1px solid currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
 .status-badge svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.status-badge.sm { width: 20px; height: 20px; }
-.status-badge.sm svg { width: 12px; height: 12px; }
-.v-ok { color: var(--green); } .v-near { color: var(--amber); } .v-wrong { color: var(--red); } .v-unv { color: var(--w60); }
+
+.v-ok { color: var(--green); } .v-near { color: var(--amber); }  
 
 /* page header: lab kicker + h2.big-style title + lead */
 #pg-projects .ph-label { font-family: var(--mono); font-size: 13px; letter-spacing: .03em; text-transform: none; color: var(--h); }
@@ -3317,7 +3080,6 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-roadmap .resource-item:hover { transform: translateY(-3px) scale(1.01); }
 @media (prefers-reduced-motion: reduce) { #pg-roadmap .tl-header:hover, #pg-roadmap .resource-item:hover { transform: none; } }
 
-
 /* tree inside the topic modal (reference .tree / .node) */
 .modal .tree, .modal .tree ul { list-style: none; margin: 0; padding: 0; }
 .modal .tree ul { padding-left: 22px; }
@@ -3577,8 +3339,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-home .cc.l2 { background: color-mix(in srgb, var(--pc) 48%, transparent); }
 #pg-home .cc.l3 { background: color-mix(in srgb, var(--pc) 72%, transparent); }
 #pg-home .cc.l4 { background: var(--pc); }
-/* homelab LEDs */
-#pg-home .led-dot { fill: var(--pc); }
+
 /* shared nav: each link in its page colour; Roadmap is a neutral grey */
 #shared-nav a.hue-sand { --h: var(--c-home); } #shared-nav a.hue-lime { --h: var(--c-projects); } #shared-nav a.hue-orange { --h: var(--c-about); }
 #shared-nav a.hue-grey { --h: var(--c-roadmap); }

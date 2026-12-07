@@ -36,7 +36,7 @@ Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` r
 - [x] Pong `dt` clamp, `esc()` escapes `'`, `launchOptions` in the Playwright config, deploy exclusions (`new-logos`, dotfiles, private paths)
 - [x] OpenWiki workflow is manual dispatch only (`chore/ci-hygiene`); restore the cron once CI credentials exist
 - [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
-- [ ] Optional: hash-based CSP, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
+- [ ] Optional: hash-based CSP, Dependabot, pin Actions by SHA, reformat dense inline scripts
 - [x] `dev` released to `main` in #66 (carried #36, #37, #40, #41, #46 and everything since)
 - [ ] Real-phone scroll test of the glass tiles
 
