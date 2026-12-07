@@ -141,18 +141,18 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
 ### Performance — cut the root-load cost (scoped 2026-10-26; Phases 1 and 2 built 2026-12-07 in PR #69, live once release PR #70 is merged)
 **Goal:** root URL adds ~0ms over direct portfolio; first paint ~350-400ms (was ~560ms). **Baseline (ARM board, median of 7):** direct app 559ms, root `/` 634ms (+75ms), apex (308 + root) 789ms (+230ms).
 
-**Decisions:** (1) splash kept, now an in-page overlay (once per tab session, skipped for automation); (2) self-hosted fonts approved; (3) canonical host: apex `vishal-katariya.com` (owner decision 2026-12-07); (4) HTML staleness: 60s + stale-while-revalidate 1h (owner decision 2026-12-07).
+**Decisions:** (1) splash removed entirely (owner decision 2026-12-07): the site opens straight on Home, no splash page, redirect or intro; (2) self-hosted fonts approved; (3) canonical host: apex `vishal-katariya.com` (owner decision 2026-12-07); (4) HTML staleness: 60s + stale-while-revalidate 1h (owner decision 2026-12-07).
 
 - [x] **Phase 1 — remove hops, cache assets**
   - [x] `/` serves the app as a physical move (`index.html`, `assets/`), not a rewrite, because the Pages mirror cannot rewrite; old `/prototypes/portfolio-combined`, `.html` and `/prototypes/assets/*` redirect permanently
-  - [x] Splash folded into the app as an overlay (`/#intro` replays, `/#stay` keeps it); canonical, og:url and e2e tests updated
+  - [x] Splash page and intro removed (it briefly existed as an in-app overlay before the owner dropped it); canonical, og:url and e2e tests updated
   - [ ] One canonical host: decided apex, which the page's canonical, og:url and og:image already name. Owner action: in Vercel make the apex the primary domain, so `www` redirects to it (today the apex 308s to `www`, so the canonical URL redirects)
   - [x] Cache headers: fonts `immutable` for a year, `/assets/:file` one day + stale-while-revalidate, the document `max-age=60, stale-while-revalidate=3600` (decision 4)
   - [x] Logos: 3KB and 5KB WebPs replace 28KB and 81KB PNGs; no internal `.html` links left
 - [~] **Phase 2 — fonts off critical path**
   - [x] Self-hosted latin woff2 for all six families, inlined `@font-face` (`font-display: swap`), four faces preloaded, Google preconnects and CSP hosts removed
-  - [ ] (deferred by the owner, 2026-12-07) **Size is off target:** 204KB in 8 files vs the ~80KB target (Cormorant 39KB, Syne 35KB, Outfit 32KB, JetBrains 31KB, Space Grotesk 22KB, DM Mono 3 x 15KB); the four preloaded faces are 124KB. Subset with `fonttools`: Cormorant to the V and K glyphs (<3KB), Syne to a static 800, drop unused weights
-  - [ ] (deferred by the owner, 2026-12-07) Size-adjusted fallback (`size-adjust` / `ascent-override`) to cut the swap shift: not done
+  - [x] Fonts trimmed with `fonttools` (PR `perf/font-diet`): 204KB to 133KB in 7 files, preloaded four 124KB to 72KB (Cormorant 39KB to 3.7KB capitals only, Syne 35KB to 13.7KB static 800, DM Mono 300 dropped); the ~80KB target is not reachable without cutting glyphs from the variable fonts, which saved under 1KB per family when the weight axis was limited
+  - [x] Size-adjusted fallback faces (Arial / Courier New with `size-adjust` and ascent/descent overrides) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, in every font stack
 - [ ] **Phase 3 — optional** (only if Phases 1–2 insufficient)
   - [ ] Lazy-load non-home DOM as fragments
   - [ ] Service worker for near-instant repeat visits
@@ -160,7 +160,7 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
 
 **Re-measure:** Playwright 7 runs median; FCP via `timeOrigin + paint['first-contentful-paint']`; main-thread via Performance.getMetrics.
 
-**Verified 2026-12-07** (cloud sandbox, not the ARM board; gzipped `http-server`, emulated 4G, 390px, median of 7; Google Fonts unreachable there, so the old version's font cost is understated): first visit to a visible app 1615ms to 1232ms (-380ms) and first paint 1515ms to 290ms; repeat visits unchanged (318ms to 322ms) because the old splash already skipped itself and prefetched the app; app document 22 requests / 517KB to 14 / 321KB. The first-visit gain is the removed second document, not a faster intro (still ~0.85s by design).
+**Verified 2026-12-07** (cloud sandbox, not the ARM board; gzipped `http-server`, emulated 4G with 60ms latency and 3MB/s, 390px, median of 7; Google Fonts were unreachable there, so the old version's font cost is understated): old (`main`) vs new (`dev` plus the font diet and no intro): first visit first paint 1532ms to 282ms and Home visible 1677ms to 316ms (-81%); repeat visit 307ms to 298ms and 364ms to 317ms. The gain is the removed splash page, its 0.85s wait, the redirect and the second document. An earlier measurement with the in-app intro overlay still in (1615ms to 1232ms) is superseded.
 
 - [ ] After release PR #70 (held at the owner's request, 2026-12-07): verify on `vishal-katariya.com` and the Pages mirror: `/`, `/prototypes/portfolio-combined` (308 to `/`), `/prototypes/assets/og-image.png`, `/assets/fonts/*` cache header, CSP; re-measure with the same method as the baseline
 - [ ] Refresh `openwiki/` (describes the old layout and Google Fonts)

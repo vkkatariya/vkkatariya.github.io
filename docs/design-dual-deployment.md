@@ -115,7 +115,7 @@ Vercel preview (vishalkatariya.dev)         ← preview deployment URL
 
 ### Analytics coverage
 The two pages that matter include **both** Speed Insights + Web Analytics:
-- `index.html` (root intro splash)
+- `index.html` (the live SPA; the root intro splash it replaced is gone)
 - `index.html` (live SPA, holds every page; was `prototypes/portfolio-combined.html` until it moved to the root)
 
 The resume pages live in `prototypes/resume/`. The old standalone pages (`about`, `projects`, `cs-roadmap`, `portfolio-v4`, the two `portfolio-prototype` files) were removed; `vercel.json` redirects their URLs to the SPA.
