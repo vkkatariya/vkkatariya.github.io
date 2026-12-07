@@ -117,9 +117,12 @@ test.describe('intro overlay (design system)', () => {
     await expect(page.locator('#intro')).toHaveCount(0, { timeout: 2000 });
   });
 
-  test('/#stay keeps it up (previews and screenshots)', async ({ page }) => {
+  test('/#stay keeps it up (previews and screenshots) and blocks Search shortcuts underneath', async ({ page }) => {
     await page.goto(STAY);
     await page.waitForTimeout(1600);
+    await expect(page.locator('#intro')).toBeVisible();
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('#sxOv')).toBeHidden();
     await expect(page.locator('#intro')).toBeVisible();
   });
 

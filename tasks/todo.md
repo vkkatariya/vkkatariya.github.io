@@ -14,6 +14,18 @@
 
 ## Phase 0 — HTML Prototypes (in progress)
 
+### Architecture pass 3 (2026-12-07)
+Branch `refactor/architecture-pass-3` off `dev` (`9ce052a`); source: `/tmp/architecture-review-20261207-124936.html` (all 5 candidates).
+
+- [x] 1. Deepen `Overlay` (`createOverlayManager` in `#vk-core`): unify `#modal-overlay`, `#sxOv`, and `#intro` behind one adapter seam (symmetric Tab wrap, attached-opener focus restoration, `inert`, blocking shortcuts behind `#intro`, single global keydown handler)
+- [x] 2. Deepen `Navigation` (`createNavigation` in `#vk-core`): absorb initial/control hash resolution (`#intro`/`#stay`), `syncHash`, scroll-target top-scroll suppression, single subscriber seam (drop `vk-route` CustomEvent and leaked `showPage`)
+- [x] 3. Deepen `Catalog` & `Search`: sync drifted `01 / 04`..`04 / 04` & project tags in `index.html` with `Catalog.PROJECTS`; collapse 13 `SearchEngine` helpers into `createSearchSession` (grouping, `LIMIT` caps, recents, cursor wrap)
+- [x] 4. Deepen `Playable Widget` runtime & `ProjectDice`: `createProjectDice` state machine, `createBlocksDragTracker`, and `createWidgetHost` enforcing page/tab hide pauses across all 6 timed Home widgets (`Flip Board`, `Blocks`, `Pong`, `Eyes`, `Dice`, `Live Clock`)
+- [x] 5. Deepen `Appearance` & `Preference Store`: replace `watchGlass` with unified `subscribe` seam (theme + glass, deleting `MutationObserver` + 60ms delay); move `vk-intro` `sessionStorage` access into `Preference Store`
+- [x] 6. Replace shallow unit tests with interface-level Node tests, update E2E tests cleanly, sharpen `GLOSSARY.md`, run `lint:html`, `test:unit`, and `npx playwright test --workers=1`
+
+**Results:** Implemented all 5 deepening candidates in `index.html` (with main `<script>` wrapped in an IIFE exposing intentional `VKNav`, `VKOverlay`, `VKWidgets` alongside `VKPrefs`, `VKAppearance`, `VKCore`, `VKSound`). Verified `npm run lint:html` (0 errors, 3 files), `npm run test:unit` (49/49 across 10 suites), initial `npx playwright test --workers=1` (211/212; fixed typo selector `.expand-btn` -> `[data-expand]` in `tests/e2e/spa.spec.js`), and full `npx playwright test tests/e2e/spa.spec.js --workers=1` (106/106 passed). Updated `GLOSSARY.md` (`Intro Splash` added; `Catalog`, `Navigation`, `Overlay`, `Preference Store`, `Appearance`, `Playable Widget` sharpened).
+
 ### Architecture pass 2 (2026-12-06) — PR #65, merged
 Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` report, candidates 1 to 6.
 

@@ -218,7 +218,7 @@ test.describe('robustness', () => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(SPA + '#roadmap');
-    const total = await page.evaluate(() => TOPICS.length);
+    const total = await page.evaluate(() => window.VKCore.Roadmap.TOPICS.length);
     await expect(page.locator('#pg-roadmap .topic-card')).toHaveCount(total);
     await expect(page.locator('#progress-widget')).toBeHidden(); // nothing done yet
     const first = page.locator('#pg-roadmap .topic-card').first();
@@ -928,15 +928,21 @@ test.describe('roadmap hero has no dead space', () => {
 // ─── Review fixes: modal focus, headers, link hygiene ────────────────────────
 
 test.describe('review fixes', () => {
-  test('closed topic modal is inert (out of the tab order); open modal is reachable', async ({ page }) => {
+  test('closed topic modal is inert (out of the tab order); open modal is reachable and traps Tab both ways', async ({ page }) => {
     await page.goto(SPA);
     const inert = () => page.locator('#modal-overlay').evaluate(e => e.inert);
     expect(await inert()).toBe(true);
     await page.evaluate(() => document.getElementById('modal-close').focus());
     expect(await page.evaluate(() => document.activeElement.id)).not.toBe('modal-close');
-    await page.evaluate(() => openModal(TOPICS[0].id));
+    await goToPage(page, 'roadmap');
+    await settled(page);
+    await page.locator('#pg-roadmap .topic-card [data-expand]').first().click();
     expect(await inert()).toBe(false);
-    await page.evaluate(() => closeModal());
+    // Regression: forward Tab when focus wandered onto backdrop wraps back inside #modal-content
+    await page.evaluate(() => { document.getElementById('themeBtn')?.focus(); });
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.getElementById('modal-content').contains(document.activeElement))).toBe(true);
+    await page.locator('#modal-close').click();
     expect(await inert()).toBe(true);
   });
 
