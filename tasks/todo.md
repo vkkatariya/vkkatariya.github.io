@@ -175,7 +175,7 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
 
 **Verified 2026-12-07** (cloud sandbox, not the ARM board; gzipped `http-server`, emulated 4G with 60ms latency and 3MB/s, 390px, median of 7; Google Fonts were unreachable there, so the old version's font cost is understated): old (`main`) vs new (`dev` plus the font diet and no intro): first visit first paint 1532ms to 282ms and Home visible 1677ms to 316ms (-81%); repeat visit 307ms to 298ms and 364ms to 317ms. The gain is the removed splash page, its 0.85s wait, the redirect and the second document. An earlier measurement with the in-app intro overlay still in (1615ms to 1232ms) is superseded.
 
-- [ ] After release PR #70 (held at the owner's request, 2026-12-07): verify on `vishal-katariya.com` and the Pages mirror: `/`, `/prototypes/portfolio-combined` (308 to `/`), `/prototypes/assets/og-image.png`, `/assets/fonts/*` cache header, CSP; re-measure with the same method as the baseline
+- [x] Release #70 merged; live check 2026-12-07 on `vishal-katariya.com`: `/` 200 with `max-age=60, stale-while-revalidate=3600` and the CSP without Google hosts, `/prototypes/portfolio-combined` and `/prototypes/assets/og-image.png` 308 to `/` and `/assets/og-image.png`, `www` 308 to the apex, fonts `max-age=31536000, immutable`, deleted assets 404, `/me/` 404 on the public host, Pages mirror serves `data-page="home"`. Real-phone scroll test still open (needs a phone).
 - [ ] Refresh `openwiki/` (describes the old layout and Google Fonts)
 
 ### Follow-ups (open, optional)
