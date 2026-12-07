@@ -8,8 +8,10 @@ The site fonts are self-hosted: latin-subset `woff2` files (the same files Googl
 
 - `fonts.css` holds the `@font-face` rules for the resume pages (`<link rel="stylesheet" href="/assets/fonts/fonts.css">`). `index.html` inlines the same rules (with `assets/fonts/` URLs) to save a request; a test keeps the two in sync, so edit both.
 - Only the latin subset is shipped; the rare character outside it falls back to the system font.
-- `index.html` preloads the four fonts the first paint needs (Syne, Cormorant Garamond italic, Space Grotesk, Outfit); the rest load on use.
-- To add or update a font: download the latin `woff2` from the Google Fonts CSS, add it here with its version in the name, then add its rule to `fonts.css` and to the inline `<style id="fonts-css">`.
+- Trimmed to what the site uses (133KB in 7 files, was 204KB): Cormorant Garamond is the 700 italic cut to the capital letters (the `V`/`K` initials, 3.7KB), Syne is pinned to its 800 weight (13.7KB), DM Mono has the 400 and 500 cuts only. Outfit, Space Grotesk and JetBrains Mono stay the full variable files (limiting their weight axis made the files no smaller).
+- `index.html` preloads the four fonts the first paint needs (Syne, Cormorant Garamond initials, Space Grotesk, Outfit: 72KB); the rest load on use.
+- Each family except Cormorant has a size-matched `* Fallback` face (a local Arial or Courier New with `size-adjust` and ascent/descent overrides computed from the font's metrics), placed right after the web font in every `font-family` stack, so text keeps its width and line height while the font loads.
+- To add or update a font: download the latin `woff2` from the Google Fonts CSS, trim it (`fontTools.varLib.instancer` to pin or limit the weight axis, `fontTools.subset` for glyphs, output `woff2`; needs `pip install fonttools brotli`, a dev-time tool, not a site dependency), add it here with its version in the name, then add its rule (and a fallback face) to `fonts.css` and to the inline `<style id="fonts-css">`, and its fallback to the stacks that use it.
 
 | Font | Use |
 |---|---|

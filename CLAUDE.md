@@ -248,7 +248,7 @@ There is **no build step** for Phase 0. The source file is the deployed artifact
 
 | File | Role |
 |---|---|
-| `index.html` | **Primary source of truth** — the live SPA (all 5 pages), served at `/`. It also holds the intro overlay (logo, wordmark, role line, golden progress hairline and soft glow; a tap or any key skips it; first visit per tab session only, never for automation). `/#intro` replays it, `/#stay` keeps it up |
+| `index.html` | **Primary source of truth** — the live SPA (all 5 pages), served at `/`. The site opens straight on Home: no splash page, redirect or intro |
 | `assets/` | Logos, favicons, og-image, cv.pdf, manifest (served at `/assets/`; `.vercelignore` keeps `assets/new-logos` out) |
 | `vercel.json` | `framework: null`, `outputDirectory: "."`, `cleanUrls`, and redirects for moved or removed pages (the old `/prototypes/portfolio-combined` and `/prototypes/assets/*` URLs go permanently to `/` and `/assets/`; other old standalone pages go to the SPA section, resume pages to `prototypes/resume/`) and a one-day cache header for `/assets/` |
 | `homelab-configs/me-tailscale-caddy.conf` | Caddy config for `/me` private gate |

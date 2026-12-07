@@ -8,18 +8,57 @@
 
 **Mode:** Mixed (Analytical + Builder + Execution)
 **Did:**
-- Audited post-PR #69 codebase (`index.html`, `GLOSSARY.md`, `tests/`) and wrote HTML architecture report `/tmp/architecture-review-20261207-124936.html` proposing 5 deepening candidates, then implemented all 5 on `refactor/architecture-pass-3` off `dev` (`9ce052a`):
-  - **1 · Overlay (`createOverlayManager`):** Replaced `createOverlayStack` and duplicated modal/search keydown + focus handlers; `#modal-overlay`, `#sxOv`, and `#intro` share one stack, scroll lock, symmetric `Tab`/`Shift+Tab` trap (catching out-of-box focus forward and back), `document.contains(opener)` check, and lower-shortcut blocking (`Ctrl+K`/`/`) during `#intro`.
-  - **2 · Navigation (`createNavigation`):** Absorbed initial/control hash resolution (`#intro`/`#stay`), automatic `scrollTop: false` when `scrollTo` is supplied, `hashchange`/`syncHash`, and subscriber fan-out into `#vk-core`; removed duplicate `CustomEvent('vk-route')` channel and wrapped main `<script>` in an IIFE (exposing `VKNav`, `VKOverlay`, `VKWidgets` instead of leaking `showPage`/`TOPICS`/`openModal`).
+- Audited post-PR #69 codebase (`index.html`, `GLOSSARY.md`, `tests/`), wrote `/tmp/architecture-review-20261207-124936.html` proposing 5 deepening candidates, implemented all 5 on `refactor/architecture-pass-3` off `dev`, and merged `origin/dev` (`479be47`, PR #71 font diet + intro overlay removal):
+  - **1 · Overlay (`createOverlayManager`):** Replaced `createOverlayStack` and duplicated modal/search keydown + focus handlers; `#modal-overlay` and `#sxOv` share one stack, scroll lock, symmetric `Tab`/`Shift+Tab` trap (catching out-of-box focus forward and back), `document.contains(opener)` check, and lower-shortcut gating (`blocksLowerShortcuts`).
+  - **2 · Navigation (`createNavigation`):** Absorbed initial/unknown hash resolution, automatic `scrollTop: false` when `scrollTo` is supplied, `hashchange`/`syncHash`, and subscriber fan-out into `#vk-core`; removed duplicate `CustomEvent('vk-route')` channel and wrapped main `<script>` in an IIFE (exposing `VKNav`, `VKOverlay`, `VKWidgets` instead of leaking `showPage`/`TOPICS`/`openModal`).
   - **3 · Catalog & Search (`createSearchSession`):** Fixed `01 / 04`..`04 / 04` case study numbering and stale `Portfolio Website` / `Finance Buddy` tag drift in `index.html` + `Catalog.PROJECTS` (syncing DOM counters from `Catalog`), and collapsed 13 low-level `SearchEngine` helpers behind one `createSearchSession` interface owning indexing, group caps, highlights, cursor wrap, and recents.
   - **4 · Playable Widgets & Dice (`createWidgetHost`, `createProjectDice`, `createBlocksDragTracker`):** Unified all 6 Home widgets (`Live Clock`, `Flip Board`, `Blocks`, `Pong`, `Eyes`, `Project Dice`) so timers/motion pause off-Home or when hidden and canvases redraw through `VKAppearance.subscribe`; moved Dice lock state and Blocks pointer-drag geometry into tested `#vk-core` modules.
-  - **5 · Appearance & Preference Store:** Added `consumeIntroFlag()` to `createPreferenceStore` (removing direct `sessionStorage` access from the intro head script) and replaced `Appearance.watchGlass` with a unified `subscribe` seam notifying theme icon, `#home-glass`, and widgets (deleting `MutationObserver` + 60ms delay in `mountCanvasHost`).
-- Replaced shallow unit tests with interface-level Node tests (`npm run test:unit` 49/49 across 10 suites), updated E2E `support.js` / `spa.spec.js` / `index.spec.js`, and sharpened `GLOSSARY.md` (added `Intro Splash`).
+  - **5 · Appearance & Preference Store:** Replaced `Appearance.watchGlass` with a unified `subscribe` seam notifying theme icon, `#home-glass`, and widgets (deleting `MutationObserver` + 60ms delay in `mountCanvasHost`); dropped intro flags when reconciling PR #71.
+- Replaced shallow unit tests with interface-level Node tests (`tests/unit/`), updated E2E `support.js` / `spa.spec.js` alongside PR #71's `index.spec.js` and `playful-widgets.spec.js`, and updated `GLOSSARY.md`.
 
-**State:** Clean on `refactor/architecture-pass-3`; `npm run lint:html` 0 errors (3 files), `npm run test:unit` 49/49, initial Playwright `--workers=1` 211/212 (1 wrong selector `.expand-btn` in our edited test), and full `tests/e2e/spa.spec.js --workers=1` 106/106 after fixing `[data-expand]`; pushed to `origin` with PR open to `dev` (no merge/deploy).
-**Decided:** Exposed intentional globals `VKNav`, `VKOverlay`, `VKWidgets` alongside existing `VKPrefs`/`VKAppearance`/`VKCore`/`VKSound` while keeping Home's featured quartet (`01 / 04`..`04 / 04`) distinct from the 8-project catalog (`01 / 08`..`08 / 08`).
-**Blocked / Next:** PR ready for Vishal's review & merge to `dev` (pending release PR #70).
+**State:** Clean merge with `origin/dev` (`479be47`) on `refactor/architecture-pass-3`; verified `lint:html`, `test:unit`, and targeted/full Playwright specs ahead of review and merge to `dev`.
+**Decided:** Exposed intentional globals `VKNav`, `VKOverlay`, `VKWidgets` alongside `VKPrefs`/`VKAppearance`/`VKCore`/`VKSound`; kept Home's featured quartet (`01 / 04`..`04 / 04`) distinct from the 8-project catalog (`01 / 08`..`08 / 08`).
+**Blocked / Next:** Complete parallel Standards, Spec, and Security review of PR #72, then merge to `dev` (`merge --no-ff` / `gh pr merge 72`).
 **Modified:** `GLOSSARY.md`, `index.html`, `tasks/DEVLOG.md`, `tasks/todo.md`, `tests/e2e/index.spec.js`, `tests/e2e/spa.spec.js`, `tests/e2e/support.js`, `tests/unit/appearance.test.mjs`, `tests/unit/coordinator.test.mjs`, `tests/unit/games.test.mjs`, `tests/unit/preference-store.test.mjs`, `tests/unit/search-and-dice.test.mjs`
+## [2026-12-07] Claude Code (cloud) — perf/font-diet · intro removed, the site opens straight on Home
+
+**Mode:** Builder
+**Did:**
+- At the owner's request removed the intro overlay completely: the head decision script, the scoped CSS, the overlay markup and its script, the `performance.mark`, the sessionStorage flag and the `/#intro`, `/#stay` control hashes. `/` is the app and Home is active from the first paint.
+- `tests/e2e/index.spec.js`: the 14 intro tests are replaced by four "opening the site" tests (`/` returns 200 and stays on `/` with Home active and nothing covering it; a real visitor gets the same on a first visit, with the old control hashes; `/#projects` lands on Projects at once; no intro markup, styles or flag is left in the file). The serving and font tests stay.
+- README, CLAUDE.md, the design doc and `todo.md` no longer mention the intro; the todo records the decision.
+- Re-measured (emulated 4G, median of 7): first visit Home visible 1677ms (old `main`) to 316ms (-81%), first paint 1532ms to 282ms; repeat visit 364ms to 317ms.
+
+**State:** branch `perf/font-diet` (PR #71 into `dev`); the live site still serves the old splash until release PR #70 (which will carry this) is merged.
+**Decided:** no intro at all rather than a shorter one; the earlier in-app overlay measurement is superseded.
+**Blocked / Next:** merge #71 into `dev`, then #70 into `main` (owner or an allowed merge); live check; OpenWiki refresh.
+**Modified:** `index.html`, `tests/e2e/index.spec.js`, `README.md`, `CLAUDE.md`, `docs/design-dual-deployment.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — dev · deflake the Blocks gesture spec
+
+**Mode:** Execution
+**Did:**
+- The `blocks: buttons and gestures work` spec failed twice in a row on two push runs of `dev` (pull-request runs of the same commits passed), which turned the checks on release PR #70 red. Reproduced locally under CPU load (1 failure in 14): the swipe never moved the piece because the board was not under the pointer (the layout had shifted after a font swap, or Playwright's button clicks had scrolled the board away).
+- `tests/e2e/playful-widgets.spec.js`: `open()` waits for `document.fonts.ready` before the page is measured; the gesture scrolls the board to the centre and aims at the middle of the canvas, waiting until `elementFromPoint` returns the canvas; the hard-drop loop refocuses the canvas before each press and allows 40 drops. 40 repeats under load: 40 passed.
+
+**State:** test-only; `dev` carries it, so #70 picks it up.
+**Decided:** fix the measuring/aiming rather than add retries or loosen the assertion.
+**Blocked / Next:** font-diet PR; release #70 on the owner's word.
+**Modified:** `tests/e2e/playful-widgets.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-07] Claude Code (cloud) — perf/font-diet · fonts trimmed, size-matched fallbacks
+
+**Mode:** Builder
+**Did:**
+- Measured what the pages really use (family, weight and characters on all five pages, both themes, 390 and 1440px) and trimmed the self-hosted fonts with `fonttools` (in a throwaway virtualenv, not a repo dependency): Cormorant Garamond is the 700 italic cut to capital letters (39KB to 3.7KB), Syne is pinned to 800 (35KB to 13.7KB), DM Mono 300 is dropped (unused). Limiting the weight axis of Outfit, Space Grotesk and JetBrains Mono saved under 1KB (Outfit grew), so those stay as they were. Total 204KB to 133KB in 7 files; the four preloaded faces 124KB to 72KB. The ~80KB target would need glyph cuts on the variable fonts; not done.
+- Size-matched fallback faces (`* Fallback`: local Arial or Courier New with `size-adjust` and ascent/descent overrides computed from each font's metrics against Liberation Sans/Mono) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, added after the web font in every CSS font stack (134 stacks in `index.html`, 29 in each resume page) and in `fonts.css`.
+- Visual check: 20 screenshots (5 pages x 2 themes x 2 widths) old vs new: 12 identical; Home differs only in the random decorative activity grid; Roadmap differs by under 150px of arrow glyphs that now come from the fallback face. 
+- Tests: the font test now also fails on an orphaned font file, a payload over 140KB or a stack without its fallback.
+
+**State:** branch `perf/font-diet`, PR into `dev`; lint clean, 50 unit tests; full e2e result in the PR.
+**Decided:** kept the three variable fonts untouched rather than ship a larger or marginally smaller file; fallback after the web fonts so missing glyphs still reach the generic family.
+**Blocked / Next:** release #70; live check; OpenWiki refresh.
+**Modified:** `assets/fonts/**`, `index.html`, `prototypes/resume/resume.html`, `prototypes/resume/resume-dark.html`, `tests/e2e/index.spec.js`, `README.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
 
 ## [2026-12-07] Claude Code (cloud) — dev · owner decisions on the speed plan
 

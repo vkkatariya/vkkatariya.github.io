@@ -6,27 +6,22 @@ describe('Deep Navigation and Overlay Manager (Pass 3)', () => {
   const { createNavigation, createOverlayManager } = loadInlineScript('vk-core');
 
   describe('Navigation', () => {
-    it('resolves initial and control hashes, syncs hash, and ignores unknown routes', () => {
-      let currentHash = '#stay';
+    it('resolves initial and empty hashes, syncs hash, and ignores unknown hashes on hashchange', () => {
+      let currentHash = '';
       const pushed = [];
-      let cleared = 0;
       let onHashCb = null;
       const events = [];
       const nav = createNavigation({
         routes: ['home', 'projects', 'roadmap', 'about', 'me'],
-        controlHashes: ['intro', 'stay'],
         initial: 'home',
         hashAdapter: {
           getHash: () => currentHash,
           pushHash: id => pushed.push(id),
-          replaceClear: () => { cleared++; currentHash = ''; },
           onHashChange: fn => { onHashCb = fn; },
         },
       });
       nav.subscribe((id, prev, opts) => events.push({ id, prev, opts }));
       assert.equal(nav.start(), 'home');
-      assert.equal(nav.clearControlHash(), true);
-      assert.equal(cleared, 1);
       assert.equal(nav.navigate('nope'), false);
       assert.equal(nav.navigate('projects', { syncHash: true }), true);
       assert.deepEqual(pushed, ['projects']);
@@ -145,31 +140,31 @@ describe('Deep Navigation and Overlay Manager (Pass 3)', () => {
       assert.equal(opener.focused, 1);
     });
 
-    it('blocks lower shortcuts like Ctrl+K while intro splash overlay is top-most', () => {
+    it('blocks lower shortcuts like Ctrl+K while a blocking overlay is top-most', () => {
       const { mgr, locks } = buildEnv();
       let openedSearch = 0;
-      let introDismissed = 0;
+      let blockerDismissed = 0;
       mgr.addShortcut({
         match: e => (e.key === 'k' || e.key === 'K') && e.ctrlKey,
         run: () => { openedSearch++; },
       });
-      mgr.register('intro', {
+      mgr.register('blocker', {
         blocksLowerShortcuts: true,
         onKeydown: e => {
           if (e.ctrlKey || e.metaKey) return true;
-          introDismissed++;
-          mgr.close('intro');
+          blockerDismissed++;
+          mgr.close('blocker');
           return true;
         },
       });
-      mgr.open('intro', null);
+      mgr.open('blocker', null);
       assert.equal(mgr.isBlockingShortcuts(), true);
       mgr.handleKeydown({ key: 'k', ctrlKey: true, preventDefault() {} });
       assert.equal(openedSearch, 0);
-      assert.equal(introDismissed, 0);
+      assert.equal(blockerDismissed, 0);
 
       mgr.handleKeydown({ key: ' ', preventDefault() {} });
-      assert.equal(introDismissed, 1);
+      assert.equal(blockerDismissed, 1);
       assert.equal(mgr.topId(), null);
       assert.deepEqual(locks, [true, false]);
 

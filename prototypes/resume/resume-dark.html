@@ -50,7 +50,7 @@ html, body {
   min-height: 297mm;
   background: var(--bg);
   color: var(--w);
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit','Outfit Fallback', sans-serif;
   font-size: 10.5px;
   line-height: 1.5;
   -webkit-print-color-adjust: exact;
@@ -110,7 +110,7 @@ body::before {
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 .hero-main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.5mm; text-align: center; padding-top: 4mm; }
 .hero-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif;
   font-weight: 800;
   font-size: 32px;
   letter-spacing: -.5px;
@@ -130,7 +130,7 @@ body::before {
 }
 .hc-pill svg { flex-shrink: 0; opacity: .6; }
 .hc-pill span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 7px;
   letter-spacing: .2px;
   color: var(--w80);
@@ -141,7 +141,7 @@ body::before {
   background: rgba(52,199,123,.07);
 }
 .hc-pill.avail span {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Syne','Syne Fallback', sans-serif;
   font-weight: 600;
   letter-spacing: .4px;
   color: var(--green);
@@ -154,7 +154,7 @@ body::before {
 }
 .status-pills { display: flex; gap: 2.5mm; flex-wrap: wrap; justify-content: center; }
 .status-pill {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono','DM Mono Fallback', monospace;
   font-size: 8px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -166,7 +166,7 @@ body::before {
 }
 /* ── SECTION LABEL ── */
 .s-label {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Syne','Syne Fallback', sans-serif;
   font-weight: 600;
   font-size: 10px;
   letter-spacing: 2.5px;
@@ -208,7 +208,7 @@ body::before {
 
 /* ── EDUCATION ── */
 .edu-inst {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 7.5px;
   letter-spacing: 1px;
   color: var(--w30);
@@ -217,14 +217,14 @@ body::before {
 }
 .edu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
 .edu-degree {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--w);
   margin-bottom: 2px;
 }
 .edu-period {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono','DM Mono Fallback', monospace;
   font-size: 8.5px;
   color: var(--w30);
   letter-spacing: .2px;
@@ -232,7 +232,7 @@ body::before {
 }
 .edu-badge {
   display: inline-flex; align-items: center; gap: 5px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 7.5px; letter-spacing: .5px;
   color: var(--green);
   background: rgba(52,199,123,.07);
@@ -244,14 +244,14 @@ body::before {
 }
 .edu-badge::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
 .edu-mod-label {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono','DM Mono Fallback', monospace;
   font-size: 7px; letter-spacing: 2px;
   color: var(--w30); text-transform: uppercase;
   margin-bottom: 2mm;
 }
 .edu-mods { display: flex; flex-wrap: wrap; gap: 3px; }
 .edu-mod {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 7.5px;
   color: var(--w30);
   border: 1px solid var(--w06);
@@ -263,8 +263,8 @@ body::before {
 /* ── LANGUAGES ── */
 .lang-rows { display: flex; flex-direction: column; gap: 3px; }
 .lang-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; }
-.lang-name { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 500; color: var(--w80); }
-.lang-lvl { font-family: 'DM Mono', monospace; font-size: 7.5px; color: var(--w30); letter-spacing: .3px; }
+.lang-name { font-family: 'Outfit','Outfit Fallback', sans-serif; font-size: 10.5px; font-weight: 500; color: var(--w80); }
+.lang-lvl { font-family: 'DM Mono','DM Mono Fallback', monospace; font-size: 7.5px; color: var(--w30); letter-spacing: .3px; }
 .lang-dots { display: flex; gap: 2.5px; }
 .ld { width: 5px; height: 5px; border-radius: 50%; background: var(--w06); border: 1px solid var(--w12); }
 .ld.on { background: var(--blue); border-color: var(--blue); }
@@ -279,29 +279,29 @@ body::before {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   color: var(--w); opacity: .6;
 }
-.int-title { font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; font-weight: 600; color: var(--w); margin-bottom: 1px; }
-.int-desc { font-family: 'Outfit', sans-serif; font-size: 7.8px; color: var(--w30); line-height: 1.5; }
+.int-title { font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif; font-size: 9.5px; font-weight: 600; color: var(--w); margin-bottom: 1px; }
+.int-desc { font-family: 'Outfit','Outfit Fallback', sans-serif; font-size: 7.8px; color: var(--w30); line-height: 1.5; }
 
 /* ── SKILLS ── */
 .skill-bars { display: flex; flex-direction: column; gap: 2.5px; margin-bottom: 3.5mm; }
 .skb-row { display: flex; align-items: center; gap: 6px; }
-.skb-n { font-family: 'DM Mono', monospace; font-size: 8.5px; color: var(--w60); width: 62px; flex-shrink: 0; }
+.skb-n { font-family: 'DM Mono','DM Mono Fallback', monospace; font-size: 8.5px; color: var(--w60); width: 62px; flex-shrink: 0; }
 .skb-track { flex: 1; height: 3px; background: var(--w06); border-radius: 2px; overflow: hidden; }
 .skb-fill { height: 100%; border-radius: 2px; }
 .skb-fill.g { background: var(--green); }
 .skb-fill.b { background: var(--amber); }
-.skb-v { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--w30); width: 16px; text-align: right; flex-shrink: 0; }
+.skb-v { font-family: 'DM Mono','DM Mono Fallback', monospace; font-size: 8px; color: var(--w30); width: 16px; text-align: right; flex-shrink: 0; }
 
 .skills-cats { display: flex; flex-direction: column; gap: 3px; margin-bottom: 3.5mm; }
 .sk-cat-label {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono','DM Mono Fallback', monospace;
   font-size: 7.5px; color: var(--w30);
   letter-spacing: 1.5px; text-transform: uppercase;
   margin-bottom: 3px;
 }
 .sk-chips { display: flex; flex-wrap: wrap; gap: 2px; }
 .sk {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 7.5px; padding: 2px 6px;
   border-radius: 3px; border: 1px solid var(--w12); color: var(--w30);
 }
@@ -325,36 +325,36 @@ body::before {
 .proj-top { display: flex; align-items: center; gap: 2mm; }
 .proj-icon { width: 13px; height: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; opacity: .55; }
 .proj-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif;
   font-size: 10.5px; font-weight: 600; color: var(--w);
 }
 .proj-desc {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit','Outfit Fallback', sans-serif;
   font-size: 8px; color: var(--w60); line-height: 1.45;
 }
 .proj-stack { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 1px; }
 .proj-stack-label {
   display: flex; align-items: center; gap: 4px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 7px; letter-spacing: 1.5px; text-transform: uppercase;
   color: var(--w30); flex-shrink: 0;
 }
 .proj-stack-label svg { opacity: .5; }
 .proj-tags { display: flex; flex-wrap: wrap; gap: 2px; }
 .proj-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace;
   font-size: 7px; color: var(--w30);
   border: 1px solid var(--w06); border-radius: 3px; padding: 1px 4px;
 }
 
 /* ── WORK EXPERIENCE ── */
 .work-header { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 1px; flex-wrap: wrap; }
-.work-role { font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 600; color: var(--w); }
-.work-timeline { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--w30); letter-spacing: .2px; white-space: nowrap; }
-.work-meta { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--w30); margin-bottom: 2.5mm; }
+.work-role { font-family: 'Space Grotesk','Space Grotesk Fallback', sans-serif; font-size: 11.5px; font-weight: 600; color: var(--w); }
+.work-timeline { font-family: 'DM Mono','DM Mono Fallback', monospace; font-size: 8px; color: var(--w30); letter-spacing: .2px; white-space: nowrap; }
+.work-meta { font-family: 'JetBrains Mono','JetBrains Mono Fallback', monospace; font-size: 8px; color: var(--w30); margin-bottom: 2.5mm; }
 .work-bullets { list-style: none; display: flex; flex-direction: column; gap: 2px; }
 .work-bullets li {
-  font-family: 'Outfit', sans-serif; font-size: 8.5px; color: var(--w60); line-height: 1.5;
+  font-family: 'Outfit','Outfit Fallback', sans-serif; font-size: 8.5px; color: var(--w60); line-height: 1.5;
   padding-left: 10px; position: relative;
 }
 .work-bullets li::before { content: ''; position: absolute; left: 0; top: 6px; width: 3px; height: 3px; border-radius: 50%; background: var(--w30); }
@@ -370,7 +370,7 @@ body::before {
   justify-content: space-between;
 }
 .rf-left, .rf-right {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono','DM Mono Fallback', monospace;
   font-size: 6.5px; color: var(--w30); letter-spacing: 1px;
 }
 

@@ -12,16 +12,13 @@ The canonical directory of public Portfolio Pages and Projects, plus the Roadmap
 The learning roadmap's data and progress: the Roadmap Topics, the Career Paths, and the learner's completion of the topics. Progress sits over the Preference Store; the "x / N" totals derive from the length of the topic list, never from a hard-coded number.
 
 ## Navigation
-Which Portfolio Page is showing, URL hash alignment, scroll placement, and what follows a route change. Resolves initial and control hashes, suppresses top-of-page scrolling when navigating to a specific target element, and notifies subscribers through one mechanism. Navigating to the page already showing, with a follow-up, runs the follow-up only: subscribers are not told again.
-
-## Intro Splash
-The full-viewport entry overlay shown once per tab session to visitors when storage is allowed (or on `#intro` / `#stay`). Acts as a blocking overlay over the loaded Home page so background scrolling and lower shortcuts stay disabled until dismissed or faded out.
+Which Portfolio Page is showing, URL hash alignment, scroll placement, and what follows a route change. Resolves initial hashes with fallback to Home, suppresses top-of-page scrolling when navigating to a specific target element, and notifies subscribers through one mechanism. Navigating to the page already showing, with a follow-up, runs the follow-up only: subscribers are not told again.
 
 ## Overlay
-A modal or blocking surface layered over the active Portfolio Page (the Topic Detail dialog, the Site Search dialog, or the Intro Splash) that enforces stack precedence, locks background scrolling, traps keyboard focus symmetrically while inerting closed dialogs, blocks lower global shortcuts under blocking surfaces, and restores focus to its opener if still attached on dismissal.
+A modal or blocking surface layered over the active Portfolio Page (the Topic Detail dialog or the Site Search dialog) that enforces stack precedence, locks background scrolling, traps keyboard focus symmetrically while inerting closed dialogs, blocks lower global shortcuts under blocking surfaces, and restores focus to its opener if still attached on dismissal.
 
 ## Preference Store
-Client-side persistence for visitor theme, glass settings, sound choice, roadmap topic completion, recent searches, game high scores, and session-level Intro Splash state, with safe fallbacks when storage is unavailable or corrupt. The sole owner of both persistent and session storage access across the app.
+Client-side persistence for visitor theme, glass settings, sound choice, roadmap topic completion, recent searches, and game high scores, with safe fallbacks when storage is unavailable or corrupt. The sole owner of browser storage access across the app.
 
 ## Appearance
 The one writer of theme and glass onto the root element and the `theme-color` metas. It reads and saves preferences through the Preference Store, holds current state (so controls render from state and blocked storage still changes the look), reports whether the glass look can be drawn, and notifies subscribers whenever theme, glass settings, or environment support change.

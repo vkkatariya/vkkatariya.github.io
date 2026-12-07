@@ -79,15 +79,4 @@ describe('PreferenceStore (Candidate 6)', () => {
     assert.equal(s.dump()['vk-sound'], '0');
     assert.equal(prefs.getSound(), false);
   });
-
-  it('consumeIntroFlag marks first session visit and stays false on reload or blocked storage', () => {
-    const sess = memoryStorage();
-    const prefs = createPreferenceStore(memoryStorage(), sess);
-    assert.equal(prefs.consumeIntroFlag(), true);
-    assert.equal(sess.dump()['vk-intro'], '1');
-    assert.equal(prefs.consumeIntroFlag(), false);
-
-    assert.equal(createPreferenceStore(memoryStorage(), null).consumeIntroFlag(), false);
-    assert.equal(createPreferenceStore(memoryStorage(), throwingStorage()).consumeIntroFlag(), false);
-  });
 });
