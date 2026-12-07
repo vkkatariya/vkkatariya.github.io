@@ -174,11 +174,15 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vishal-katariya.com/assets/og-image.png">
 <link rel="canonical" href="https://vishal-katariya.com/">
-<!-- fonts are self-hosted (latin subsets, same files Google serves): no third-party request, and the four used on the first paint are preloaded -->
-<link rel="preload" href="assets/fonts/syne-v24-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/cormorant-garamond-italic-v21-700-initials.woff2" as="font" type="font/woff2" crossorigin>
+<!-- fonts are self-hosted (latin subsets, same files Google serves): no third-party request, and every file the first screen draws with is preloaded.
+     Syne and the Cormorant initials belong to the identity widget, which phones hide (tests/e2e/font-preload.spec.js keeps this list honest). -->
+<link rel="preload" href="assets/fonts/syne-v24-800.woff2" as="font" type="font/woff2" crossorigin media="(min-width:561px)">
+<link rel="preload" href="assets/fonts/cormorant-garamond-italic-v21-700-initials.woff2" as="font" type="font/woff2" crossorigin media="(min-width:561px)">
 <link rel="preload" href="assets/fonts/space-grotesk-v22.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-v15.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-v16-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-v16-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-v24.woff2" as="font" type="font/woff2" crossorigin>
 <style id="fonts-css">
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-display:swap;src:url(assets/fonts/cormorant-garamond-italic-v21-700-initials.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-mono-v16-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -3428,8 +3432,6 @@ html:root[data-gl="off"] #gl-bg{display:none}
 .flap i{position:relative;aspect-ratio:40/52;border-radius:7px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--w12);display:grid;place-items:center;font:500 clamp(18px,2.2vw,28px) var(--data);font-style:normal;color:var(--w)}
 .flap i::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--bg);opacity:.9}
 .flap .r:last-child i{color:var(--c-home)}
-.flap i.go{animation:flip .12s linear}
-@keyframes flip{0%,100%{clip-path:inset(-12px -12px round 7px)}50%{clip-path:inset(42% 0 round 7px)}}
 /* blocks */
 .tet-box{flex:1;min-height:0;position:relative}
 .tet-box canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--c-home);touch-action:pan-y;cursor:pointer;border-radius:12px}
@@ -3446,7 +3448,7 @@ html:root[data-gl="off"] #gl-bg{display:none}
 @keyframes roll{to{transform:rotate(360deg)}}
 .pz-go{border:0;background:transparent;color:var(--c-home);font:11px var(--mono);cursor:pointer;padding:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:24px}
 .pz-go:disabled{color:var(--w60);cursor:default}
-@media (prefers-reduced-motion:reduce){.flap i.go,#pz-dice .pz-hit.roll svg{animation:none}}
+@media (prefers-reduced-motion:reduce){#pz-dice .pz-hit.roll svg{animation:none}}
 /* grid: fill holes, and give the games and the flip board room on small screens */
 #pg-home .grid{grid-auto-flow:row dense}
 @media (max-width:560px){#pg-home #home-clock{min-height:300px}.flap{gap:6px}.flap .r{gap:4px}.tet-ctl button{height:36px}}
@@ -8002,17 +8004,17 @@ function sfx(n,a){if(window.VKSound)window.VKSound.play(n,a)}
 (function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
 var box=$('pz-flap'),n=0,timers=[],html='';
 for(var r=0;r<4;r++){html+='<span class="r">';for(var c=0;c<8;c++)html+='<i></i>';html+='</span>'}box.innerHTML=html;
-function clearGo(e){if(e.target&&e.target.classList)e.target.classList.remove('go')}
-box.addEventListener('animationend',clearGo);
-box.addEventListener('animationcancel',clearGo);
 var cells=[].slice.call(box.querySelectorAll('i'));
 function target(m){var a=[];m.forEach(function(w){var p=Math.floor((8-w.length)/2),s=Array(p+1).join(' ')+w;while(s.length<8)s+=' ';a=a.concat(s.slice(0,8).split(''))});return a}
-function stop(){timers.forEach(clearTimeout);timers=[];cells.forEach(function(el){el.classList.remove('go')})}
+/* one flip of a cell: the same keyframes as @keyframes flip, started as a Web Animation so restarting it never reads layout */
+var FLIP=[{clipPath:'inset(-12px -12px round 7px)'},{clipPath:'inset(42% 0 round 7px)'},{clipPath:'inset(-12px -12px round 7px)'}];
+function flipOnce(el){el.getAnimations().forEach(function(a){a.cancel()});el.animate(FLIP,{duration:120,easing:'linear'})}
+function stop(){timers.forEach(clearTimeout);timers=[];cells.forEach(function(el){el.getAnimations().forEach(function(a){a.cancel()})})}
 function show(anim){var t=target(msgs[n]);stop();
 $('pz-flip').setAttribute('aria-label','Flip board: '+msgs[n].join(' ').trim()+'. Press for the next message.');
 cells.forEach(function(el,i){if(!anim||reduce){el.textContent=t[i].trim();return}
-var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}.bind(null,s===steps),s*65));
-timers.push(setTimeout(function(){el.classList.remove('go')},steps*65+150))})}
+var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];flipOnce(el)}.bind(null,s===steps),s*65));
+})}
 if(WH)WH.register('flip-board',{interactive:false,pause:function(){stop();show(false)}});
 $('pz-flip').addEventListener('click',function(){sfx('flip');n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){if(!WH||WH.isActive())show(true)},600)})();
 
