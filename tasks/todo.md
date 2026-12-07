@@ -36,8 +36,9 @@ Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` r
 - [x] Pong `dt` clamp, `esc()` escapes `'`, `launchOptions` in the Playwright config, deploy exclusions (`new-logos`, dotfiles, private paths)
 - [x] OpenWiki workflow is manual dispatch only (`chore/ci-hygiene`); restore the cron once CI credentials exist
 - [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
-- [ ] Optional: hash-based CSP, self-host fonts, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
-- [ ] Real-phone scroll test of the glass tiles, then release `dev` -> `main`
+- [ ] Optional: hash-based CSP, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
+- [x] `dev` released to `main` in #66 (carried #36, #37, #40, #41, #46 and everything since)
+- [ ] Real-phone scroll test of the glass tiles
 
 ### Subtle logo look + game sounds (2026-12-06) — merged (#61)
 Source: `tasks/handover-logo-subtle.md` (local, untracked); branch `feat/logo-subtle`.
@@ -64,15 +65,11 @@ Flip board (`#home-clock`), Blocks (`#pz-tet`), Pong (`#pz-pong-w`), Eyes (`#pz-
 - [x] Five tiles swapped, CSS and JS added, specs updated; 180 tests and lint green
 - [x] QA at 1440, 800 and 390px in both themes (widgets and glass toggle); PR to `dev`
 
-### "Try the glass" widget (2026-12-05) — PR #59
+### "Try the glass" widget (2026-12-05) — merged (#59)
 Source: `tasks/handover-glass-widget.md` (local, untracked); branch `feat/glass-widget`. One 2x1 homepage widget (`#home-glass`) replaces the "now" and "homelab" tiles and sets `data-gl`, `data-gls`, `data-glb` on `<html>` (defaults on / light / glow), saved as `vk-glass`.
 
-- [ ] T1.1 Failing tests in `tests/e2e/glass-widget.spec.js` (replace tiles, defaults, whole-site change, off, reload, head restore, junk storage, blocked storage)
-- [ ] T1.2 Markup: replace the two tiles; head restore script next to the theme restore; CSS after the glass block; body controls script
-- [ ] T1.3 Check the new icon in light mode (L-061); `lint:html` + `npm test`; commit `feat(homepage): add try-the-glass widget`
-- [ ] T2.1 Failing tests: phone rows, fits at 5 widths, touch size, reduced transparency, theme keeps choice, readable (pixel-measured, 2 themes x 3 x 3)
-- [ ] T2.2 Phone CSS, fallback CSS, contrast fixes (labels first, then shape alpha; stop and ask if a combination needs a redesign)
-- [ ] T2.3 Screenshots desktop / tablet / 390px, dark + light; CONTEXT/CLAUDE widget lists; DEVLOG; commit `style(homepage): widget layout, fallbacks and contrast`; push; PR against `dev`. No merge or deploy without go-ahead.
+- [x] T1: failing tests first (`glass-widget.spec.js`), then markup (two tiles replaced, head restore script, CSS after the glass block, controls script), light-mode icon check (L-061), lint and `npm test`
+- [x] T2: phone rows, fallback CSS and contrast fixes (labels first, then shape alpha), pixel-measured readability tests at 5 widths in both themes, screenshots, docs, PR #59 merged
 
 Risks: removing 2 s11 tiles changes the home grid flow (check rows at all widths); odd/even bar rule must still work (widget gets no special bar); real-phone scroll test with `strong` needs a device.
 
@@ -114,7 +111,7 @@ Graphite plus one accent per page: Home `--sand`, Projects `--lime`, About `--or
 - [x] `index.html` moved onto the design system (tokens, fonts, 0.85s intro once per tab session, reduced motion, section-hash forwarding); merged `fix/*` branches deleted
 - [x] Test suite 73 tests (spa, phone-and-legacy, index specs), all green, lint covers `index.html`; 40/40 visual audit passed and deployed
 
-### Accent bar rebalance (2026-10-31) — merged to `dev` (PR #40), not yet released to `main`
+### Accent bar rebalance (2026-10-31) — merged (PR #40), released in #66
 The hue accent bar was overused: Home widgets moved it from the top edge to a 4px left border, and Projects (95 bars before) went to an odd/even pattern (43 after): items 1, 3, 5 keep the bar, items 2, 4, 6 get a transparent left border of the same width; the two wide panels (`.vis-wrap`, `.cs-skills`) lose it; the pattern flips per row in the two-column cases so it does not stripe columns. The hover ring still shows the hue on every card.
 
 - [x] Home widgets: top bar to left bar (CSS, hover, padding)
@@ -123,15 +120,15 @@ The hue accent bar was overused: Home widgets moved it from the top edge to a 4p
 - [x] Merged PR #40 to `dev` (7263c84) after an independent review (no blocking defects)
 - [ ] Follow-up (cosmetic): between about 460px and 600px the 3 `.plat` cards wrap to 2 columns (`auto-fit, minmax(170px, 1fr)`), so plain odd/even puts the bar on cards 1 and 3 in the same column. Fix by moving Projects onto `balanceBars()` (also unifies the two approaches)
 
-### Accent bar rebalance, part 2: Roadmap + About (2026-10-31) — merged to `dev` (PR #41, 1f79363), not yet released to `main`
+### Accent bar rebalance, part 2: Roadmap + About (2026-10-31) — merged (PR #41), released in #66
 Same treatment for Roadmap (14 top bars to the left; 26 left bars alternate) and About (8 left bars). The grids are `auto-fit` and the topic filter hides cards, so CSS-only `:nth-child` would stripe columns; a small `balanceBars()` reads the real layout and tags every other visible card `data-nobar` (re-runs on resize, filter click, modal open; without JS every card keeps its bar).
 
 - [x] Roadmap `.phase-card` / `.career-card` top bar to left bar; `balanceBars()` and `[data-nobar]` CSS for Roadmap and About
 - [x] +11 Playwright tests (no neighbouring cards share a bar state at 1280/860/390, after each filter, after a desktop-to-phone resize); `npm test` 85/85 on the merged result, lint clean
 - [x] Independent review of #41: two small issues fixed (the `ResizeObserver` now watches the JS-rendered grids; groups with no visible card are skipped); merged to `dev` after merging `origin/dev` into the branch
-- [ ] Release `dev` to `main` (carries #36, #37, the standalone-page cleanup, README, #40, #41); look at it on a phone first
+- [x] Released to `main` in #66
 
-### Roadmap mobile nav + card surfaces (2026-10-31) — PR open against `dev`, not yet merged
+### Roadmap mobile nav + card surfaces (2026-10-31) — merged and released in #66
 From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on phones and several widgets were near-black.
 
 - [x] Phone (559px and below): roadmap nav is an icons-only pill in the topbar row; 560-1000px keeps the bottom pill; the search FAB and progress widget are back in their normal positions

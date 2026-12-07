@@ -12,7 +12,7 @@
 - Rewrote the done items and their narrative paragraphs more concisely (533 to 380 lines); the Phase 1 onwards tail is untouched.
 - Open, in-progress and blocked items keep their exact text: a before/after diff of all 119 `[ ]`, `[~]` and `[!]` lines is empty in both directions.
 
-**State:** docs only. Some open items look stale but were left as written: the six "Try the glass" T1.1-T2.3 items (PR #59 is merged), "self-host fonts" in the optional list of the pre-release section (done in PR #69), and the Phase 0 header still says "in progress".
+**State:** docs only. Stale items then cleaned up at the owner's request: the six "Try the glass" items ticked as two (PR #59 merged), "self-host fonts" dropped from the optional list (PR #69), the three "release `dev` to `main`" items ticked (done in #66, the real-phone scroll test stays open) and the three section headings that said "not yet released" or "PR open" updated. The Phase 0 header stays "in progress" (open items remain).
 **Decided:** merged related done items into fewer bullets and dropped file-path detail that has since moved (`prototypes/assets/` is now `assets/`); did not touch Phase 1 and later.
 **Blocked / Next:** tick or reword the stale open items when you decide to.
 **Modified:** `tasks/todo.md`, `tasks/DEVLOG.md`
