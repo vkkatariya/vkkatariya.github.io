@@ -1095,7 +1095,7 @@ footer {
     padding-left:28px;
     padding-bottom:22px;
   }
-  
+
   .about-contact{width:auto}
 }
 
@@ -1143,7 +1143,7 @@ footer {
   padding:36px 40px;cursor:pointer;
   border:1px solid var(--w06);border-radius:14px;
   background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
-  
+
   box-shadow:0 4px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.10);
   transition:background .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), transform .24s cubic-bezier(.2,.7,.2,1);position:relative;overflow:hidden;
 }
@@ -1264,7 +1264,7 @@ footer {
   margin-bottom:32px;
   max-width:480px;
   background:linear-gradient(135deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.04) 100%);
-  
+
   border:1px solid rgba(255,255,255,.16);
   border-radius:20px;
   padding:22px;
@@ -1632,30 +1632,11 @@ footer {
   .wrap{padding:120px 16px 100px}
 }
 
-/* ══════════════════════════════════════════
-   POP-OUT HOVER (Roadmap Page)
-   The 4 widget families that already lift via the GLOBAL widget-hover rule
-   (line 2646, !important on .pcard/.w/.card) need NO extra work:
-     .phase-card, .topic-card, .career-card (all .pcard)  → 12 + 11 cards
-     .guide-card (class .w)                                 → 1 card
-   Only TWO roadmap widgets have their own custom hover but no lift:
-     .tl-header  (12 timeline accordion headers) — has border-color change
-     .resource-item  (9 resource anchors) — has border-color + bg + arrow color
-   We LAYER the pop-out transform/box-shadow on top of those existing rules
-   (different properties — no conflict). The transition declaration
-   replaces the narrower existing transitions for the properties it
-   animates; the border-color and background changes still apply
-   because they're declared in separate :hover rules earlier in the
-   stylesheet, and the new transform/shadow stacks.
-
-   WRAPPERS EXCLUDED (per L-021 + L-022):
-     .phases-grid, .topics-grid, .careers-grid, .resources-grid, .timeline,
-     .tl-item, .resource-group (layout-only — no border/bg of its own).
-   ALSO EXCLUDED:
-     .filter-btn (its own responsive hover, already feels interactive),
-     .np / .np-ghost (CTAs, their own behavior),
-     #progress-widget (fixed-position control widget).
-══════════════════════════════════════════ */
+/* POP-OUT HOVER (Roadmap): the phase, topic and career cards (.pcard) and the guide card (.w) already lift through the
+   global widget-hover rule. Only the timeline headers and resource links have their own hover without a lift, so the
+   lift and shadow are layered onto them here (different properties from their existing border/background hover).
+   Layout-only wrappers (.phases-grid, .topics-grid, .careers-grid, .resources-grid, .timeline, .tl-item, .resource-group)
+   stay out: L-021, L-022. Also left out: .filter-btn, .np, .np-ghost and the fixed #progress-widget. */
 #pg-roadmap .tl-header,
 #pg-roadmap .resource-item {
   transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
@@ -2300,7 +2281,7 @@ html.light #pg-home .pcard-num { color: var(--w80); }
 @media (max-width: 560px) {
   #pg-roadmap main { padding: 76px 16px 100px; }
   .hero h1 { font-size: clamp(32px, 9vw, 56px); }
-  
+
 }
 @media (max-width: 480px) {
   .phases-grid { grid-template-columns: 1fr; }
@@ -2357,8 +2338,6 @@ html.light .w { color: var(--w); }
 html.light .w .sub { color: var(--w60); }
 html.light .w [style*="color:rgba(240,240,240,.85)"],
 html.light .w [style*="color: rgba(240,240,240,.85)"] { color: var(--w) !important; }
-html.light .w [style*="color:var(--w60)"],
-html.light .w [style*="color: var(--w60)"] { color: var(--w60); }
 
 /* Light-mode overrides for home/projects tinted timeline badges */
 html.light .tl-badge.edu { background: rgba(91,156,246,.1); border-color: rgba(91,156,246,.25); color: var(--blue); }
@@ -2409,12 +2388,6 @@ html.light .career-card p { color: var(--w); }
 .widget, .pcard, .skill-group, .lang-card, .edu-card, .tl-badge, .card, .panel, .w {
   transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
 }
-/* this rule's !important beats the global reduced-motion reset (specificity), so repeat it here */
-@media (prefers-reduced-motion: reduce) {
-  .widget, .pcard, .skill-group, .lang-card, .edu-card, .tl-badge, .card, .panel, .w {
-    transition-duration: .001ms !important;
-  }
-}
 
 /* Cards and panels lift 3px (standard easing). Only Widgets (.w) get the spring + scale, set per page.
    No box-shadow / border-color here: cards carry hue edges and glass tokens that a blanket !important would erase. */
@@ -2425,8 +2398,7 @@ html.light .career-card p { color: var(--w); }
   transform: translateY(-3px) scale(1.015) !important;
 }
 
-/* Pop-out hover on the small contact widget inside .about-section.
-   INDEPENDENT hover — not the parent .about-section's hover. */
+/* Pop-out hover on the small contact widget: its own hover, independent of the widget it sits in. */
 #pg-home .about-contact {
   transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
 }
@@ -2452,14 +2424,6 @@ html.light .career-card p { color: var(--w); }
    Reuses the same transform/shadow/transition as the global rule.
 ══════════════════════════════════════════ */
 #pg-projects .pi,
-#pg-projects .pcard,
-#pg-projects .pcard-num,
-#pg-projects .pcard-title,
-#pg-projects .pcard-desc,
-#pg-projects .pcard-tags,
-#pg-projects .pcard-foot,
-#pg-projects .pfoot-type,
-#pg-projects .phase-card,
 #pg-projects .pipe-stage,
 #pg-projects .plat,
 #pg-projects .nd-node,
@@ -2470,14 +2434,6 @@ html.light .career-card p { color: var(--w); }
 }
 
 #pg-projects .pi:hover,
-#pg-projects .pcard:hover,
-#pg-projects .pcard-num:hover,
-#pg-projects .pcard-title:hover,
-#pg-projects .pcard-desc:hover,
-#pg-projects .pcard-tags:hover,
-#pg-projects .pcard-foot:hover,
-#pg-projects .pfoot-type:hover,
-#pg-projects .phase-card:hover,
 #pg-projects .pipe-stage:hover,
 #pg-projects .plat:hover,
 #pg-projects .nd-node:hover,
@@ -2501,7 +2457,6 @@ html.light .career-card p { color: var(--w); }
 /* --- Global helpers: keep hover transforms from earlier rules --- */
 #pg-home .w,
 #pg-home .pcard,
-#pg-home .timeline,
 #pg-projects .pi,
 #pg-projects .vis-wrap,
 #pg-projects .nd-node,
@@ -2550,12 +2505,6 @@ html.light .career-card p { color: var(--w); }
 #pg-home .pcard {
   border: 1px solid var(--glass-border);
 }
-#pg-home .timeline {
-  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-  
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow);
-}
 
 /* Widget hover: the one place the overshoot spring belongs (.34,1.46,.64,1). The global
    `.w:hover { ... !important }` rule is out-ranked here by the #pg-home id. */
@@ -2571,8 +2520,7 @@ html.light .career-card p { color: var(--w); }
 }
 
 /* Homepage all-projects cards hover */
-#pg-home .pcard:hover,
-#pg-home .timeline:hover {
+#pg-home .pcard:hover {
   transform: translateY(-3px);
   border-color: var(--glass-border);
 }
@@ -2599,7 +2547,7 @@ html.light #pg-home .w[class*="hue-"] .wlbl-row svg [fill="rgba(255,255,255,.4)"
 
 /* --- Homepage: type roles. display = titles, mono = labels/chips, read = descriptions, data = numbers.
    w80 for reading text, w for headings, w60 (not w30) for any text that carries meaning. --- */
-#pg-home .wlbl-row, #pg-home .lbl { font-family: var(--mono); color: var(--w60); }
+#pg-home .wlbl-row { font-family: var(--mono); color: var(--w60); }
 #pg-home .sub, #pg-home .chip, #pg-home .tl-badge { font-family: var(--mono); }
 #pg-home .sub, #pg-home .chip, #pg-home .tl-badge, #pg-home .tl-year { color: var(--w60); }
 #pg-home .proj-num, #pg-home .pcard-num, #pg-home .tl-year { font-family: var(--data); }
@@ -2754,7 +2702,7 @@ html.light #pg-projects .bar-track {
   border: 1px solid currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
 .status-badge svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-.v-ok { color: var(--green); } .v-near { color: var(--amber); }  
+.v-ok { color: var(--green); } .v-near { color: var(--amber); }
 
 /* page header: lab kicker + h2.big-style title + lead */
 #pg-projects .ph-label { font-family: var(--mono); font-size: 13px; letter-spacing: .03em; text-transform: none; color: var(--h); }
@@ -2886,9 +2834,9 @@ html.light #pg-projects .bar-track {
 /* "planned" service items: dimmed + italic (opacity kept >= .85 so the text stays readable) */
 #pg-projects .nd-svc-item[style*="opacity"] { font-style: italic; }
 
-/* bar-chart (Finance Buddy): hue bars, 12px / 5px radius; JS sets an inline colour, so !important */
+/* bar-chart (Finance Buddy): hue bars, 12px / 5px radius; JS sets the inline colour */
 #pg-projects .bar-track { height: 12px; border-radius: 5px; box-shadow: none; }
-#pg-projects .bar-fill { background: var(--h); border-radius: 0 5px 5px 0; }
+#pg-projects .bar-fill { border-radius: 0 5px 5px 0; }
 #pg-projects .bar-fill::after { display: none; }
 
 /* ── case studies: free widgets ─ no outline, 4px hue edge, spring lift (same recipe as the .pi index cards).
@@ -3326,7 +3274,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-home .tl-item { --h: var(--pc); }
 #pg-home .tl-item:has(.tl-badge) { --h: var(--pc); }
 /* tinted pills with hardcoded rgba() fills/borders */
-#pg-home .tl-badge, #pg-projects .stat-badge, #pg-about .lang-card.native, #pg-about .edu-badge {
+#pg-home .tl-badge, #pg-about .lang-card.native, #pg-about .edu-badge {
   border-color: color-mix(in srgb, var(--pc) 28%, transparent); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pc);
 }
 #pg-about .lang-card.native { background: none; }
@@ -3373,9 +3321,9 @@ html:root.light{--gl-fill:rgba(255,255,255,.38);--gl-sub:rgba(255,255,255,.45);-
 @media (max-width:560px){html:root{--gl-blur:8px}}
 
 /* background layer (#gl-bg, direct child of <body>, never inside a .page: L-015); colour follows the active page */
-html[data-page="projects"]{--gl-a:var(--c-projects)}
-html[data-page="about"]{--gl-a:var(--c-about)}
-html[data-page="roadmap"]{--gl-a:var(--c-roadmap)}
+html:root[data-page="projects"]{--gl-a:var(--c-projects)}
+html:root[data-page="about"]{--gl-a:var(--c-about)}
+html:root[data-page="roadmap"]{--gl-a:var(--c-roadmap)}
 body{isolation:isolate}
 #gl-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #gl-bg i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gl-a) var(--gl-glow),transparent) 0%,transparent 68%)}
@@ -3401,7 +3349,7 @@ body{isolation:isolate}
 /* search window: glass too, but denser than the cards because results text sits on it */
 :root .sx-panel{-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(1.2);backdrop-filter:blur(var(--gl-blur)) saturate(1.2)}
 /* nested items: tint only, no second blur */
-:root :is(#pg-projects,#pg-roadmap,#pg-about) :is(.nd-node,.pipe-stage,.plat,.cs-tech,.pi-tag,.edu-mod,.edu-tag,.sk,.cc-icon,.chip){background:var(--gl-sub)}
+:root :is(#pg-projects,#pg-roadmap,#pg-about) :is(.nd-node,.pipe-stage,.plat,.pi-tag,.edu-mod,.edu-tag,.sk,.cc-icon,.chip){background:var(--gl-sub)}
 
 /* search window: one accent, the active page's (same rule as the pages): the overlay sits outside every .page, so it would
    otherwise fall back to the root teal and each result would keep its own topic hue */

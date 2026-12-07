@@ -4,6 +4,21 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — refactor/leaner-surface · dead CSS out, the page on the root, fewer glass overrides
+
+**Mode:** Builder
+**Did:**
+- Dead surface: 96 CSS rules/parts, the `ico-draw` keyframe and five unreferenced files in `assets/` (514,727 B) removed. `tests/e2e/dead-surface.spec.js` guards it: every tracked top-level asset is referenced, every class or id in a selector exists in the markup or script, and a rule scoped to a page (`#pg-x .cls`) only names classes that page has or the script builds. The page-scoped check found more after the reviewer pointed at the guard: `#pg-home .timeline`, `.cs-tech`, `#pg-projects .pcard-*`, `.pfoot-type`, `.phase-card`, `.stat-badge`, `#pg-home .lbl`, all removed.
+- Route state as one attribute: Navigation writes `data-page` on `<html>` (present as `home` in the markup); the 26 `:has(#pg-x.active)` selectors read it instead (`tests/e2e/route-attribute.spec.js`, 9 tests). The sound and search buttons read `data-page` and `data-search` the same way. The per-page accent (`--gl-a`) now beats the default by specificity (`html:root[data-page=…]`) instead of by source order.
+- Glass overrides: 24 `!important`s that the cascade decides by itself and 5 redundant or dead blur declarations removed; `html:root:root` is gone. `tests/e2e/css-budget.spec.js` ratchets it: `!important` outside reduced-motion at most 44, blur declarations at most 7, no `html:root:root`, no rule that sets a property an inline style already sets without `!important`, no comment that names an `!important` that is gone. The review found three no-ops this pass had created (a light-mode `[style*=color]` rule, the Projects bar `background`, a reduced-motion repeat of the global reset), removed.
+- Mount-on-first-visit (candidate 3) measured and ruled no-go: removing the three hidden pages at load saves 7 to 35 ms of main-thread time, 9% (390px) to 23% (1440px), under the 25% bar; `<template>` content is downloaded and parsed anyway.
+- Measured (dev 479be47 vs this branch; main-thread numbers median of 3 runs, 1440px, 48 page switches): style blocks 210,242 B to 196,644 B, `index.html` 502,650 B to 489,435 B, `!important` 89 to 61, style recalculation per page switch 19.8-21.0 ms to 16.5-16.9 ms (-15 to -21%), total over the 48 switches 1,258-1,269 ms to 770-834 ms, load-time recalculation 86-111 ms to 32-39 ms. All 30 screenshot views identical (0 differing pixels above the noise floor), computed styles of every element identical in 25 views (36 properties, reduced motion).
+
+**State:** branch `refactor/leaner-surface` off `dev` (PR into `dev`), lint, unit and full e2e suite green. Nothing is on `main`; the live site still serves the old splash until release PR #70 is merged.
+**Decided:** `.glass-card` keeps its own blur (clearing it changed pixels) so the blur budget is 7, not 5. The glass recipe is not collapsed further: the per-page and logo-look overrides cascade differently in states the screenshots do not render, and there is no real-phone test yet. `assets/new-logos/` stays (the logo source set). The hue lists `#pg-x .hue-*` stay written out for all nine hues on every page. Hover and focus were checked by reading the cascade, not in a browser.
+**Blocked / Next:** merge the PR into `dev` on the owner's word, then release #70; real-phone scroll test; OpenWiki refresh after release.
+**Modified:** `index.html`, `tests/e2e/dead-surface.spec.js`, `tests/e2e/route-attribute.spec.js`, `tests/e2e/css-budget.spec.js`, `assets/` (five files deleted), `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — perf/font-diet · intro removed, the site opens straight on Home
 
 **Mode:** Builder

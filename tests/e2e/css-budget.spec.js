@@ -34,4 +34,26 @@ test.describe('css budget', () => {
   test('no selector needs the html:root:root specificity patch', () => {
     expect(css.match(/html:root:root/g) || []).toEqual([]);
   });
+
+  test('no rule is a no-op: an unmarked rule cannot beat the inline style it selects, and a reduced-motion repeat of the global reset adds nothing', () => {
+    // [style*="color: …"] selects an element by an inline property; a rule that sets that same property without !important loses to it
+    const shadowed = [...css.matchAll(/(?:^|[}{;])\s*([^{}@;]*\[style\*="\s*([a-z-]+)\s*:?[^{}]*)\{([^}]*)\}/g)]
+      .filter(m => new RegExp(`(?<![-\\w])${m[2]}\\s*:`).test(m[3]) && !new RegExp(`(?<![-\\w])${m[2]}\\s*:[^;}]*!important`).test(m[3]))
+      .map(m => m[1].trim().slice(0, 70));
+    expect(shadowed, 'rules that set the property an inline style already sets, without !important').toEqual([]);
+    const barFill = css.match(/#pg-projects \.bar-fill\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(barFill, 'the finance bars get their colour from the inline background the renderer writes').not.toMatch(/background\s*:/);
+    const rm = [...css.matchAll(/@media[^{]*prefers-reduced-motion:\s*reduce[^{]*\{/g)].length;
+    const repeat = css.match(/prefers-reduced-motion:\s*reduce\)\s*\{\s*\.widget[^}]*\{\s*transition-duration:\s*\.001ms\s*!important;\s*\}\s*\}/);
+    expect(rm).toBeGreaterThan(0);
+    expect(repeat, 'a .widget-only reduced-motion repeat that the global reset already covers').toBeNull();
+  });
+
+  test('a comment that names an !important is followed by one', () => {
+    const withComments = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+    const stale = [...withComments.matchAll(/\/\*((?:(?!\*\/)[\s\S])*?!important(?:(?!\*\/)[\s\S])*?)\*\/([\s\S]{0,700})/g)]
+      .filter(m => !/!important/.test(m[2].replace(/\/\*[\s\S]*?\*\//g, '')))
+      .map(m => m[1].trim().slice(0, 80));
+    expect(stale).toEqual([]);
+  });
 });

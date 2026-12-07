@@ -42,14 +42,17 @@ test.describe('route attribute', () => {
     expect(await current(page)).toBe('roadmap');
   });
 
-  test('page-keyed rules still pick the right theme: the Home topbar pills are steel blue in light and pale blue in dark', async ({ page }) => {
+  test('page-keyed rules still pick the right theme: the Home topbar pills are steel blue in light and pale blue in dark', async ({ browser }) => {
     const border = async theme => {
-      await page.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
+      const context = await browser.newContext();
+      await context.addInitScript(t => localStorage.setItem('vk-theme', t), theme);
+      const page = await context.newPage();
       await page.goto(SPA);
-      return page.locator('#shared-nav .top .pill, #shared-nav .pill').first().evaluate(e => getComputedStyle(e).borderTopColor);
+      const value = await page.locator('#shared-nav .top .pill, #shared-nav .pill').first().evaluate(e => getComputedStyle(e).borderTopColor);
+      await context.close();
+      return value;
     };
     expect(await border('dark')).toBe('rgba(190, 218, 244, 0.34)');
-    await page.context().clearCookies();
     expect(await border('light')).toBe('rgba(70, 112, 150, 0.3)');
   });
 
@@ -57,6 +60,11 @@ test.describe('route attribute', () => {
     const css = [...readFileSync('index.html', 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css.match(/:has\(#pg-[^)]*\)/g) || []).toEqual([]);
     expect((css.match(/\[data-page="(home|projects|roadmap|about|me)"\]/g) || []).length, 'page rules read the attribute').toBeGreaterThan(20);
+  });
+
+  test('the page accent out-ranks the default accent by specificity, not by source order', () => {
+    const css = [...readFileSync('index.html', 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const id of ['projects', 'about', 'roadmap']) expect(css, `--gl-a for ${id}`).toContain(`html:root[data-page="${id}"]{--gl-a:`);
   });
 
   test('no rule on the root or body asks :has() about the rest of the document (each such rule is re-matched on every DOM change)', () => {
