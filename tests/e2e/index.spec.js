@@ -181,8 +181,17 @@ test.describe('serving at /', () => {
     const css = readFileSync('assets/fonts/fonts.css', 'utf8');
     for (const f of ['index.html', 'prototypes/resume/resume.html', 'prototypes/resume/resume-dark.html']) expect(readFileSync(f, 'utf8'), f).not.toMatch(/googleapis|gstatic/);
     const files = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map(m => m[1]);
-    expect(files.length).toBeGreaterThanOrEqual(8);
+    expect(files.length).toBeGreaterThanOrEqual(7);
     for (const f of files) expect(existsSync(`assets/fonts/${f}`), f).toBe(true);
+    const { readdirSync } = await import('node:fs');
+    expect(readdirSync('assets/fonts').filter(f => f.endsWith('.woff2')).sort(), 'no orphaned font file').toEqual([...new Set(files)].sort());
+    const total = files.reduce((n, f) => n + readFileSync(`assets/fonts/${f}`).length, 0);
+    expect(total, 'font payload in bytes').toBeLessThan(140000);
+    // every web font used in a stack is followed by its size-matched fallback
+    const names = [...css.matchAll(/@font-face\{font-family:'([^']+) Fallback'/g)].map(m => m[1]);
+    expect(names.sort()).toEqual(['DM Mono', 'JetBrains Mono', 'Outfit', 'Space Grotesk', 'Syne']);
+    const html = readFileSync('index.html', 'utf8');
+    for (const n of names) expect(html, n).toContain(`'${n} Fallback'`);
     const faces = c => c.split('\n').filter(l => l.startsWith('@font-face')).map(l => l.replace(/url\((?:assets\/fonts\/)?/, 'url(')).join('\n');
     expect(faces(readFileSync('index.html', 'utf8').match(/<style id="fonts-css">([\s\S]*?)<\/style>/)[1].trim())).toBe(faces(css));
   });

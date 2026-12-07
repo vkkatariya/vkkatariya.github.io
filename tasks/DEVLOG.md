@@ -4,6 +4,20 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — perf/font-diet · fonts trimmed, size-matched fallbacks
+
+**Mode:** Builder
+**Did:**
+- Measured what the pages really use (family, weight and characters on all five pages, both themes, 390 and 1440px) and trimmed the self-hosted fonts with `fonttools` (in a throwaway virtualenv, not a repo dependency): Cormorant Garamond is the 700 italic cut to capital letters (39KB to 3.7KB), Syne is pinned to 800 (35KB to 13.7KB), DM Mono 300 is dropped (unused). Limiting the weight axis of Outfit, Space Grotesk and JetBrains Mono saved under 1KB (Outfit grew), so those stay as they were. Total 204KB to 133KB in 7 files; the four preloaded faces 124KB to 72KB. The ~80KB target would need glyph cuts on the variable fonts; not done.
+- Size-matched fallback faces (`* Fallback`: local Arial or Courier New with `size-adjust` and ascent/descent overrides computed from each font's metrics against Liberation Sans/Mono) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, added after the web font in every CSS font stack (134 stacks in `index.html`, 29 in each resume page) and in `fonts.css`.
+- Visual check: 20 screenshots (5 pages x 2 themes x 2 widths) old vs new: 12 identical; Home differs only in the random decorative activity grid; Roadmap differs by under 150px of arrow glyphs that now come from the fallback face. 
+- Tests: the font test now also fails on an orphaned font file, a payload over 140KB or a stack without its fallback.
+
+**State:** branch `perf/font-diet`, PR into `dev`; lint clean, 50 unit tests; full e2e result in the PR.
+**Decided:** kept the three variable fonts untouched rather than ship a larger or marginally smaller file; fallback after the web fonts so missing glyphs still reach the generic family.
+**Blocked / Next:** release #70; live check; OpenWiki refresh.
+**Modified:** `assets/fonts/**`, `index.html`, `prototypes/resume/resume.html`, `prototypes/resume/resume-dark.html`, `tests/e2e/index.spec.js`, `README.md`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — dev · owner decisions on the speed plan
 
 **Mode:** Execution

@@ -151,8 +151,8 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
   - [x] Logos: 3KB and 5KB WebPs replace 28KB and 81KB PNGs; no internal `.html` links left
 - [~] **Phase 2 — fonts off critical path**
   - [x] Self-hosted latin woff2 for all six families, inlined `@font-face` (`font-display: swap`), four faces preloaded, Google preconnects and CSP hosts removed
-  - [ ] (deferred by the owner, 2026-12-07) **Size is off target:** 204KB in 8 files vs the ~80KB target (Cormorant 39KB, Syne 35KB, Outfit 32KB, JetBrains 31KB, Space Grotesk 22KB, DM Mono 3 x 15KB); the four preloaded faces are 124KB. Subset with `fonttools`: Cormorant to the V and K glyphs (<3KB), Syne to a static 800, drop unused weights
-  - [ ] (deferred by the owner, 2026-12-07) Size-adjusted fallback (`size-adjust` / `ascent-override`) to cut the swap shift: not done
+  - [x] Fonts trimmed with `fonttools` (PR `perf/font-diet`): 204KB to 133KB in 7 files, preloaded four 124KB to 72KB (Cormorant 39KB to 3.7KB capitals only, Syne 35KB to 13.7KB static 800, DM Mono 300 dropped); the ~80KB target is not reachable without cutting glyphs from the variable fonts, which saved under 1KB per family when the weight axis was limited
+  - [x] Size-adjusted fallback faces (Arial / Courier New with `size-adjust` and ascent/descent overrides) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, in every font stack
 - [ ] **Phase 3 — optional** (only if Phases 1–2 insufficient)
   - [ ] Lazy-load non-home DOM as fragments
   - [ ] Service worker for near-instant repeat visits
