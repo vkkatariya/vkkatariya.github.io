@@ -168,6 +168,11 @@ test.describe('serving at /', () => {
     expect(JSON.parse(readFileSync('assets/site.webmanifest', 'utf8')).start_url).toBe('/');
   });
 
+  test('the document is cached for a minute and may be served stale for an hour while it revalidates', () => {
+    const rule = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.find(h => h.source === '/');
+    expect(rule && rule.headers.find(x => x.key === 'Cache-Control')?.value).toBe('public, max-age=60, stale-while-revalidate=3600');
+  });
+
   test('the fonts are self-hosted: no third-party hosts in the CSP or the markup, every font file exists and the inline faces match fonts.css', async () => {
     const { existsSync } = await import('node:fs');
     const csp = JSON.parse(readFileSync('vercel.json', 'utf8')).headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;

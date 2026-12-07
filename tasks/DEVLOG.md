@@ -4,6 +4,18 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — dev · owner decisions on the speed plan
+
+**Mode:** Execution
+**Did:**
+- Owner decisions recorded in `tasks/todo.md`: canonical host stays the apex (owner action: make the apex the primary domain in Vercel, so `www` redirects to it; the page tags already name the apex); HTML cache is 60 s + stale-while-revalidate 1 h; the font diet (and size-adjusted fallback) is deferred; release PR #70 is held.
+- `vercel.json`: `Cache-Control: public, max-age=60, stale-while-revalidate=3600` for `/`; test in `index.spec.js`.
+
+**State:** `dev` only; #70 still open and unmerged (it will pick this commit up). After a deploy returning visitors see the new HTML on their second load within the hour, new visitors within a minute.
+**Decided:** SWR window 1 h (not a day) so a stale document is never old for long; assets keep their own rules.
+**Blocked / Next:** Vercel primary-domain switch (owner); release #70 when the owner says; live check after the release.
+**Modified:** `vercel.json`, `tests/e2e/index.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — dev · todo.md tidied
 
 **Mode:** Execution
