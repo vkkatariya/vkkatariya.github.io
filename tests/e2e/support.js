@@ -20,7 +20,7 @@ export function presetTheme(page, theme) {
 
 /** Show a page the way the app does (not by clicking a link that may be hidden) and wait until it is active. */
 export async function goToPage(page, id) {
-  await page.evaluate(p => window.showPage(p), id);
+  await page.evaluate(p => window.VKNav.navigate(p), id);
   await expect(page.locator('#pg-' + id)).toHaveClass(/active/);
 }
 

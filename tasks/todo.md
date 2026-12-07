@@ -14,6 +14,18 @@
 
 ## Phase 0 — HTML Prototypes (in progress)
 
+### Architecture pass 3 (2026-12-07)
+Branch `refactor/architecture-pass-3` off `dev` (`9ce052a`, merged `origin/dev` `479be47` after PR #71 removed the intro); all 5 architecture deepening candidates.
+
+- [x] 1. Deepen `Overlay` (`createOverlayManager` in `#vk-core`): unify `#modal-overlay` and `#sxOv` behind one adapter seam (symmetric Tab wrap, attached-opener focus restoration, `inert`, shortcut gating, single global keydown handler)
+- [x] 2. Deepen `Navigation` (`createNavigation` in `#vk-core`): absorb initial/unknown hash resolution, `syncHash`, scroll-target top-scroll suppression, single subscriber seam (drop `vk-route` CustomEvent and leaked `showPage`)
+- [x] 3. Deepen `Catalog` & `Search`: sync drifted `01 / 04`..`04 / 04` & project tags in `index.html` with `Catalog.PROJECTS`; collapse 13 `SearchEngine` helpers into `createSearchSession` (grouping, `LIMIT` caps, recents, cursor wrap)
+- [x] 4. Deepen `Playable Widget` runtime & `ProjectDice`: `createProjectDice` state machine, `createBlocksDragTracker`, and `createWidgetHost` enforcing page/tab hide pauses across all 6 timed Home widgets (`Flip Board`, `Blocks`, `Pong`, `Eyes`, `Dice`, `Live Clock`)
+- [x] 5. Deepen `Appearance` & `Preference Store`: replace `watchGlass` with unified `subscribe` seam (theme + glass, deleting `MutationObserver` + 60ms delay); align storage ownership after intro removal
+- [x] 6. Replace shallow unit tests with interface-level Node tests, update E2E tests cleanly, sharpen `GLOSSARY.md`, run `lint:html`, `test:unit`, and Playwright suite
+
+**Results:** Merged `origin/dev` (`479be47`, PR #71 font diet + intro removal) cleanly into `refactor/architecture-pass-3`; removed intro-specific bridges/flags from `index.html`, `GLOSSARY.md`, and unit tests while keeping all 5 deepenings intact. Verified `npm run lint:html`, `npm run test:unit`, and `npx playwright test --workers=1`.
+
 ### Architecture pass 2 (2026-12-06) — PR #65, merged
 Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` report, candidates 1 to 6.
 

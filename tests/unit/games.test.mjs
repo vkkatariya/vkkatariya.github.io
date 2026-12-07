@@ -2,8 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadInlineScript } from './_loader.mjs';
 
-describe('BlocksGame and PongGame (Candidate 5)', () => {
-  const { createBlocksGame, createPongGame } = loadInlineScript('vk-core');
+describe('BlocksGame, PongGame, DragTracker, and WidgetHost (Pass 3)', () => {
+  const { createBlocksGame, createPongGame, createBlocksDragTracker, createWidgetHost } = loadInlineScript('vk-core');
 
   it('BlocksGame clears a line with two 4-wide pieces, persists best, rotates, and detects game over', () => {
     const saved = [];
@@ -70,5 +70,73 @@ describe('BlocksGame and PongGame (Candidate 5)', () => {
     const after = pong.getSnapshot().ball;
     assert.equal(after.x, before.x);
     assert.equal(after.y, before.y);
+  });
+
+  it('BlocksDragTracker classifies fresh start, horizontal step moves, swipe-down drop, and tap rotate', () => {
+    const drag = createBlocksDragTracker();
+    drag.down(100, 100, true);
+    assert.equal(drag.up(102, 101, 12), 'start');
+
+    drag.down(100, 100, false);
+    assert.deepEqual(drag.move(126, 12), [1, 1]);
+    assert.equal(drag.up(126, 102, 12), 'none', 'moved horizontally so not a tap rotate');
+
+    drag.down(100, 100, false);
+    assert.equal(drag.up(102, 145, 12), 'drop');
+
+    drag.down(100, 100, false);
+    assert.equal(drag.up(101, 102, 12), 'rotate');
+  });
+
+  it('WidgetHost pauses all timed widgets when leaving Home or hidden, resumes on return, and propagates Appearance redraws', () => {
+    let fireRoute, fireVis, fireApp;
+    let home = true, hidden = false;
+    const host = createWidgetHost({
+      isHome: () => home,
+      isHidden: () => hidden,
+      onRoute: fn => { fireRoute = fn; },
+      onVisibility: fn => { fireVis = fn; },
+      onAppearance: fn => { fireApp = fn; },
+    });
+    const log = [];
+    const blocks = host.register('blocks', {
+      interactive: true,
+      pause: () => log.push('pause:blocks'),
+      redraw: () => log.push('redraw:blocks'),
+    });
+    const clock = host.register('clock', {
+      interactive: false,
+      pause: () => log.push('pause:clock'),
+      resume: () => log.push('resume:clock'),
+    });
+    const eyes = host.register('eyes', {
+      interactive: false,
+      pause: () => log.push('pause:eyes'),
+      resume: () => log.push('resume:eyes'),
+      redraw: () => log.push('redraw:eyes'),
+    });
+    host.register('pong', { interactive: true, pause: () => log.push('pause:pong') });
+
+    blocks.notifyPlay();
+    assert.deepEqual(log, ['pause:pong'], 'mutual exclusion pauses interactive siblings only');
+    log.length = 0;
+
+    home = false; fireRoute('projects');
+    assert.equal(host.isActive(), false);
+    assert.deepEqual(log, ['pause:blocks', 'pause:clock', 'pause:eyes', 'pause:pong']);
+    log.length = 0;
+
+    home = true; fireRoute('home');
+    assert.equal(host.isActive(), true);
+    assert.deepEqual(log, ['resume:clock', 'resume:eyes']);
+    log.length = 0;
+
+    hidden = true; fireVis(true);
+    assert.equal(host.isActive(), false);
+    assert.deepEqual(log, ['pause:blocks', 'pause:clock', 'pause:eyes', 'pause:pong']);
+    log.length = 0;
+
+    fireApp();
+    assert.deepEqual(log, ['redraw:blocks', 'redraw:eyes']);
   });
 });
