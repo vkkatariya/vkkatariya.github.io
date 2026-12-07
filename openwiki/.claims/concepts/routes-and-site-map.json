@@ -1,46 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a99c5127693c5a1db93b2c3e301043ed2ebd90acf423704090c32ff613cc3d52",
+  "pageVersion": "sha256:9a513d34b181ac8e808fe8442ce46172c1a41b375aa1c7a1d1259ca5bc344dbb",
   "claims": [
     {
-      "id": "claim_d3a0321fdcc84e4b81f42ca97abc09ea",
-      "statement": "The production root serves a static intro splash that forwards to the combined SPA at /prototypes/portfolio-combined; the SPA shows its five sections in place rather than as separate deployed pages.",
-      "evidence": [
-        {
-          "resource": "repo://index.html#L128-L147",
-          "version": "repo-lines-v1:sha256:fbc1b957759e34e2080aad93f8a4740d3c8cc2feba54814ce75ac6c04f31b28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTRhMzIxMjBjMDM0ZWFmYzc2ZDQxMzgxNjZiZWI4YzdhOTY4YTM2MzNhMDAwOGU3NGY0MDZkZDlkMjEyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxOTQ4MzUwMGE0ZGU1OTkzODBmNDgyNGZjZWYzMDcwOTdmN2QwOTkzZDJkMmEyOWJmZWE0NTllMWRmYTMwNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZWQ1NGVkYzQyZmJiYmMzNjk4OGIyYTE4NGI2N2U0OTU2OGJlNDgwNzgzMjUzOGJhOWI3ZWRkYTUzNzQ0ZDgifQ"
-        },
-        {
-          "resource": "repo://index.html#L36-L39",
-          "version": "repo-lines-v1:sha256:247fdd38ff63c0cf324983cba8e69ffc82edb2f84977f39639d99f83ae3b2397:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU0NjNiZjBiNTQyMGY2ZDRlZDM5NDhiMmVhM2NmYzljM2UxNmJhYmIxYjRlN2JjN2RhMDU4NDFiMzY3NTA4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM1YmE2Zjk4MDQzMjgxZDNjN2Y0OTc5ZTk4YWM5ZDg1MjE1NjY5N2RiNTNkMTg3MDM1YmE4YzIxNzEzOGZjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2MyN2Q5Nzk4YzEwMDk1YTU5ZWEyMzFjNTgxMTAyMDQxOWFmZGZmZTdlYThlNjMwZTU0OGZjYmE3NTRhZDI4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JjZmY0YTY3NGYwMTU4NzBlZWQwNTFhZDgzM2Y1MTA2N2FmNGQ2MzBhOWUyYjA2ZDQ3NWI2OGM0M2M2MzZmMyJ9"
-        },
-        {
-          "resource": "repo://prototypes/portfolio-combined.html#L6266-L6267",
-          "version": "repo-lines-v1:sha256:05784133dcbfb8391b62f7f988f28cbb100b13dc7e55153254b9286f24b76e37:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1ODI0MzI0ODJmYTU3ODI0MDUyZDI1Yjc1N2Y1MjJiYjU2ZGQzZTlhYWUwYTQwMjE1ZGE2ZmU3NmQ0NzJmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNmNjQwNjE3ZTgwMDYzNDg3MDA4MjY2OTQyMDFhZTUwODk5ZmEyY2RjNDJkNTg3ZTFjYjg4MzNlMzRjZmVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjY2ZhNzFiMjY4NWZkZDBhMzE3MzI0NTIxNTJkMzkwY2QyMGEzOTZlNGRiMzA1YzVmYWUwMjE3ZjVmOWEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYyZWIxZTZkNDFjNTQ4NjliMDliNTY2ZmEzN2Q3NjUzMjE1ZDRlYzc4MjUwMDg2MjkzMmJiMDQ5MjgxMzUzZCJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_3cb1ca4f08ca4674af8065cf15fd5217",
-      "statement": "The root splash forwards only the five recognised section hashes, supports #stay to remain on the splash, skips the intro for a visit already seen in the tab session via sessionStorage, and has a noscript meta-refresh fallback.",
-      "evidence": [
-        {
-          "resource": "repo://index.html#L128-L147",
-          "version": "repo-lines-v1:sha256:fbc1b957759e34e2080aad93f8a4740d3c8cc2feba54814ce75ac6c04f31b28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTRhMzIxMjBjMDM0ZWFmYzc2ZDQxMzgxNjZiZWI4YzdhOTY4YTM2MzNhMDAwOGU3NGY0MDZkZDlkMjEyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzU4ZjAzNzFhNmU3MzJjNDM0MDMzMjIzNTE5OWRjZDkxZWJjNDYyMzlhNWRkY2ZlNmY5YTYzZTZlYmVjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxOTQ4MzUwMGE0ZGU1OTkzODBmNDgyNGZjZWYzMDcwOTdmN2QwOTkzZDJkMmEyOWJmZWE0NTllMWRmYTMwNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZWQ1NGVkYzQyZmJiYmMzNjk4OGIyYTE4NGI2N2U0OTU2OGJlNDgwNzgzMjUzOGJhOWI3ZWRkYTUzNzQ0ZDgifQ"
-        },
-        {
-          "resource": "repo://index.html#L36-L39",
-          "version": "repo-lines-v1:sha256:247fdd38ff63c0cf324983cba8e69ffc82edb2f84977f39639d99f83ae3b2397:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU0NjNiZjBiNTQyMGY2ZDRlZDM5NDhiMmVhM2NmYzljM2UxNmJhYmIxYjRlN2JjN2RhMDU4NDFiMzY3NTA4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM1YmE2Zjk4MDQzMjgxZDNjN2Y0OTc5ZTk4YWM5ZDg1MjE1NjY5N2RiNTNkMTg3MDM1YmE4YzIxNzEzOGZjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2MyN2Q5Nzk4YzEwMDk1YTU5ZWEyMzFjNTgxMTAyMDQxOWFmZGZmZTdlYThlNjMwZTU0OGZjYmE3NTRhZDI4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JjZmY0YTY3NGYwMTU4NzBlZWQwNTFhZDgzM2Y1MTA2N2FmNGQ2MzBhOWUyYjA2ZDQ3NWI2OGM0M2M2MzZmMyJ9"
-        }
-      ]
-    },
-    {
       "id": "claim_0c23a5f6f1414f00ae34edf998a21498",
-      "statement": "vercel.json enables clean URLs and declares 13 non-permanent redirects from legacy prototype, about, projects, roadmap and retired resume-version URLs to the combined SPA or the two surviving resume pages.",
+      "statement": "vercel.json enables clean URLs and declares three permanent redirects (the old portfolio-combined URLs to / and /prototypes/assets/* to /assets/*) plus 13 non-permanent redirects from legacy prototype, about, projects, roadmap and retired resume-version URLs to the SPA or the two surviving resume pages.",
       "evidence": [
         {
-          "resource": "repo://vercel.json#L4-L71",
-          "version": "repo-lines-v1:sha256:86965428f84827701205e8d991a4898ecebd7e011d318adf2b6505230da005b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZTA0YjMyNDA2YTZlMzczZWM4NDJhNGQyMWZiMWUwMjIwNDA1MTYxYzUxODgwZjE5M2E3MzhlZGIxMzczNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwZTFjMjBmMjU1ZWYwZWJjNDc2ODJkM2NhODE5OGExYTM0M2MxMzUzYTQ2YzI4MmI2MDk5M2NhNTIwNjg0NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNmQ3MzM0OGNkZThlNDczOWNhYmQ2ZGYwNWFmZGFiZTBiNThlNDI0YWMzMzM2ZDI1NGNjMDgwY2RkZDkyNDMifQ"
+          "resource": "repo://vercel.json#L1-L86",
+          "version": "repo-lines-v1:sha256:219e70d975531c5849e046d57fdcb5852728e3fc87ab4d6270a41dd219a236f2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNmQ3MzM0OGNkZThlNDczOWNhYmQ2ZGYwNWFmZGFiZTBiNThlNDI0YWMzMzM2ZDI1NGNjMDgwY2RkZDkyNDMifQ"
         }
       ]
     },
@@ -49,7 +17,7 @@
       "statement": "The documented `/projects`, `/about`, and `/roadmap` clean paths are not current reliable Vercel routes: deployment documentation reports that rewrites with `framework: null` failed, while the SPA URL is the workaround.",
       "evidence": [
         {
-          "resource": "repo://docs/design-dual-deployment.md#L163-L181",
+          "resource": "repo://docs/design-dual-deployment.md#L164-L182",
           "version": "repo-lines-v1:sha256:0069588b8ce93c4b9554c12766a4dd198bf2ed4aff4f1a17d1ad8b55cdc16d2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MzNiNjI1MjkxZjUzMDU3M2RmNjExZGRiYzZlOWM2YmM4YmI3NTg2NTFmMTZjYTA3ZjRmZWFmMDA3MzkzYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0YjFmM2UyYzI3NTEyZDFjM2M1ODRiYTJiMjk0ZmY1ZDA5MTJkMmZhOGVhODhkMDRmNGU2ZjY3M2FhZDgxNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZjFiMTEzZTQ4ZjI0MTM1YTI3ODQzOGVkMTk4ZTA2ZTIwOTI3YzIxZjFjYzY4MTljY2U2MjYwMjk2NzVhYjgifQ"
         },
         {
@@ -77,12 +45,16 @@
       "statement": "The SPA's me section is only an informational card; the real /me/* services are excluded from public deploys and gated at the home server's Tailscale and reverse-proxy layer, and the private page is never indexed by site search.",
       "evidence": [
         {
-          "resource": "repo://CONTEXT.md#L53-L70",
-          "version": "repo-lines-v1:sha256:1282461fc9a36b4a292e2186bf2e75df2ba9cc75b0b02fa6525ac9fb25a89b7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNGI3ZTcyOGFmNGM2NWYzMmI0YTM4YjYwNzJlOGM1NTIxNTE1NjZmZWY0YzMyODI3MTJmNjllNzdkZjlhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTMxODFhZGQ5ZWY0ZDYzYzU2MGJiYzMxZTViODY5M2E0YWJiMTI2NjQ5YmM0NGJjYjVkNTJjNzA4YmRkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMGRhZWQzM2VjMjZmZTk0OTg4ZTBjNzRmYjlkMmZmMzlhMDcwODhhZWE0ZDYzMDNjMDgzMTZlZjhlNDFlOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+          "resource": "repo://CONTEXT.md#L53-L68",
+          "version": "repo-lines-v1:sha256:b092225d461c39e771238037a731b8d1717ce618dc20a268b1845ec695fb7478:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNGI3ZTcyOGFmNGM2NWYzMmI0YTM4YjYwNzJlOGM1NTIxNTE1NjZmZWY0YzMyODI3MTJmNjllNzdkZjlhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjODgxZTFiNTg4NDA0ZjFjMWQ3OTk3Y2FlOGNmNjE1NmY5NDkxMDViNGY4YzhmNGMwZmFjMGJkNTcwNzNlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMGRhZWQzM2VjMjZmZTk0OTg4ZTBjNzRmYjlkMmZmMzlhMDcwODhhZWE0ZDYzMDNjMDgzMTZlZjhlNDFlOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlOGZlNWFhOWZlZmIxYzg0YmRjZDJmZWJhYThkZjRhNTIzOGYzZjJjOTkzNDFiZmMxNjAyZjNhOTE2ODAzMjcifQ"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6325-L6341",
-          "version": "repo-lines-v1:sha256:5edf9581e2b1578b0e594fced4f4db097535545951b7dc1e3147de75912d594e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNDAyOTAwNDVhM2E1YTM0ZDg0NzZlYTQ1MjZhNDA4N2VlM2RhN2FlNWY1N2FjYTBkYmQ5YmU5ZDFhNjhjM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMDBjYjNmZjY5ZmEzYWUwYWZkYmUzNmE1M2Y0ZDAwMGZmNzg2OTgyZjZjMmU1N2RmNTc2M2FjN2UzMDk5OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYjJhZjEzODY2ZTYzZTk1YzY0YWVkNTAyYzQxMWVlMTI1NWNlOTJlMjRkNjViZjQ3Yzg1ZGJhOGJiY2YxNzAifQ"
+          "resource": "repo://index.html#L6005-L6006",
+          "version": "repo-lines-v1:sha256:05784133dcbfb8391b62f7f988f28cbb100b13dc7e55153254b9286f24b76e37:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1ODI0MzI0ODJmYTU3ODI0MDUyZDI1Yjc1N2Y1MjJiYjU2ZGQzZTlhYWUwYTQwMjE1ZGE2ZmU3NmQ0NzJmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNmNjQwNjE3ZTgwMDYzNDg3MDA4MjY2OTQyMDFhZTUwODk5ZmEyY2RjNDJkNTg3ZTFjYjg4MzNlMzRjZmVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjY2ZhNzFiMjY4NWZkZDBhMzE3MzI0NTIxNTJkMzkwY2QyMGEzOTZlNGRiMzA1YzVmYWUwMjE3ZjVmOWEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYyZWIxZTZkNDFjNTQ4NjliMDliNTY2ZmEzN2Q3NjUzMjE1ZDRlYzc4MjUwMDg2MjkzMmJiMDQ5MjgxMzUzZCJ9"
+        },
+        {
+          "resource": "repo://index.html#L6067-L6070",
+          "version": "repo-lines-v1:sha256:5e951379658de12fc9be5017404928bfe70ee773712e90fb22739fa71237c5fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE0MDI5MDA0NWEzYTVhMzRkODQ3NmVhNDUyNmE0MDg3ZWUzZGE3YWU1ZjU3YWNhMGRiZDliZTlkMWE2OGMzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk3MWQ5MGQ1NGZhMDIwNDU3ZDFkNTFiNThlMDkzZGQwODAyMzljNDhlMmYxOWMxYTdmY2YzOTI0NTc0NTQ2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMwMGNiM2ZmNjlmYTNhZTBhZmRiZTM2YTUzZjRkMDAwZmY3ODY5ODJmNmMyZTU3ZGY1NzYzYWM3ZTMwOTk5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUxNTkzOTQ5YWE2YmIwZTkzYjA4YjQzYjBmYzAxZTE4ZTRiZGVkYWFkMzBhOGFlZGVlZjliZDI3NjEzZjk2OCJ9"
         }
       ]
     },
@@ -92,7 +64,7 @@
       "evidence": [
         {
           "resource": "repo://CONTEXT.md#L222-L222",
-          "version": "repo-lines-v1:sha256:8411b1c432daf7133fb3b7e4bb063d9231313ad6007fea0daa643d19df9adfa6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQxMWIxYzQzMmRhZjcxMzNmYjNiN2U0YmIwNjNkOTIzMTMxM2FkNjAwN2ZlYTBkYWE2NDNkMTlkZjlhZGZhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQxMWIxYzQzMmRhZjcxMzNmYjNiN2U0YmIwNjNkOTIzMTMxM2FkNjAwN2ZlYTBkYWE2NDNkMTlkZjlhZGZhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M1NDVhODZiMzk5MWQ1YTg1MzA0NzlmZDE4N2Y3NmU1ZTQ2ZmMyOTdlNzY4MWZlNDQ1MjA5YTA2MGIxMTYxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+          "version": "repo-lines-v1:sha256:f387dd7fb74fccc3172eaf7bcf4241f451abe89f979c59253e8177d1fb87f7f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM4N2RkN2ZiNzRmY2NjMzE3MmVhZjdiY2Y0MjQxZjQ1MWFiZTg5Zjk3OWM1OTI1M2U4MTc3ZDFmYjg3ZjdmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM4N2RkN2ZiNzRmY2NjMzE3MmVhZjdiY2Y0MjQxZjQ1MWFiZTg5Zjk3OWM1OTI1M2U4MTc3ZDFmYjg3ZjdmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M1NDVhODZiMzk5MWQ1YTg1MzA0NzlmZDE4N2Y3NmU1ZTQ2ZmMyOTdlNzY4MWZlNDQ1MjA5YTA2MGIxMTYxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
         },
         {
           "resource": "repo://CONTEXT.md#L27-L41",
@@ -102,19 +74,19 @@
     },
     {
       "id": "claim_afe449db8a7540b99ca0c1a5f7770790",
-      "statement": "Only five route ids exist (home, projects, roadmap, about, me); the coordinator ignores others, an unknown hash leaves Home showing, and in-site nav links push a #section history entry while scroll-to-item jumps keep the URL.",
+      "statement": "Only five route ids exist (home, projects, roadmap, about, me); navigation ignores others, an unknown or empty hash means Home, and in-site nav links push a #section history entry while scroll-to-item jumps keep the URL.",
       "evidence": [
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L6266-L6267",
+          "resource": "repo://index.html#L6005-L6006",
           "version": "repo-lines-v1:sha256:05784133dcbfb8391b62f7f988f28cbb100b13dc7e55153254b9286f24b76e37:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1ODI0MzI0ODJmYTU3ODI0MDUyZDI1Yjc1N2Y1MjJiYjU2ZGQzZTlhYWUwYTQwMjE1ZGE2ZmU3NmQ0NzJmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNmNjQwNjE3ZTgwMDYzNDg3MDA4MjY2OTQyMDFhZTUwODk5ZmEyY2RjNDJkNTg3ZTFjYjg4MzNlMzRjZmVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjY2ZhNzFiMjY4NWZkZDBhMzE3MzI0NTIxNTJkMzkwY2QyMGEzOTZlNGRiMzA1YzVmYWUwMjE3ZjVmOWEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYyZWIxZTZkNDFjNTQ4NjliMDliNTY2ZmEzN2Q3NjUzMjE1ZDRlYzc4MjUwMDg2MjkzMmJiMDQ5MjgxMzUzZCJ9"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L7700-L7727",
-          "version": "repo-lines-v1:sha256:2bd1e4b09bf97880ba9d245891bdf1a7479a14a414e94148670e7472caa0ef87:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZmVhNDk3ODU4NjJmY2U4MDY2MDc1MzM5MjJlMTI5MDQ3NDBiNDg4MWVmYjk4YWQ0MmM2ZmZkNjgyYjE5NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNjYzZjQyYTQyMzc3YmQ5ZDc3MWIzYmRmODA4NzYzZGNjMzdiNDUzZTNkYTU0NTBiYmYzMjg0MTJkNjljYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMzE3MTdhNjYxY2FlYWViN2U4OTMxMmEyOWI5MGI1MjJhMzllNDdkMmQ5YTllNzgzMGJlYzUwODU4YjRkNDgifQ"
+          "resource": "repo://index.html#L6338-L6390",
+          "version": "repo-lines-v1:sha256:1bd5eec8ad1318820ab2769a5ceb5630123cb9e2b91b5793efe941e0d3277529:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxOTk4MDg5MzkxZWQ3MGVhNzk3OWE1OTk5ZjRmYjRjZDc1NDgyOWRkMTdiNTMwYjM4NzYwNDM0OTE0NmNiM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNzMyYjVhYTY3ODllMTMyNDI0MjM5ZjdlNjZjOTc2ZDE2MTJiMTRhMTUzZTlkNjYxNTY4NTAwMWY4YTFjYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzOTdlMTcwNzI5ZTMwNjliM2VmZjViYTAzY2EwOTJjYjQ2YjMzNmViZTM1NGNkZmVkMjAwNzJhNmE1MTA0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkYzRkNDY0N2Y1M2M2ODBjYWQ3MTE5ZTk1NGE4Mzg5ZjUzZWNhZDg2Njk1YWRjM2NkMTE0OWVjY2E5Y2MyY2IifQ"
         },
         {
-          "resource": "repo://prototypes/portfolio-combined.html#L7894-L7907",
-          "version": "repo-lines-v1:sha256:f29e3e6e7cac0a764f6fe46f25b7271d73db0d41db9739ad98d59450a63a5ccb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNDhjOGY1MjIxYzBlMTkwNzdkN2RhNzE5OGE3YmFjYTBmMzllMmE3NDZlNDFkMjNiOTQ3MDhlZDYxYzlhMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkMjNhYmI3ZTdlNmM4MTY1NWI2NTU0MmMwOGRiNDllYzU3NDlhNzBlMGI4YjU2MDE3NmU5ODVkZTNhZDhhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMjM0ODUzMjBkMDc5MWRmNTFmODc5YzU5Zjg1MGY1OGVmM2RhNDlhM2Q3NmNiNzEzZDA5NzkzOTYwMmY3MTQifQ"
+          "resource": "repo://index.html#L7761-L7775",
+          "version": "repo-lines-v1:sha256:51aa44d384dfd197fc20f6e8eff4f36ad238bc92a7315a012e2c64042614f3ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNGE3MTQ0M2UxYmYwYTU1NWUyZDIxMmMyMWQ2N2FjOTMwYTY2ZmI4NmRmMTk4OTJjODg4NjdkMDA1YzViODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4Y2Q1NGQ2NmNlYmViODQxZDU2YWQ0YmNiOGVjMmI5NWNmYmM2NzRlMTFlNGM4Yzk3NDdlMWIwYWJiNmYwZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZjU1MjI2NTlkNWRmYjY4ZDI2NTdhNzgzZGY1YzdiNjBiZTdlZGMzOTMxZWUzYmM1YzRjMDU4NjA3MmFhZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMWY1Y2I5M2RjZjAzMzY3NDY4MzM0OTRmNzFmZDFlMTVlNzY0YTk4OWU5Zjc4MjkwODQ1Nzc0N2ZmMDUwNWYifQ"
         }
       ]
     },
@@ -123,7 +95,7 @@
       "statement": "Separate /projects, /about and /roadmap pages are not deployed because Vercel rewrites with framework null did not apply; those names exist only as hash sections and as redirects from old URLs.",
       "evidence": [
         {
-          "resource": "repo://tasks/DEVLOG.md#L1583-L1585",
+          "resource": "repo://tasks/DEVLOG.md#L1763-L1765",
           "version": "repo-lines-v1:sha256:8f26c5e2065cc21aa8b1420d9137a12d30c2119b03009a5e9a065f482d190f0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE5ZTk5NmRhODBmODlhZGU4Y2FmNjY2MmRlOTBlMjFkODcyMDFkMWZkZGE5ZjQxN2IwYzRmNzVjN2EwM2ZhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllYmNlZWZiMGQ3MzdiYWYzMTRhZjg0NDU1YWJjODkzYjI1ZWY2YzYzYmI1MWQ1MDkwZjVhN2E1MjU2ZjNiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE0NzA4MjNhZGE2ZjgzZWNkY2MwMTAwMTkyZTdiMDliYTZjNmE0NGY0NThhZjlkM2NhZjZhYmU3N2U0NDZiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAyMmMxNWZmMjVmMjA2MTUxNzUyMDA0ODFlMTcxNzM0MDQyMWM1ZmZlZTlkMTY2YWE5OWJlZTQxNTRjNzVlNSJ9"
         },
         {
@@ -131,10 +103,24 @@
           "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I3YTk5ZjJiY2I1YTdlMzc4ZDFkNTViMDhkZTIxNGViYjkwMDBjZjc1MjBjZmQzN2NmZjVkYmVhMGNhMGEwNSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_6c6bd9fdbf5b4c4e8b5b7996f81d8db7",
+      "statement": "/ serves the whole app directly, with Home active in the markup and no splash, intro or redirect in front of it, and vercel.json has no rewrites, so projects, about and roadmap exist only as hash sections and as redirects from old URLs.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L1-L2",
+          "version": "repo-lines-v1:sha256:7662889584986456f84289c8d34312bdde347936611bd4adf4077d7406306f20:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QwYjZmNWUzMDlkZjhmY2U4ODE1ZjkwOGRkNjgyMWIwNDk2Y2Y0M2NkOWZiNGZmN2VhOWMwY2U3NDc3MDgyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYwNTg1NTc2Zjk3MDk4NDFmNmFmNjJmMjg1MzQyMDY5N2M5ZmYxZTkxNWUxMWMyMjM2NmY4YjMxMDJjYzRjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhiYzM2Mzk1NTZjYWIwZGVmMTVjNDVmY2M4MzBlZTkzN2RmMDBjZmNhOTcwMWE0MzM3YTliYzI3MDJkMzQwYiJ9"
+        },
+        {
+          "resource": "repo://vercel.json#L1-L86",
+          "version": "repo-lines-v1:sha256:219e70d975531c5849e046d57fdcb5852728e3fc87ab4d6270a41dd219a236f2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNmQ3MzM0OGNkZThlNDczOWNhYmQ2ZGYwNWFmZGFiZTBiNThlNDI0YWMzMzM2ZDI1NGNjMDgwY2RkZDkyNDMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T20:47:10.280Z"
+    "at": "2026-12-07T20:22:03.742Z"
   }
 }

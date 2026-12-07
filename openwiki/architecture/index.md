@@ -1,5 +1,5 @@
 # Files
 
-- [Application prototype and runtime](application-and-runtime.md) - How the portfolio runs as one self-contained HTML file with ordered inline scripts, a route coordinator that switches sections in place, an intro splash in front of it, and a clear boundary to the planned SvelteKit rewrite.
-- [Core modules (vk-core)](core-modules.md)
-- [Hybrid deployment model](deployment-model.md) - How the public portfolio is served from Vercel and mirrored on GitHub Pages while the private /me section is gated at the network layer on the home server through Tailscale and Caddy, what keeps private files out of public deploys, and what the repository cannot prove about live state.
+- [Application and runtime](application-and-runtime.md) - How the portfolio runs as one self-contained index.html served at /, with ordered inline scripts, a navigation module that switches sections in place and writes the active page on the root element, and a clear boundary to the planned SvelteKit rewrite.
+- [Core modules (vk-core)](core-modules.md) - The page-independent modules inside index.html (Preference Store, Appearance, Catalog, Search session, Navigation, Overlay manager, Widget host, games, Roadmap progress, Sound board) and how unit tests load the shipped scripts.
+- [Hybrid deployment model](deployment-model.md) - What is deployed where (Vercel, a GitHub Pages mirror, a private /me on a home server), how vercel.json and .vercelignore shape the public deploy, and what the repository does not prove about live infrastructure.

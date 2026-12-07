@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-07] Claude Code (cloud) — docs/openwiki-refresh-2 · OpenWiki refreshed for the app at /
+
+**Mode:** Execution
+**Did:**
+- Ran the OpenWiki update through the MCP lifecycle (12 pages, 90 stale or unresolved claims reconciled): the wiki now describes `index.html` served at `/` with no splash or intro, the `data-page` route attribute, `createNavigation`, the overlay manager and widget host, self-hosted fonts with size-matched fallbacks, the cache headers and permanent redirects in `vercel.json`, the nine e2e specs including the dead-surface, route-attribute and css-budget guards, and the untracked skills collection.
+- Retracted the claims about the entry splash and Google Fonts; evidence now cites `index.html` lines instead of the old prototype path. `openwiki/INSTRUCTIONS.md` brief line 3 now names `index.html`.
+- Learned: the evidence resolver rejects a span whose last line is blank or beyond the file (README L12-L26, CONTEXT L31-L70, fonts.css L1-L14); end spans on a non-blank line.
+
+**State:** wiki regenerated and finished (`openwiki_finish` complete); no tailnet hostnames in it; branch merged into `dev`.
+**Decided:** hand-edited only the `INSTRUCTIONS.md` brief line, not generated pages.
+**Blocked / Next:** real-phone scroll test is the one open item from the leaner-surface work; the next release PR (`dev` into `main`) carries this wiki.
+**Modified:** `openwiki/**`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — refactor/leaner-surface · dead CSS out, the page on the root, fewer glass overrides
 
 **Mode:** Builder
