@@ -36,7 +36,8 @@ Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` r
 - [x] Sound board: policy in vk-core, WebAudio adapter, no test hooks in production
 - [x] Shared e2e support module; settle-based waits after navigation
 - [x] README rewritten, GLOSSARY refreshed, `openwiki/` regenerated through the OpenWiki MCP integration (12 pages, stale claims reconciled)
-- [ ] Optional: remove the remaining `!important`s in lg-css with the pixel harness; move the topic modal and Site Search UI out of the main script
+- [x] Remaining `!important`s in lg-css trimmed with the pixel harness (89 to 61 raw, 44 outside reduced-motion; `css-budget.spec.js` keeps it there); dead CSS and five unused assets removed; the active page is one `data-page` attribute on `<html>`, not 26 `:has(#pg-…)` selectors (`refactor/leaner-surface`)
+- [ ] Optional: move the topic modal and Site Search UI out of the main script
 
 **Results:** lint clean, 50 unit tests, seeded screenshot diff identical across 38 views, each candidate its own commit. Review fixes: `settled()` no longer waits a flat 3 s, roadmap progress with blocked storage, `toggleTheme` without `this`, CI on PRs into `dev`, `.vercelignore` covers gitignored private paths, lg-js scroll-fallback test. Left as is: `window.VKSynth` override and `createRecordingSynth` (tests need them), `pages.yml` permissions scoping and the `devlog.yml` comment (pre-existing).
 
@@ -48,7 +49,7 @@ Branch `refactor/architecture-pass-2`; source: `improve-codebase-architecture` r
 - [x] Pong `dt` clamp, `esc()` escapes `'`, `launchOptions` in the Playwright config, deploy exclusions (`new-logos`, dotfiles, private paths)
 - [x] OpenWiki workflow is manual dispatch only (`chore/ci-hygiene`); restore the cron once CI credentials exist
 - [ ] Owner action: `main` branch protection should require HTML Lint, Unit Tests, E2E Tests
-- [ ] Optional: hash-based CSP, Dependabot, pin Actions by SHA, reformat dense inline scripts, drop unreferenced assets (`icons.svg`, `logo-512.png`, `logo-cropped.png`, `favicon-16x16/32x32.png`)
+- [ ] Optional: hash-based CSP, Dependabot, pin Actions by SHA, reformat dense inline scripts
 - [x] `dev` released to `main` in #66 (carried #36, #37, #40, #41, #46 and everything since)
 - [ ] Real-phone scroll test of the glass tiles
 
@@ -166,7 +167,7 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
   - [x] Fonts trimmed with `fonttools` (PR `perf/font-diet`): 204KB to 133KB in 7 files, preloaded four 124KB to 72KB (Cormorant 39KB to 3.7KB capitals only, Syne 35KB to 13.7KB static 800, DM Mono 300 dropped); the ~80KB target is not reachable without cutting glyphs from the variable fonts, which saved under 1KB per family when the weight axis was limited
   - [x] Size-adjusted fallback faces (Arial / Courier New with `size-adjust` and ascent/descent overrides) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, in every font stack
 - [ ] **Phase 3 — optional** (only if Phases 1–2 insufficient)
-  - [ ] Lazy-load non-home DOM as fragments
+  - [x] ~~Lazy-load non-home DOM as fragments~~ measured, no-go: with `#pg-projects`, `#pg-roadmap`, `#pg-about` removed at load the main thread saves 7 to 35 ms (9% at 390px, 23% at 1440px), and `<template>` content is downloaded and parsed anyway; revisit only if a real phone shows load cost
   - [ ] Service worker for near-instant repeat visits
 - [ ] **Not worth doing** (measured): removing glass/shadows/animations, `content-visibility`, trimming JS, more preconnects
 
