@@ -220,14 +220,30 @@ test.describe('game sounds', () => {
     });
   }
 
-  test('light theme leans warm enough: champagne corner glow is as strong as the blue one', async ({ page }) => {
+  test('light theme: Home sits on the same neutral page as the other pages, with no corner wash and no tilted pills', async ({ page }) => {
     await presetTheme(page, 'light');
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    const bg = await page.evaluate(() => getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage);
-    const a = [...bg.matchAll(/rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/g)].map(m => ({ r: +m[1], b: +m[3], a: +m[4] }));
-    const blue = a.find(x => x.b > x.r), warm = a.find(x => x.r > x.b);
-    expect(blue && warm).toBeTruthy();
-    expect(warm.a).toBeGreaterThanOrEqual(blue.a - 0.05);
+    const home = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).backgroundColor,
+      wash: getComputedStyle(document.querySelector('#gl-bg'), '::before').display,
+      pills: [...document.querySelectorAll('#gl-bg i')].slice(0, 2).map(i => getComputedStyle(i).display),
+    }));
+    expect(home.wash).toBe('none');
+    expect(home.pills).toEqual(['none', 'none']);
+    await goToPage(page, 'projects');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(home.body);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage)).toBe('none');
   });
-});
+
+  test('dark theme keeps the blue and champagne corner glow and the two pills on Home', async ({ page }) => {
+    await presetTheme(page, 'dark');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const dark = await page.evaluate(() => ({
+      wash: getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage,
+      pills: [...document.querySelectorAll('#gl-bg i')].slice(0, 2).map(i => getComputedStyle(i).display),
+    }));
+    expect(dark.wash).toContain('radial-gradient');
+    expect(dark.pills).not.toContain('none');
+  });});

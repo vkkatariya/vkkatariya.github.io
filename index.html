@@ -3466,7 +3466,8 @@ html:root{--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
 html:root.light{--k:.55;--pill:.55}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
 html:root[data-page="home"] #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
-html:root.light[data-page="home"] #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
+/* light: Home sits on the same neutral grey as the other pages, so no blue/champagne wash and no tilted pills behind the tiles (the soft blue and champagne blobs stay) */
+html:root.light[data-page="home"] #gl-bg::before{display:none}
 
 /* the two tilted glass pills, gliding with scroll */
 html:root[data-page="home"] #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
@@ -3480,8 +3481,7 @@ html:root[data-page="home"] #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,1
 html:root[data-page="home"] #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
 html:root[data-page="home"] #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
 html:root[data-glb="shapes"][data-page="home"] #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
-html:root.light[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
-html:root.light[data-page="home"] #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
+html:root.light[data-page="home"] #gl-bg i:nth-child(-n+2){display:none}
 
 /* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
 html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
@@ -3544,13 +3544,11 @@ html:root #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px 
 
 html:root:not(.light) #pg-home .grid .chip{color:#E6EDF5}
 html:root:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
-html:root.light[data-page="home"] #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .9)}
 html:root.light[data-page="home"] #gl-bg i:nth-child(3){--gl-glow:20%}
 html:root.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
 @media (max-width:560px){
   html:root:not(.light){--pill:.66}
-  html:root.light{--pill:.8}
   html:root[data-page="home"] #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
   html:root[data-page="home"] #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
   html:root:not(.light)[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
