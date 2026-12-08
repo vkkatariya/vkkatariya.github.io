@@ -14,6 +14,15 @@
 
 ## Phase 0 — HTML Prototypes (in progress)
 
+### Design simplification (friend's feedback, 2026-12-08) — planned, not started
+Feedback: the bento grid and live widgets are the strength; "too much at once" is the weakness (mixed card styles, many fonts, skill percentages, long project breakdowns). Measured 2026-12-08 at 1440px: Home 2.8k px high with 1 card style; Projects 15k px with 4 card styles and no images; 6 font families; ~38 self-rated skill bars. Keep the Home bento grid and live widgets as they are.
+
+- [ ] 1. Remove the skill scores (do first): replace the ~38 `.skill-bar` rows in the Projects case studies with plain stack tags; delete the `.skill-bar*` CSS and inline `width:NN%`. Keep the Roadmap career percentages (a different feature). Test first: no `.skill-bar` or score in `#pg-projects`; `dead-surface.spec.js` and `css-budget.spec.js` stay green
+- [ ] 2. Fonts 6 to 3: Space Grotesk (headings), Outfit (body), one mono. Merge JetBrains Mono into DM Mono (or the reverse; compare), drop Syne and Cormorant (the name and the V/K initials). Saves ~49KB of the 133KB of fonts and two preloads; update `assets/fonts/`, `fonts.css` usage, the preload list and `font-preload.spec.js`. Compare before/after with the 30-view screenshot harness in both themes before keeping it (the name and logo look changes)
+- [ ] 3. Project details in pop-ups: the 8 case studies (~79KB of markup, 15k px of scroll) become detail pop-ups opened from the project index cards, reusing `createOverlayManager`. Blocked on the owner supplying redacted or demo screenshots (the projects run on private hosts; Finance Buddy shows financial data); no invented images
+- [ ] 4. One card style (last, mock one page first): Home already has one (20px, blur, thin border); Projects (4 styles) and About (3) mix 14px/20px/flat/10px and the odd/even 4px colour bar from #40/#41 (`balanceBars()`). Decide whether to keep the bar system before changing it
+- Order: 1, then 2 (one branch, screenshots in the PR), then 3 once screenshots exist, then 4
+
 ### Architecture pass 3 (2026-12-07)
 Branch `refactor/architecture-pass-3` off `dev` (`9ce052a`, merged `origin/dev` `479be47` after PR #71 removed the intro); all 5 architecture deepening candidates.
 
