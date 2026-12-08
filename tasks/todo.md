@@ -14,6 +14,15 @@
 
 ## Phase 0 — HTML Prototypes (in progress)
 
+### Design simplification (friend's feedback, 2026-12-08) — planned, not started
+Feedback: the bento grid and live widgets are the strength; "too much at once" is the weakness (mixed card styles, many fonts, skill percentages, long project breakdowns). Measured 2026-12-08 at 1440px: Home 2.8k px high with 1 card style; Projects 15k px with 4 card styles and no images; 6 font families; ~38 self-rated skill bars. Keep the Home bento grid and live widgets as they are.
+
+- [ ] 1. Remove the skill scores (do first): replace the ~38 `.skill-bar` rows in the Projects case studies with plain stack tags; delete the `.skill-bar*` CSS and inline `width:NN%`. Keep the Roadmap career percentages (a different feature). Test first: no `.skill-bar` or score in `#pg-projects`; `dead-surface.spec.js` and `css-budget.spec.js` stay green
+- [ ] 2. Fonts 6 to 3: Space Grotesk (headings), Outfit (body), one mono. Merge JetBrains Mono into DM Mono (or the reverse; compare), drop Syne and Cormorant (the name and the V/K initials). Saves ~49KB of the 133KB of fonts and two preloads; update `assets/fonts/`, `fonts.css` usage, the preload list and `font-preload.spec.js`. Compare before/after with the 30-view screenshot harness in both themes before keeping it (the name and logo look changes)
+- [ ] 3. Project details in pop-ups: the 8 case studies (~79KB of markup, 15k px of scroll) become detail pop-ups opened from the project index cards, reusing `createOverlayManager`. Blocked on the owner supplying redacted or demo screenshots (the projects run on private hosts; Finance Buddy shows financial data); no invented images
+- [ ] 4. One card style (last, mock one page first): Home already has one (20px, blur, thin border); Projects (4 styles) and About (3) mix 14px/20px/flat/10px and the odd/even 4px colour bar from #40/#41 (`balanceBars()`). Decide whether to keep the bar system before changing it
+- Order: 1, then 2 (one branch, screenshots in the PR), then 3 once screenshots exist, then 4
+
 ### Architecture pass 3 (2026-12-07)
 Branch `refactor/architecture-pass-3` off `dev` (`9ce052a`, merged `origin/dev` `479be47` after PR #71 removed the intro); all 5 architecture deepening candidates.
 
@@ -166,7 +175,8 @@ From a phone screenshot of the dev preview: the roadmap nav sat at the bottom on
   - [x] Size-adjusted fallback faces (Arial / Courier New with `size-adjust` and ascent/descent overrides) for Outfit, Space Grotesk, Syne, JetBrains Mono and DM Mono, in every font stack
   - [x] Preloads follow the viewport (`perf/flip-and-font-preloads`): Syne and the Cormorant initials only above 560px (phones hide that widget), DM Mono 400/500 and JetBrains Mono preloaded everywhere; mobile LCP (simulated) 2927 to 2777ms, `font-preload.spec.js` keeps the list equal to what the first screen loads
   - [x] Flip board restarts a cell with the Web Animations API instead of a class toggle around a forced layout: 232 to 22 layouts in the first 4s on desktop, 236 to 34 on a phone
-  - [ ] PageSpeed review leftovers (measured 2026-12-07, not done): the first route replays the page fade at DOMContentLoaded (no metric effect); a Home-only document with other pages fetched on first visit (~45KiB less before first paint, estimated); PSI mobile Speed Index 4.5s did not reproduce locally (1.1s), re-run PSI 3x after the deploy and compare medians
+  - [x] PSI 2026-12-08 on the released site: mobile 98 (was 96), desktop 100; Speed Index 1.9s, LCP 2.3s, TBT 0, CLS 0. Remaining mobile LCP was the Home clock: rewriting its three text nodes every second made the first rewrite (about 1s in) a late LCP candidate; it now writes only what changed (`perf/clock-writes`; local mobile 96 to 100 over 5 runs, simulated LCP 2777 to 1727ms). Forced reflow was `window.innerWidth` in the activity-grid code at load (not the flip board); it uses `matchMedia` now
+  - [ ] Left over, not worth doing (measured 2026-12-08): the first route replays the page fade at DOMContentLoaded (no metric effect); a Home-only document: dropping the other pages' markup and CSS saves ~21KB compressed and moves FCP/Speed Index by ~26ms with LCP unchanged (the earlier ~45KiB estimate counted uncompressed bytes); minifying the inline CSS would save ~14KB compressed but needs a build step; the non-composited `<i>` in PSI is the flip board's clip-path (Lighthouse labels it "width"; the old CSS keyframes showed the same). Optional, owner decisions: logo cache lifetime (unversioned names), HSTS `includeSubDomains`/`preload`, a COOP header, `aria-label`s on the four identical "GITHUB" links
 - [ ] **Phase 3 — optional** (only if Phases 1–2 insufficient)
   - [x] ~~Lazy-load non-home DOM as fragments~~ measured, no-go: with `#pg-projects`, `#pg-roadmap`, `#pg-about` removed at load the main thread saves 7 to 35 ms (9% at 390px, 23% at 1440px), and `<template>` content is downloaded and parsed anyway; revisit only if a real phone shows load cost
   - [ ] Service worker for near-instant repeat visits
