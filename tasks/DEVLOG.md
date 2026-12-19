@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · refine assistant tile header (left title, sparkle-chat icon, right maximise, hide time)
+
+**Mode:** Builder
+**Did:**
+- Reordered `#home-clock .as-top` in `index.html`: moved `ASSISTANT` flush left, moved `#as-max` to the top-right (`position: relative; z-index: 2` on `.as-top` so it stays above `.hk-stage`), hid `#ch`/`#cm`/`#cd` visually inside `<span hidden>` (keeping the live clock ticking for the assistant's time answer and clock tests), and removed the unused `.as-time` CSS rule.
+- Replaced `#ico-22` (the old split-flap rectangle icon) with a 13×13 speech bubble + 4-point assistant sparkle matching the `currentColor` 1 px stroke style of the other Home widget icons.
+- Verified via Playwright dark and light screenshots of `#home-clock` (`?hk=soft`), `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `css-budget.spec.js` + `dead-surface.spec.js` (8/8), and `playful-widgets.spec.js` assistant/clock tests (3/3).
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened.
+**Decided:** Kept `#ch`, `#cm`, and `#cd` in a single `hidden` span rather than removing the clock updater so the assistant's scripted `"what time is it?"` response and existing clock regression tests continue working with zero visual clutter.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `index.html`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · plain blurred homepage backdrop for hello overlay (no oval glow or overlay pills)
 
 **Mode:** Builder
