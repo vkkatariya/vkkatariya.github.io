@@ -78,7 +78,7 @@ test.describe('logo look (subtle)', () => {
 
   test('scrolling repaints no tile: tile styles are not written while scrolling, and no fixed-attachment body background', async ({ page }) => {
     await open(page);
-    await page.waitForTimeout(1500); // lg-js's delayed pass at 900ms (pills, scroll span) is done, even under parallel load
+    await page.waitForTimeout(1500); // delayed scroll-pill pass at 900ms is done, even under parallel load
     await page.evaluate(() => {
       window.__writes = 0;
       window.__rnWrites = 0;

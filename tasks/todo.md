@@ -14,6 +14,18 @@
 
 ## Phase 0 — HTML Prototypes (in progress)
 
+### Architecture pass 4 (2026-12-19)
+Branch `refactor/architecture-pass-4` off `dev` (`7f4f3f2`); all 5 deepening candidates (clean, minimal, fast, production-grade).
+
+- [x] 1. Deepen hot-path `Playable Widget`, `Checkerboard Grid`, and scroll chrome (cached canvas tokens, diffed Pong/Blocks writes, in-place Eyes circles + rAF rect cache, active-page phased `balanceBars`, Roadmap-gated single rAF scroll chrome)
+- [x] 2. Consolidate all 120 inline `.ico` and JS icon strings into `currentColor` `<symbol>` sprite entries (`37` → `115` symbols); delete `TOPIC_ICONS`/`CAREER_ICONS`, 46 lines of RGBA attribute-selector CSS, and 12 `!important`s
+- [x] 3. Collapse stacked CSS override eras: fold `#lg-css` into base `<style>`, delete dead `[data-theme]`, 18 `.tl-badge.*` (6 `:has()`), and superseded Home rules; ratchet `css-budget.spec.js` `!important` ceiling from `44` to `<=7` (actual `6`)
+- [x] 4. Prune orphan `Overlay` options (`blocksLowerShortcuts`/`restoreFocus`/`VKOverlay`), move `createRecordingSynth` to unit tests, switch career search to `data-career-id`, enforce `.pi-tags` parity in unit tests (deleting boot DOM patching), and unify 5 post-core scripts into formatted `<script id="vk-app">` (`9` → `3` `window.VK*` globals)
+- [x] 5. Harden `.vercelignore` (`/node_modules`, `/prototypes/node_modules`, `/.vercel`), add HSTS + COOP headers in `vercel.json`, and add 3 Playwright runtime-efficiency guards (Pong, Eyes, Home scroll)
+- [x] 6. Verified via 16-view pixel diff, parallel Standards/Spec/Security reviews, `lint:html`, `test:unit` (48/48), and Playwright E2E (229/229)
+
+**Results:** `index.html` trimmed by `28.3 KB` (`502,876 B` → `474,611 B`), `!important` outside reduced-motion reduced `44` → `6`, `<style>` `3` → `2`, `<script>` `12` → `8`, `window.VK*` globals `9` → `3`; all lint, unit, E2E, and PR CI checks green.
+
 ### Design simplification (friend's feedback, 2026-12-08) — planned, not started
 Feedback: the bento grid and live widgets are the strength; "too much at once" is the weakness (mixed card styles, many fonts, skill percentages, long project breakdowns). Measured 2026-12-08 at 1440px: Home 2.8k px high with 1 card style; Projects 15k px with 4 card styles and no images; 6 font families; ~38 self-rated skill bars. Keep the Home bento grid and live widgets as they are.
 

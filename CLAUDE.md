@@ -284,7 +284,7 @@ showPage(slug)   // toggles .active on #pg-{slug} divs
 
 | Context | Style | CSS technique |
 |---|---|---|
-| Navbar pill, every outer card on all pages | Glassmorphism (light) | one recipe in the GLASSMORPHISM block at the end of the stylesheet: `--gl-fill` tint, `backdrop-filter: blur(var(--gl-blur)) saturate(1.2)`, inset hairline + soft drop. Soft glow behind from `#gl-bg`. Not liquid glass |
+| Navbar pill, every outer card on all pages | Glassmorphism (light) | one recipe in the GLASSMORPHISM block (followed by Home Logo Look rules) at the end of `<style>`: `--gl-fill` tint, `backdrop-filter: blur(var(--gl-blur)) saturate(1.2)`, inset hairline + soft drop. Soft glow behind from `#gl-bg`. Not liquid glass |
 | Pop-ups (search panel, modal) | Mostly solid glass | `--bg2` at 82% |
 | CTAs, project cards | NeoPOP | offset 3D shadow, vanilla CSS |
 | Labels, data widgets | NothingOS | DM Mono, dot labels, uppercase letter-spacing |
@@ -317,7 +317,7 @@ s32 = 3 cols × 2 rows          etc.
 
 ### Icons
 
-All icons are **self-contained inline SVG** with class `.ico`. No external CDN. Light-mode compatibility requires both `html.light .ico svg [stroke*="..."]` and `html.light svg.ico [...]` selectors (see L-061 in `tasks/lessons.md` and `feat/svg-icons-light-mode` history).
+All icons are **self-contained SVG `<symbol>` entries** inside the inline sprite sheet using `currentColor` (referenced via `<svg class="i|ico"><use href="#..."/></svg>`). No external CDN and no hardcoded white `rgba()` attributes — icons automatically inherit `color` across dark/light themes and every page hue.
 
 ---
 

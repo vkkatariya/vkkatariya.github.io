@@ -201,7 +201,7 @@ test.describe('glass widget: readable on every combination', () => {
           let op = 1; for (let x = e; x && x !== document.body; x = x.parentElement) op *= +getComputedStyle(x).opacity; if (op < .05) continue;
           out.push({ x: b.left, y: b.top, w: b.width, h: b.height, color: cs.color, op, fs: parseFloat(cs.fontSize), fw: +cs.fontWeight, txt: t.textContent.trim().slice(0, 20) }); }
         return out; });
-      const st = await page.addStyleTag({ content: '*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}' });
+      const st = await page.addStyleTag({ content: '*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important}' });
       await page.waitForTimeout(150);
       const png = (await page.screenshot()).toString('base64'); await st.evaluate(e => e.remove());
       const bad = await page.evaluate(async ({ png, items, theme }) => {

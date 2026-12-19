@@ -1168,7 +1168,7 @@ footer {
 }
 .pi-arrow{
   position:absolute;right:32px;bottom:32px;
-  font-size:20px;color:var(--w12);transition:all .24s cubic-bezier(.2,.7,.2,1);
+  font-size:20px;color:var(--w12);transition:color .24s cubic-bezier(.2,.7,.2,1),transform .24s cubic-bezier(.2,.7,.2,1);
 }
 .pi:hover .pi-arrow{color:var(--w60);transform:translate(3px,-3px)}
 .w:hover .pi-arrow{color:var(--w);transform:translate(3px,-3px)}
@@ -3379,7 +3379,8 @@ html.light[data-page="home"] body .top .pill{border-top-color:rgba(70,112,150,.3
 .flap .r:last-child i{color:#FFF0DC;background:linear-gradient(166deg,rgba(252,240,225,calc(.08 + var(--k)*.38)),rgba(160,134,112,.22) 48%,rgba(96,78,66,.32) 64%,rgba(250,214,172,calc(.10 + var(--k)*.46)));
   box-shadow:inset 0 1px 0 rgba(255,250,242,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(255,226,192,calc(.14 + var(--k)*.62)),0 7px 14px -7px rgba(0,0,0,.7),0 0 15px -4px rgba(240,195,150,var(--k))}
 .flap i::after{background:rgba(6,10,15,.38)}
-html.light .flap i{background:linear-gradient(166deg,#fff,rgba(226,236,246,.85) 55%,rgba(246,230,214,.92));color:#14202C;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(70,105,140,.13),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(205,150,100,.26),0 7px 13px -8px rgba(34,56,82,.38)}
+html.light .flap i, html.light .flap .r:last-child i{box-shadow:inset 0 0 0 1px rgba(70,105,140,.13),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(205,150,100,.26),0 7px 13px -8px rgba(34,56,82,.38)}
+html.light .flap i{background:linear-gradient(166deg,#fff,rgba(226,236,246,.85) 55%,rgba(246,230,214,.92));color:#14202C;text-shadow:none}
 html.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(166deg,#fff,rgba(247,232,217,.92) 55%,rgba(236,205,175,.92))}
 html.light .flap i::after{background:rgba(255,255,255,.8)}
 
@@ -3427,7 +3428,9 @@ html.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rg
 }
 @media (prefers-reduced-transparency:reduce){
   html:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),
-  html:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)}
+  html:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover,
+  html.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),
+  html.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)}
   #gl-bg{display:none}
 }
 /* pills glide with scroll on the compositor (no script runs per scroll frame); --sp is the scrollable distance in px, set by the script. Browsers without scroll-driven animation use the script fallback. */
@@ -7148,7 +7151,7 @@ const roadmap = Core.Roadmap.createProgress(prefs);
 // ═══════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════
-function esc(str) { return window.VKCore.esc(str); }
+function esc(str) { return Core.esc(str); }
 
 // ═══════════════════════════════════════════
 // RENDER TOPICS
@@ -7170,9 +7173,9 @@ function esc(str) { return window.VKCore.esc(str); }
     card.innerHTML = `
       <div class="topic-card-top">
         <span class="topic-num">${String(t.id).padStart(2,'0')} / ${roadmap.total}</span>
-        <span class="badge badge-${t.badgeType}">${esc(t.badge)}</span>
+        <span class="badge badge-${esc(t.badgeType)}">${esc(t.badge)}</span>
       </div>
-      <h3 class="topic-name"><svg class="ico" width="18" height="18" aria-hidden="true"><use href="#${t.icon}"/></svg>${esc(t.name)}</h3>
+      <h3 class="topic-name"><svg class="ico" width="18" height="18" aria-hidden="true"><use href="#${esc(t.icon)}"/></svg>${esc(t.name)}</h3>
       <p class="topic-desc">${esc(t.desc)}</p>
       <div class="nd"><i></i><i></i><div class="line"></div></div>
       <div class="topic-footer">
@@ -7252,7 +7255,7 @@ function updateProgressWidget() {
 
     card.innerHTML = `
       <div>
-        <h3 class="career-title"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#${c.icon}"/></svg>${esc(c.title)}</h3>
+        <h3 class="career-title"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#${esc(c.icon)}"/></svg>${esc(c.title)}</h3>
         <p class="career-tagline">${esc(c.tagline)}</p>
       </div>
       <div class="career-pct-row">
@@ -7284,7 +7287,7 @@ function updateProgressWidget() {
 // ═══════════════════════════════════════════
 const modalOverlayEl = document.getElementById('modal-overlay');
 const modalContentEl = document.getElementById('modal-content');
-const overlayManager = window.VKCore.createOverlayManager({
+const overlayManager = Core.createOverlayManager({
   onLockChange: locked => { document.documentElement.style.overflow = locked ? 'hidden' : ''; },
   activeElement: () => document.activeElement,
   focus: el => { if (el && typeof el.focus === 'function') el.focus(); },
@@ -7335,7 +7338,7 @@ function openModal(id) {
     <div class="modal-header">
       <div class="modal-num">${String(t.id).padStart(2,'0')} / ${roadmap.total} · ${esc(t.phase.toUpperCase())}</div>
       <h3 class="modal-title" id="modal-title-text">${esc(t.name)}</h3>
-      <span class="badge badge-${t.badgeType}">${esc(t.badge)}</span>
+      <span class="badge badge-${esc(t.badgeType)}">${esc(t.badge)}</span>
     </div>
 
     <div class="modal-section">
@@ -7403,27 +7406,27 @@ const ALT_BAR_BY_PAGE = {
   about: '#pg-about .skill-group, #pg-about .int-card'
 };
 let barsRO = null;
-const observedBarParents = typeof WeakSet === 'function' ? new WeakSet() : null;
+const observedBarParents = new WeakSet();
 function balanceBars() {
   const sel = ALT_BAR_BY_PAGE[document.documentElement.dataset.page];
   if (!sel) return;
   const parents = new Set([...document.querySelectorAll(sel)].map(el => el.parentElement));
-  // Phase 1: read layout positions across all active-page grids before writing any attributes.
+  // Batch all layout reads before DOM writes so checking grids never triggers forced reflow.
   const work = [];
   parents.forEach(parent => {
     if (!parent) return;
-    if (barsRO && (!observedBarParents || !observedBarParents.has(parent))) {
+    if (barsRO && !observedBarParents.has(parent)) {
       barsRO.observe(parent);
-      if (observedBarParents) observedBarParents.add(parent);
+      observedBarParents.add(parent);
     }
     const cards = [...parent.children].filter(el => el.matches(sel));
     const shown = cards.filter(el => el.offsetParent !== null);
     if (!shown.length) return;
     work.push({ cards, shown, rects: shown.map(el => ({ left: el.offsetLeft, top: el.offsetTop })) });
   });
-  // Phase 2: solve and apply only changed [data-nobar] attributes.
+  // Write only changed [data-nobar] attributes so unaffected cards skip style invalidation.
   work.forEach(({ cards, shown, rects }) => {
-    const flags = window.VKCore.GridAlternation.solveCheckerboard(rects);
+    const flags = Core.GridAlternation.solveCheckerboard(rects);
     const nobarSet = new Set(shown.filter((_, i) => flags[i]));
     cards.forEach(el => {
       const next = nobarSet.has(el);
@@ -7585,7 +7588,7 @@ const nav = Core.createNavigation({
   }
 });
 window.VKNav = nav;
-const settle = window.VKCore.settle;
+const settle = Core.settle;
 
 // Go to a page, then scroll an element into view once settled (scrollTop suppressed inside Navigation when scrollTo is set).
 function scrollToElementOn(pageId, id, block) {
@@ -7695,7 +7698,7 @@ nav.subscribe(id => {   // progress strips and bars
   const progressBar = document.getElementById('progress-bar');
   if (progressBar && id !== 'roadmap') progressBar.style.width = '0';
   updateProgressWidget();
-  if (typeof queueBars === 'function') queueBars();
+  queueBars();
 });
 
 // Declarative click delegation: replaces inline onclick handlers and prevents duplicate hashchange firing
@@ -8278,20 +8281,17 @@ document.addEventListener('click', (e) => {
     const host = $('pz-eyes-art');
     let px = 0, py = 0, blink = false, key = '', blinkTimer = 0, rect = null, ptrX = 0, ptrY = 0, moveRaf = 0;
     const cells = [];
+    const eyeCoords = [];
     host.innerHTML = dots(19, 9, 8.6, (x, y) => {
       const c = x < 9.5 ? 4 : 14;
-      return Math.hypot(x - c, y - 4) <= 4.4 ? W_COLOR : null;
+      if (Math.hypot(x - c, y - 4) > 4.4) return null;
+      eyeCoords.push({ x, y, c });
+      return W_COLOR;
     });
-    {
-      let ci = 0;
-      const els = host.querySelectorAll('circle');
-      for (let y = 0; y < 9; y++) {
-        for (let x = 0; x < 19; x++) {
-          const c = x < 9.5 ? 4 : 14;
-          if (Math.hypot(x - c, y - 4) <= 4.4) cells.push({ el: els[ci++], x, y, c, fill: W_COLOR });
-        }
-      }
-    }
+    host.querySelectorAll('circle').forEach((el, i) => {
+      const p = eyeCoords[i];
+      cells.push({ el, x: p.x, y: p.y, c: p.c, fill: W_COLOR });
+    });
     function draw() {
       const k = px + ',' + py + ',' + blink;
       if (k === key) return;
@@ -8305,7 +8305,7 @@ document.addEventListener('click', (e) => {
     const dropRect = () => { rect = null; };
     function look(x, y) {
       if (!widgetHost.isActive()) return;
-      if (!rect) rect = host.getBoundingClientRect();
+      if (!rect || !rect.width) rect = host.getBoundingClientRect();
       if (!rect.width) return;
       const dx = x - (rect.left + rect.width / 2), dy = y - (rect.top + rect.height / 2);
       const m = Math.hypot(dx, dy) || 1, s = Math.min(1, m / 160);
@@ -8427,8 +8427,12 @@ document.addEventListener('click', (e) => {
   }
   window.addEventListener('resize', () => { if (native) span(); });
   nav.subscribe(() => settle(() => { if (native) span(); }));
-  setTimeout(pills, 60);
-  setTimeout(() => { pills(); if (native) span(); }, 900);
+  if (!native) {
+    setTimeout(pills, 60);
+    setTimeout(pills, 900);
+  } else {
+    setTimeout(span, 900);
+  }
 })();
 
 window.addEventListener('DOMContentLoaded', () => nav.start());
