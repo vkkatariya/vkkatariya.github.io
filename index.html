@@ -7113,37 +7113,47 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.createEle
 const themeBtnEl = document.getElementById('themeBtn');
 if (themeBtnEl) themeBtnEl.addEventListener('click', () => window.VKAppearance.toggleTheme());
 
-// ── Topbar scroll-swap (wordmark → logo mark past 80px) ──
+// ── Scroll chrome: single rAF-gated listener for topbar scroll-swap + Roadmap progress bar ──
 (function(){
-  const nav = document.getElementById('shared-nav');
+  const sharedNav = document.getElementById('shared-nav');
   let ticking = false;
   window.addEventListener('scroll', function(){
-    if (!ticking) {
-      requestAnimationFrame(function(){
-        const was = nav.classList.contains('scrolled');
-        nav.classList.toggle('scrolled', window.scrollY > 80);
-        if (was !== nav.classList.contains('scrolled')) trackRoadmapNav();
-        ticking = false;
-      });
-      ticking = true;
-    }
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      const was = sharedNav.classList.contains('scrolled');
+      sharedNav.classList.toggle('scrolled', window.scrollY > 80);
+      const isRoadmap = document.documentElement.dataset.page === 'roadmap';
+      if (isRoadmap) {
+        if (was !== sharedNav.classList.contains('scrolled')) trackRoadmapNav();
+        updateProgress();
+      }
+    });
   }, { passive: true });
 })();
 
 // The grouped topbar is centred as a whole, so the links slot is not at 50%: park the roadmap
 // internal nav over that slot (above 1000px the labelled pill, up to 559px the icons-only pill; 560-1000px it is a
 // bottom bar). The brand pill animates its width on scroll, so keep tracking for the length of that transition.
+const roadmapBottomMQ = window.matchMedia('(max-width: 1000px) and (min-width: 560px)');
 function alignRoadmapNav() {
+  if (document.documentElement.dataset.page !== 'roadmap') return;
   const rn = document.getElementById('roadmap-internal-nav');
   const links = document.querySelector('#shared-nav .links');
   if (!rn || !links) return;
-  if (window.innerWidth <= 1000 && window.innerWidth > 559) { rn.style.left = ''; return; }
+  if (roadmapBottomMQ.matches) { rn.style.left = ''; return; }
   const r = links.getBoundingClientRect();
   rn.style.left = (r.left + r.width / 2) + 'px';
 }
 function trackRoadmapNav() {
+  if (document.documentElement.dataset.page !== 'roadmap') return;
   const end = performance.now() + 450;
-  (function step() { alignRoadmapNav(); if (performance.now() < end) requestAnimationFrame(step); })();
+  (function step() {
+    if (document.documentElement.dataset.page !== 'roadmap') return;
+    alignRoadmapNav();
+    if (performance.now() < end) requestAnimationFrame(step);
+  })();
 }
 window.addEventListener('resize', alignRoadmapNav);
 
@@ -7465,17 +7475,38 @@ document.addEventListener('keydown', e => overlayManager.handleKeydown(e));
 // Cards in a grid or list keep their 4px hue edge on a checkerboard of the *visible* cards; the others get [data-nobar] (transparent
 // edge, same width). Row and column come from the real layout, so it holds for auto-fit grids, breakpoints and the topic filter.
 // Without JS every card simply keeps its bar.
-const ALT_BAR_CARDS = '#pg-projects .pi, #pg-projects .cs-stat, #pg-projects .feat, #pg-projects .pipe-stage, #pg-projects .plat, #pg-roadmap .phase-card, #pg-roadmap .topic-card, #pg-roadmap .career-card, #pg-roadmap .guide-col, #pg-roadmap .resource-item, #pg-about .skill-group, #pg-about .int-card';
+const ALT_BAR_BY_PAGE = {
+  projects: '#pg-projects .pi, #pg-projects .cs-stat, #pg-projects .feat, #pg-projects .pipe-stage, #pg-projects .plat',
+  roadmap: '#pg-roadmap .phase-card, #pg-roadmap .topic-card, #pg-roadmap .career-card, #pg-roadmap .guide-col, #pg-roadmap .resource-item',
+  about: '#pg-about .skill-group, #pg-about .int-card'
+};
 let barsRO = null;
+const observedBarParents = typeof WeakSet === 'function' ? new WeakSet() : null;
 function balanceBars() {
-  new Set([...document.querySelectorAll(ALT_BAR_CARDS)].map(el => el.parentElement)).forEach(parent => {
-    if (barsRO) barsRO.observe(parent);
-    const cards = [...parent.children].filter(el => el.matches(ALT_BAR_CARDS));
+  const sel = ALT_BAR_BY_PAGE[document.documentElement.dataset.page];
+  if (!sel) return;
+  const parents = new Set([...document.querySelectorAll(sel)].map(el => el.parentElement));
+  // Phase 1: read layout positions across all active-page grids before writing any attributes.
+  const work = [];
+  parents.forEach(parent => {
+    if (!parent) return;
+    if (barsRO && (!observedBarParents || !observedBarParents.has(parent))) {
+      barsRO.observe(parent);
+      if (observedBarParents) observedBarParents.add(parent);
+    }
+    const cards = [...parent.children].filter(el => el.matches(sel));
     const shown = cards.filter(el => el.offsetParent !== null);
     if (!shown.length) return;
-    const flags = window.VKCore.GridAlternation.solveCheckerboard(shown.map(el => ({ left: el.offsetLeft, top: el.offsetTop })));
+    work.push({ cards, shown, rects: shown.map(el => ({ left: el.offsetLeft, top: el.offsetTop })) });
+  });
+  // Phase 2: solve and apply only changed [data-nobar] attributes.
+  work.forEach(({ cards, shown, rects }) => {
+    const flags = window.VKCore.GridAlternation.solveCheckerboard(rects);
     const nobarSet = new Set(shown.filter((_, i) => flags[i]));
-    cards.forEach(el => el.toggleAttribute('data-nobar', nobarSet.has(el)));
+    cards.forEach(el => {
+      const next = nobarSet.has(el);
+      if (el.hasAttribute('data-nobar') !== next) el.toggleAttribute('data-nobar', next);
+    });
   });
 }
 let barsQueued = false;
@@ -7486,7 +7517,6 @@ function queueBars() {
 }
 if (typeof ResizeObserver === 'function') barsRO = new ResizeObserver(queueBars);
 window.addEventListener('resize', queueBars);
-queueBars();
 
 // ═══════════════════════════════════════════
 // TOPIC FILTER
@@ -7534,8 +7564,7 @@ document.querySelectorAll('.tl-header').forEach(header => {
 // SCROLL PROGRESS BAR
 // ═══════════════════════════════════════════
 function updateProgress() {
-  const roadmapPage = document.getElementById('pg-roadmap');
-  if (!roadmapPage || !roadmapPage.classList.contains('active')) return;
+  if (document.documentElement.dataset.page !== 'roadmap') return;
   const el = document.getElementById('progress-bar');
   if (!el) return;
   const scrollTop = window.scrollY;
@@ -7543,7 +7572,6 @@ function updateProgress() {
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
   el.style.width = pct + '%';
 }
-window.addEventListener('scroll', updateProgress, {passive:true});
 
 // ═══════════════════════════════════════════
 // NAV ACTIVE SECTION (roadmap internal nav only)
@@ -8023,21 +8051,24 @@ var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last)
 if(WH)WH.register('flip-board',{interactive:false,pause:function(){stop();show(false)}});
 $('pz-flip').addEventListener('click',function(){sfx('flip');n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){if(!WH||WH.isActive())show(true)},600)})();
 
-function mountCanvasHost(cv,opts){var g=cv.getContext('2d'),W0=0,H=0;
+function mountCanvasHost(cv,opts){var g=cv.getContext('2d'),W0=0,H=0,tok=null;
+function readTokens(){var s=getComputedStyle(cv);tok={acc:s.color,fg:s.getPropertyValue('--w').trim(),dim12:s.getPropertyValue('--w12').trim(),dim30:s.getPropertyValue('--w30').trim(),bg:s.getPropertyValue('--bg').trim()}}
 function size(){if(!cv.offsetWidth)return;var d=devicePixelRatio||1;W0=cv.offsetWidth;H=cv.offsetHeight;cv.width=W0*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
-if(opts.onSize)opts.onSize(W0,H);draw()}
-function draw(){if(!W0)return;var s=getComputedStyle(cv);opts.onDraw(g,W0,H,{acc:s.color,fg:s.getPropertyValue('--w').trim(),dim12:s.getPropertyValue('--w12').trim(),dim30:s.getPropertyValue('--w30').trim(),bg:s.getPropertyValue('--bg').trim()})}
-var reg=WH?WH.register(opts.name,{interactive:true,pause:opts.onPause,redraw:draw}):null;
+readTokens();if(opts.onSize)opts.onSize(W0,H);draw()}
+function draw(){if(!W0)return;if(!tok)readTokens();opts.onDraw(g,W0,H,tok)}
+function redraw(){if(!W0)return;readTokens();draw()}
+var reg=WH?WH.register(opts.name,{interactive:true,pause:opts.onPause,redraw:redraw}):null;
 if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)opts.onPause();else size()}).observe(cv.closest('.pz')||cv);
 if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
 return{size:size,draw:draw,dims:function(){return{w:W0,h:H}},notifyPlay:function(){if(reg)reg.notifyPlay()}}}
 
 /* 2 · falling blocks */
-(function(){var cv=$('pz-tet-cv'),timer=0,cell=0,ox=0,oy=0,
+(function(){var cv=$('pz-tet-cv'),timer=0,cell=0,ox=0,oy=0,lastLines='',lastBest='',lastState='',lastPiece='',
+linesEl=$('pz-lines'),bestEl=$('pz-best'),
 drag=window.VKCore.createBlocksDragTracker(),
 game=window.VKCore.createBlocksGame({best:window.VKPrefs.getTetrisBest(),onBestChange:function(b){window.VKPrefs.setTetrisBest(b)},onEvent:sfx});
-function footer(){var s=game.getSnapshot();$('pz-lines').textContent='lines '+s.lines;$('pz-best').textContent='best '+s.best}
-function syncState(){var s=game.getSnapshot();cv.dataset.state=s.state;if(s.state!=='playing')clearTimeout(timer);footer();host.draw()}
+function footer(){var s=game.getSnapshot(),lt='lines '+s.lines,bt='best '+s.best;if(lt!==lastLines){lastLines=lt;linesEl.textContent=lt}if(bt!==lastBest){lastBest=bt;bestEl.textContent=bt}}
+function syncState(){var s=game.getSnapshot();if(s.state!==lastState){lastState=s.state;cv.dataset.state=s.state}if(s.state!=='playing')clearTimeout(timer);footer();host.draw()}
 function tick(){clearTimeout(timer);if(game.getSnapshot().state!=='playing')return;timer=setTimeout(function(){game.down();syncState();tick()},game.tickDelay())}
 function start(){if(!game.start())return;host.notifyPlay();syncState();tick()}
 function pause(){if(game.pause())syncState()}
@@ -8045,7 +8076,7 @@ function act(a){if(game.getSnapshot().state!=='playing'){start();return false}
 if(a==='left')game.move(-1);else if(a==='right')game.move(1);else if(a==='rot')game.rotate();else if(a==='down'){sfx('tdown');game.down()}else game.drop();syncState();return true}
 var host=mountCanvasHost(cv,{name:'blocks',onPause:pause,
 onSize:function(W0,H){cell=Math.floor(Math.min(W0/game.cols,H/game.rows));ox=(W0-cell*game.cols)/2;oy=(H-cell*game.rows)/2},
-onDraw:function(g,W0,H,tok){var s=game.getSnapshot();if(s.piece)cv.dataset.piece=s.piece.x+','+s.piece.y+','+s.piece.m[0].length;
+onDraw:function(g,W0,H,tok){var s=game.getSnapshot();if(s.piece){var pk=s.piece.x+','+s.piece.y+','+s.piece.m[0].length;if(pk!==lastPiece){lastPiece=pk;cv.dataset.piece=pk}}
 function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(ox+(x+.5)*cell,oy+(y+.5)*cell,cell*.38,0,7);g.fill()}
 g.clearRect(0,0,W0,H);for(var y=0;y<game.rows;y++)for(var x=0;x<game.cols;x++)dot(x,y,s.board&&s.board[y][x]?tok.fg:tok.dim12);
 if(s.piece)s.piece.m.forEach(function(row,r){row.forEach(function(v,c){if(v)dot(s.piece.x+c,s.piece.y+r,tok.acc)})});
@@ -8067,11 +8098,11 @@ function stop(){clearTimeout(wait);clearInterval(rep)}
 b.addEventListener('pointerdown',function(e){if(e.button)return;stop();if(act(a)&&a!=='rot')wait=setTimeout(function(){rep=setInterval(function(){if(game.getSnapshot().state==='playing')act(a);else stop()},100)},250)});
 ['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,stop)});
 b.addEventListener('click',function(e){if(e.detail===0)act(a)});b.addEventListener('contextmenu',function(e){e.preventDefault()})});
-cv.dataset.state=game.getSnapshot().state;footer();host.size()})();
+syncState();host.size()})();
 
 /* 3 · pong */
-(function(){var cv=$('pz-canvas'),raf=0,last=0,game=window.VKCore.createPongGame({onEvent:sfx});
-function syncScore(){var s=game.getSnapshot();$('pz-score').textContent='you '+s.score[1]+' : '+s.score[0]+' cpu';cv.dataset.state=s.state}
+(function(){var cv=$('pz-canvas'),scoreEl=$('pz-score'),raf=0,last=0,lastScore='',lastState='',game=window.VKCore.createPongGame({onEvent:sfx});
+function syncScore(){var s=game.getSnapshot(),txt='you '+s.score[1]+' : '+s.score[0]+' cpu';if(txt!==lastScore){lastScore=txt;scoreEl.textContent=txt}if(s.state!==lastState){lastState=s.state;cv.dataset.state=s.state}}
 var host=mountCanvasHost(cv,{name:'pong',onPause:pause,onDraw:function(g,W0,H,tok){var s=game.getSnapshot();
 function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
 g.clearRect(0,0,W0,H);for(var x=6;x<W0;x+=14)dot(x,H/2,tok.dim30);
@@ -8089,15 +8120,26 @@ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();game.movePlayer
 else if(e.key==='Enter'||e.key===' '){e.preventDefault();s==='playing'?pause():start()}});
 syncScore();host.size()})();
 
-/* 4 · eyes (pauses blink interval and pointer updates when off Home or hidden) */
-(function(){var host=$('pz-eyes-art'),px=0,py=0,blink=false,key='',blinkTimer=0;
+/* 4 · eyes (updates fixed circle nodes in place + rAF-coalesced pointer tracking with cached rect) */
+(function(){var host=$('pz-eyes-art'),px=0,py=0,blink=false,key='',blinkTimer=0,rect=null,ptrX=0,ptrY=0,moveRaf=0,cells=[];
+host.innerHTML=dots(19,9,8.6,function(x,y){var c=x<9.5?4:14;return Math.hypot(x-c,y-4)<=4.4?W:null});
+(function(){var ci=0,els=host.querySelectorAll('circle');
+for(var y=0;y<9;y++)for(var x=0;x<19;x++){var c=x<9.5?4:14;if(Math.hypot(x-c,y-4)<=4.4)cells.push({el:els[ci++],x:x,y:y,c:c,fill:W})}})();
 function draw(){var k=px+','+py+','+blink;if(k===key)return;key=k;
-host.innerHTML=dots(19,9,8.6,function(x,y){var c=x<9.5?4:14,d=Math.hypot(x-c,y-4);if(d>4.4)return null;if(blink)return y===4?W:null;return Math.hypot(x-c-px,y-4-py)<=1.6?L:W})}
-function look(x,y){if(WH&&!WH.isActive())return;var r=host.getBoundingClientRect();if(!r.width)return;var dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),m=Math.hypot(dx,dy)||1,s=Math.min(1,m/160);px=Math.round(dx/m*s*2);py=Math.round(dy/m*s*2);draw()}
-addEventListener('pointermove',function(e){look(e.clientX,e.clientY)},{passive:true});
-addEventListener('pointerdown',function(e){look(e.clientX,e.clientY)},{passive:true});
+for(var i=0;i<cells.length;i++){var it=cells[i],f=blink?(it.y===4?W:'none'):(Math.hypot(it.x-it.c-px,it.y-4-py)<=1.6?L:W);
+if(it.fill!==f){it.fill=f;it.el.style.fill=f}}}
+function dropRect(){rect=null}
+function look(x,y){if(WH&&!WH.isActive())return;if(!rect)rect=host.getBoundingClientRect();if(!rect.width)return;
+var dx=x-(rect.left+rect.width/2),dy=y-(rect.top+rect.height/2),m=Math.hypot(dx,dy)||1,s=Math.min(1,m/160);
+px=Math.round(dx/m*s*2);py=Math.round(dy/m*s*2);draw()}
+function queueLook(e){if(WH&&!WH.isActive())return;ptrX=e.clientX;ptrY=e.clientY;
+if(!moveRaf)moveRaf=requestAnimationFrame(function(){moveRaf=0;look(ptrX,ptrY)})}
+addEventListener('pointermove',queueLook,{passive:true});
+addEventListener('pointerdown',queueLook,{passive:true});
+addEventListener('scroll',dropRect,{passive:true});
+addEventListener('resize',dropRect);
 function wink(){blink=true;draw();setTimeout(function(){blink=false;draw()},150)}
-function pauseBlink(){clearInterval(blinkTimer);blinkTimer=0}
+function pauseBlink(){clearInterval(blinkTimer);blinkTimer=0;cancelAnimationFrame(moveRaf);moveRaf=0;rect=null}
 function resumeBlink(){pauseBlink();if(!reduce)blinkTimer=setInterval(function(){if(Math.random()<.5)wink()},2600)}
 $('pz-eyes-hit').addEventListener('click',function(){sfx('wink');wink()});
 if(WH){WH.register('eyes',{interactive:false,pause:pauseBlink,resume:resumeBlink,redraw:function(){key='';draw()}});if(WH.isActive())resumeBlink()}else resumeBlink();

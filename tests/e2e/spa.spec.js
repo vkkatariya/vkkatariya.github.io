@@ -994,10 +994,10 @@ test.describe('review fixes', () => {
 
   test('vercel.json sends the security headers; private files are excluded from Vercel and Pages', () => {
     const keys = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.flatMap(h => h.headers.map(x => x.key));
-    expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
+    expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Strict-Transport-Security', 'Cross-Origin-Opener-Policy']));
     const ignore = readFileSync('.vercelignore', 'utf8');
     const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
-    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report']) expect(ignore).toContain('/' + p);
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report', 'node_modules', 'prototypes/node_modules', '.vercel']) expect(ignore).toContain('/' + p);
     expect(pages).toContain('.vercelignore'); // Pages deletes exactly what .vercelignore lists
     expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
   });
