@@ -21,8 +21,9 @@ Branch `feat/husky-assistant` off `dev` (`55aa3cd`); apply pre-built husky assis
 - [x] 2. Update `README.md` and `GLOSSARY.md` (replace flip board references with Assistant; leave `openwiki/` for its separate refresh)
 - [x] 3. Run `npm run lint:html`, `npm run test:unit`, and full `npx playwright test --workers=2` suite (`247/247` pass)
 - [x] 4. Audit diff/constraints, write `tasks/DEVLOG.md` entry, commit cleanly (no handover/pack files, no AI attribution), and push `feat/husky-assistant` (no PR)
+- [x] 5. Apply husky chat window redesign (`tasks/husky-chat-redesign/apply.py`: 360px husky side panel, 5-outfit radiogroup switcher persisted in `vk-outfit`, quick topics, joined topbar controls, inline Send pill, 5 thumbnails in `assets/husky/`), verify `lint:html`, `test:unit`, full Playwright E2E (`256/256`), and visual check at `1440x900` & `390x844`
 
-**Results:** `assets/husky.min.js` (`641.2 KB`, sha1 `ba3d8801`) integrated via `apply.py`; flip board markup, CSS, JS, sound, and tests removed; `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `npx playwright test --workers=2` (247/247 pass). Pushed to `origin/feat/husky-assistant` with no PR opened per owner instruction.
+**Results:** `assets/husky.min.js` (`641.2 KB`, sha1 `ba3d8801`) and 5 outfit thumbnails (`assets/husky/outfit-*.webp`) integrated on `feat/husky-assistant`; chat window redesigned with husky side panel, 5-outfit switcher (`vk-outfit`), quick topics, joined sound/close pill, and inline Send pill; `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `npx playwright test --workers=2` (256/256 pass), visually verified at `1440x900` and `390x844` (`?hk=soft`). Pushed to `origin/feat/husky-assistant` with no PR opened per owner instruction.
 
 ### Architecture pass 4 (2026-12-19)
 Branch `refactor/architecture-pass-4` off `dev` (`7f4f3f2`); all 5 deepening candidates (clean, minimal, fast, production-grade).

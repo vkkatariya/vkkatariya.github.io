@@ -4,6 +4,20 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · husky side panel chat window with outfit switcher
+
+**Mode:** Execution
+**Did:**
+- Applied `python3 tasks/husky-chat-redesign/apply.py` cleanly on `feat/husky-assistant` (`84eaffb`): redesigned the Assistant chat window (`#as-css` and `#as-js` in `index.html`) with a 360 px husky side panel on desktop (`>=861 px`) and full-screen top husky strip + 3-column outfit grid on phones (`<=560 px`), round outfit-synced avatar and uppercase title in the top bar (subtitle removed), joined sound/close pill, inline Send button inside the input pill, faded dividers, `role="radiogroup"` 5-outfit switcher (Default, Cowboy, Developer, Hermes, Engineer) persisted in `localStorage` (`vk-outfit`), vertical/horizontal quick topics, and updated focus trap skipping unchosen radios and hidden controls.
+- Copied the 5 outfit thumbnails to `assets/husky/outfit-{none,captain,dev,hermes,engineer}.webp` and added `tests/e2e/assistant-chat.spec.js` (8 new tests).
+- Updated `GLOSSARY.md` (added chat window outfit switcher + quick topics sentence under Playable Widget) and ticked item 5 in `tasks/todo.md`.
+- Verified `npm run lint:html` (0 errors across 3 files), `npm run test:unit` (48/48 pass), full `npx playwright test --workers=2` (256/256 pass, 0 skipped), and visually inspected `1440x900` and `390x844` screenshots (`?hk=soft`, topic clicked and outfits switched to Developer / Cowboy).
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened, nothing merged or deployed. `tasks/husky-chat-redesign/`, `tasks/husky-assistant/`, and handover docs remain untracked and excluded from git.
+**Decided:** Kept `apply.py` output verbatim with zero extra `!important`s, blurs, root `:has()`, or `VK*` globals; left `README.md` and `openwiki/` untouched per handover.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `GLOSSARY.md`, `assets/husky/outfit-captain.webp`, `assets/husky/outfit-dev.webp`, `assets/husky/outfit-engineer.webp`, `assets/husky/outfit-hermes.webp`, `assets/husky/outfit-none.webp`, `index.html`, `tasks/DEVLOG.md`, `tasks/todo.md`, `tests/e2e/assistant-chat.spec.js`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · refine assistant tile header (left title, sparkle-chat icon, right maximise, hide time)
 
 **Mode:** Builder
