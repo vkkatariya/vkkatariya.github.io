@@ -22,20 +22,17 @@ async function startBlocks(page) {
 test.describe('playful home widgets', () => {
   test('the five widgets replace the old tiles and the glass widget stays', async ({ page }) => {
     const errors = await open(page);
-    for (const id of ['#home-clock #pz-flap', '#pz-tet', '#pz-pong-w', '#pz-eyes', '#pz-dice', '#home-glass']) await expect(page.locator('#pg-home ' + id)).toHaveCount(1);
+    for (const id of ['#home-clock #as-body', '#pz-tet', '#pz-pong-w', '#pz-eyes', '#pz-dice', '#home-glass']) await expect(page.locator('#pg-home ' + id)).toHaveCount(1);
     await expect(page.locator('#pg-home .skill-row')).toHaveCount(0);
     await expect(page.locator('#pg-home')).not.toContainText('featured · hermes oauth');
     await expect(page.locator('#pg-about .skill-group').first()).toBeAttached(); // skills still live on About
     expect(errors).toEqual([]);
   });
 
-  test('flip board: a tap shows the next message and the time stays underneath', async ({ page }) => {
+  test('assistant tile: the flip board is gone and the clock readout still ticks', async ({ page }) => {
     await open(page);
-    const text = () => page.locator('#pz-flap i').allTextContents().then(a => a.join(''));
-    await expect.poll(text).toBe('HALLOIBUILDTHINGSTHATRUN');
-    await page.locator('#pz-flip').click();
-    await expect.poll(text).toBe('MLINFRAFULLSTACK');
-    await expect(page.locator('#pz-flap i.go')).toHaveCount(0);
+    await expect(page.locator('#pz-flip')).toHaveCount(0);
+    await expect(page.locator('#home-clock #as-max')).toHaveCount(1);
     await expect(page.locator('#ch')).toHaveText(/^\d\d$/);
     await expect(page.locator('#cd')).not.toBeEmpty();
   });
@@ -49,7 +46,7 @@ test.describe('playful home widgets', () => {
     await expect(page.locator('#cd')).toHaveText('mon · 07 dec 2026');
     const writes = await page.evaluate(() => new Promise(resolve => {
       let n = 0;
-      new MutationObserver(r => { n += r.length; }).observe(document.querySelector('#home-clock .pz-ft'), { subtree: true, childList: true, characterData: true });
+      new MutationObserver(r => { n += r.length; }).observe(document.querySelector('#home-clock .as-top'), { subtree: true, childList: true, characterData: true });
       setTimeout(() => resolve(n), 3500);
     }));
     expect(writes).toBe(0);
@@ -84,19 +81,6 @@ test.describe('playful home widgets', () => {
       await open(page);
       expect(await page.locator('#cg .cc').count()).toBe(cols * 5);
     }
-  });
-
-  test('flip board: a tap flips the cells without forcing a layout per letter change', async ({ page }) => {
-    await open(page);
-    const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Performance.enable');
-    const layouts = async () => (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount').value;
-    const before = await layouts();
-    await page.locator('#pz-flip').click();
-    await expect.poll(() => page.locator('#pz-flap i').first().evaluate(el => el.getAnimations().length)).toBeGreaterThan(0); // it does flip
-    await expect.poll(() => page.locator('#pz-flap i').evaluateAll(els => els.reduce((n, el) => n + el.getAnimations().length, 0))).toBe(0); // and settles
-    // 32 cells change 3 to 10 times each: reading offsetWidth to restart the CSS class cost about 200 layouts here
-    expect((await layouts()) - before).toBeLessThan(60);
   });
 
   test('blocks: keys move the piece, two long pieces clear a line, best score survives a reload', async ({ page }) => {

@@ -31,7 +31,7 @@ One page, five sections, switched in place (`showPage(id)`). Clicking a section 
 
 | Section | What it is |
 |---|---|
-| **Home** | A widget dashboard: flip board and clock, identity, a decorative activity grid, a Blocks game, Pong, a pair of eyes that follow the pointer, a project dice, a "try the glass" control, a career timeline and an index of all projects. Every widget is playable or live; games pause when you leave the page or start another game. |
+| **Home** | A widget dashboard: a 3D husky assistant with the clock, identity, a decorative activity grid, a Blocks game, Pong, a pair of eyes that follow the pointer, a project dice, a "try the glass" control, a career timeline and an index of all projects. Every widget is playable or live; games pause when you leave the page or start another game. |
 | **Projects** | Eight case studies with architecture diagrams, key numbers and skill bars. |
 | **Roadmap** | A CS learning roadmap: 11 core topics (a modal each), timeline, resources and career paths. Ticking a topic saves your progress. |
 | **About** | Bio, education, skills, languages, interests, contact, CV download. |

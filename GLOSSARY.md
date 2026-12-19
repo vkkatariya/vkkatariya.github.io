@@ -27,7 +27,9 @@ The one writer of theme and glass onto the root element and the `theme-color` me
 The policy for game and widget sounds: on/off, throttling, silence while the page is hidden, and the vocabulary of sound names. The engine behind it is a swappable synth (`{ ready, unlock, play }`): WebAudio in the browser, a recording synth in tests.
 
 ## Playable Widget
-An interactive or timed home tile (`Live Clock`, `Flip Board`, `Blocks`, `Pong`, `Eyes`, `Project Dice`) managed by one host runtime that pauses timers and motion whenever its Portfolio Page leaves Home or the browser tab hides, notifies siblings when an interactive game starts, and redraws when Appearance changes.
+An interactive or timed home tile (`Live Clock`, `Assistant`, `Blocks`, `Pong`, `Eyes`, `Project Dice`) managed by one host runtime that pauses timers and motion whenever its Portfolio Page leaves Home or the browser tab hides, notifies siblings when an interactive game starts, and redraws when Appearance changes.
+
+The Assistant tile lives in its own script (`#as-js`) and talks to `vk-app` through the `vk-sfx`, `vk-sfx-paint`, `vk-widget-play`, and `vk-sound-on` page events.
 
 ## Checkerboard Grid
 A responsive grid or list of cards (the project index, the platform cards) where adjacent visible items alternate between two edge treatments, whatever the number of columns after wrapping. Solved from the cards' measured positions.

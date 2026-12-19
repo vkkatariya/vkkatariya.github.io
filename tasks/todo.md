@@ -14,6 +14,16 @@
 
 ## Phase 0 — HTML Prototypes (in progress)
 
+### 3D Husky Assistant replacing Flip Board (2026-12-19)
+Branch `feat/husky-assistant` off `dev` (`55aa3cd`); apply pre-built husky assistant pack (`tasks/husky-assistant/apply.py`) and push branch without opening a PR yet (per owner).
+
+- [x] 1. Preflight checks, build `dist/husky.min.js` (`ba3d8801`), and run `tasks/husky-assistant/apply.py`
+- [x] 2. Update `README.md` and `GLOSSARY.md` (replace flip board references with Assistant; leave `openwiki/` for its separate refresh)
+- [x] 3. Run `npm run lint:html`, `npm run test:unit`, and full `npx playwright test --workers=2` suite (`247/247` pass)
+- [x] 4. Audit diff/constraints, write `tasks/DEVLOG.md` entry, commit cleanly (no handover/pack files, no AI attribution), and push `feat/husky-assistant` (no PR)
+
+**Results:** `assets/husky.min.js` (`641.2 KB`, sha1 `ba3d8801`) integrated via `apply.py`; flip board markup, CSS, JS, sound, and tests removed; `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `npx playwright test --workers=2` (247/247 pass). Pushed to `origin/feat/husky-assistant` with no PR opened per owner instruction.
+
 ### Architecture pass 4 (2026-12-19)
 Branch `refactor/architecture-pass-4` off `dev` (`7f4f3f2`); all 5 deepening candidates (clean, minimal, fast, production-grade).
 

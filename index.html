@@ -3303,12 +3303,6 @@ html:root[data-gl="off"] #gl-bg{display:none}
 .pz-hit:focus-visible,#pz-pong canvas:focus-visible,.pz-go:focus-visible{outline:2px solid var(--c-home);outline-offset:2px}
 .pz-ft{font:11px var(--mono);color:var(--w60);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pz svg.dm{max-width:100%;max-height:100%;height:auto;display:block}
-/* flip board */
-.flap{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin:auto}
-.flap .r{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
-.flap i{position:relative;aspect-ratio:40/52;border-radius:7px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--w12);display:grid;place-items:center;font:500 clamp(18px,2.2vw,28px) var(--data);font-style:normal;color:var(--w)}
-.flap i::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--bg);opacity:.9}
-.flap .r:last-child i{color:var(--c-home)}
 /* blocks */
 .tet-box{flex:1;min-height:0;position:relative}
 .tet-box canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--c-home);touch-action:pan-y;cursor:pointer;border-radius:12px}
@@ -3326,9 +3320,9 @@ html:root[data-gl="off"] #gl-bg{display:none}
 .pz-go{border:0;background:transparent;color:var(--c-home);font:11px var(--mono);cursor:pointer;padding:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:24px}
 .pz-go:disabled{color:var(--w60);cursor:default}
 @media (prefers-reduced-motion:reduce){#pz-dice .pz-hit.roll svg{animation:none}}
-/* grid: fill holes, and give the games and the flip board room on small screens */
+/* grid: fill holes, and give the games and the assistant room on small screens */
 #pg-home .grid{grid-auto-flow:row dense}
-@media (max-width:560px){#pg-home #home-clock{min-height:300px}.flap{gap:6px}.flap .r{gap:4px}.tet-ctl button{height:36px}}
+@media (max-width:560px){#pg-home #home-clock{min-height:300px}.tet-ctl button{height:36px}}
 @media (max-width:380px){#pg-home #pz-pong-w,#pg-home #pz-tet{grid-row:span 2;min-height:340px}}
 /* ── LOGO LOOK (subtle): V/K steel blue and champagne tokens, Home tiles, pills, buttons, name and toys ── */
 :root{--c-home:#B4CBE3;--lg-steel:#A9BFD5;--lg-warm:#F2D2AE;--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14);--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
@@ -3371,19 +3365,6 @@ html.light #pg-home .grid .wlbl-row svg.ico{color:#2F5272}
 /* nav: same two lights on the pill edges, home page only */
 html[data-page="home"] body .top .pill{border-top-color:rgba(190,218,244,.34);border-left-color:rgba(190,218,244,.22);border-bottom-color:rgba(242,210,174,.34);border-right-color:rgba(242,210,174,.22)}
 html.light[data-page="home"] body .top .pill{border-top-color:rgba(70,112,150,.30);border-left-color:rgba(70,112,150,.20);border-bottom-color:rgba(196,142,94,.36);border-right-color:rgba(196,142,94,.24)}
-
-/* frosted flip keys, softened */
-.flap i{background:linear-gradient(166deg,rgba(228,240,250,calc(.08 + var(--k)*.34)),rgba(100,122,144,.18) 48%,rgba(70,80,92,.30) 64%,rgba(242,213,182,calc(.06 + var(--k)*.34)));
-  color:#fff;text-shadow:0 1px 2px rgba(6,10,15,.65);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(252,232,206,calc(.12 + var(--k)*.50)),0 7px 14px -7px rgba(0,0,0,.7),0 0 13px -5px rgba(150,190,225,var(--k))}
-.flap .r:last-child i{color:#FFF0DC;background:linear-gradient(166deg,rgba(252,240,225,calc(.08 + var(--k)*.38)),rgba(160,134,112,.22) 48%,rgba(96,78,66,.32) 64%,rgba(250,214,172,calc(.10 + var(--k)*.46)));
-  box-shadow:inset 0 1px 0 rgba(255,250,242,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(255,226,192,calc(.14 + var(--k)*.62)),0 7px 14px -7px rgba(0,0,0,.7),0 0 15px -4px rgba(240,195,150,var(--k))}
-.flap i::after{background:rgba(6,10,15,.38)}
-/* light flip keys: quiet white tiles with a soft lift, the last row faintly warm */
-html.light .flap i, html.light .flap .r:last-child i{box-shadow:inset 0 0 0 1px rgba(13,13,15,.10),inset 0 1px 0 #fff,0 4px 8px -6px rgba(13,13,15,.30)}
-html.light .flap i{background:linear-gradient(180deg,#fff,rgba(238,243,248,.95));color:#14202C;text-shadow:none}
-html.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(180deg,#fff,rgba(247,236,224,.95))}
-html.light .flap i::after{background:rgba(255,255,255,.8)}
 
 /* selected pills and main button: the V and K gradient */
 :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A;border-color:transparent;
@@ -3485,12 +3466,127 @@ roll:function(){for(var i=0;i<9;i++){var t=i*.052+Math.random()*.015;hiss(t,.03,
 rollend:function(){run([988,1319],.09,.2,.45)},
 go:function(){run([659,988],.06,.08,.4)},
 wink:function(){tone(700,0,.07,.4,'triangle',1500);tone(1500,.09,.09,.4,'triangle',850)},
-flip:function(){for(var i=0;i<10;i++){var t=i*.058+Math.random()*.012;hiss(t,.022,.45,2200+Math.random()*1400,2.2);tone(320+Math.random()*180,t,.024,.18,'triangle',140)}}};
+abark:function(){tone(520,0,.06,.3,'triangle',380);tone(470,.09,.08,.28,'triangle',300)},
+achip:function(){tone(880,0,.03,.2)},
+akey:function(){hiss(0,.012,.1,3200,2)},
+aopen:function(){run([523,659,784],.06,.08,.28)},
+aclose:function(){run([784,659,523],.06,.08,.24)},
+asend:function(){tone(660,0,.04,.24);tone(990,.05,.05,.22)},
+areply:function(){tone(784,0,.05,.22);tone(1047,.06,.07,.2)}};
 return {ready:function(){return !!ac},unlock:unlock,play:function(n,a){if(S[n])S[n](a)},voices:Object.keys(S)}}
 if(typeof module!=='undefined'&&module.exports){module.exports={createWebAudioSynth:createWebAudioSynth};return}
 root.VKWebAudio=createWebAudioSynth();
 })(typeof window!=='undefined'?window:globalThis);
 </script>
+<style id="as-css">
+#pg-home #home-clock{display:flex;flex-direction:column;gap:10px;min-height:350px}
+.as-top{display:flex;align-items:center;gap:10px}
+.as-top .wlbl-row{margin:0;flex:1}
+.as-max{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;cursor:pointer;color:var(--w);border:1px solid var(--w12);background:linear-gradient(150deg,rgba(169,191,213,.22),rgba(242,210,174,.14))}
+.as-max:hover{border-color:var(--lg-warm)}
+.as-max svg,.asw-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.as-time{font:11px var(--mono);color:var(--w60)}
+.as-body{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.as-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.as-chip{min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--w12);background:linear-gradient(150deg,rgba(169,191,213,.12),rgba(242,210,174,.08));color:var(--w);font:11.5px var(--mono);cursor:pointer}
+.as-chip:hover,.as-chip[aria-pressed=true]{border-color:var(--lg-warm)}
+
+
+
+/* A */
+.a-bub{position:relative;align-self:stretch;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;border-radius:18px;background:linear-gradient(170deg,#F5F9FD,#D3DFEA 55%,#F2DCC2);color:#15202B;font:500 13.5px/1.45 var(--sans)}
+.a-bub::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#E2E2DA}
+/* TV */
+
+
+.cur{display:inline-block;width:7px;height:12px;vertical-align:-1px;background:#CDE6FF;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+
+/* B: type straight into the set, ELIZA style */
+/* window */
+.asw .sx-panel{height:min(640px,calc(100dvh - 14vh))}
+.asw-hd{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--w12)}
+.asw-hd h3{margin:0;font:700 17px var(--sans);color:var(--w)}
+.asw-hd p{margin:2px 0 0;font:10.5px var(--mono);color:var(--w60);letter-spacing:.06em;text-transform:uppercase}
+.asw-hd div{flex:1;min-width:0}
+.asw-x{border:1px solid var(--w12);background:var(--bg3);color:var(--w);border-radius:99px;min-width:38px;height:34px;display:grid;place-items:center;cursor:pointer}
+.asw-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:16px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px 16px 16px 5px;border:1px solid var(--w12);background:var(--bg3);color:var(--w);font:14.5px/1.55 var(--sans);overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{align-self:flex-end;border-radius:16px 16px 5px 16px;border:0;background:linear-gradient(170deg,#F5F9FD,#D3DFEA 55%,#F2DCC2);color:#15202B}
+.msg:not(.me){align-self:flex-start}
+.msg .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .lk>*{font:11.5px var(--mono);color:var(--w);border:1px solid var(--lg-warm);background:transparent;border-radius:99px;padding:5px 11px;text-decoration:none;cursor:pointer}
+.asw .as-chips{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:0 16px 10px;flex:none}
+.asw .as-chip{flex:none}
+.asw form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--w12)}
+.asw input{flex:1;min-width:0;height:44px;border-radius:99px;border:1px solid var(--w12);background:var(--bg3);color:var(--w);padding:0 16px;font:16px var(--sans)}
+.asw input:focus{outline:2px solid var(--lg-steel);outline-offset:1px}
+.asw .send{height:44px;padding:0 18px;border:0;border-radius:99px;cursor:pointer;font:700 14px var(--sans);color:#15202B;background:linear-gradient(170deg,#F5F9FD,#D3DFEA 55%,#F2DCC2)}
+/* window skins: B terminal, C inside the TV */
+.asw[data-v=b] .asw-log,.asw[data-v=c] .asw-log{margin:12px 12px 8px;border-radius:20px;background:radial-gradient(120% 100% at 50% 30%,#1B2A37,#080C10);box-shadow:inset 0 0 28px rgba(0,0,0,.8)}
+.asw[data-v=c] .asw-log{border:9px solid #4E6F8E;outline:1.5px solid rgba(242,210,174,.75);outline-offset:-1px;border-radius:28px}
+.asw[data-v=b] .msg,.asw[data-v=c] .msg{font:13px/1.65 var(--mono);color:#CDE6FF;background:transparent;border:0;padding:0;max-width:100%;text-shadow:0 0 6px rgba(143,187,226,.55)}
+.asw[data-v=b] .msg::before,.asw[data-v=c] .msg::before{content:'> '}
+.asw[data-v=b] .msg.me,.asw[data-v=c] .msg.me{color:#F2D2AE;text-align:right}
+.asw[data-v=b] .msg.me::before,.asw[data-v=c] .msg.me::before{content:'you: '}
+.asw[data-v=b] .msg .lk>*,.asw[data-v=c] .msg .lk>*{color:#F2D2AE;border-color:#F2D2AE}
+/* switcher (mockup only) */
+@media (prefers-reduced-motion:reduce){.cur{animation:none!important;transition:none!important}}
+/* sound toggle */
+.asw-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* the root carries data-hk while the hello or the chat is up (set by as-js), like data-search for the search dialog */
+html[data-hk] .sfx-fab{display:none}
+/* ───── 3D depth ───── */
+.a-bub{box-shadow:inset 0 2px 0 #fff,inset 0 -3px 6px rgba(110,130,150,.28),0 4px 0 #8797A6,0 14px 20px rgba(0,0,0,.34)}
+#home-clock .as-chip,#home-clock .as-max{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 0 rgba(0,0,0,.34),0 7px 10px rgba(0,0,0,.18)}
+#home-clock .as-chip:active,#home-clock .as-max:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 rgba(0,0,0,.3)}
+
+.asw[data-v=c] .asw-log{box-shadow:inset 0 10px 24px rgba(0,0,0,.9),0 6px 0 #2C455C,0 12px 18px rgba(0,0,0,.4);margin-bottom:14px}
+.asw[data-v=b] .asw-log{box-shadow:inset 0 10px 24px rgba(0,0,0,.9),0 0 0 6px #4E6F8E,0 11px 0 4px #22394F;margin:18px 18px 18px}
+.asw .asw-snd{width:38px}
+/* ───── 3D husky assistant ───── */
+.hk{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;min-height:0}
+#home-clock .a-bub{min-height:44px;padding:8px 12px}
+.hk-stage{position:relative;min-height:300px;min-width:0}
+.hk-stage::before{content:'';position:absolute;inset:4% 12% 2%;border-radius:50%;background:radial-gradient(closest-side,rgba(143,180,214,.3),rgba(242,210,174,.12) 62%,transparent);pointer-events:none}
+.hk-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.hk-none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:11.5px var(--mono);color:var(--w);padding:12px}
+#pg-home #home-clock{min-height:480px}
+@media (min-width:561px){#pg-home #home-clock{min-height:350px}.hk{grid-template-columns:minmax(0,132px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:4px}.hk .a-bub{grid-column:1;grid-row:1;align-self:center;min-height:96px}.hk .a-bub::after{left:auto;right:-8px;bottom:50%;margin:0 0 -8px;border:8px solid transparent;border-right:0;border-left-color:#E4E4DE}.hk .hk-stage{grid-column:2;grid-row:1/3;min-height:0;margin-top:-26px}.hk .as-chips{grid-column:1;grid-row:2;justify-content:flex-start}}
+/* landing hello */
+.hi-ov{position:fixed;inset:0;z-index:800;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;transition:background-color .55s;background-color:rgba(9,12,15,.86)}
+.hi-ov::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 42% at 50% 50%,rgba(111,150,188,.42),rgba(242,210,174,.1) 55%,transparent 75%);transition:opacity .5s;pointer-events:none}
+html.light .hi-ov{background-color:rgba(236,240,244,.9)}
+.hi-bub{position:relative;z-index:1;max-width:min(420px,92vw);text-align:center;padding:14px 24px 16px;border-radius:26px;background:linear-gradient(170deg,#FBFDFF,#DAE5EF 55%,#F5E0C8);color:#15202B;box-shadow:inset 0 2px 0 #fff,0 5px 0 #8797A6,0 22px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(14px) scale(.8);transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1.5)}
+.hi-bub.in{opacity:1;transform:none}
+.hi-bub b{display:block;font:700 40px/1.1 var(--sans);letter-spacing:-.02em}
+.hi-bub span{display:block;margin-top:4px;font:500 14px/1.45 var(--sans)}
+.hi-bub::after{content:'';position:absolute;left:50%;bottom:-13px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top:14px solid #E6E3DC}
+.hi-stage{position:relative;z-index:2;flex:none;transform-origin:0 0}
+.hi-act{position:relative;z-index:1;display:flex;gap:10px;transition:opacity .25s}
+.hi-act button{height:46px;padding:0 22px;border-radius:99px;font:700 14px var(--sans);cursor:pointer;border:1px solid var(--w12);background:var(--bg3);color:var(--w)}
+.hi-act .go{border:0;color:#15202B;background:linear-gradient(170deg,#F5F9FD,#D3DFEA 55%,#F2DCC2);box-shadow:0 4px 0 #8797A6}
+.hi-snd{position:absolute;z-index:3;top:max(16px,env(safe-area-inset-top,0px));right:16px;display:inline-flex;gap:8px;align-items:center;height:42px;padding:0 15px;border-radius:99px;font:11.5px var(--mono);border:1px solid rgba(242,210,174,.55);background:var(--bg2);color:var(--w);cursor:pointer}
+.hi-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* html prefix: same specificity as "html.light .hi-ov" and later in the sheet, so it wins with no override flag */
+html .hi-ov.out{background-color:transparent;pointer-events:none}
+.hi-ov.out::before,.hi-ov.out .hi-act,.hi-ov.out .hi-snd{opacity:0}
+.hi-ov.out .hi-bub{opacity:0;transform:translateY(-10px) scale(.9)}
+.hi-ov.out .hi-stage{transition:transform .65s cubic-bezier(.55,.02,.2,1)}
+/* chat window: the husky sits above the conversation */
+.asw .hk-stage{flex:none;height:178px;min-height:0;border-bottom:1px solid var(--w12)}
+@media (min-width:561px){.asw .hk-stage{height:230px}}
+@media (max-height:640px){.asw .hk-stage{height:128px}}
+.asw .asw-log{margin:0}
+/* mockup control only */
+#hi-again{position:fixed;left:16px;bottom:20px;z-index:150;height:44px;padding:0 16px;border-radius:99px;font:11.5px var(--mono);color:var(--w);background:var(--bg2);border:1px solid rgba(242,210,174,.55);box-shadow:0 12px 22px rgba(0,0,0,.3);cursor:pointer}
+html:not([data-page="home"]) #hi-again,html[data-search] #hi-again,html[data-hk] #hi-again{display:none}
+@media (max-width:560px){#hi-again{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 58px)}}
+/* loading shimmer until the 3D bundle arrives */
+.hk-stage.loading::after{content:'';position:absolute;left:50%;bottom:6%;width:34%;aspect-ratio:1/1.5;transform:translateX(-50%);border-radius:46% 46% 40% 40%;background:linear-gradient(110deg,rgba(255,255,255,.05) 30%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 70%) 0 0/220% 100%;animation:hkld 1.4s linear infinite}
+@keyframes hkld{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.hk-stage.loading::after{animation:none}}
+</style>
 </head>
 <body>
 <div id="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -3673,14 +3769,10 @@ root.VKWebAudio=createWebAudioSynth();
   ══════════════════════════════════════════ -->
   <div class="grid">
 
-    <!-- 1 · CLOCK — NothingOS ndot · 2×2 -->
+    <!-- 1 · ASSISTANT (replaces the flip board) · 2×2 -->
     <div class="w s22 hue-blue pz" id="home-clock">
-      <div class="wlbl-row">
-        <svg class="ico" width="13" height="13" aria-hidden="true"><use href="#ico-22"/></svg>
-        flip board
-      </div>
-      <button type="button" class="pz-hit" id="pz-flip"><span class="flap" id="pz-flap" aria-hidden="true"></span></button>
-      <div class="pz-ft"><span>tap to flip</span><span><span id="ch">00</span>:<span id="cm">00</span> · <span id="cd"></span></span></div>
+      <div class="as-top"><button type="button" class="as-max" id="as-max" aria-label="Maximise chat window" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><div class="wlbl-row"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#ico-22"/></svg>assistant</div><span class="as-time"><span id="ch">00</span>:<span id="cm">00</span></span><span id="cd" hidden></span></div>
+      <div class="as-body" id="as-body"></div>
     </div>
 
     <!-- 2 · IDENTITY · 2×1 -->
@@ -6955,8 +7047,8 @@ var CAREERS = [
 
   // ── Sound: when a sound may play. The engine behind it is an adapter (WebAudio in sfx-js, a recording
   // synth in tests): { ready(), unlock(), play(name, arg) }. ──
-  var SOUND_EVENTS = ['soundon', 'tstart', 'tmove', 'trot', 'tdown', 'tdrop', 'tlock', 'tline', 'tover', 'pstart', 'pwall', 'phit', 'pcpu', 'ppoint', 'pmiss', 'pwin', 'plose', 'roll', 'rollend', 'go', 'wink', 'flip'];
-  var SOUND_GAP = { tmove: 70, tdown: 100, pwall: 90, phit: 70, pcpu: 70, trot: 60 }; // ms between repeats; others 28
+  var SOUND_EVENTS = ['soundon', 'tstart', 'tmove', 'trot', 'tdown', 'tdrop', 'tlock', 'tline', 'tover', 'pstart', 'pwall', 'phit', 'pcpu', 'ppoint', 'pmiss', 'pwin', 'plose', 'roll', 'rollend', 'go', 'wink', 'abark', 'achip', 'akey', 'aopen', 'aclose', 'asend', 'areply'];
+  var SOUND_GAP = { tmove: 70, tdown: 100, pwall: 90, phit: 70, pcpu: 70, trot: 60, akey: 40 }; // ms between repeats; others 28
   function createSoundBoard(cfg) {
     var prefs = cfg.prefs, synth = cfg.synth;
     var now = cfg.now || Date.now, hidden = cfg.hidden || function () { return false; };
@@ -7654,6 +7746,12 @@ const widgetHost = Core.createWidgetHost({
   onAppearance: fn => appearance.subscribe(fn)
 });
 
+// Assistant bridge (as-js): it asks for sounds, sound-button repaints and widget focus through page events, so it needs no global.
+document.addEventListener('vk-sfx', e => sfx(e.detail));
+document.addEventListener('vk-sfx-paint', () => paintSoundButtons(soundBoard.isOn()));
+document.addEventListener('vk-widget-play', () => widgetHost.notifyPlay('assistant'));
+soundBoard.subscribe(on => { if (on) document.dispatchEvent(new CustomEvent('vk-sound-on')); });
+
 // Route effects, one small subscriber each, run in this order after every route change.
 nav.subscribe(id => {   // the active page on the root: CSS reads this instead of matching :has(#pg-x.active) across the document
   document.documentElement.dataset.page = id;
@@ -7933,7 +8031,7 @@ document.addEventListener('click', (e) => {
   sync();
 })();
 
-// ── Playable Home Widgets (Live Clock, Flip Board, Blocks, Pong, Eyes, Project Dice) ──
+// ── Playable Home Widgets (Live Clock, Blocks, Pong, Eyes, Project Dice; the assistant tile lives in as-js) ──
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
@@ -7969,69 +8067,6 @@ document.addEventListener('click', (e) => {
     tick();
     widgetHost.register('clock', { interactive: false, pause, resume });
     if (widgetHost.isActive()) resume();
-  })();
-
-  /* 1 · flip board (Web Animations avoid per-letter forced layouts) */
-  (function () {
-    const msgs = [
-      ['HALLO', 'I BUILD', 'THINGS', 'THAT RUN'],
-      ['ML', 'INFRA', 'FULL', 'STACK'],
-      ['CS', 'STUDENT', 'IN', 'GERMANY'],
-      ['OPEN TO', 'INTERN', 'ROLES', 'SAY HI']
-    ];
-    const box = $('pz-flap');
-    let n = 0, timers = [], html = '';
-    for (let r = 0; r < 4; r++) {
-      html += '<span class="r">';
-      for (let c = 0; c < 8; c++) html += '<i></i>';
-      html += '</span>';
-    }
-    box.innerHTML = html;
-    const cells = [...box.querySelectorAll('i')];
-    const FLIP = [
-      { clipPath: 'inset(-12px -12px round 7px)' },
-      { clipPath: 'inset(42% 0 round 7px)' },
-      { clipPath: 'inset(-12px -12px round 7px)' }
-    ];
-    function target(m) {
-      const a = [];
-      m.forEach(w => {
-        const p = Math.floor((8 - w.length) / 2);
-        let s = ' '.repeat(p) + w;
-        while (s.length < 8) s += ' ';
-        a.push(...s.slice(0, 8).split(''));
-      });
-      return a;
-    }
-    function flipOnce(el) {
-      el.getAnimations().forEach(a => a.cancel());
-      el.animate(FLIP, { duration: 120, easing: 'linear' });
-    }
-    function stop() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      cells.forEach(el => el.getAnimations().forEach(a => a.cancel()));
-    }
-    function show(anim) {
-      const t = target(msgs[n]);
-      stop();
-      $('pz-flip').setAttribute('aria-label', 'Flip board: ' + msgs[n].join(' ').trim() + '. Press for the next message.');
-      cells.forEach((el, i) => {
-        if (!anim || reduce) { el.textContent = t[i].trim(); return; }
-        const steps = 3 + (i % 8);
-        for (let s = 1; s <= steps; s++) {
-          const last = s === steps;
-          timers.push(setTimeout(() => {
-            el.textContent = last ? t[i].trim() : 'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random() * 23 | 0];
-            flipOnce(el);
-          }, s * 65));
-        }
-      });
-    }
-    widgetHost.register('flip-board', { interactive: false, pause: () => { stop(); show(false); } });
-    $('pz-flip').addEventListener('click', () => { sfx('flip'); n = (n + 1) % msgs.length; show(true); });
-    show(false);
-    setTimeout(() => { if (widgetHost.isActive()) show(true); }, 600);
   })();
 
   /* Shared canvas host: caches Appearance tokens and refreshes only on resize or Appearance changes */
@@ -8440,6 +8475,105 @@ document.addEventListener('click', (e) => {
 })();
 
 window.addEventListener('DOMContentLoaded', () => nav.start());
+})();
+</script>
+<script id="as-js">
+(function(){
+/* The page owns sound, navigation and widget focus (vk-app). The assistant asks through three page events, so it adds no global:
+   vk-sfx (play a voice from the sound board: abark, achip, akey, aopen, aclose, asend, areply), vk-sfx-paint (redraw [data-sfx] buttons),
+   vk-widget-play (pause the other Home games). vk-sound-on comes back when the visitor turns sound on. */
+function SFX(n){document.dispatchEvent(new CustomEvent('vk-sfx',{detail:'a'+n}))}
+function paintSfx(){document.dispatchEvent(new CustomEvent('vk-sfx-paint'))}
+function playing(){document.dispatchEvent(new CustomEvent('vk-widget-play'))}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,card=document.getElementById('home-clock'),body=document.getElementById('as-body');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+/* ---- scripted brain: swap brain.ask for a real AI call later ---- */
+var GH={t:'GitHub',h:'https://github.com/vkkatariya'},MAIL={t:'Email Vishal',h:'mailto:vishalkatariya404@gmail.com'},ALL={t:'Open projects',p:'projects'},AB={t:'Open about',p:'about'};
+var K=[
+[/financ|buddy|money/i,'Finance Buddy is a personal finance tracker built from 993 real transactions across 44 months: spending analysis, category breakdown, waste audit, savings scenarios and live search.',[{t:'Repo',h:'https://github.com/vkkatariya/finance-buddy'},ALL]],
+[/project|built|build|work on|made/i,'Eight projects shipped. Some of them: Finance Buddy, Homelab Dashboard, TypeShift, orlon-bot and a Hermes One OAuth fork.',[ALL,GH]],
+[/home ?lab|server|proxmox|infra|cluster/i,'Vishal runs a 2-node Proxmox cluster with 6+ services on it.',[{t:'Dashboard repo',h:'https://github.com/vkkatariya/homelab-dashboard'},ALL]],
+[/skill|stack|tech|language|do you know/i,'He works across the full stack: fine-tuning language models, REST and WebSocket backends, interface design and self-hosted infrastructure.',[AB]],
+[/intern|hire|hiring|available|job|role|open to/i,'He is open to internships in Germany across ML engineering, full-stack development and infrastructure.',[MAIL,AB]],
+[/stud|school|university|h_?da|degree|where/i,'Vishal is a CS student at Hochschule Darmstadt and is based in Darmstadt.',[AB]],
+[/contact|mail|reach|github|say hi|talk/i,'You can reach him by email, or find him on GitHub as vkkatariya.',[MAIL,GH]],
+[/who are you|are you (an? )?(ai|bot|real|human)|your name/i,'I am a small scripted helper, not a real AI yet. I only repeat what is on this site.',[]],
+[/time|clock|date/i,function(){return 'It is '+now()+' where you are.'},[]],
+[/^\s*(hi|hey|hello|hallo|yo)\b/i,'Hello! Ask me about projects, the homelab, skills, internships or how to get in touch.',[]]];
+var brain={ask:function(q){for(var i=0;i<K.length;i++)if(K[i][0].test(q))return Promise.resolve({text:typeof K[i][1]=='function'?K[i][1]():K[i][1],links:K[i][2]});
+var m=q.match(/\bi(?:'m| am) ([^.?!]{2,40})/i);
+return Promise.resolve({text:(m?'How long have you been '+m[1]+'? ':'I do not have a script for that yet. ')+'I can tell you about projects, the homelab, skills, internships or contact.',links:[]})}};
+function now(){return document.getElementById('ch').textContent+':'+document.getElementById('cm').textContent}
+/* ---- tile ---- */
+var SAY=['Hello! Ask me about Vishal.','8 projects shipped, including Finance Buddy.','A 2-node Proxmox cluster with 6+ services.','Open to internships in Germany.','Open the chat for his email and GitHub.'];
+var tm=[],husky=null,intro=null;
+function later(f,ms){tm.push(setTimeout(f,ms))}
+function hush(){tm.forEach(clearTimeout);tm=[]}
+function type(node,s){if(reduce){node.textContent=s;return}var i=0;node.textContent='';var c=el('span','cur');node.append(c);(function step(){if(i<s.length){if(i%3===0)SFX('key');c.before(document.createTextNode(s[i++]));later(step,22)}})()}
+function chips(labels,fn){var w=el('div','as-chips');labels.forEach(function(l,i){var b=el('button','as-chip',l);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){[].forEach.call(w.children,function(x){x.setAttribute('aria-pressed',x===b)});fn(i)};w.append(b)});return w}
+var hk=el('div','hk'),bub=el('div','a-bub'),btx=el('span','','Hello! Ask me about Vishal.'),stage=el('div','hk-stage');bub.setAttribute('aria-live','polite');bub.append(btx);
+function say(s,ms){hush();type(btx,s);if(husky)husky.talk(ms||s.length*28)}
+var CHIPG=['cheer','nod','wave','love'];
+hk.append(bub,stage,chips(['projects','homelab','intern','contact'],function(i){SFX('chip');say(SAY[i+1]);if(husky)husky.react(CHIPG[i])}));
+body.append(hk);
+function hello(){SFX('bark');if(husky)husky.wave(2400);say(SAY[0],1800)}
+/* ---- big window (same shell as the search window) ---- */
+var ov=el('div','sx-ov asw');ov.hidden=true;
+ov.innerHTML='<div class="sx-panel" role="dialog" aria-modal="true" aria-label="Ask about Vishal"><div class="asw-hd"><div><h3>Ask about Vishal</h3><p>scripted helper · answers from this site</p></div><button type="button" class="asw-x asw-snd" data-sfx></button><button type="button" class="asw-x asw-close" aria-label="Close chat window"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="hk-stage"></div><div class="asw-log" role="log" aria-live="polite"></div><div class="slot"></div><form><input type="text" aria-label="Your question" placeholder="Type a question…" maxlength="200" autocomplete="off"><button class="send">Send</button></form></div>';
+/* the chat window joins the page on first open, so it is not in the DOM (or the accessibility tree) until it is needed */
+var log=ov.querySelector('.asw-log'),inp=ov.querySelector('input'),big=ov.querySelector('.hk-stage'),mx=document.getElementById('as-max');
+function add(me,text,links){var m=el('div','msg'+(me?' me':''),text);if(links&&links.length){var w=el('div','lk');links.forEach(function(l){var a=el(l.h?'a':'button','',l.t);if(l.h){a.href=l.h;if(l.h.indexOf('http')===0){a.target='_blank';a.rel='noopener'}}else{a.type='button';a.onclick=function(){close();window.VKNav.navigate(l.p,{syncHash:true})}}w.append(a)});m.append(w)}log.append(m);log.scrollTop=log.scrollHeight}
+function send(q){q=q.trim();if(!q)return;SFX('send');add(true,q);if(husky){husky.look(0,.8);husky.think()}brain.ask(q).then(function(r){setTimeout(function(){add(false,r.text,r.links);SFX('reply');if(husky){husky.look(0,0);husky.talk(Math.min(3200,r.text.length*22));husky.react(/^I do not have a script/.test(r.text)?'oops':r.links.length?'cheer':'nod')}},reduce?0:420)})}
+var Q=['What has he built?','Tell me about the homelab','Open to internships?','How do I contact him?'];
+ov.querySelector('.slot').replaceWith(chips(Q,function(i){send(Q[i])}));
+ov.querySelector('form').onsubmit=function(e){e.preventDefault();send(inp.value);inp.value=''};
+function open(){if(!ov.isConnected){document.body.append(ov);paintSfx()}document.documentElement.dataset.hk='chat';if(!log.children.length)add(false,'Hello! Ask me about projects, the homelab, skills, internships or contact.',[]);ov.hidden=false;SFX('open');playing();document.documentElement.style.overflow='hidden';if(matchMedia('(pointer:fine)').matches)inp.focus();else ov.querySelector('.asw-close').focus();if(husky){husky.mount(big);husky.wave(1800);husky.talk(1200)}}
+function close(){SFX('close');ov.hidden=true;delete document.documentElement.dataset.hk;document.documentElement.style.overflow='';if(husky)husky.mount(stage);mx.focus({preventScroll:true})}
+mx.onclick=open;ov.querySelector('.asw-close').onclick=close;ov.addEventListener('click',function(e){if(e.target===ov)close()});
+ov.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close()}if(e.key==='Tab'){var f=[].slice.call(ov.querySelectorAll('button,input,a[href]'));if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+/* ---- landing hello: big in the middle, then settles into the widget ---- */
+function runIntro(){if(intro||!husky||reduce||!ov.hidden||!document.getElementById('pg-home').classList.contains('active'))return;
+var o=el('div','hi-ov'),b=el('div','hi-bub'),s=el('div','hi-stage'),a=el('div','hi-act'),go=el('button','go','Chat with me'),skip=el('button','','Skip'),snd=el('button','hi-snd'),done=false,t=[];
+o.setAttribute('role','dialog');o.setAttribute('aria-label','Hello from the assistant');
+b.innerHTML='<b>Hello!</b><span>I am Vishal\u2019s little helper.</span>';
+go.type=skip.type=snd.type='button';snd.setAttribute('data-sfx','');snd.setAttribute('data-label','');a.append(go,skip);o.append(snd,b,s,a);
+card.scrollIntoView({block:'nearest'});
+var r=stage.getBoundingClientRect(),k=Math.max(1,Math.min(innerWidth*(innerWidth<561?1.4:.96)/r.width,innerHeight*.5/r.height,2.4));
+s.style.width=r.width*k+'px';s.style.height=r.height*k+'px';
+document.body.append(o);document.documentElement.dataset.hk='hello';paintSfx();playing();
+husky.mount(s);husky.pop();SFX('chip');
+function at(f,ms){t.push(setTimeout(f,ms))}
+function greet(){SFX('bark');husky.wave(1700);husky.talk(1100)}
+at(function(){b.classList.add('in');greet()},400);at(settle,2300);
+function finish(){husky.mount(stage);o.remove();delete document.documentElement.dataset.hk;intro=null;say(SAY[0],900)}
+function settle(then){if(done)return;done=true;t.forEach(clearTimeout);removeEventListener('keydown',key,true);removeEventListener('wheel',skipIt);removeEventListener('touchmove',skipIt);
+var to=stage.getBoundingClientRect(),from=s.getBoundingClientRect(),n=to.width/from.width;
+o.classList.add('out');s.style.transform='translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+n+')';
+setTimeout(function(){finish();if(typeof then==='function')then()},700)}  /* 2.3 s + 0.7 s flight = 3 s */
+function skipIt(){settle()}
+function key(e){if(e.key==='Escape'){e.stopPropagation();settle()}}
+addEventListener('keydown',key,true);addEventListener('wheel',skipIt,{passive:true});addEventListener('touchmove',skipIt,{passive:true});
+skip.onclick=skipIt;go.onclick=function(){SFX('chip');settle(open)};o.addEventListener('click',function(e){if(!e.target.closest('button'))settle()});
+s.addEventListener('click',function(e){e.stopPropagation();greet()});
+skip.focus({preventScroll:true});intro={greet:greet}}
+/* ---- start: let the page paint first, then sculpt the model ---- */
+/* fur tier: 'lite' (default) or 'rich'. ?fur=rich or localStorage vk-fur=rich switches it on for testing */
+function pickFur(){var q=/[?&]fur=(rich|lite)/.exec(location.search);if(q)return q[1];try{var v=localStorage.getItem('vk-fur');if(v==='rich'||v==='lite')return v}catch(e){}return'lite'}
+/* the 3D bundle is a separate file, fetched only after the page is idle (the inlined mockup already has it) */
+function loadHusky(cb){if(window.createHusky)return cb();var s=document.createElement('script');s.src='assets/husky.min.js?v=ba3d8801';s.async=true;s.onload=cb;s.onerror=cb;document.head.append(s)}
+function whenIdle(f){if(window.requestIdleCallback)requestIdleCallback(f,{timeout:1500});else setTimeout(f,300)}
+function boot(){stage.classList.remove('loading');husky=window.createHusky?window.createHusky({reduce:reduce,fur:pickFur(),software:/[?&]hk=soft/.test(location.search)}):null;window.vkHusky=husky;
+if(!husky){stage.append(el('div','hk-none','The 3D helper needs a graphics card with WebGL. The chat still works.'));return}
+husky.canvas.classList.add('hk-cv');/* the bundle sets it too; named here so the page's dead-CSS check can see it */
+husky.mount(stage);var TAPG=['wave','turn','cheer','nod','clap','love','wink','tilt'],tp=0;husky.canvas.addEventListener('click',function(){if(intro)return;SFX('bark');var g=TAPG[tp++%TAPG.length];husky.react(g);if(ov.hidden)say(SAY[0],900)});
+var seen=false;try{seen=sessionStorage.getItem('vk-hello')==='1';sessionStorage.setItem('vk-hello','1')}catch(e){}
+if(!seen&&!reduce&&scrollY<80)runIntro();else{husky.wave(2000);husky.talk(900)}
+if(!reduce){addEventListener('pointermove',aim,{passive:true});addEventListener('pointerdown',aim,{passive:true})}}
+function aim(e){if(!husky)return;var c=husky.canvas.getBoundingClientRect();if(!c.width)return;husky.look((e.clientX-c.left-c.width/2)/Math.max(220,innerWidth*.35),(e.clientY-c.top-c.height*.4)/300)}
+var again=el('button','','\u25b6 replay hello');again.id='hi-again';again.type='button';again.onclick=function(){scrollTo(0,0);runIntro()};document.body.append(again);
+document.addEventListener('vk-sound-on',function(){if(intro)setTimeout(intro.greet,380);else if(ov.hidden)setTimeout(hello,380)});
+paintSfx();
+stage.classList.add('loading');requestAnimationFrame(function(){setTimeout(function(){whenIdle(function(){loadHusky(boot)})},60)});
 })();
 </script>
 </body>

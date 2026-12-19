@@ -154,14 +154,11 @@ test.describe('game sounds', () => {
     expect(await page.evaluate(() => localStorage.getItem('vk-sound'))).toBe('0');
   });
 
-  test('flipboard, blocks, pong, eyes and dice each make their sound once sound is on', async ({ page }) => {
+  test('blocks, pong, eyes and dice each make their sound once sound is on', async ({ page }) => {
     await recordSounds(page);
     await open(page);
     await fab(page).click();
     await page.evaluate(() => { window.__played.length = 0; });
-    await page.locator('#pz-flip').scrollIntoViewIfNeeded();
-    await page.locator('#pz-flip').click();
-    await expect.poll(() => sfxLog(page)).toContain('flip');
     await page.locator('#pz-tet-cv').scrollIntoViewIfNeeded();
     await page.locator('#pz-tet-cv').click();
     await expect.poll(() => sfxLog(page)).toContain('tstart');
@@ -241,23 +238,6 @@ test.describe('game sounds', () => {
     expect(await css('#pg-home a.np', 'backgroundColor')).toBe('rgb(13, 13, 15)'); // the black main button, like Roadmap
     await page.evaluate(() => document.documentElement.classList.remove('light')); // dark keeps its own look
     expect(await css('#pg-home a.np', 'backgroundImage')).toContain('linear-gradient');
-  });
-
-  test('light theme: flip board keys are quiet white tiles with a soft lift, the last row faintly warm', async ({ page }) => {
-    await presetTheme(page, 'light');
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await open(page);
-    const css = (sel, p) => page.locator(sel).first().evaluate((e, k) => getComputedStyle(e)[k], p);
-    for (const sel of ['#pz-flap .r:first-child i', '#pz-flap .r:last-child i']) {
-      const bg = await css(sel, 'backgroundImage');
-      expect(bg, sel + ' is a soft white gradient').toMatch(/^linear-gradient\(rgb\(255, 255, 255\), rgba\(2[34]\d, 2[34]\d, 2[2-5]\d, 0\.95\)\)$/);
-      expect(bg, sel + ' lost the strong blue and champagne bevel').not.toMatch(/226, 236, 246|218, 232, 245|236, 205, 175/);
-      const sh = await css(sel, 'boxShadow');
-      expect(sh, sel + ' keeps a soft lift').toMatch(/0px 4px 8px -6px/);
-      expect(sh, sel + ' lost the champagne inner bevel').not.toContain('205, 150, 100');
-    }
-    expect(await css('#pz-flap .r:last-child i', 'color')).toBe('rgb(122, 78, 36)'); // warm brown letters on the last row
-    expect(await css('#pz-flap .r:first-child i', 'color')).toBe('rgb(20, 32, 44)');
   });
 
   test('light theme: Home sits on the same neutral page as the other pages, with no corner wash and only faint tilted pills', async ({ page }) => {

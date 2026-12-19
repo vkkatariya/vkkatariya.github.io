@@ -4,6 +4,20 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · replace flip board on Home with 3D husky assistant
+
+**Mode:** Execution
+**Did:**
+- Built `tasks/husky-assistant/dist/husky.min.js` (`641.2 KB`, sha1 `ba3d8801`) from `tasks/husky-assistant/husky/` (`three@0.187.0`, `animejs@5.0.0`, `esbuild@0.28.2`) because `dist/` was not pre-built on disk; sha1 matched the handover pack's expected `ba3d8801` exactly.
+- Ran `python3 tasks/husky-assistant/apply.py` on `feat/husky-assistant` off `dev` (`55aa3cd`): replaced the Home `#pz-flip` tile with `#as-body` / `#as-max` (preserving `#ch`, `#cm`, `#cd`), removed flip board JS/CSS/sound, wired the 5-line `vk-app` event bridge (`vk-sfx`, `vk-sfx-paint`, `vk-widget-play`, `vk-sound-on`, zero new globals), swapped `flip` voice for 7 assistant voices (`abark`, `achip`, `akey`, `aopen`, `aclose`, `asend`, `areply`) in `#sfx-js` and `VKCore.SOUND_EVENTS`, injected `<style id="as-css">` (no new `!important` or backdrop blur) and `<script id="as-js">` (`v=ba3d8801`), copied `assets/husky.min.js`, updated `playful-widgets.spec.js` and `logo-subtle.spec.js`, and added `tests/e2e/assistant.spec.js`.
+- Updated `README.md` (Home row) and `GLOSSARY.md` (Playable Widget + `#as-js` event bridge note); left `openwiki/` untouched for its separate refresh.
+- Verified `npm run lint:html` (0 errors across 3 files), `npm run test:unit` (48/48 pass), and `npx playwright test --workers=2` (247/247 pass; note: initial 4-worker ARM run hit 30s timeout on `fur tier` under SwiftShader contention, passing cleanly in 21.9s isolated and 247/247 at 2 workers).
+
+**State:** Clean commit pushed to `origin/feat/husky-assistant`. No PR opened, nothing merged or deployed (per owner instruction). `tasks/husky-assistant/` and `tasks/handover-husky-assistant.md` remain untracked and excluded from git.
+**Decided:** Kept `apply.py` output verbatim without editing page code, CSS, bundle, or specs, and honoured the owner's instruction to push `feat/husky-assistant` without opening a PR yet.
+**Blocked / Next:** Owner to inspect on a GPU machine (1440/800/390/360 px, dark and light, `?fur=rich` vs default `lite`) and decide when to open the PR to `dev`.
+**Modified:** `GLOSSARY.md`, `README.md`, `assets/husky.min.js`, `index.html`, `tasks/DEVLOG.md`, `tasks/todo.md`, `tests/e2e/assistant.spec.js`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/playful-widgets.spec.js`
+
 ## [2026-12-19] Antigravity — refactor/architecture-pass-4 · deepen runtime hot paths, unify SVG sprites, collapse CSS eras, prune orphan seams & harden deploy
 
 **Mode:** Mixed (Analytical + Builder + Execution)
