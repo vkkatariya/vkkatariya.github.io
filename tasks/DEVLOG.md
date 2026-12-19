@@ -4,6 +4,21 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · scale chat window to 90% default, rounded mobile outline, fix Captain collar and Engineer vest, uppercase action pill labels
+
+**Mode:** Builder
+**Did:**
+- Scaled desktop Assistant chat window (`<style id="as-css">` in `index.html`) to match 90%-zoom proportions at 100% zoom (`972px` max-width, `min(680px, calc(100dvh - 8vh))` centered panel, `324px` side panel, `50px` outfit thumbnails, `40px` quick topics, `48px` input bar), and changed mobile (`<=560px`) from edge-to-edge borderless to a full-height sheet inset `8px` (respecting safe areas) with desktop-style `26px` rounded outline and dark/light border.
+- Fixed Captain neckerchief and Homelab Engineer vest geometry in `tasks/husky-assistant/husky/husky.js`: split shoulder-cap-free `bodyCore` / `fCore` (leaving `bodySDF`, `huskySDF`, and `fBody` unchanged for `dev` and `hermes`), moved Captain's neckerchief (`REG.neck`) onto `fCore` at `y = 1.03..1.12` (snug on the neck, off shoulders and tail), reshaped Engineer's vest (`REG.vest` on `fCore`) with armhole and V-neck cutouts, 3D front zipper + pull tab, horizontal and shoulder reflective stripes, pocket flaps, tighter ethernet cable drape, and split fur suppression (`cov[0]` uses `REG.vest`, `cov[1]` retains `REG.torso` for `dev`) so exposed shoulders and V-neck fur remain fluffy.
+- Rebuilt `tasks/husky-assistant/dist/husky.min.js`, copied to `assets/husky.min.js` (`641.8 KB`, sha1 `bdd62a8e`), bumped `?v=bdd62a8e` in `index.html`, and re-rendered `assets/husky/outfit-captain.webp` and `assets/husky/outfit-engineer.webp` (112×112 transparent WebP).
+- Uppercased the `#hi-again` button text (`▶ REPLAY HELLO`) and `.sfx-fab` sound toggle label (`SOUND ON` / `SOUND OFF`) in `index.html`.
+- Verified via `npm run lint:html` (0 errors), `npm run test:unit` (48/48), Playwright `css-budget.spec.js`, `dead-surface.spec.js`, `logo-subtle.spec.js`, `assistant.spec.js`, `assistant-chat.spec.js` (56/56), and visual screenshots across desktop `1440×900`, mobile `390×844` (dark & light), and front/side/back 3D outfit renders.
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened, nothing merged or deployed.
+**Decided:** Used `bodyCore` / `fCore` for sleeveless/neck-mounted clothing while keeping `fBody` for the sleeved `dev` hoodie and routing `REG.torso` fur suppression into `cov[1]` (only active for `dev`), eliminating shoulder overhang and smooth-skin patches with zero shader changes.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `assets/husky.min.js`, `assets/husky/outfit-captain.webp`, `assets/husky/outfit-engineer.webp`, `index.html`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · variable non-repeating husky reactions on replies, chips, and outfits
 
 **Mode:** Builder
