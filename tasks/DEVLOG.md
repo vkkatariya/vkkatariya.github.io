@@ -10,6 +10,7 @@
 **Did:**
 - `index.html`: in light mode the Home chips, unselected glass-widget buttons and Blocks controls are the same flat white pills as the other pages (no gradient, no bevel, 100px chip radius); a selected glass button takes the page accent (`--pc`) as a 16% tint with a 50% border, like the Roadmap filter; the main buttons (View, Download resume) are the black NeoPOP button. Dark mode is untouched.
 - `tests/e2e/logo-subtle.spec.js`: one test for the above, seen failing first; it also checks dark keeps its gradient.
+- Flip board keys (light): per the owner, something between looks B and C: quiet white tiles (soft white-to-cool-grey gradient, hairline ring, small drop shadow), last row faintly warm with brown letters. Activity cells and everything else stay as A. Test: `light theme: flip board keys are quiet white tiles...`, seen failing first.
 - This is look A of four being tried one by one (B neutral flip keys and activity cells, C plus accent glow blobs, D controls only). Each lands as its own commit on `style/home-light-controls`.
 
 **State:** pushed as a trial; not merged. Full e2e 229 passed, unit 48, lint clean.
