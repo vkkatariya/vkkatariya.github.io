@@ -33,11 +33,17 @@ describe('Catalog, SearchSession, and ProjectDice (Pass 3)', () => {
   it('keeps Catalog.PROJECTS synced with index.html project cards, numbers, and tags', () => {
     assert.equal(Catalog.PROJECTS.length, 8);
     assert.equal(/cs-number">0[1-4] \/ 04</.test(html), false, 'Case study headers must not read / 04');
+    const projIndex = html.slice(html.indexOf('<div class="proj-index">'), html.indexOf('<!-- ═══════════════════════════════════════\n     CASE STUDIES'));
     for (const p of Catalog.PROJECTS) {
       assert.ok(html.includes(`id="${p.id}"`), `missing section #${p.id}`);
-      assert.ok(html.includes(`data-scroll="${p.id}"`), `missing index card for ${p.id}`);
+      assert.ok(projIndex.includes(`data-scroll="${p.id}"`), `missing index card for ${p.id}`);
       assert.ok(html.includes(`<div class="cs-number">${p.num}</div>`), `missing cs-number ${p.num}`);
-      assert.ok(html.includes(`<div class="pi-num">${p.num}</div>`), `missing pi-num ${p.num}`);
+      assert.ok(projIndex.includes(`<div class="pi-num">${p.num}</div>`), `missing pi-num ${p.num}`);
+      const cardRe = new RegExp(`data-scroll="${p.id}"[\\s\\S]*?<div class="pi-tags">([\\s\\S]*?)<\\/div>`);
+      const m = projIndex.match(cardRe);
+      assert.ok(m, `missing .pi-tags block for ${p.id}`);
+      const domTags = [...m[1].matchAll(/<span class="pi-tag">([^<]+)<\/span>/g)].map(x => x[1]);
+      assert.deepEqual(domTags, p.tags, `static .pi-tags drifted from Catalog.PROJECTS for ${p.id}`);
     }
     const pf = Catalog.PROJECTS.find(p => p.id === 'portfolio-website');
     assert.equal(pf.tags.includes('Glassmorphism'), true);

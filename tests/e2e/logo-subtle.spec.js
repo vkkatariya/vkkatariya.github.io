@@ -78,14 +78,18 @@ test.describe('logo look (subtle)', () => {
 
   test('scrolling repaints no tile: tile styles are not written while scrolling, and no fixed-attachment body background', async ({ page }) => {
     await open(page);
-    await page.waitForTimeout(1500); // lg-js's delayed pass at 900ms (pills, scroll span) is done, even under parallel load
+    await page.waitForTimeout(1500); // delayed scroll-pill pass at 900ms is done, even under parallel load
     await page.evaluate(() => {
       window.__writes = 0;
+      window.__rnWrites = 0;
       const mo = new MutationObserver(l => { window.__writes += l.length; });
       document.querySelectorAll('#pg-home .grid > *').forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['style'] }));
+      const rn = document.getElementById('roadmap-internal-nav');
+      if (rn) new MutationObserver(l => { window.__rnWrites += l.length; }).observe(rn, { attributes: true, attributeFilter: ['style'] });
     });
     for (let y = 0; y <= 1800; y += 100) { await page.evaluate(v => window.scrollTo(0, v), y); await page.waitForTimeout(20); }
     expect(await page.evaluate(() => window.__writes)).toBe(0);
+    expect(await page.evaluate(() => window.__rnWrites)).toBe(0);
     await expect(page.locator('body')).not.toHaveCSS('background-attachment', 'fixed');
   });
 

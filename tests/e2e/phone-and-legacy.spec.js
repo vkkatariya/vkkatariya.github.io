@@ -35,7 +35,7 @@ test.describe('home all-projects footer tags', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
     const pairs = await page.locator('#pg-home .pcard').evaluateAll(cs => cs.map(c => {
-      const hue = getComputedStyle(c.querySelector('.pcard-title svg [stroke]')).stroke;
+      const hue = getComputedStyle(c.querySelector('.pcard-title svg.ico')).color;
       return [getComputedStyle(c.querySelector('.pfoot-type')).color, hue];
     }));
     expect(pairs).toHaveLength(3);
