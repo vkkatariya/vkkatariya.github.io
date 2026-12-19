@@ -3466,7 +3466,7 @@ html:root{--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
 html:root.light{--k:.55;--pill:.55}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
 html:root[data-page="home"] #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
-/* light: Home sits on the same neutral grey as the other pages, so no blue/champagne wash and no tilted pills behind the tiles (the soft blue and champagne blobs stay) */
+/* light: Home sits on the same neutral grey as the other pages, so no blue/champagne wash and no tilted pills behind the tiles (the soft blue and champagne blobs stay); the glass widget's "shapes" choice still brings the pills back */
 html:root.light[data-page="home"] #gl-bg::before{display:none}
 
 /* the two tilted glass pills, gliding with scroll */
@@ -3481,7 +3481,7 @@ html:root[data-page="home"] #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,1
 html:root[data-page="home"] #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
 html:root[data-page="home"] #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
 html:root[data-glb="shapes"][data-page="home"] #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
-html:root.light[data-page="home"] #gl-bg i:nth-child(-n+2){display:none}
+html:root.light[data-page="home"]:not([data-glb="shapes"]) #gl-bg i:nth-child(-n+2){display:none}
 
 /* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
 html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{

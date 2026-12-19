@@ -246,4 +246,22 @@ test.describe('game sounds', () => {
     }));
     expect(dark.wash).toContain('radial-gradient');
     expect(dark.pills).not.toContain('none');
-  });});
+  });
+
+  test('light theme: the "shapes" background of the glass widget still shows the two pills on Home', async ({ page }) => {
+    // The pills are what "shapes" means; the neutral light page hides them only for the default soft glow.
+    await presetTheme(page, 'light');
+    await page.addInitScript(() => localStorage.setItem('vk-glass', JSON.stringify({ gl: 'on', gls: 'light', glb: 'shapes' })));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const light = await page.evaluate(() => ({
+      glb: document.documentElement.getAttribute('data-glb'),
+      wash: getComputedStyle(document.querySelector('#gl-bg'), '::before').display,
+      pills: [...document.querySelectorAll('#gl-bg i')].slice(0, 2).map(i => getComputedStyle(i).display),
+    }));
+    expect(light.glb).toBe('shapes');
+    expect(light.wash).toBe('none');
+    expect(light.pills).not.toContain('none');
+  });
+});
+

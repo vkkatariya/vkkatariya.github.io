@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Claude Code (cloud) — feat/home-light-neutral · light-mode Home on the same neutral page as the other pages
+
+**Mode:** Execution
+**Did:**
+- Took the owner's branch `feat/home-light-neutral` (one commit, `2004ec9`): in light mode Home no longer paints the blue/champagne corner wash or the two tilted glass pills behind the tiles, so the tiles sit on the same grey as Projects, Roadmap and About and read as near-white cards. Dark mode is unchanged. Two tests in `logo-subtle.spec.js` replace the old "warm corner glow" light test (Home's light background equals Projects, no wash, no pills) and guard that dark Home keeps the glow and pills.
+- Reviewed it for code and security. Security: CSS and test only, no script, markup, header, host or dependency change. Code: one defect. The "Try the glass" widget offers a `shapes` background, and the tilted pills are that background; hiding them in light mode unconditionally would have made the choice do nothing there. The hide rule now carries `:not([data-glb="shapes"])`, and a new test (seen failing first) checks that light + shapes still shows the pills while the wash stays off. Screenshots at 1440 px in light mode for the default and for shapes show the intended result.
+- Merged with a squashed, plain commit message: the branch commit carried AI attribution lines, which CLAUDE.md forbids.
+
+**State:** branch `feat/home-light-neutral` off `dev`; lint, 48 unit tests and the full e2e suite green; PR into `dev`.
+**Decided:** keep the owner's default (neutral light Home) and fix the one regression rather than ask for a redo; squash-merge so `dev` history stays free of attribution lines.
+**Blocked / Next:** release `dev` to `main` (owner); run PSI three times after that release; OpenWiki design-system page refresh (still says four preloaded faces).
+**Modified:** `index.html`, `tests/e2e/logo-subtle.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-08] Claude Code (cloud) — perf/clock-writes · the clock writes only what changed, no forced reflow at load
 
 **Mode:** Builder
