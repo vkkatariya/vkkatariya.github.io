@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c53a952a055f07c5a0a18d00c46433cea5ad2e52aea349b1a35e4b446f367b3d",
+  "pageVersion": "sha256:1d33d7a2809cf3b1cd875faa9202d4eb3a4892ff367946a2e96a647ae640b828",
   "claims": [
     {
       "id": "claim_428187620a5e4b7d8269990330513ff1",
@@ -38,7 +38,7 @@
     },
     {
       "id": "claim_601d53f4425d42798fb45dd273a8b576",
-      "statement": "The Playwright suite consists of nine spec files in tests/e2e plus a shared support module.",
+      "statement": "The Playwright suite consists of ten spec files in tests/e2e (SPA, site opening, phone and legacy, glass widget, playful widgets, logo look, and the css-budget, dead-surface, route-attribute and font-preload guards) plus a shared support module.",
       "evidence": [
         {
           "resource": "repo://tests/e2e/css-budget.spec.js#L1-L10",
@@ -47,6 +47,10 @@
         {
           "resource": "repo://tests/e2e/dead-surface.spec.js#L1-L10",
           "version": "repo-lines-v1:sha256:54220adb279dd6efd6099a5151c26e1510d101152b7ae2676322016596ce702c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxOTNkODQxMjlmMmJkZDc5NWVkZDAxMDdjZGE3NDQ3MWUyNGNlNDdkOWJiODhjMjk1MDQ3NzBiYmQwNGI2YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0OGQ3ODhmZjg2OWVmNTQzNDVlM2M5YzBiMmU4N2ZkMjk1MTFmMjg0MjQ0ZGZkYzBjZTExYmUwNDI1YWU5NzkifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/font-preload.spec.js#L1-L10",
+          "version": "repo-lines-v1:sha256:a536791a732735fe1a4f97593a4a139a3dd7e8af338f9861761f6ee757712717:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1Nzg3Y2E2OGQ3ZGU5MGJkOTc5ZTYzMDg3ZmI2NzA0MzhjMzc1YzViMjQ3Y2ZkZDYzNzM3ZTc3NWVhMTkwNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2YTA5NDUwN2U2NTkzNzFkMzVjN2JiMTI3MGUyMDFlN2YwMzFkZmY1ODhhNWM3OWU1ZDBlZjY5Y2U5ZGYwMTMifQ"
         },
         {
           "resource": "repo://tests/e2e/index.spec.js#L1-L10",
@@ -63,20 +67,6 @@
         {
           "resource": "repo://tests/e2e/support.js#L1-L61",
           "version": "repo-lines-v1:sha256:07f1030a64d529fa49cfc23003056be6c4e71cdca34d7d75675ce66bbb900583:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_85b104af0fde4301969357fd043c6c85",
-      "statement": "A third-party skill collection of about 40 skills is installed under .agents/skills, locked by commit and hash in skills-lock.json, symlinked into .claude/skills and excluded from deploys through .vercelignore.",
-      "evidence": [
-        {
-          "resource": "repo://.vercelignore#L21-L22",
-          "version": "repo-lines-v1:sha256:a8bdddf1d2be4d52c3c9d0d6f69f564679bed832ae0583cd5ecc7c450e2a3135:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczNGNjNjFiZmYxYWZkNmNjMjRjYzBjMjRjYTlkYzEyMDhlMjI2MThkOTE2OGMzYTRkNjdhNTgwNTMwY2RhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzExOTBhMTY1YjQ2YWUxMDE2YzEzYmE3YzllNTcxZTcxNDkwMWU2YjJkNTU0Zjk0Yjc0NDFhOGU3ZmZjZmY2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI3OGI2NjU4YTAwYjg4MzI3MzFlNWY0ZGZkYzViMzlmNGU2OGM5NDE5YWM2NTMzNmI2MzUzMTJhYzNjMmE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGFhYWViN2Q2Yjc4ZDZiNGI3NWVhYzNhYTNmOTBjMmYyMWUyZjI2M2IyOGUwNDY2MTUxNDY5MTMwZTIxZjNkMyJ9"
-        },
-        {
-          "resource": "repo://skills-lock.json#L1-L10",
-          "version": "repo-lines-v1:sha256:404416f0ddccd61cf1218b922785fa2a29592fab486fa8d6831d405ae48f8956:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNjUzNDIzOGYyMmE5YzhkZDkyZTNlOGQ4YmI4MjVmYzc0NTU0NmYwNWJhMTMwMTliZTljMTMwZmNjOWMwMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyYWFiYzc4Y2RmOWRkZmZjZDIzOThiZGMwNjgwNmZiYmYyMmJhNWYxY2U4Y2EzY2U2NDM1YWVkOTk2ZDQ0MDEifQ"
         }
       ]
     },
@@ -107,10 +97,42 @@
           "version": "repo-lines-v1:sha256:d5baada9b4741dadddeaf2968861463b87937c611ccf7edd357ef9cefb2de115:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NTViYjdjMWRlN2UzZTA1MmVlYmI5MDkwOTYwZjk2YzAyZDI3ZTc5YzBlYTZhOTcyMzI5MWFlNGYyZmIxZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3Y2Q1OGU4YjRjNDc4ZTEzM2JlMjU5ZTFmMDg3MmUwNzFlY2U0YzdmMmRkNDE2ZDMwM2FmODA5NzIwNGRkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiNGM5ODMwODRmMWJkMDZhMDk3MGM1NzRjNWIzYjI2NzhmMGI5NGIzZTllNzRiYjQ0ZGMwNTRmMGExMWUzZjAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_fb316cb5bd1b4244a7a4886e839af295",
+      "statement": "The third-party agent skill collection (.agents/, .claude/skills/ and skills-lock.json) is local tooling that is git-ignored and restored by the skills CLI, and .vercelignore lists its paths so a local copy never ships.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L69-L72",
+          "version": "repo-lines-v1:sha256:4c92f463747eeb1c11be62166a4379500f9a780dadcf4cb4ace58f60302dc0f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJkNjAyMmY5NDM4N2FhMTc0N2JhNmRjYTFjNGI2YTFjNzM0MjZmNzIzNGViNzJjNTdiMTQwMTBiZTNmNzRiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI3MjllZDRhNjBhN2JkMDcyOGZjZDQzYTg0MzEyOTkxNTRkMzdkYmJjMTIyMzc4OWZhZWRmOTdjYjk3NjM0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc2MzEzMjRmMzU0NWQ0NjAzMWE2OGJmYjNjMjE4N2NkNWYxZGE2NDQ1Yjc1MDNhOTA5YWI2NGUwNDNmNmE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.vercelignore#L21-L22",
+          "version": "repo-lines-v1:sha256:a8bdddf1d2be4d52c3c9d0d6f69f564679bed832ae0583cd5ecc7c450e2a3135:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczNGNjNjFiZmYxYWZkNmNjMjRjYzBjMjRjYTlkYzEyMDhlMjI2MThkOTE2OGMzYTRkNjdhNTgwNTMwY2RhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzExOTBhMTY1YjQ2YWUxMDE2YzEzYmE3YzllNTcxZTcxNDkwMWU2YjJkNTU0Zjk0Yjc0NDFhOGU3ZmZjZmY2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EzYmU2M2NkYmExZjc0NTQ3ZTg4ZGY5ZmY0NmU4OGEwZTdkODQ0MzhhYzFiMmVlN2E5ZjczMzUxNzRmYTcxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGFhYWViN2Q2Yjc4ZDZiNGI3NWVhYzNhYTNmOTBjMmYyMWUyZjI2M2IyOGUwNDY2MTUxNDY5MTMwZTIxZjNkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba677a998e3340deaadb064989f0d845",
+      "statement": "The package has no build: the build script is an echo, so the lint, unit and Playwright commands form a ladder from cheapest to most realistic, with the unit tests loading shipped scripts straight out of index.html and the end-to-end run starting its own server.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L6-L12",
+          "version": "repo-lines-v1:sha256:1bf7e9b966400fee2bb69cb559ba19ed3063e9bb1c5ec621282a8bb0e97c5bb3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmNTYyZWNmODdlNThiMjc1NDdmZGM2ZjIzYjQ3YjJlMzU3ZDRhN2ZiNjc5ZmRiZWY4ZTQ1NTdmYjFkODIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVkZjViZTI4OGM3MGFjYTYwZGJkZmE3Y2NjNjc1NmI4NjBkNTRlM2MxNjQzNTVhYzAxMmYyZWNkN2RmMmJiOCJ9"
+        },
+        {
+          "resource": "repo://playwright.config.js#L26-L31",
+          "version": "repo-lines-v1:sha256:39de267791724e68660876ffbc59cd60c7f0bde3b3e421356e23a997b6903ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVlMTcxYTVlMzM5ZTkzYmI3NTRjZTY5MTBmMDhiYjUyNzg2ZWNiYTc4MTY0MjkxY2QxNjk1YjY4ZDcyOTJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhmYjlkZTEyZDEyN2QxYjc4YjkyNjk5M2NhMzE0YTUzNzZjOGNjMWU2NjM4MGIwYjI2Mzc2ODZiZWM2MjUwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/_loader.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:36867cfa8c9b9ee7078e1a0d404f4b18f0297fbd1d2b0143da0000c008726c84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNjYyZmJjYzBkNGQ4YzExOTY4M2RhMTk0N2IxMjA0NjgwM2Q0OGI0NDc5ODgxOTdlYzMwOTJmZmU1YThiNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T20:22:03.742Z"
+    "at": "2026-12-19T18:36:07.811Z"
   }
 }

@@ -1,142 +1,170 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c97f72e483bbee93bb8bca0a7e84d7b6c3c5bcc3b4abc03f96e61412e3ea64ff",
+  "pageVersion": "sha256:da77877be04912bf3ce473dc02db78777820833b6feeb4b408f01b5f6c1ba0c2",
   "claims": [
     {
       "id": "claim_a983fefce64a40e2a4389808ea95ff36",
-      "statement": "Styling is embedded, page-local CSS: the app and each resume page declare their own tokens, and only the @font-face rules are shared (assets/fonts/fonts.css), so changing a token in the app does not update the resume pages.",
+      "statement": "Styling is embedded, page-local CSS: the app inlines its tokens and @font-face rules, each resume page declares its own palette and links only the shared @font-face file (assets/fonts/fonts.css), so changing a token in the app does not update the resume pages.",
       "evidence": [
         {
-          "resource": "repo://index.html#L182-L205",
-          "version": "repo-lines-v1:sha256:10777c054d674a756911c742b7299de719beed25ba36cbdadf70a5ef7d434c4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMTIzZGQxZTY0MDBmNzk5YmUyYTlkYTc4OTY1NWE2MWNkNjZkMmI3ZTk5ODE0ODBjM2QzZTllODdlODVlMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZWE1MDRiZjIwYjQxYzQ3MjlkM2NjZTQwYzIzODUxZDNhZTk1YjUwMTdlNmIwYTFhOGNhMzg1ZWIzMzU3YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YmIyNTcwNjRmM2Q5NTYzMTg2ZThiNTY4MTNjMWRlYjNmN2MwMmRmNjBhZDRjNDcwY2VlZmNhN2FjMzA4OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0MjYyMWM2MTY0YzY4NzQ3Yzk1NjZhNjVlNWY0ODRmZmI4OWQyYjI4ZjQ0Y2UzZmZiMWNlOWY5ZjBlNGEwYTgifQ"
+          "resource": "repo://index.html#L186-L198",
+          "version": "repo-lines-v1:sha256:1272dca141d71901191e4469cfb21bf44148583c40eba9ec3b36ea2f3e1efecd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMTIzZGQxZTY0MDBmNzk5YmUyYTlkYTc4OTY1NWE2MWNkNjZkMmI3ZTk5ODE0ODBjM2QzZTllODdlODVlMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNDZkNmQ2ZDY5Njg1NGU3Njk3YjZhMzA3Y2E0NDIyYjQ2MzIxNDQ5YjJiOWZkMjNlNDYzMzU2NWRmNTk4NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMTkzM2I2NWIzOTI4NWNlOTBiODBhNDliNjcyNzk5YTg5ODU2MjdkOGI1NzU2Njc4OTljMjY1NmYxZTE5N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOTQ3ZjRjMGY1MjBiMTNiZGNlYmY1MDUzOWI1MThmZTRiYjY4NzgzMGNiZTJlZTQzZTUzYzVhYTBmNGM5NTIifQ"
         },
         {
-          "resource": "repo://prototypes/resume/resume.html#L22-L27",
-          "version": "repo-lines-v1:sha256:6ab778d8be0905eb448f3925519f2b2b9ecd13e4ed730d5494173e7ccc59d124:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkzMmVlYjYyZTFjZDIyZWE5ZGFlMGExNTZlM2IyNDY5MjgzZDU1ZGIyYjYwMzM0YmZkNjA1ZTBjNDhiMTUyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VlYTUwNGJmMjBiNDFjNDcyOWQzY2NlNDBjMjM4NTFkM2FlOTViNTAxN2U2YjBhMWE4Y2EzODVlYjMzNTdjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNiNTgzMzY4ZGI2Y2IyMWVkMThjYWRkNjk2OGRlN2MzNTYwNDc5ODJlMTk5YjMzOGFkZDI5ODY5OWY1N2NiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhmMzQwOWI2NjMwZjVkY2U4ODM0MjU1NDc1MjE1NTA5Yzk3NzNhNmVhOWQxZDNmODIyMTUxN2JiMzQ1ZmU1NSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_c994e73c6e97477798e569442fe7e9ee",
-      "statement": "The app defaults to a dark token palette and supports explicit light selection through the light class or data-theme=light, with system-driven light colours only when data-theme is set to auto; its palette updates surfaces, text, accents, semantic colours, glass effects and shadows together.",
-      "evidence": [
+          "resource": "repo://index.html#L205-L238",
+          "version": "repo-lines-v1:sha256:41f6df0e11a9d05fd88a95e8ddda27d6068524b91cfba80ab31011a589cdc5b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNGRjNmE3ODJhZDI3YjQzNTliOTY4YWQwMDFjZmY4MjZjMjI5ZDI4MGM4NDc4YWUwYTZmMjhlMTFkMTlkMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MzgyYzY5MGE1NzkyOTE3YzJjYjQ4Mjk5ZjczZGRiYWNjZWRkNjEwZGJiYjY5YmNiNjg3NDQwZDY2ZjI4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MGIyZjgyZDRjOGZhNTkwY2I5M2YxZTA5ZjE1NTI4ZjYxN2QyMmY4YzE1ZjhhY2NkNTJiZGYzZTY0MDhlYWMifQ"
+        },
         {
-          "resource": "repo://index.html#L200-L262",
-          "version": "repo-lines-v1:sha256:8f383d92af1eae752fc124886a459fa92eac51a1350792d0ad66c7329c272b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MWQ4NmNmMzI3MTQwMzk3MWQwMmUyODAzNGVkMmViNzVhYTVjZGM1MGE5Njk2ZDYxZDgwMGViZmFkMTIxMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ODdkNjk0ODQwNDUzMjFiMTNjM2MzZjljYmQ5MjA4YTJkMGE1NjgyODYxYzExOWE0YzE3NDIzYTdhZGI5NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NzIwYjE5NTA1Mzk5NGVhMjhiMmJiNmUwYmYwZGNmZjUzYjcyMmQ3N2ZjZmZhNGVhODc4NjMxNmE5ZGFkZjUifQ"
+          "resource": "repo://prototypes/resume/resume.html#L23-L30",
+          "version": "repo-lines-v1:sha256:9e1640150f0aff16739cea76b32fb165357f3ee828a4d760547c9bcdb566de68:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNkMGJhZTg1YWEwYjA1ZTljZmQ0YWQwMDhjOTgzMjNmNTIzZjY2ZDAxZTk1Mzk5NjAwZDRmNzM1MDU4NTk0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc5MDFlMjY4MTBiYzdlNDUyMGNkYmY2YzZhMzg1NzE1M2ZmODVkM2YyMzJmMTA5YjQ0YTM3NmI4ZWQyODE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM2N2MyY2YwMzRhN2NiZjViZTBlNDhlMjAwNjIzMzFjMDcwODVjNjZkMDIwMTVhZWZjYWEyZmY1NmRkMTljMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA5ZWRkMzI5MWUzMDNjNmVhNzZlZmJkY2M5YWM3ZTE2ODc1Njg4NjU3ZjMxNTc0MWRhNTI3ZGNjZTY0MGEwOCJ9"
         }
       ]
     },
     {
       "id": "claim_a9ecabe6b6c74155a7523376667ee72f",
-      "statement": "The app distinguishes display (Syne), sans (Space Grotesk), reading (Outfit), monospace (JetBrains Mono) and data (DM Mono) font roles, plus Cormorant Garamond italic capitals for the V and K initials, all self-hosted as latin woff2 files with size-matched fallback faces after each web font in every stack.",
+      "statement": "The app distinguishes display (Syne), sans (Space Grotesk), reading (Outfit), monospace (JetBrains Mono) and data (DM Mono) font roles, plus Cormorant Garamond italic capitals for the V and K initials, all self-hosted as seven latin woff2 files with size-matched fallback faces after each web font (except Cormorant) in every stack.",
       "evidence": [
         {
-          "resource": "repo://assets/fonts/fonts.css#L1-L13",
-          "version": "repo-lines-v1:sha256:d267848bd7ae075f0034f90144961ea896286549d8621d939c02c9a447167a39:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjN2QyN2EyNDFjOWUxMmNkM2UxNTY2NGNjOTgxMGU4OGNhZTU3ZmFlYTA3YTc1OWY1M2QxYTIxOTRkMWEzYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNDZkNmQ2ZDY5Njg1NGU3Njk3YjZhMzA3Y2E0NDIyYjQ2MzIxNDQ5YjJiOWZkMjNlNDYzMzU2NWRmNTk4NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://assets/fonts/README.md#L5-L15",
+          "version": "repo-lines-v1:sha256:478e50eadfb35da80f57925924b79592c671d6f0b49a8a62bf1b2ec17b01a1af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhOTAxNTFhYWU1MGFjYzI4NTUyYzRlMzhkODk5ZTJjNTE4ZDI5Mzg4ZWYxNTY5MTI4NWVhNjBhOTNlZjE5NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMzZlNjI5Yzg1YjljNDM2ZDNlYTVhMjlmMWQ4ODg0NmUzOWVkOWNlZGRiMGQ5ZGUxODcxOTIxNmMwMDRhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZmI3OTkzMmZlZTBjNmU2NTUwZjc1ZjgyMjJmZDAzNWFjYjVkNDczNmU1YzJiMWM2MjQwN2YwNTgxODhiM2EifQ"
         },
         {
-          "resource": "repo://index.html#L182-L216",
-          "version": "repo-lines-v1:sha256:f5c570e3295ed8e5f03a0ef5d8c3dc0355c8c09873dd7e66ed40db2ea540fc24:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMTIzZGQxZTY0MDBmNzk5YmUyYTlkYTc4OTY1NWE2MWNkNjZkMmI3ZTk5ODE0ODBjM2QzZTllODdlODVlMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZjUxYjljNjY5MmM0Y2E0Y2VhMzRmYjI5ZDI4NjkxNTA3NjA1MDgwYjg4NDQ5ZTE5NmRkMWI0ZWY4NWNlMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YmIyNTcwNjRmM2Q5NTYzMTg2ZThiNTY4MTNjMWRlYjNmN2MwMmRmNjBhZDRjNDcwY2VlZmNhN2FjMzA4OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzI5YzBkOThmODA2OGQ3MDhiNjAyMGNjMThhMDdlODVmZGM5ZGNiNWM3NmY0MDQ0OTBiOTBiMmY0ZTg1YmUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_edfb22b85e0d49ba9412f3bfdc41077d",
-      "statement": "The app maps hue utility classes through a component-level --h custom property, allowing component styling to consume palette hues consistently.",
-      "evidence": [
-        {
-          "resource": "repo://index.html#L260-L261",
-          "version": "repo-lines-v1:sha256:b7a45ea3efb01791a7ee88057d4a2c764b80785e00feb17db7b36b3642dba2ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzOWQyYjgwMTMxNmIzYjkxYWEwNWNhNmFkNzViY2Q1NWY2MGNmNGNhMWU3MzdiNWFhMmRjNWRhM2YzMDJmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU3Yzc4YWY2ZmEyNmNlOTQ5NjI0NTliZDM0NjhkODNjNmRjMGM5NDgxZDFmNzhjNjc5ZjJjMTUwNzBlNTE5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjUwYjJmODJkNGM4ZmE1OTBjYjkzZjFlMDlmMTU1MjhmNjE3ZDIyZjhjMTVmOGFjY2Q1MmJkZjNlNjQwOGVhYyJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_e25a56aba41740f780374073ca77adc7",
-      "statement": "The two resume pages are standalone A4 documents with their own embedded palettes (a warm light palette in resume.html, a dark one in resume-dark.html) and print rules, and do not consume the portfolio tokens.",
-      "evidence": [
-        {
-          "resource": "repo://prototypes/resume/resume-dark.html#L23-L43",
-          "version": "repo-lines-v1:sha256:1a99451bb0aa643db3f478b91db00a68b365fb32c84b419ff9701a6da8dec723:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDgxYzlkYTE5YTc0NTdjZTgyNzljYTcwOWQ3YzFlZjg4ZGFkNGFkY2M5NTVmYzQ3OWIwYzg4MmI1NGVjYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4OTg2ZjYwMTZlZTI3MDBkNmYzNGRjMTljZTJjYmUxNTZjMjcyZjY5Mzk4ZTU1OWMxYjMwZDlhYjRiY2ViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMjE0ZWViMTkwZWY1MjNhMzFjNjZhNDg4MmNjM2NmNWMxMDFkYjZjODc1OGUzODExNDg2YTA5ZDhkZDQ3MDUifQ"
+          "resource": "repo://index.html#L186-L198",
+          "version": "repo-lines-v1:sha256:1272dca141d71901191e4469cfb21bf44148583c40eba9ec3b36ea2f3e1efecd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMTIzZGQxZTY0MDBmNzk5YmUyYTlkYTc4OTY1NWE2MWNkNjZkMmI3ZTk5ODE0ODBjM2QzZTllODdlODVlMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNDZkNmQ2ZDY5Njg1NGU3Njk3YjZhMzA3Y2E0NDIyYjQ2MzIxNDQ5YjJiOWZkMjNlNDYzMzU2NWRmNTk4NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMTkzM2I2NWIzOTI4NWNlOTBiODBhNDliNjcyNzk5YTg5ODU2MjdkOGI1NzU2Njc4OTljMjY1NmYxZTE5N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOTQ3ZjRjMGY1MjBiMTNiZGNlYmY1MDUzOWI1MThmZTRiYjY4NzgzMGNiZTJlZTQzZTUzYzVhYTBmNGM5NTIifQ"
         },
         {
-          "resource": "repo://prototypes/resume/resume.html#L24-L46",
-          "version": "repo-lines-v1:sha256:3df65050309e2540bb22dce2aeb33cb25caf156191c61e42ed2016c3417e3d31:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIwMDJjZjE2NTEzYThmNWFiNmI5NTBkM2M4ZWE3Yzg3NTc0MTE2ZDFlYzlmOGM3OTcwYThhMGI2NWM4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4OTg2ZjYwMTZlZTI3MDBkNmYzNGRjMTljZTJjYmUxNTZjMjcyZjY5Mzk4ZTU1OWMxYjMwZDlhYjRiY2ViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNThkNjljYWYwNTU0M2VlNGFlN2VlOWQyMjQyMmI1YzZkYTBlN2IyYTg0MzBlZDhlN2RiMWU3MDQyOWJiYmYifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_91f66d2220ea4d7bb4e183bda899892a",
-      "statement": "Dark is the default theme; light applies through the light class or data-theme=light, and the OS-driven light block is opt-in via data-theme=auto so visitors whose OS prefers light still get dark by default.",
-      "evidence": [
-        {
-          "resource": "repo://index.html#L200-L262",
-          "version": "repo-lines-v1:sha256:8f383d92af1eae752fc124886a459fa92eac51a1350792d0ad66c7329c272b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MWQ4NmNmMzI3MTQwMzk3MWQwMmUyODAzNGVkMmViNzVhYTVjZGM1MGE5Njk2ZDYxZDgwMGViZmFkMTIxMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ODdkNjk0ODQwNDUzMjFiMTNjM2MzZjljYmQ5MjA4YTJkMGE1NjgyODYxYzExOWE0YzE3NDIzYTdhZGI5NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NzIwYjE5NTA1Mzk5NGVhMjhiMmJiNmUwYmYwZGNmZjUzYjcyMmQ3N2ZjZmZhNGVhODc4NjMxNmE5ZGFkZjUifQ"
+          "resource": "repo://index.html#L218-L222",
+          "version": "repo-lines-v1:sha256:66613fe84f2da6ab95d21306fb97e3c95327627aa43a7fa37fc073aa9c10b22d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJmNTFiOWM2NjkyYzRjYTRjZWEzNGZiMjlkMjg2OTE1MDc2MDUwODBiODg0NDllMTk2ZGQxYjRlZjg1Y2UyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI5M2Q4YWRhNjVlNjQzMmQzZDhjOGNlYjQwODY4OGUxNjE5ZTQ1MDMxMzhhN2Y1OThmNWE5NTk3Y2Q2ODRjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM1NjY3ZjMzMDc0YjljNjdlYzJiOTFjNTIzN2FjYTJmMDA0ZWQ2NzU0Y2ZhMmNhYzM5OTY5MmYzODk5ZGRiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzc0NTY3MmYxNDgzNTNjY2Y3MWMxM2M4YTI3YTlkZTBmY2UxZWMwZGVlYmU2Y2Y0MzQ5MjQ5ZGZhMTQwOWVlOCJ9"
         }
       ]
     },
     {
       "id": "claim_9939038a23e64af185d6c9b698314f63",
-      "statement": "Each page is graphite plus one accent token (--c-home, --c-projects, --c-about, --c-roadmap); a page remaps every hue token to its own colour, the logo look overrides Home's accent with steel blue, and the glow and search overlay take their colour from --gl-a, which data-page on the root selects.",
+      "statement": "Each page is graphite plus one accent token (--c-home, --c-projects, --c-about, --c-roadmap); a page remaps every hue token to its own --pc, the logo look overrides Home's accent with steel blue, and the glow and search overlay take their colour from --gl-a, which data-page on the root selects.",
       "evidence": [
         {
-          "resource": "repo://index.html#L3279-L3320",
-          "version": "repo-lines-v1:sha256:11dbf2bf34e060792d3d8a7ca5730cde6a0c0c73303a6ab5530b9460a05863d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYmVmYjczOTFkMmY4OTU0MmI5NDc4NmJmZjA2N2JhNzZhZDFkNGU2YmI3MjRmYmJkOGE4N2Y3ZmVhOWQzN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZjk5NGE4NGRkMzc3ODQ4NzU0ZTNlNGFhZDkxMzVjNWUyMGRlN2E4MTAwZTU1OTY3OGFkYjRhODc1NTkyY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0YWM4MTc0YzRiODE3Y2E2M2QxMjZiYTZhYzM5ODA5N2U4MDliN2YwOGRlZWM1YzBhYTcwZDU4YzYwYTU2YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzg3YTM0YzczNjcxM2E4OTAzMmM2OTAwN2E4Y2M4Njk4ZjcwZDI3MTBmYWMzZGU3NWFkMGQ2YjhhYzQ5NzcifQ"
+          "resource": "repo://index.html#L3156-L3164",
+          "version": "repo-lines-v1:sha256:7b57aaefc6b4039b8eec1923e757c8f1192d5b43ed055af618cfc41329188af8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ5ZTczOTZlNmUwZTk2NThkZDJhYTJmY2VhMjVlZmIzMDRiMGFjZDI2NzljNWI4NDRmMTg1MjQwNmE1OGFlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVkYTMwMTQwMjlkZDE5NzdiMGIyMGJjODE3NDliMmUxMDRkZmI3YWMzYzBmZDc3NjdhZDg1Y2RhY2NkMjM1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDEyNWQ3MWJhNGEyNWFjMWFiYzM3ZDVmYjVhY2JmYzUxNTFmN2JhODU5ZGJlZTBlMDYzODFlMThjNWU5OGFhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVjOTMyYmQ2MDE3NDdmNTkxMDAyMjQ5NDEwOTZmZmZkZTI5MjIxMjhjODZlY2QzZTY1ODA0OGFhY2I3MGIzOCJ9"
         },
         {
-          "resource": "repo://index.html#L3331-L3339",
-          "version": "repo-lines-v1:sha256:d928e451bf8c0396da591b4a6b0af53afeb1011ed96d851bc464b40b1b9fa77b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJmNDdmMTdkNDg1NjU0MWUyZGZkNTA5NjI3ZjJiMGQ4OWI0YzJiZTJjODg5ODdmYWQwOTNkN2EzMmY1YWRmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0NTRlZTIzMWQ3ZjQ4YTQ2ZDRjZjY3YTY4YWVjZjE5MmVjMTY5ODg3YzAyM2E0Yzc5MTJlMjE0MDViNDljZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVhMzlkMzg1Y2VmNDRmMTA3MWJkNzIwZDg5Njc0OTFmNTBkZWQxZTUzODE4OWRmYmYxYmM1NDMwODU3MzlhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZkODk4NWIxZDMwZjgzYWVlYTVjYjcyMTliYjQyMDJmNWIwYzk2ZjE2MjJjZTA4YjU5NDEwZDcwNmM0NWYxNSJ9"
+          "resource": "repo://index.html#L3189-L3190",
+          "version": "repo-lines-v1:sha256:50341859911c288e687a2f098026093a80591b8e06e827d917c277f28b84d8bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFhOTJjY2JhMGEzOGQ0Y2RlMjkyYTVkNTVjNzlmMGNmYzMxZDRmMzAyNGEzYThmNzBiNzA1OGI3ZjIyYTcyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIyNDg1Y2IxNTVjMzEyODI3MjJkMjI0OTQ4ZDBkNmMxN2RiZTI3NzRjY2M4ODdjZmY4Mzg5NmNmMzUzMjNkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY3ZDE1ZjQxMGQyM2YwYWY1ZDU4NTMwNThiZTU5ZTAxNTcwMTdkYjhjMjA5YzFjMTE5M2M0ZTgzNTc0Y2JmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhhMDUyZmE5YTU0Mjc3YzEzOGUyMTIyNzNlY2I4MmFlODMwMDdjN2MxMDFmZTAzMDVhNzNhZDA5OGEwNDQ0MiJ9"
         },
         {
-          "resource": "repo://index.html#L3369-L3380",
-          "version": "repo-lines-v1:sha256:347b693de3e6efa36e9d4ebd9e718f06edc4fd98d422a48b6166b2e9dec23205:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMzQwNWJhYmZjNTJhYjhiY2VhYjZjYWNmY2Q0MGNkZjNiNDZiOTZlMmZhMTNmNWQ3MTAyZTQwNzNjNjgxMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOTE1NzI2Mjk2ZDRiYWVlNzdjNDM4YjQwMWRmMWNkZjlkNGVmNGQyNGE5OGE5MDZmMmVmNWQzZjEyODFlZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjOTUxZThlNWY4ZDNjMDY5MjhiZTRiY2NhZWY4ZWEyY2RiYTNiNmZhNDRjNDkyMTM2NTYzZTVhZDliOGVlYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNWZkNTRhN2UwYTQ5NjYwODU4YTBhMDBiMTEwNjJkMTIyZDVhZGJkM2M2NzNjOTYxOGE2MjE2ZTFlZjBmYTcifQ"
+          "resource": "repo://index.html#L3217-L3220",
+          "version": "repo-lines-v1:sha256:6f67dfa6ca92866939a463fa26c10ce27d301f59d9a7825a60f22ae7f7951e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFhODcwYjA4MmY1OWQxMWMyOTcyNDg2MTY1MjgwNWE2MDQ5NzExMzgwN2NjNTg1Nzk5YzBkNDhlNTQwNDE4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0NTRlZTIzMWQ3ZjQ4YTQ2ZDRjZjY3YTY4YWVjZjE5MmVjMTY5ODg3YzAyM2E0Yzc5MTJlMjE0MDViNDljZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUwY2ZlODIzNGYyNzMzODY2ZThlNDBhODFiZDYxMTgyOTEyYTFmMTE5M2M5N2IzZGE0ZTZmYzQyYTkxZWQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZkODk4NWIxZDMwZjgzYWVlYTVjYjcyMTliYjQyMDJmNWIwYzk2ZjE2MjJjZTA4YjU5NDEwZDcwNmM0NWYxNSJ9"
         },
         {
-          "resource": "repo://index.html#L3457-L3458",
-          "version": "repo-lines-v1:sha256:bd972f64c8931c640bcae2b7ed6e3a2a93565864de5bf4e50b1c571714103ee7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc5MDNiNGYxMzZiNzIwMWJlZGI3ZTk4ZmExYjE4YzQ0MTg5ZTg5Mzc1ZTYyY2FlMjNhY2JiN2M2MzUwZTY3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzNTgxZTVmMGRiZTM2MTVhN2M0MDVlYmMyMmViMjZjN2Y4Yzk5Y2M4ZTFjN2RmZjlkYjM1M2JmN2E2YTBlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhkNDEwMzQ0MDJmZjEzOTYwNTkyNzkyODEzMjMxOGQ0ZGZiZDNkMjY5NGMxODZiMzBhNTBhOTY5ZmNkN2QyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFmMmMwNzY4NWIyNWNkNGRiMzA2MTg5MzA1YmIwZDVmNmEyYTZhNzczZmY1YjczZjljMjA5NjIzYWRhYTQ5MiJ9"
+          "resource": "repo://index.html#L3246-L3248",
+          "version": "repo-lines-v1:sha256:65e9a9f5af683d90af6a1476420f3e39dcd35a73e9141f15c23a4f5522b36b4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZiMzU0YzBjM2U4NjAxZDYxMGUzNTVjZjg4NzA1NzViNzExNDA1Njk2MmUxZDMyNzQ1MjM4M2ZmOTFiYjQ5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMzNmE2YWEzN2MwM2FiZDk1NTE2ZGI0MjFiYzk5YTEzM2MyNGI3YzQxM2ZhY2MxNTBjYmE0MmJkMDY2MDQ2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjg3YTQyNDk1MTg0MjI1MGU0YTcxYzcyOWY3MjQ3ZmVjNGUyOWUzZTYxYjU5OTYwYWIyOWIyMWJmYzU5ZmNiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBmOGFlZjFkOWMxNjJlOTdmNDY2MmNiODM3ODkxNmQzYmZjZjA0NDE3ZDhmMTdlNjAyNGZkOWYzMDMzMWUyMyJ9"
+        },
+        {
+          "resource": "repo://index.html#L3334-L3335",
+          "version": "repo-lines-v1:sha256:b918376383a3e8c5d73bdd55d361c82ed0d2f77dbce062d57a161fbedb41649a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQxMjBjOTMwZDA4Mzc5NTFlZjcyNWI2MjU5MDUxMmZhMjM2M2VhODllOWFjMjI3NTA0MjczODAwMGRiNWZiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzgzMGI3NTI1ZDYzZmE3MzAwNmVhYzVkMWYwYTExZDAwNmY5MDYwMWZlYzRjOTgwNzRmMmRjOGVhNWUxMzlkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjAyMTA1ZTdjYTgyOGE3ZTAwYjg3YzVkYWNmMWNiYjVjOGVlNzliODhjMjRiNjEzNmNhYTRkZWViYTIxNjEwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFhYmRjY2NmZGNmYzA0ZGU1YzQyNDk4NDkwYmVjYWM5MWViODllNGZiNTNhYTJjYTRlYWJjMzg0OGY2NTQ1YiJ9"
         }
       ]
     },
     {
       "id": "claim_d6c7136de0ab49a88699193265e38064",
-      "statement": "All outer glass surfaces take fill, blur and shadow from one GLASSMORPHISM block using --gl-* variables, with nested items tinted only, and the fixed #gl-bg backdrop layer sits outside every page because fixed elements inside transformed pages break.",
+      "statement": "All outer glass surfaces take fill, blur and shadow from one GLASSMORPHISM block using --gl-* variables (blur 10px, 8px on phones), pop-ups stay mostly solid, nested items are tinted only, and the fixed #gl-bg layer of four shapes sits outside every page because fixed elements inside transformed pages break.",
       "evidence": [
         {
-          "resource": "repo://index.html#L3328-L3366",
-          "version": "repo-lines-v1:sha256:7d19619bf0564611adc880a37150e89518227f85dd6b6deb56101ab60a1894d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMzk0MDI3NDcxYWY0ZGNjOGIzNGVlZmVlMWY5NzcxYmFjZmNhZjE4MmQ3ZGFlODVlMmY1MDgzZTFlOTRmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2NDg1N2FkYjE3MGZhOGVjZWQzNmI1OGFmNjQzN2EzODAwNTQ1NzBmMDAxZDRkYjlhMTU4Y2M1ZDliMzc2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNjc5NjYwMzkwNDIwMTZhZDM4NjhkNDMxNDg2OTE0ZTMzZTczMzU4NDU4YTE4YjAzZTFhNGRkYzI2NDIzOTIifQ"
+          "resource": "repo://index.html#L3209-L3248",
+          "version": "repo-lines-v1:sha256:aab563d48f4201b8025adc1c4b56edfa31ef2c112fe6e421687b5a1d5bf0d5d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMzk0MDI3NDcxYWY0ZGNjOGIzNGVlZmVlMWY5NzcxYmFjZmNhZjE4MmQ3ZGFlODVlMmY1MDgzZTFlOTRmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMzZhNmFhMzdjMDNhYmQ5NTUxNmRiNDIxYmM5OWExMzNjMjRiN2M0MTNmYWNjMTUwY2JhNDJiZDA2NjA0NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2NDg1N2FkYjE3MGZhOGVjZWQzNmI1OGFmNjQzN2EzODAwNTQ1NzBmMDAxZDRkYjlhMTU4Y2M1ZDliMzc2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZjhhZWYxZDljMTYyZTk3ZjQ2NjJjYjgzNzg5MTZkM2JmY2YwNDQxN2Q4ZjE3ZTYwMjRmZDlmMzAzMzFlMjMifQ"
+        },
+        {
+          "resource": "repo://index.html#L3496-L3496",
+          "version": "repo-lines-v1:sha256:b6342e6d9029156ff96a6f540a72283f4a88bfdfa193656e6a6ad3e1ad8668c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYzNDJlNmQ5MDI5MTU2ZmY5NmE2ZjU0MGE3MjI4M2Y0YTg4YmZkZmExOTM2NTZlNmE2YWQzZTFhZDg2NjhjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYzNDJlNmQ5MDI5MTU2ZmY5NmE2ZjU0MGE3MjI4M2Y0YTg4YmZkZmExOTM2NTZlNmE2YWQzZTFhZDg2NjhjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRiNDI0ZDc3MDk5NDE1YzkwZTNlMWQ1ZTczMGMxNGYwYzY2ZDE1Y2EzMjYwOTk2NTk2MWE2YTg0ZWFlMDBhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ4N2MyZmIwOGE2NzM3MTJiNDE3MWU5MTM2NmUwMGRmMzNiZTkwMDI5NDUyZWYwYzA2OWQ1ZDAzMzdiYTA2MiJ9"
         }
       ]
     },
     {
       "id": "claim_f298f1472e2642b4bf34666000a88df9",
-      "statement": "Glass strength and backdrop are visitor-controlled through data-gl, data-gls and data-glb on the root, and the glass falls back to a solid surface when switched off, under prefers-reduced-transparency, or without backdrop-filter support.",
+      "statement": "Glass strength and backdrop are visitor-controlled through data-gl, data-gls (blur 10, 18 or 28px) and data-glb on the root, and the glass falls back to a solid surface when switched off, under prefers-reduced-transparency, or without backdrop-filter support; these fallbacks come last so no saved choice overrides them.",
       "evidence": [
         {
-          "resource": "repo://index.html#L3393-L3417",
+          "resource": "repo://index.html#L3274-L3298",
           "version": "repo-lines-v1:sha256:a304402cd9e60f9d5cf24f50e155e3263612096cf86e6c2596507e0686bcf97f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYWY0MDE3NTY5MGE0M2VmNGMyN2Q2YzczNjBhY2QzOWFmNjM4NmVkYmM3YmMxMDNmMWE1Mjc1ZDAzMDUwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZGU1MjQxYzNhN2JjOTYxOWVmODEzZTE0ODdlOGY3NmJmMGM2NTBlZDNlNzUwYzIxZmVmNWE3YTA1ZWRhMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTZjYzE5YjI5MmZjYTUzYjA5ZTlmNjJlNDhmNzQ2OGRlYTVhYjdlNGNmNzdhOTQwMzQ5NjY2NjA2N2YwYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNGFkY2Q1MGUzMDZiNjk1NmJlN2QwNjVjNTIxMWRiODYwNmE2MTE4MDhiN2NjMmUwODQ1ZTEzODlhZGVhMmIifQ"
         },
         {
-          "resource": "repo://index.html#L7970-L7975",
-          "version": "repo-lines-v1:sha256:40c8fb4d297bbb0c90c8c19042fb00ae9b5359baa9bfcbc483d3e6c96afb5f95:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGViNTBhMDMzYzJhY2I4YzRlZmFiNmQ2YTUxYWE3NDUxNmQzNDg2ODA2MzA5OGRhMzBmYWMzOThjZTlhMTUwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJmOWY1ODE0MTIyYzNmM2RlYWEzY2Q0Y2MxMjEzNTM0YzAzM2RiOTgxMmZmMmU1ODE5MTM5OWJhNDJmMjAwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ3MjRjMTUxZGMyOWY5ZjFjMmNiZGEyMDFlMjQxNWQ0ODhjYWU1Y2I5OGNjMTg0OTMwNjY0YjA3NWZmOTAzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjViZjRjNTA2YTZmYjljYWU5MmQ5NmU3MTVhMDkwNTBjNWVkMmFhZDdiMGUxOGNhYTZkYjJkODZiNjUzMDhjYiJ9"
+          "resource": "repo://index.html#L7913-L7935",
+          "version": "repo-lines-v1:sha256:fb6eea270c802bb155b7807548b0506e173fe223e90ee29a6577bd3aa4e95ec2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxY2FjMzFmZWZhN2QxNWNlNzRmZjg0ZTBlNzc4NmE4MTc5NDgyNWJiYTg3MmE5OWFlMmZjOTQyMWI3M2Y1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNjFiOGEzZTAzYTcyZDRhYWMxNjNkNTIyMTg4MTMzY2JhNzNlY2JiOWQzMThmNTk3NWVjZDlkOTY2YTVkZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZDc2NGY5M2I0Y2RmNjc5NzEzN2ZlYTBjMzA3NDBkODZjNzkyMjkxMDE1MzhlZTgxZDIyMzA5MTJkYWY1YWYifQ"
         }
       ]
     },
     {
       "id": "claim_0c54d4a0ae8c4cf39cc2d6183cc2fb85",
-      "statement": "A budget spec caps the stylesheet's !important and blur declarations and forbids the html:root:root specificity patch, and a guard spec fails on CSS selectors whose class or id matches nothing in the markup or script, including page-scoped rules naming classes their page does not have.",
+      "statement": "A budget spec caps the stylesheet's !important outside reduced-motion blocks at 7 and blur declarations at 7, requires the recipe to read --gl-blur, forbids the html:root:root specificity patch, and a guard spec fails on CSS selectors whose class or id matches nothing in the markup or script, including page-scoped rules naming classes their page does not have.",
       "evidence": [
         {
-          "resource": "repo://tests/e2e/css-budget.spec.js#L22-L40",
-          "version": "repo-lines-v1:sha256:f5cb0dc6f1dda0c64980a95db42d9de2b1bc313845a9608aa752f9ba5f2a6ce2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OTczNTQyNzk4NWNkMTYxYmI3NmI2ODQ2ZjU3M2I1ZTk4YzkyYTEzNDk3NzMzMWYxYWM2MjU3MjgzMTM5MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmIwNjM5YjQ4ZDhlZTJmYjhhYTY4Y2I2Nzg0ODJlZDdkNjg4MjIyYWM3OTE0Mzk3MmE4Mjg3ZTg5ZmFlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkYWE4MmZiMGE3MDc4MDZjMzAwZWViMzUyMThlZjNmZDk3NmRjNmNhYzM5YzFjMzJlZmY4MjRlODIyZTcyZTcifQ"
+          "resource": "repo://tests/e2e/css-budget.spec.js#L22-L59",
+          "version": "repo-lines-v1:sha256:700db456b871f6070015ef3f95531f3a9c8cf75fedc88e21a03abc371c5b5c3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmIwNjM5YjQ4ZDhlZTJmYjhhYTY4Y2I2Nzg0ODJlZDdkNjg4MjIyYWM3OTE0Mzk3MmE4Mjg3ZTg5ZmFlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://tests/e2e/dead-surface.spec.js#L18-L57",
-          "version": "repo-lines-v1:sha256:82d46e7a5b236cfa5516229c4185ba811a1771f53d4e7dea8059fb1cbd7e82f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYzU0ZWU4YWE2NDdhNDcwN2IxYTQ4NTI5NDdhYjM0Yjk2Yzc5ZGU2Y2U0MGQyNjA5OWQ5MmQ3YzgyM2YwYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZTg1NTQ4NjNkMmU4NTAzYTg4MDZhZDliMGIwZjkyZmY0Y2FkMWM1ZDJkZjczMWIxMzEzYTQ5OGEzNjliNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://tests/e2e/dead-surface.spec.js#L19-L57",
+          "version": "repo-lines-v1:sha256:14d5ab97b0f1509100605608d9d5ff4a1e40d73a83a412b8cd56fde2009f8de9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNmE1ZDAxYTI1OWQ4NTgzMzQ5NmZiMzVmOTZmODAwMjhmOTk5Yzk1ZWM4NTFhMWEwMzVhNDY0MTk2YzhhN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NzgwNjAxOWQ5NzEyNDdkN2VlMDM5NmVjNDIxOWYzZTk0NTM0MjI0ZDkxNTM3MDMzMWQ4ZDg4OWMwYmJiZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_688778f4748348968e03d4ff4585058c",
+      "statement": "Dark is the default theme and light applies through the light class on the root element, restored before first paint; the former data-theme selector blocks no longer exist in index.html.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L125-L146",
+          "version": "repo-lines-v1:sha256:48fe74933d52cd0499bdd0a2f452149877360cc2467bf8b083016509b192b9df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYTQ1NWU2MDQ4NjU3M2EyZjFjYTlhMjNmMWMwMTA1OTU3MDdkNmQ4MGJlNTA1OGQ0MWQxMzE3ZGJhZmI2NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NGRhNTU0MjlkOGQ2YzFhMzA0N2YxODNkMGRkNzZiYjk1OTI3MTY4NTljZmEzMzEzMzUwYTcwYTI3MGY0YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlY2IzM2JkOWUzZTk1ZWE4ZjliMDkxMGRjNDI5YmYxZjk2ZTRlNjYzMmY5YzMwNTdlNTIxNGJkMjU2MDNiNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MjUxOGE3ZmZlYTRhZTNjODIwYjZkZGNmNzBhN2NkMDlhYTRkYWQxMmU3ZjNiNjZlM2ExNzhjNmFjMjVkYWMifQ"
+        },
+        {
+          "resource": "repo://index.html#L205-L238",
+          "version": "repo-lines-v1:sha256:41f6df0e11a9d05fd88a95e8ddda27d6068524b91cfba80ab31011a589cdc5b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNGRjNmE3ODJhZDI3YjQzNTliOTY4YWQwMDFjZmY4MjZjMjI5ZDI4MGM4NDc4YWUwYTZmMjhlMTFkMTlkMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MzgyYzY5MGE1NzkyOTE3YzJjYjQ4Mjk5ZjczZGRiYWNjZWRkNjEwZGJiYjY5YmNiNjg3NDQwZDY2ZjI4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MGIyZjgyZDRjOGZhNTkwY2I5M2YxZTA5ZjE1NTI4ZjYxN2QyMmY4YzE1ZjhhY2NkNTJiZGYzZTY0MDhlYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4400a58a9721439fadc9b64cbb49454a",
+      "statement": "The head preloads seven font files, with Syne and the Cormorant initials gated to viewports above 560px, and a spec asserts that on a phone and on a desktop the preloaded files are exactly the fonts the first screen loads.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L179-L185",
+          "version": "repo-lines-v1:sha256:e35075623650c0025fe3c976624b21a659b33819dd988fff106d0f3cc6049185:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYwYzEyOTE0M2I4MWU2ZTVlMWY1NzE0Y2JiNzU2ZjYzZTRkZjNhZWE2MTc2YjEyMDE3NDQyOGFjZWNiZjE5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzZDM1NjU0ZWY2YTk5NWY0MDk2YTcyYzdiOGRhNzVkNjM0ZDY1ZWUyNDU3M2U0ZDEwMGU5MTQ2ZGVkZWY1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVkNjgzOTU2YjljYTI3OTZjNTY1MDVmODFlNTE0ZWFhMTZmYmM5MzY1NDU1YjYzMmU0ODZjYWZiMzY0NzVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIxYzNiZDdlMGJhYmU1MTI1ZGM4YmI3MzU3YzVjZmJmMmUzZDU1YzEzNzE0OTk5ZTlmN2FmMjQ4YzE3MzliMiJ9"
+        },
+        {
+          "resource": "repo://tests/e2e/font-preload.spec.js#L7-L33",
+          "version": "repo-lines-v1:sha256:c3d5eaa12052332a065c197a4ebc5b05f1698b3d34021a68f025fcd0873e99fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMmVkOGVmZWI1YTg3YTgwOTY2YjlhNzU1ZmEzOWY1ODQ5M2I4MWQ5ODkxNjg2MjY2MDIxZThiMzI1M2YxOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4YjRiMGZiZmRjOThiMzQwOTY5MTIwOGFjOTZjYWNiOTg5YTQ5Y2Q0MmM4NDUwM2MzM2EwYzUyZDk3NjlhMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZWVhYWI0M2Q0ZmI5MTZhMWIzMzFiNWQ3YjcyYjM4NGFiOTkzYzJkZTIyNDBlNDM3YTUyNmVkYjc5ZWUzZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4fa42d865774bba8f351298e73863f8",
+      "statement": "Icons are 115 currentColor symbols in one hidden inline SVG sprite, referenced through use elements, so they follow text colour in both themes and every page hue.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L3497-L3497",
+          "version": "repo-lines-v1:sha256:347e7af733d93f67502362c3229ab87d51219bac292eb01269ce54fc0e91547e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ3ZTdhZjczM2Q5M2Y2NzUwMjM2MmMzMjI5YWI4N2Q1MTIxOWJhYzI5MmViMDEyNjljZTU0ZmMwZTkxNTQ3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ3ZTdhZjczM2Q5M2Y2NzUwMjM2MmMzMjI5YWI4N2Q1MTIxOWJhYzI5MmViMDEyNjljZTU0ZmMwZTkxNTQ3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZlNTcwZDc2ZTk3MzEyMTVhODFkMGY3OTQzZjFkZGNiZjU1YWM0MDFjM2M4Yzk0ZmY4ODQ3MTM4YjIzMzczMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDc5ZDUxODI4ZmYwMTYxMTc2ODYxMmJiZjU4YWVkNTFiYzA2MGM2MDBkYWExOGQ2YTM2YjM5MTY5MmY0Mzk3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7df1accdc70e46059d08d1134a7e6ebc",
+      "statement": "In light mode Home draws no corner wash and only faint tilted pills, selected glass controls take the page accent as a 16% tint, and flip-board keys are quiet white tiles with a faint warm last row.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L3339-L3339",
+          "version": "repo-lines-v1:sha256:0e227caee9ad592052be459c2c42f540266411f60978e819da589bce13f57761:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUyMjdjYWVlOWFkNTkyMDUyYmU0NTljMmM0MmY1NDAyNjY0MTFmNjA5NzhlODE5ZGE1ODliY2UxM2Y1Nzc2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUyMjdjYWVlOWFkNTkyMDUyYmU0NTljMmM0MmY1NDAyNjY0MTFmNjA5NzhlODE5ZGE1ODliY2UxM2Y1Nzc2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFhYmRjY2NmZGNmYzA0ZGU1YzQyNDk4NDkwYmVjYWM5MWViODllNGZiNTNhYTJjYTRlYWJjMzg0OGY2NTQ1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA4NWE4ZGUyYWZhM2E2MWUwOTRhYmFjY2NkNjBhYWUyNTE5YTNlMmJjZmY5NjdhYWY0NzIwYTFjYWRmOWRjOSJ9"
+        },
+        {
+          "resource": "repo://index.html#L3382-L3399",
+          "version": "repo-lines-v1:sha256:46a6640154dd1a3fda88a657ce2fb6a00c3f5e0b21e78986a4197b9a9474ac52:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwM2Q0MTg4NmUxYTdjZWY3MDU3NTQ1MzQ5NmIzYzg1ZTc0YzQ5Y2JkMzQwNDZjMjMwNjEyZDI2YTdkYjFlYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YTcwNzdmMDQ2OTA0NmI0OTgzNzY2ODlmZWNmZTc4NGI0YTdhMGY5YWQ5YWQ5ZjliYzc3YjczMmE2NmNjYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlYjU0NTRhODNiMGM4YjFlZmRhNzE1MWQ1MDhlNzg5Y2YwYmE3MGMyMWE4YjZmZTJlMjA2ODk0YWY3NWYzYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MzA5YWJmZDk4NzkwNTJhNDRjNWZhMWIzNzczMjMzZDYwODU3YWUyNmZhZmQ5YzZhYmEwZDczYzJhMDBkMTEifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/logo-subtle.spec.js",
+          "version": "repo-file-v1:sha256:08b3661760fca4ac2cd0d4bb7c99b72d639deae9a3e235b5a2816650a37d1018"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T20:22:03.742Z"
+    "at": "2026-12-19T18:36:07.811Z"
   }
 }

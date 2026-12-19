@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e32c2ac2247172ae8365906ac924a7f22db56f0c5fddfc02cd640f5d93dae870",
+  "pageVersion": "sha256:366dcaee05f6fd4839a044150447e3f8651e6eece54c5ddaf5f4bf57f84a4e0d",
   "claims": [
     {
       "id": "claim_0a2b2388940043169532c208c61638e2",
@@ -27,16 +27,6 @@
       ]
     },
     {
-      "id": "claim_f2c28b426742437c9a2088dd4f64b3dd",
-      "statement": "The Caddy reference provides an alternative to the remote-IP matcher: bind the upstream only to the Tailscale IP, avoid public or all-interface listeners, and reverse-proxy to that address; it recommends Caddy's reverse-proxy and automatic HTTPS path for production.",
-      "evidence": [
-        {
-          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L25-L34",
-          "version": "repo-lines-v1:sha256:80479e1150503c1457b04955cae3a6cd63dad779a87b9122d1de5f5f15b56ec3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWI5ZGZmNGNkNGU2MGE1MGE4NzU4ODMxZmY5NDMwZjc4N2Y5MTA3YWQ0NjQ4ZTViOGM5YWViYjhkNTNhNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxN2RmYjIzYmY0YWJmZGQ3MzVmOWQwMTc1MDA4Zjc5NGZmMmYzZjg5Y2IxMGZkOGQyZmVhM2E2ZmQ4ZDI3MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NTliZDNjNjE5NTgyYTA3ZjgzM2NlOTE3MDIwMTg5YmVjMzFhYjE0YWJlNGM1ZWNkYmY0NzFmMGZkM2Y2NGUifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_d5da34b44fb440b78a6c5e4b6c438a4e",
       "statement": "The repository's deployment and Caddy files describe intended configuration and do not establish live Caddy installation or runtime state, DNS or firewall reachability, upstream binding, the contents of a Vercel deployment, or the Tailscale access policy; the Caddy site address is still a placeholder with a TODO.",
       "evidence": [
@@ -47,20 +37,6 @@
         {
           "resource": "repo://vercel.json#L1-L5",
           "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I3YTk5ZjJiY2I1YTdlMzc4ZDFkNTViMDhkZTIxNGViYjkwMDBjZjc1MjBjZmQzN2NmZjVkYmVhMGNhMGEwNSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_a7bf42b8d9824c64b40a30ebc9adccb5",
-      "statement": "vercel.json sets framework null, serves the repository root with clean URLs, redirects moved pages (the old portfolio-combined and prototypes/assets URLs permanently to / and /assets), adds a CSP without third-party font hosts, nosniff, a strict-origin-when-cross-origin referrer policy and a Permissions-Policy disabling camera, microphone and geolocation, and sets per-path Cache-Control (document 60 s with a one-hour stale-while-revalidate, assets one day, fonts immutable for a year); it contains no /me route or private-host proxy rule.",
-      "evidence": [
-        {
-          "resource": "repo://vercel.json#L1-L20",
-          "version": "repo-lines-v1:sha256:58f8ced58c622514822bd54fd6abf80e5ec75cdf762a5d353597a4ea9a04e4d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiN2E5OWYyYmNiNWE3ZTM3OGQxZDU1YjA4ZGUyMTRlYmI5MDAwY2Y3NTIwY2ZkMzdjZmY1ZGJlYTBjYTBhMDUifQ"
-        },
-        {
-          "resource": "repo://vercel.json#L87-L137",
-          "version": "repo-lines-v1:sha256:0fbb50b4468f769e92414fa57dca664db04771d922f3c463f7de192266d4d0e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -80,15 +56,15 @@
     },
     {
       "id": "claim_f2a35790dfe04274ac01d297a7ae5b20",
-      "statement": "Because vercel.json serves the whole tree, .vercelignore lists everything that is not the public site, and the Pages workflow removes those same paths before uploading its artifact since GitHub Pages ignores .vercelignore, so both hosts publish the same set.",
+      "statement": "Because vercel.json serves the whole tree, .vercelignore lists everything that is not the public site (including tasks, tests, CI config, docs, openwiki, node_modules and .vercel), and the Pages workflow removes those same paths before uploading its artifact since GitHub Pages ignores .vercelignore, so both hosts publish the same set.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/pages.yml#L57-L58",
           "version": "repo-lines-v1:sha256:04bd1d33d5f983da50a6fffbae45626fde2e8688910293ff7eb26c7e7ca03b77:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUzNzdhZmJkNTQ4ZjM4M2M2NzQ2Zjc1ZGY5ZTVjMjE4ZDk5YmZjZDIwNTY1ODllZjgzMDc4MjYwMGNiYjk1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiNzdhMzNjOTViYjdiZjQ4NDA0MzkzNjM0OTZhZGUwM2FiODVmMDQyMjVhNjFmMTczZDQ0NDFiYzUyYTUzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJkMDQ4YjNiMTJmYTU1NDA5MzY4NWY2ZGUxNzVhMzliNmM0ZGYwNTNhYTZlNWY5N2UwYjMwYjcyN2Y2Yzk4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYyODQ1Y2EzYjJiZWQzZWE4NGQyNGJhZTE0NDIzZTI1NTM2NDEwZWFjNmEzN2UwOWY3NjljMzJmMmRlYTk0ZSJ9"
         },
         {
-          "resource": "repo://.vercelignore#L1-L27",
-          "version": "repo-lines-v1:sha256:d030c28561853f88cc868847ad5c0de7278b2bdacc27772290ac94a2fe6fda71:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMTM2OTgxOThmMGE2YmU2ZTJhMDA5M2MzMmFhNmRkNzkwODFlOTdiNzQ4MWU5YTA5NjM5NzFlYjBhMjE4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZWM0NmFmNjQzNDBlYzU1YzVkM2Q4N2QzMTIyNmFkNDU5MzIyYTc4ODI0ZWFkMTNkODczNjFiNjc1YWQ3YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.vercelignore#L1-L30",
+          "version": "repo-lines-v1:sha256:d3f5a7a74532170be66527ae76676561389674abf496b85cfa5a9bec92f6c5c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMTM2OTgxOThmMGE2YmU2ZTJhMDA5M2MzMmFhNmRkNzkwODFlOTdiNzQ4MWU5YTA5NjM5NzFlYjBhMjE4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiODg5Y2Y5MjJkOTkwZDA1ZGEwZGE0ODIyZjk4ODI5MzJmNWY2NDk3YWRkZmU0YjhjNDA4OGQ2MDI4YTJjNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://vercel.json#L1-L4",
@@ -109,10 +85,60 @@
           "version": "repo-lines-v1:sha256:401554e8698e959fe03163549292bc09944777dc7dc0b234920d2273ed0eb42b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YmZiM2E0OGZlNWVkNGU0NGU1MWEwMGZlYzdiMWMyODQ1NjhmYjU2ZWM3YmUwYTY3ZmUxZDE3YTdhYzYwMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NTQ5MjFmZTZlMWVjN2Q2MzY3NjcxOGIzNjU0ZmQ4YTE4NzQ2MDgxNWZjNDM2YzZkNmUyZWVjZDVmN2U4NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOWY4MTI4NmE4NDVlMjI0YjJmNjRiMThjYzIyN2NiYjI2YjdlNmRkZWU0YWM0Mjk3NjA0NjdiMDBlZTcxNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_18c9cb95051440f8ab4917a9f064f3a1",
+      "statement": "vercel.json sets framework null, outputDirectory to the repository root, clean URLs, redirects for moved pages, and a header block with security headers plus per-path Cache-Control; it contains no /me route and no proxy rule to the home server.",
+      "evidence": [
+        {
+          "resource": "repo://vercel.json#L1-L5",
+          "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZmNWM2ODcxOTk0ZWZiMDRjZGU4MGZlZWI4ZjZjYWQ5YzZiZDgwOGJlMjhlMDczNTc0MWQwNTIzNDE1M2Q3ZCJ9"
+        },
+        {
+          "resource": "repo://vercel.json#L87-L144",
+          "version": "repo-lines-v1:sha256:604decd14e233b7621b102b0f880e453bc9467de8bb4084010445b8a22f93451:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f493f5ebffa476497b8defa57ad7036",
+      "statement": "The GitHub Pages workflow runs only on pushes to main that touch index.html, assets or prototypes (or on manual dispatch), validates with lint and unit tests, deploys the root minus the .vercelignore paths, then smoke-tests the mirror for HTTP 200, a GitHub (not Vercel) server header, the page sections and widgets, and the analytics scripts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/pages.yml#L1-L12",
+          "version": "repo-lines-v1:sha256:e8b01cf154373deea37f07613700b84c7543f9c855c1de883c8fa48c7d2916f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMWRhYThmMThjYTgxODM5NzgzMGZkMTkzYTI0ZDkwMTIxNWI4ZjNlY2U0NzM2MTc4MDNiMmI0NjBjMTc1NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjYyNDdlZGUwMDZlOWJkYWI5YzY4NTA3Mjg0MjVkMWI0MTY2Y2FmNWNhYzUwY2YwOTU1YzQ0ZDI0YzFhOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwNDExMDEzNmEwYmQyNjRjOTNjNGY3ZjkxZDg2ZjE4NTA4ZWE0OTkyM2Y1ZGJjY2U2ZmMxYTFiNmVkNzliNGYifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/pages.yml#L22-L39",
+          "version": "repo-lines-v1:sha256:f12b2d959787e435d9920babc4271da7ef5513d488771272054346272e14303e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYmRlYmZkYzFjYWVkMzEwZmExNmM3OGNlNDJiZDc2ZTNkNzdiYzQ5ZjAxMDMxNzEyNzc4NzcwMGRjOGFjN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NmRiM2VkYTU0M2Q2YjYyYmQ0NDNhNzY0Y2E4YzI3ZjQwOGMwYmI1YjkyYTAzMTE3ZTE2NTVhNzBjMDUxNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYzg0MTU0OTE3Njk0Y2U2YTMxYWRjNDZkMjcwZTNkMzNkOTJhZmE2ZDhiZTI4ZjUyN2Q4MTkyOGMzZGI2YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMTRhMDJjN2ZlZDg0NmI1ZTEzMjBlNWRiNzU2NTgzYWVkMjM3YjUyZTAzOTljMGM2MzZlMWRlOGFlMmIyZDcifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/pages.yml#L57-L58",
+          "version": "repo-lines-v1:sha256:04bd1d33d5f983da50a6fffbae45626fde2e8688910293ff7eb26c7e7ca03b77:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUzNzdhZmJkNTQ4ZjM4M2M2NzQ2Zjc1ZGY5ZTVjMjE4ZDk5YmZjZDIwNTY1ODllZjgzMDc4MjYwMGNiYjk1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiNzdhMzNjOTViYjdiZjQ4NDA0MzkzNjM0OTZhZGUwM2FiODVmMDQyMjVhNjFmMTczZDQ0NDFiYzUyYTUzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJkMDQ4YjNiMTJmYTU1NDA5MzY4NWY2ZGUxNzVhMzliNmM0ZGYwNTNhYTZlNWY5N2UwYjMwYjcyN2Y2Yzk4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYyODQ1Y2EzYjJiZWQzZWE4NGQyNGJhZTE0NDIzZTI1NTM2NDEwZWFjNmEzN2UwOWY3NjljMzJmMmRlYTk0ZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/pages.yml#L69-L155",
+          "version": "repo-lines-v1:sha256:2ef76d3525c9357ff6edd3855b8a9f0460f3fa11e6c78f77690c05dc5a607e12:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZmY5ZDQ3Mzk5Y2VjOTQ3ODBkNTIzYzFkYTExNDM1OWM5NGU4NGMyYWEwNjc3OGMzYWQ0NTQ5Njg3NDNhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmE3Y2M2YTQ1NTM0NjdkZDNiZjgzNTEyNGJiY2Y1YjJmZWUwZjcyMjVlZmVkY2MzNDU4MTI3OWYxNDUwZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNjgyZmFhN2I1NDIyY2Y2MjQ0ZTFkMmQ1MzM3MWM1NWIxYTVhNzg1NTg2N2ZhOGRjOTA4ZjdhM2E4Yjg3MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4fa525f1f264b8ca198e02509a1ccd6",
+      "statement": "CI runs HTML lint, unit tests and Playwright end-to-end tests on pushes to main and dev and on pull requests into both, and work reaches main by pull request from dev.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L63",
+          "version": "repo-lines-v1:sha256:594930a4538bbe63b4d0198b5492f9ca4bacbd313638b5c60ff7c5a70e8e7915:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZDQwZTBkM2NlNmY3MjY4MTNmYTM0ODY0NmQxNTFmYTIwNDRiYWE0ZmZmYTNhOWRkNDNlY2ExOWJmNGM5MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://README.md#L136-L143",
+          "version": "repo-lines-v1:sha256:ba69eb462e1cc26fecc13a7c97201b36704ff0e2ad0f04384f1c37ba04560e8a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRlNmViMjJjOTFhZDQyYzQ4Y2UzNjc5NzRmYjdmYjY3ZWNiYjU4ZTQyMGRjYzQ0NmQzZjQyN2Q0M2U5Njg0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNlZDY5MWYwMDBhOWVmYjhjMzY3MDQ0M2Y2MDZiMzJjZDUzZmIwZjE5NjJiMTlkYzdlNzZhNGZjNGJiNmY5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM3MzU0ZTIxMGFkOGZmYzVlMjI3ZmE1YmM5MTk5NzhiZDk5NTA0OTY1YjE3ZDhkOWI1YjYyZDk2OTFkNjUyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTllMmU0ZWYxMzliYzVkOWM0NzZkZDgyMmFjMjM4Y2JjODc3YzAxMjM4MzlkNTdjYmQ0NDVhMzc5OWY4OWQzNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T20:22:03.742Z"
+    "at": "2026-12-19T18:36:07.811Z"
   }
 }

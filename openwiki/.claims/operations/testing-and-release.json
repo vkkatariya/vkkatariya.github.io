@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b01fee2cc541abc16e140da9896433169de77338fdfd5d109225c60704cc635d",
+  "pageVersion": "sha256:8478f4605707ee821a1a7673d3192b5ef1bf30f71c2a84a642364e0e4f3fd07d",
   "claims": [
     {
       "id": "claim_11eaeed835534f1aa2fb5c4ac9f27d38",
@@ -66,7 +66,7 @@
     },
     {
       "id": "claim_bcaed67f5c0e4ccba4d4d55d44e693a5",
-      "statement": "The end-to-end suite is nine spec files (SPA, site opening and redirects, phone and legacy, glass widget, playful widgets, logo look, dead-surface, route-attribute, css-budget) of browser-level scenarios on one Chromium project, with shared set-up in support.js, not a cross-browser matrix.",
+      "statement": "The end-to-end suite is ten spec files (SPA, site opening and redirects, phone and legacy, glass widget, playful widgets, logo look, and the dead-surface, route-attribute, css-budget and font-preload guards) of browser-level scenarios on one Chromium project, with shared set-up in support.js, not a cross-browser matrix.",
       "evidence": [
         {
           "resource": "repo://playwright.config.js#L19-L24",
@@ -120,15 +120,15 @@
     },
     {
       "id": "claim_3886f0f759ab43cfa1115273ac839cdd",
-      "statement": "Vercel is configured for static output from the repository root with clean URLs, redirects for moved pages, response headers and cache headers.",
+      "statement": "Vercel is configured for static output from the repository root with clean URLs, redirects for moved pages, one security header block and per-path cache rules.",
       "evidence": [
         {
-          "resource": "repo://vercel.json#L1-L20",
-          "version": "repo-lines-v1:sha256:58f8ced58c622514822bd54fd6abf80e5ec75cdf762a5d353597a4ea9a04e4d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiN2E5OWYyYmNiNWE3ZTM3OGQxZDU1YjA4ZGUyMTRlYmI5MDAwY2Y3NTIwY2ZkMzdjZmY1ZGJlYTBjYTBhMDUifQ"
+          "resource": "repo://vercel.json#L1-L5",
+          "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZmNWM2ODcxOTk0ZWZiMDRjZGU4MGZlZWI4ZjZjYWQ5YzZiZDgwOGJlMjhlMDczNTc0MWQwNTIzNDE1M2Q3ZCJ9"
         },
         {
-          "resource": "repo://vercel.json#L87-L137",
-          "version": "repo-lines-v1:sha256:0fbb50b4468f769e92414fa57dca664db04771d922f3c463f7de192266d4d0e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://vercel.json#L87-L145",
+          "version": "repo-lines-v1:sha256:373e5cdf5c59fe74bd9945dbd836518dbcae6fe4f104163471eb09ba42d4c3ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -186,25 +186,29 @@
     },
     {
       "id": "claim_833133ad6eb1482bb9d12eb5b6f1d808",
-      "statement": "Three guard specs read the source files and fail on drift: dead-surface (unreferenced assets, CSS names that match nothing, page-scoped rules naming classes their page lacks), route-attribute (data-page follows every route change and no rule matches the active page with :has(#pg-...)) and css-budget (ceilings on !important and blur declarations, no html:root:root, no no-op rules).",
+      "statement": "Four guard specs read the source files and fail on drift: css-budget (at most 7 !important outside reduced-motion blocks, at most 7 blur declarations with the recipe reading --gl-blur, no html:root:root, no no-op rules), dead-surface (unreferenced assets, CSS names matching nothing, page-scoped rules naming classes their page lacks), route-attribute (data-page follows every route change, no :has(#pg-...) and no root :has rules) and font-preload (preloads equal the fonts the first screen loads).",
       "evidence": [
         {
           "resource": "repo://tests/e2e/css-budget.spec.js#L22-L59",
-          "version": "repo-lines-v1:sha256:6bbd4672d29437a278ff90fe51b0477e586d65937094daf9a6a3a9bb969a43fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmIwNjM5YjQ4ZDhlZTJmYjhhYTY4Y2I2Nzg0ODJlZDdkNjg4MjIyYWM3OTE0Mzk3MmE4Mjg3ZTg5ZmFlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:700db456b871f6070015ef3f95531f3a9c8cf75fedc88e21a03abc371c5b5c3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmIwNjM5YjQ4ZDhlZTJmYjhhYTY4Y2I2Nzg0ODJlZDdkNjg4MjIyYWM3OTE0Mzk3MmE4Mjg3ZTg5ZmFlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://tests/e2e/dead-surface.spec.js#L18-L57",
           "version": "repo-lines-v1:sha256:82d46e7a5b236cfa5516229c4185ba811a1771f53d4e7dea8059fb1cbd7e82f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYzU0ZWU4YWE2NDdhNDcwN2IxYTQ4NTI5NDdhYjM0Yjk2Yzc5ZGU2Y2U0MGQyNjA5OWQ5MmQ3YzgyM2YwYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZTg1NTQ4NjNkMmU4NTAzYTg4MDZhZDliMGIwZjkyZmY0Y2FkMWM1ZDJkZjczMWIxMzEzYTQ5OGEzNjliNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://tests/e2e/route-attribute.spec.js#L11-L67",
-          "version": "repo-lines-v1:sha256:f37f88ada4a9aad9e274748516db6091087f39eb6fab80f3096341dcdcc058ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMTU2MjAwNjYxNWMxMmMyZDNmMmQxZDM5NDIyZWZmZDZiNTk4MDdlNDhjODJiN2Q5ZDZjOTY0YTA5ZDBkMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYjFjMTIwMTU3MmQ2ZDI2MGFhYWIzYTc3YjliOWM1MmQ2YTgxNjM3YWY4MDE1ZmQ5MTA2YzE5YWIyYjIwMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhNTcwOGNlOGFjOTA5YTBhZGNjNDYwYTEzMWI1YTMyYTU4ZDhhMWMxOGIzZjcxZDBiM2IxODU3MDlhM2ZlNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMTc1OGVmM2UxZmM4MjFmMmRiMDU2MzczMzI4YzgzOGM5ZDdlZTBkM2FiY2IyYTljMDM5ZGMwZjFmMjYwMGEifQ"
+          "resource": "repo://tests/e2e/font-preload.spec.js#L18-L33",
+          "version": "repo-lines-v1:sha256:a15acec5898d93f39676dab51c4c99c7259b066532c3e688357e9b650d45bcb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MzBmZjY3NWMwMjYwMTQ0ZThhOGQzZjg3MDE1OWFiMWMwZDIwZTcwMTRjYzE4NThkZGE2ZWYwNTJjNGU5MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0OGEyMGE3NzE2N2RjMWJiZDNmYzMwNGJiMDY5N2QyYzdjZjM4N2Q5MmNlODczODMxMmMxOTAzNjZkNDFkZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZWVhYWI0M2Q0ZmI5MTZhMWIzMzFiNWQ3YjcyYjM4NGFiOTkzYzJkZTIyNDBlNDM3YTUyNmVkYjc5ZWUzZjQifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/route-attribute.spec.js#L11-L95",
+          "version": "repo-lines-v1:sha256:2e533856c3dbcd521014589b7abc54726769a3951884af4e015db2cdab2917b6:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMTU2MjAwNjYxNWMxMmMyZDNmMmQxZDM5NDIyZWZmZDZiNTk4MDdlNDhjODJiN2Q5ZDZjOTY0YTA5ZDBkMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhNTcwOGNlOGFjOTA5YTBhZGNjNDYwYTEzMWI1YTMyYTU4ZDhhMWMxOGIzZjcxZDBiM2IxODU3MDlhM2ZlNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T20:22:03.742Z"
+    "at": "2026-12-19T18:36:07.811Z"
   }
 }

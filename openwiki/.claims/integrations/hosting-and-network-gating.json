@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:68a1cba493113e041a7d32c11a51e11641a7cc882c6119168b24c78fcb8654f9",
+  "pageVersion": "sha256:4fc7cbe3e70a00ee9a330485426aaf4fdf462c66f59ce9c34d0203d3eebe49ae",
   "claims": [
     {
       "id": "claim_43eac04f80ec4ade802f21380a3f1ecf",
-      "statement": "vercel.json declares a static deployment (no framework, repository-root output, clean URLs), three permanent and 13 non-permanent redirects for moved pages, one security header block for every path and per-path cache headers, and contains no authentication, deployment-protection or private-route rule.",
+      "statement": "vercel.json declares a static deployment (no framework, repository-root output, clean URLs), three permanent and 13 non-permanent redirects for moved pages, one security header block for every path and three per-path cache rules, and contains no authentication, deployment-protection or private-route rule.",
       "evidence": [
         {
-          "resource": "repo://vercel.json#L1-L20",
-          "version": "repo-lines-v1:sha256:58f8ced58c622514822bd54fd6abf80e5ec75cdf762a5d353597a4ea9a04e4d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiN2E5OWYyYmNiNWE3ZTM3OGQxZDU1YjA4ZGUyMTRlYmI5MDAwY2Y3NTIwY2ZkMzdjZmY1ZGJlYTBjYTBhMDUifQ"
+          "resource": "repo://vercel.json#L1-L5",
+          "version": "repo-lines-v1:sha256:0603b8c2b846054caa29280113035198e25b08d7d49f3194466eeb75749f446a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzYzlkNTI2MmY4YTg4NzAwMjU1NGUyMWQ0MmU1ZmIyYjc5YzQ5ODA4MDM2NzllMGVjZjc5MmY0YmUwMDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZmNWM2ODcxOTk0ZWZiMDRjZGU4MGZlZWI4ZjZjYWQ5YzZiZDgwOGJlMjhlMDczNTc0MWQwNTIzNDE1M2Q3ZCJ9"
         },
         {
-          "resource": "repo://vercel.json#L87-L137",
-          "version": "repo-lines-v1:sha256:0fbb50b4468f769e92414fa57dca664db04771d922f3c463f7de192266d4d0e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://vercel.json#L87-L145",
+          "version": "repo-lines-v1:sha256:373e5cdf5c59fe74bd9945dbd836518dbcae6fe4f104163471eb09ba42d4c3ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -80,15 +80,15 @@
     },
     {
       "id": "claim_9467d6c5343e419dba1ad599922f8730",
-      "statement": "The CSP restricts scripts, connections and framing to the site itself (with inline scripts allowed because the app is one file) and allows no third-party style or font hosts because the fonts are self-hosted; these headers apply on Vercel only because GitHub Pages cannot set response headers.",
+      "statement": "The CSP restricts scripts, connections and framing to the site itself (with inline scripts allowed because the app is one file) and allows no third-party style or font hosts because the fonts are self-hosted; the same header block also sets HSTS (one year, includeSubDomains) and a same-origin Cross-Origin-Opener-Policy, and these headers apply on Vercel only because GitHub Pages cannot set response headers.",
       "evidence": [
         {
           "resource": "repo://tests/e2e/index.spec.js#L85-L90",
           "version": "repo-lines-v1:sha256:49e14eccbc5148b7e8920ccd8f0b439b801cea8b240bddb52b8c2bbd7d288fc3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEwZmNhOTM4YWE5MjdkMDc0OTNiMzQ0N2IwMzdjZjM2ZThhZWQ2MzFlMjM2YzM4MTUwNWI2NzQyNTQ2MWRkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBiZDhlYmQ0YzZjNDVlYTBjMmM4NDZmN2I2ODUxMGIzMDkyZWIwMjA3NDkzYzBjYmU1M2M2NjViYjAzOTY0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmFhYzI1YzRiNGFiZDkyNmEwMTI0ZDNjNGYyN2I2OTVjYTJhNzNlMWQ0OWZjMzdlMDViMzg5ZjcyZWY4YjQ0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2E2MWRhODhlMWRlYTUyMzk5NzcyNjc2ZDFmY2Y1NGU0YzI4MjkwZWI5MzU3OTI5NTYzNDFiNzc3NTIzNWZlMCJ9"
         },
         {
-          "resource": "repo://vercel.json#L87-L137",
-          "version": "repo-lines-v1:sha256:0fbb50b4468f769e92414fa57dca664db04771d922f3c463f7de192266d4d0e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWIzODlkZjVmYTU0ZDhlNzBiNzdiZWVmODJmYWQxOTRhOTdmYjcyYjcyNjhiYTY0ZGYyNjI3ZThlNjcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDg1NjFiYjVlNGU2ZDcyZGM1YTI4NzEzN2M1MTUwMWU5ZTJhNGI2ODQ4MDYyMjY2OGNkYmMyZjM2NTU1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://vercel.json#L88-L118",
+          "version": "repo-lines-v1:sha256:48e0c6c7d81cc21b47879a05dc3b08966757fd16bfa6275d6a5bc87fefd7e389:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYmMyOGMyYjc4Njg3N2YyM2YyNzIyOTFiOGIwNDZiMTFjMTIyNjY4ZjE4M2YxZjcwYmZiMWU0MmUzMjdmYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ODZhMWYxNWVlNmZjYmIyOWY4N2Q2YTRiYjg4Y2VhNjc0ZTNkY2UwZmNiODJiNWVmMDZhNjVjYmViNTZjMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MWY3OTljNGFiZTFjMmM0ZWVlNjU4ZDlmOTk4OWQzZWZmNmI5MzU2ZmVhMjA4MmE1ZmM0OWU2ZDIxYTg1M2MifQ"
         }
       ]
     },
@@ -109,10 +109,20 @@
           "version": "repo-lines-v1:sha256:2ef76d3525c9357ff6edd3855b8a9f0460f3fa11e6c78f77690c05dc5a607e12:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZmY5ZDQ3Mzk5Y2VjOTQ3ODBkNTIzYzFkYTExNDM1OWM5NGU4NGMyYWEwNjc3OGMzYWQ0NTQ5Njg3NDNhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmE3Y2M2YTQ1NTM0NjdkZDNiZjgzNTEyNGJiY2Y1YjJmZWUwZjcyMjVlZmVkY2MzNDU4MTI3OWYxNDUwZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNjgyZmFhN2I1NDIyY2Y2MjQ0ZTFkMmQ1MzM3MWM1NWIxYTVhNzg1NTg2N2ZhOGRjOTA4ZjdhM2E4Yjg3MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e63d9e83171d40f09a8fd26d603b9260",
+      "statement": "Cache lifetimes differ by path: the HTML at / is cached for 60 seconds with an hour of stale-while-revalidate, other assets for one day plus a week of stale-while-revalidate, and the self-hosted font files for a year as immutable.",
+      "evidence": [
+        {
+          "resource": "repo://vercel.json#L119-L145",
+          "version": "repo-lines-v1:sha256:2b04a42584bdc87e0590621d518d17ab81c6e3794ed0f110e67b8e336324a08e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MGNiOTAzOWVlNzc5OWMyNmYyNGRiNzAzM2RmNDA4OTlkMTlkY2FlNmZlZTNjMjRlZWU1ZTAxOTFhMjhlOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5Y2Q0MzA5NmM4NGI5YjRjMjQ0ZjQ2ZTJkNjk4N2RiMjA5MWE2YzlhOTA1MDhlOWQ2YjRkZDRjM2MzY2MyNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T20:22:03.742Z"
+    "at": "2026-12-19T18:36:07.811Z"
   }
 }

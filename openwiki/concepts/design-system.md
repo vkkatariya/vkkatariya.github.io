@@ -1,64 +1,94 @@
 ---
-type: "Reference"
-title: "Visual design system"
-openwiki_generated: true
+type: concept
+title: Visual design system
+description: Tokens and theme switching, the self-hosted fonts and which are preloaded when, the one glass recipe and its zoned layers, per-page accents, the SVG symbol sprite, and the guard specs that stop the cascade from growing back.
+tags: [design-system, css, glass, fonts, tokens, theme, accessibility]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T20:22:03.742Z
+    at: 2026-12-19T18:36:07.811Z
 sources:
-  - id: openwiki-source-44cb37dc060120cc46fb9c8e
-    resource: repo://assets/fonts/fonts.css
+  - id: openwiki-source-5900f6e68604bb5f8a517b1d
+    resource: repo://assets/fonts/README.md
   - id: openwiki-source-f8d10828394c4129061d5b0e
     resource: repo://index.html
-  - id: openwiki-source-eac8842841e0eba9e400dd52
-    resource: repo://prototypes/resume/resume-dark.html
   - id: openwiki-source-18b3e09543d9aec927479a89
     resource: repo://prototypes/resume/resume.html
   - id: openwiki-source-83673859e540101063acd6eb
     resource: repo://tests/e2e/css-budget.spec.js
   - id: openwiki-source-b46bc7405033cc37d3dcb36b
     resource: repo://tests/e2e/dead-surface.spec.js
-generated: { by: "claude-code", at: "2026-12-07T20:22:03.742Z" }
+  - id: openwiki-source-9fd312964d7d2d4a59e013f8
+    resource: repo://tests/e2e/font-preload.spec.js
+  - id: openwiki-source-1c66b3dccb91e0fcb36bf8a2
+    resource: repo://tests/e2e/logo-subtle.spec.js
+generated: { by: "claude-code", at: "2026-12-19T18:36:07.811Z" }
 ---
-
 
 # Visual design system
 
-The site has a consistent look, but it is implemented as page-local CSS rather than one shared stylesheet. The app ([`index.html`](../../index.html)) holds its tokens and rules in embedded `<style>` blocks (the main sheet, the inlined font faces and a second sheet for the logo look), and the two resume pages declare their own palette; only the `@font-face` rules are shared, through `assets/fonts/fonts.css`. Changing a token in the app does not change the resume pages, so consistency is a convention, not a build-time guarantee. [index.html](../../index.html#L182-L205) [Resume](../../prototypes/resume/resume.html#L22-L27)
+**Mental model:** tokens decide colour, one glass recipe decides every outer surface, and the active page picks the accent. Dark is the default; `html.light` swaps the token values. A set of guard specs ratchets the stylesheet so a rule that "just needs `!important`" fails the build instead of piling up. [index.html](../../index.html#L205-L238)
 
-## Layers, by purpose
+```mermaid
+flowchart TB
+    T["tokens: --bg --w --acc hues - :root dark, html.light overrides"] --> G["glass recipe - --gl-fill --gl-blur --gl-line --gl-drop"]
+    DP["data-page on html"] --> A["page accent --pc / --gl-a"]
+    A --> BG["#gl-bg: 4 soft shapes behind everything"]
+    G --> S["outer surfaces: pills, cards, widgets"]
+    G --> P["pop-ups: ~82% solid + blur"]
+    S --> N["nested items: tint only, no second blur"]
+    V["visitor: data-gl / data-gls / data-glb"] --> G
+    V --> BG
+```
 
-| Layer | Used for | Technique |
+## Tokens
+
+| Token | Dark | Light | Role |
+|---|---|---|---|
+| `--bg` / `--bg2` | `#1B1C1D` / `#222425` | `#ECECEC` / `#FFFFFF` | page and raised surface |
+| `--w`, `--w60`, `--w12` | `#F4F4F5`, `#A4A7AB`, 12% white | `#0D0D0F`, `#54575B`, 12% ink | text and hairlines (named for "white", inverted in light) |
+| `--acc` | `#2FD9BE` | `#007860` | default accent |
+| hues (`--blue`…`--sand`, semantic green, amber, red) | bright | darker values | icons, chips, bars |
+
+Light mode is the `light` class on `<html>`, set before first paint from the saved choice; Appearance is its only writer. The old `data-theme` blocks are gone. [index.html](../../index.html#L205-L238) [Core modules](../architecture/core-modules.md)
+
+## Page accents
+
+Each page is graphite plus **one** accent: `--c-home` (sand, overridden to steel blue by the logo look), `--c-projects` (lime), `--c-about` (orange), `--c-roadmap` (grey). A page remaps every hue token to its own `--pc`, so a component written with `--blue` or `--orange` takes the page's colour automatically. The glow behind the page and the search dialog read `--gl-a`, which `data-page` on the root selects. [index.html](../../index.html#L3156-L3164) [index.html](../../index.html#L3189-L3190) [index.html](../../index.html#L3217-L3220) [index.html](../../index.html#L3334-L3335)
+
+## Fonts
+
+Seven self-hosted latin `woff2` files (133 KB in total) and no third-party request; the CSP allows `font-src 'self'` only. `index.html` inlines the `@font-face` rules; the resume pages link the same rules from `assets/fonts/fonts.css` and otherwise carry their own tokens, so a token change in the app does not reach them.
+
+| Role | Family | Notes |
 |---|---|---|
-| Light glassmorphism | the navbar pill and every outer card | one recipe at the end of the stylesheet: translucent fill, `backdrop-filter: blur() saturate(1.2)`, an inset hairline and a soft drop shadow, with a glow behind from `#gl-bg` |
-| The logo look | Home | steel blue and champagne taken from the V/K logo, in a second stylesheet (`lg-css`) |
-| NeoPOP | calls to action, project cards | an offset 3D shadow in plain CSS (`--np-off`) |
-| NothingOS | labels and data widgets | mono labels, dot markers, uppercase tracking |
+| display | Syne 800 | name and page titles; preloaded only above 560 px |
+| sans | Space Grotesk | nav, headings |
+| read | Outfit | body text |
+| mono | JetBrains Mono | labels, topbar metadata |
+| data | DM Mono 400/500 | numbers and data |
+| initials | Cormorant Garamond 700 italic | only the `V` and `K`; preloaded only above 560 px |
 
-## Tokens and themes
+Every family except Cormorant has a size-matched `* Fallback` face (local Arial or Courier New with `size-adjust` and ascent/descent overrides) placed right after it in each stack, so the swap moves nothing. The head preloads exactly the files the first screen draws with; a spec fails if a used font is not preloaded, or a preloaded one is not used, on a phone and on a desktop. [index.html](../../index.html#L179-L198) [Fonts README](../../assets/fonts/README.md#L5-L15) [font-preload spec](../../tests/e2e/font-preload.spec.js#L7-L33) [resume page](../../prototypes/resume/resume.html#L23-L30)
 
-The app defines the full palette on `:root`: layered backgrounds (`--bg` to `--bg4`), text levels (`--w` to `--w30`), translucent whites, an accent, nine hue colours (blue, teal, cyan, indigo, purple, pink, orange, lime, sand), status colours, shadow and scrim, and glass-surface values. Dark is the default. The light palette applies through the `light` class on `<html>` (what the toggle and the tests use) or `data-theme="light"`; the OS-driven light block only applies under the opt-in `data-theme="auto"`, so visitors whose OS prefers light still get dark unless they choose otherwise. Appearance writes the class and the `theme-color` metas before first paint; see [Core modules](../architecture/core-modules.md). Hue utility classes (`.hue-blue`, ...) map onto a component-level `--h` custom property so components consume palette hues consistently. [index.html](../../index.html#L200-L262) [index.html](../../index.html#L82-L147)
+## One glass recipe
 
-## One accent per page
+Fill, blur and shadow for every outer surface (topbar pills, cards on all pages, widgets) are set **once**, in the GLASSMORPHISM block near the end of the stylesheet; earlier rules keep only border, radius and bars. It is light glass on purpose: blur 10 px (8 px on phones), saturate 1.2, an inset hairline and a soft drop; no refraction.
 
-Pages are graphite plus one accent: `--c-home`, `--c-projects` (lime), `--c-about` (orange) and `--c-roadmap` (a sand grey, with a darker light-theme value). Each page element points every hue token (`--blue`, `--teal`, ... `--acc`, `--h`) at its own `--pc`, so existing `.hue-*` classes collapse to the page colour, and each theme has a darker variant so text keeps contrast. Home's accent starts as sand but the logo look overrides `--c-home` with steel blue (`#B4CBE3` dark, `#2F5272` light) and adds `--lg-steel` and `--lg-warm`. [index.html](../../index.html#L3279-L3320) [index.html](../../index.html#L3457-L3458)
+- **Visitor control:** `data-gl` (on/off), `data-gls` (light, medium, strong: blur 10, 18, 28 px) and `data-glb` (what shows behind: soft glow, shapes, plain) on `<html>`, set by Appearance from the glass widget on Home.
+- **Fallbacks come last** so no saved choice can override them: glass off, `prefers-reduced-transparency`, or no `backdrop-filter` support all fall back to a solid `--bg2` surface.
+- **Zones:** pop-ups (search panel, modal) are about 82% solid with blur because text sits on them; nested items (tags, chips, sub-cards) get a tint only, never a second blur.
+- **`#gl-bg`** is a fixed layer of four soft shapes directly under `<body>`, never inside a `.page` (a `transform` ancestor would break fixed positioning). In light mode Home draws no corner wash and only faint tilted pills, so its tiles sit on the same neutral page as the other pages; flip-board keys are quiet white tiles, and a selected control takes the page accent as a 16% tint. [index.html](../../index.html#L3209-L3248) [index.html](../../index.html#L3274-L3298) [index.html](../../index.html#L3339-L3339) [index.html](../../index.html#L3382-L3399) [glass widget spec](../../tests/e2e/glass-widget.spec.js#L22-L90) [logo-subtle spec](../../tests/e2e/logo-subtle.spec.js)
 
-Page-keyed styling reads one attribute: Navigation writes `data-page` on `<html>` and rules such as `html:root[data-page="projects"]{--gl-a:...}` set the glow accent `--gl-a`, which beats the default by specificity rather than by source order. The search overlay sits outside every page, so it recolours itself from `--gl-a` and per-result `data-pg` rules, and the sound button and Home topbar pill borders also key off `data-page`. [index.html](../../index.html#L3331-L3339) [index.html](../../index.html#L3369-L3380) [index.html](../../index.html#L7711-L7713)
+## Icons
 
-## The glass recipe and its controls
+Icons are `<symbol>` entries (115 of them) in one hidden SVG sprite, drawn with `currentColor` and referenced as `<svg class="i"><use href="#…"/></svg>`, so they follow the text colour in both themes and every page hue. No icon font, no CDN, no hard-coded white `rgba()`. [index.html](../../index.html#L3497-L3497)
 
-Fill, blur and shadow for outer surfaces are set only in the GLASSMORPHISM block: `--gl-fill`, `--gl-blur` (10px, 8px at 560px and below), `--gl-line`, `--gl-hi` and `--gl-drop`, with light-theme values. Nested items get a tint only, never a second blur. The backdrop is a fixed `#gl-bg` layer of four soft shapes coloured by `--gl-a`; it is a direct child of `<body>`, never inside a page, because fixed elements inside transformed pages break. A budget test pins how many `!important` and blur declarations the stylesheet may carry, and a guard test fails on CSS names that match nothing. [index.html](../../index.html#L3328-L3366) [CSS budget spec](../../tests/e2e/css-budget.spec.js) [Dead-surface spec](../../tests/e2e/dead-surface.spec.js)
+## Guards that keep it small
 
-Visitors can change the look through root attributes written by Appearance: `data-gl` on or off, `data-gls` strength (light, medium, strong: more fill and blur) and `data-glb` backdrop (glow, shapes, plain), driven by the "try the glass" widget. Glass falls back to a solid `--bg2` surface when switched off, when `prefers-reduced-transparency` is set, or when the browser has no `backdrop-filter`; the control then shows itself as unavailable. [index.html](../../index.html#L3393-L3417) [index.html](../../index.html#L7970-L7975)
+| Spec | What it ratchets (current limit) |
+|---|---|
+| `css-budget` | `!important` outside reduced-motion blocks ≤ 7; blur declarations ≤ 7 and the recipe reads `--gl-blur`; no `html:root:root` specificity patch; no no-op rules; a comment that names an `!important` is followed by one |
+| `dead-surface` | every class and id a selector names exists in the markup or script; a page-scoped rule names only classes that page has; every tracked file in `assets/` is referenced |
+| `font-preload` | preloads equal the fonts the first screen uses, per viewport |
 
-## Typography
-
-The fonts are self-hosted: latin-subset `woff2` files in `assets/fonts/` (133KB in 7 files), declared with `font-display: swap` in `assets/fonts/fonts.css` and inlined into `index.html`, so no third-party font host is involved and the CSP allows `font-src 'self'` only. Syne (weight 800) is for large display titles (`--display`), Space Grotesk for navigation and headings (`--sans`), Outfit for body text (`--read`), JetBrains Mono for labels (`--mono`), DM Mono for numbers (`--data`), and Cormorant Garamond italic, cut to capitals, for the `V` and `K` initials only. Every family except Cormorant also has a size-matched `* Fallback` face (a local Arial or Courier New with `size-adjust` and ascent/descent overrides) placed right after it in every font stack, so the layout barely shifts while a web font loads; four faces needed for first paint are preloaded. Tests guard the payload, orphaned font files and missing fallbacks. [fonts.css](../../assets/fonts/fonts.css#L1-L14) [index.html](../../index.html#L182-L216) [Fonts README](../../assets/fonts/README.md#L5-L14)
-
-## Resume pages
-
-`prototypes/resume/` holds two standalone A4 pages, `resume.html` (light) and `resume-dark.html`, each with its own palette and print rules (`@page { size: A4; margin: 0 }` and a print block); they load the shared `assets/fonts/fonts.css` but do not consume the portfolio tokens. The older resume versions were removed; `vercel.json` redirects their URLs. [Resume](../../prototypes/resume/resume.html#L22-L40) [Dark resume](../../prototypes/resume/resume-dark.html#L21-L40) [vercel.json](../../vercel.json#L20-L45)
-
-## Changing the design
-
-Adjust the existing custom properties rather than hard-coding colours, and change each file that needs it. Pair foreground, surface and accent changes across both themes. Before editing a CSS property, grep for duplicate selectors at the same specificity, since the later rule wins, and do not add `!important` or a blur declaration without checking the budget spec. A rule scoped to a page must name classes that page has. See [Editing the portfolio](../workflows/editing-the-portfolio.md) and [Application and runtime](../architecture/application-and-runtime.md).
+Limits only go down. If a change needs a new `!important`, the fix is to reorder or scope the rule. See [Editing the portfolio](../workflows/editing-the-portfolio.md) and [Performance model](../operations/performance-model.md). [css-budget spec](../../tests/e2e/css-budget.spec.js#L22-L59) [dead-surface spec](../../tests/e2e/dead-surface.spec.js#L19-L57)
