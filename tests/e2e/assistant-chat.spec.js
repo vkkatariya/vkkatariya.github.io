@@ -102,6 +102,37 @@ test.describe('assistant chat window', () => {
     expect(errors).toEqual([]);
   });
 
+  test('answers vary husky reactions and never repeat the same gesture back-to-back', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__reacts = [];
+      const cv = document.createElement('canvas');
+      let fit = 'none';
+      window.createHusky = () => ({
+        canvas: cv,
+        mount(el) { el.append(cv); },
+        look() {}, think() {}, talk() {}, wave() {}, pop() {},
+        outfit(id) { if (id) fit = id; return fit; },
+        react(g) { window.__reacts.push(g); },
+      });
+    });
+    await open(page);
+    await expect.poll(() => page.evaluate(() => !!window.vkHusky)).toBe(true);
+    const dlg = await openChat(page);
+    const topics = dlg.locator('.asw-tops .as-chip');
+    for (let i = 0; i < 4; i++) {
+      await topics.nth(i).click();
+      await expect.poll(() => page.evaluate(() => window.__reacts.length), { timeout: 3000 }).toBe(i + 1);
+    }
+    // ask the same topic twice in a row: still varies and never repeats back-to-back
+    await topics.first().click();
+    await expect.poll(() => page.evaluate(() => window.__reacts.length), { timeout: 3000 }).toBe(5);
+    await topics.first().click();
+    await expect.poll(() => page.evaluate(() => window.__reacts.length), { timeout: 3000 }).toBe(6);
+    const reacts = await page.evaluate(() => window.__reacts.slice());
+    expect(new Set(reacts).size).toBeGreaterThanOrEqual(3);
+    for (let i = 1; i < reacts.length; i++) expect(reacts[i]).not.toBe(reacts[i - 1]);
+  });
+
   test('every outfit thumbnail loads', async ({ page }) => {
     for (const n of ['none', 'captain', 'dev', 'hermes', 'engineer']) {
       const r = await page.request.get(`/assets/husky/outfit-${n}.webp`);

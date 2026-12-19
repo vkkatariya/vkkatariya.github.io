@@ -8568,19 +8568,21 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 /* ---- scripted brain: swap brain.ask for a real AI call later ---- */
 var GH={t:'GitHub',h:'https://github.com/vkkatariya'},MAIL={t:'Email Vishal',h:'mailto:vishalkatariya404@gmail.com'},ALL={t:'Open projects',p:'projects'},AB={t:'Open about',p:'about'};
 var K=[
-[/financ|buddy|money/i,'Finance Buddy is a personal finance tracker built from 993 real transactions across 44 months: spending analysis, category breakdown, waste audit, savings scenarios and live search.',[{t:'Repo',h:'https://github.com/vkkatariya/finance-buddy'},ALL]],
-[/project|built|build|work on|made/i,'Eight projects shipped. Some of them: Finance Buddy, Homelab Dashboard, TypeShift, orlon-bot and a Hermes One OAuth fork.',[ALL,GH]],
-[/home ?lab|server|proxmox|infra|cluster/i,'Vishal runs a 2-node Proxmox cluster with 6+ services on it.',[{t:'Dashboard repo',h:'https://github.com/vkkatariya/homelab-dashboard'},ALL]],
-[/skill|stack|tech|language|do you know/i,'He works across the full stack: fine-tuning language models, REST and WebSocket backends, interface design and self-hosted infrastructure.',[AB]],
-[/intern|hire|hiring|available|job|role|open to/i,'He is open to internships in Germany across ML engineering, full-stack development and infrastructure.',[MAIL,AB]],
-[/stud|school|university|h_?da|degree|where/i,'Vishal is a CS student at Hochschule Darmstadt and is based in Darmstadt.',[AB]],
-[/contact|mail|reach|github|say hi|talk/i,'You can reach him by email, or find him on GitHub as vkkatariya.',[MAIL,GH]],
-[/who are you|are you (an? )?(ai|bot|real|human)|your name/i,'I am a small scripted helper, not a real AI yet. I only repeat what is on this site.',[]],
-[/time|clock|date/i,function(){return 'It is '+now()+' where you are.'},[]],
-[/^\s*(hi|hey|hello|hallo|yo)\b/i,'Hello! Ask me about projects, the homelab, skills, internships or how to get in touch.',[]]];
-var brain={ask:function(q){for(var i=0;i<K.length;i++)if(K[i][0].test(q))return Promise.resolve({text:typeof K[i][1]=='function'?K[i][1]():K[i][1],links:K[i][2]});
+[/financ|buddy|money/i,'Finance Buddy is a personal finance tracker built from 993 real transactions across 44 months: spending analysis, category breakdown, waste audit, savings scenarios and live search.',[{t:'Repo',h:'https://github.com/vkkatariya/finance-buddy'},ALL],['clap','cheer','wink','hop']],
+[/project|built|build|work on|made/i,'Eight projects shipped. Some of them: Finance Buddy, Homelab Dashboard, TypeShift, orlon-bot and a Hermes One OAuth fork.',[ALL,GH],['cheer','clap','hop','wiggle']],
+[/home ?lab|server|proxmox|infra|cluster/i,'Vishal runs a 2-node Proxmox cluster with 6+ services on it.',[{t:'Dashboard repo',h:'https://github.com/vkkatariya/homelab-dashboard'},ALL],['nod','wink','tilt','clap']],
+[/skill|stack|tech|language|do you know/i,'He works across the full stack: fine-tuning language models, REST and WebSocket backends, interface design and self-hosted infrastructure.',[AB],['clap','nod','wiggle','hop']],
+[/intern|hire|hiring|available|job|role|open to/i,'He is open to internships in Germany across ML engineering, full-stack development and infrastructure.',[MAIL,AB],['wave','cheer','hop','wink']],
+[/stud|school|university|h_?da|degree|where/i,'Vishal is a CS student at Hochschule Darmstadt and is based in Darmstadt.',[AB],['nod','tilt','wink','hop']],
+[/contact|mail|reach|github|say hi|talk/i,'You can reach him by email, or find him on GitHub as vkkatariya.',[MAIL,GH],['love','wave','wink','wiggle']],
+[/who are you|are you (an? )?(ai|bot|real|human)|your name/i,'I am a small scripted helper, not a real AI yet. I only repeat what is on this site.',[],['wink','tilt','wiggle','turn']],
+[/time|clock|date/i,function(){return 'It is '+now()+' where you are.'},[],['tilt','nod','sniff','wink']],
+[/^\s*(hi|hey|hello|hallo|yo)\b/i,'Hello! Ask me about projects, the homelab, skills, internships or how to get in touch.',[],['wave','wiggle','hop','love']]];
+var lastG='',REPLIES=['cheer','clap','nod','wink','hop','wiggle','love','wave'],OOPS=['oops','tilt','sniff','shake'],FITG=['turn','cheer','wiggle','hop','clap','wink'];
+function pick(list){var pool=list.length>1?list.filter(function(g){return g!==lastG}):list;lastG=pool[Math.floor(Math.random()*pool.length)];return lastG}
+var brain={ask:function(q){for(var i=0;i<K.length;i++)if(K[i][0].test(q))return Promise.resolve({text:typeof K[i][1]=='function'?K[i][1]():K[i][1],links:K[i][2],mood:K[i][3]});
 var m=q.match(/\bi(?:'m| am) ([^.?!]{2,40})/i);
-return Promise.resolve({text:(m?'How long have you been '+m[1]+'? ':'I do not have a script for that yet. ')+'I can tell you about projects, the homelab, skills, internships or contact.',links:[]})}};
+return Promise.resolve({text:(m?'How long have you been '+m[1]+'? ':'I do not have a script for that yet. ')+'I can tell you about projects, the homelab, skills, internships or contact.',links:[],mood:m?['tilt','nod','wink','sniff']:OOPS})}};
 function now(){return document.getElementById('ch').textContent+':'+document.getElementById('cm').textContent}
 /* ---- tile ---- */
 var SAY=['Hello! Ask me about Vishal.','8 projects shipped, including Finance Buddy.','A 2-node Proxmox cluster with 6+ services.','Open to internships in Germany.','Open the chat for his email and GitHub.'];
@@ -8591,8 +8593,8 @@ function type(node,s){if(reduce){node.textContent=s;return}var i=0;node.textCont
 function chips(labels,fn){var w=el('div','as-chips');labels.forEach(function(l,i){var b=el('button','as-chip',l);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){[].forEach.call(w.children,function(x){x.setAttribute('aria-pressed',x===b)});fn(i)};w.append(b)});return w}
 var hk=el('div','hk'),bub=el('div','a-bub'),btx=el('span','','Hello! Ask me about Vishal.'),stage=el('div','hk-stage');bub.setAttribute('aria-live','polite');bub.append(btx);
 function say(s,ms){hush();type(btx,s);if(husky)husky.talk(ms||s.length*28)}
-var CHIPG=['cheer','nod','wave','love'];
-hk.append(bub,stage,chips(['projects','homelab','intern','contact'],function(i){SFX('chip');say(SAY[i+1]);if(husky)husky.react(CHIPG[i])}));
+var CHIPG=[['cheer','clap','hop'],['nod','wink','tilt'],['wave','hop','cheer'],['love','wiggle','wink']];
+hk.append(bub,stage,chips(['projects','homelab','intern','contact'],function(i){SFX('chip');say(SAY[i+1]);if(husky)husky.react(pick(CHIPG[i]))}));
 body.append(hk);
 function hello(){SFX('bark');if(husky)husky.wave(2400);say(SAY[0],1800)}
 /* ---- big window (same shell as the search window) ---- */
@@ -8605,10 +8607,10 @@ var FITS=[['none','Default'],['captain','Cowboy'],['dev','Developer'],['hermes',
 function thumb(id){return 'assets/husky/outfit-'+id+'.webp'}
 FITS.forEach(function(f){var b=el('button','asw-o'),i=el('img');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',f[1]);b.dataset.fit=f[0];i.alt='';i.width=i.height=56;i.decoding='async';i.src=thumb(f[0]);b.append(i);b.onclick=function(){wear(f[0],true)};fitBox.append(b)});
 fitBox.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();var bs=[].slice.call(fitBox.children),n=bs[(bs.indexOf(document.activeElement)+d+bs.length)%bs.length];wear(n.dataset.fit,true);n.focus()});
-function wear(id,user){var got=husky?husky.outfit(id):'none';[].forEach.call(fitBox.children,function(b){var on=b.dataset.fit===got;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});av.src=thumb(got);if(user){SFX('chip');if(husky)husky.react('cheer');try{localStorage.setItem('vk-outfit',got)}catch(e){}}}
+function wear(id,user){var got=husky?husky.outfit(id):'none';[].forEach.call(fitBox.children,function(b){var on=b.dataset.fit===got;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});av.src=thumb(got);if(user){SFX('chip');if(husky)husky.react(pick(FITG));try{localStorage.setItem('vk-outfit',got)}catch(e){}}}
 wear('none');
 function add(me,text,links){var hl=links&&links.length,m=el('div','msg'+(me?' me':'')+(hl?' hl':''),hl?undefined:text);if(hl){m.append(el('span','tx',text));var w=el('div','lk');links.forEach(function(l){var a=el(l.h?'a':'button','',l.t);if(l.h){a.href=l.h;if(l.h.indexOf('http')===0){a.target='_blank';a.rel='noopener'}}else{a.type='button';a.onclick=function(){close();window.VKNav.navigate(l.p,{syncHash:true})}}w.append(a)});m.append(w)}log.append(m);log.scrollTop=log.scrollHeight}
-function send(q){q=q.trim();if(!q)return;SFX('send');add(true,q);if(husky){husky.look(0,.8);husky.think()}brain.ask(q).then(function(r){setTimeout(function(){add(false,r.text,r.links);SFX('reply');if(husky){husky.look(0,0);husky.talk(Math.min(3200,r.text.length*22));husky.react(/^I do not have a script/.test(r.text)?'oops':r.links.length?'cheer':'nod')}},reduce?0:420)})}
+function send(q){q=q.trim();if(!q)return;SFX('send');add(true,q);if(husky){husky.look(0,.8);husky.think()}brain.ask(q).then(function(r){setTimeout(function(){add(false,r.text,r.links);SFX('reply');if(husky){husky.look(0,0);husky.talk(Math.min(3200,r.text.length*22));husky.react(pick(r.mood&&r.mood.length?r.mood:/^I do not have a script/.test(r.text)?OOPS:REPLIES))}},reduce?0:420)})}
 var Q=['What has he built?','Tell me about the homelab','Open to internships?','How do I contact him?'];
 ov.querySelector('.slot').replaceWith(chips(Q,function(i){send(Q[i])}));
 ov.querySelector('form').onsubmit=function(e){e.preventDefault();send(inp.value);inp.value=''};

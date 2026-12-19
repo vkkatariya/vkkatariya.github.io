@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · variable non-repeating husky reactions on replies, chips, and outfits
+
+**Mode:** Builder
+**Did:**
+- Replaced the hardcoded `cheer` / `nod` / `oops` reaction ternary in `index.html` (`#as-js`) with a `pick(list)` helper that avoids repeating the immediately previous gesture, topic-matched reaction pools on every `K` entry (covering `cheer`, `clap`, `nod`, `wink`, `hop`, `wiggle`, `love`, `wave`, `tilt`, `turn`, `oops`, `sniff`, `shake`) plus general reply/unknown fallbacks, multi-gesture pools on the 4 Home tile chips, and varied outfit-switch reactions (`turn`, `cheer`, `wiggle`, `hop`, `clap`, `wink`).
+- Added a fast Playwright test in `tests/e2e/assistant-chat.spec.js` verifying that consecutive answers produce varied reactions and never repeat the same gesture back-to-back.
+- Verified `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `css-budget.spec.js` + `dead-surface.spec.js` (8/8), and `assistant-chat.spec.js` non-WebGL + variable reaction tests.
+
+**State:** Committed and pushed to `origin/feat/husky-assistant` along with the Developer headphones fix (`bdbc5da`); no PR opened.
+**Decided:** Kept `brain.ask(q)` backwards-compatible (optional `mood` array with fallback to `REPLIES` / `OOPS`) so a future real AI backend works without needing to supply gesture names.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `index.html`, `tests/e2e/assistant-chat.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · fix Developer outfit headphones placement (in front of ears)
 
 **Mode:** Builder
