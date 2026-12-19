@@ -220,14 +220,54 @@ test.describe('game sounds', () => {
     });
   }
 
-  test('light theme leans warm enough: champagne corner glow is as strong as the blue one', async ({ page }) => {
+  test('light theme: Home sits on the same neutral page as the other pages, with no corner wash and only faint tilted pills', async ({ page }) => {
     await presetTheme(page, 'light');
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    const bg = await page.evaluate(() => getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage);
-    const a = [...bg.matchAll(/rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/g)].map(m => ({ r: +m[1], b: +m[3], a: +m[4] }));
-    const blue = a.find(x => x.b > x.r), warm = a.find(x => x.r > x.b);
-    expect(blue && warm).toBeTruthy();
-    expect(warm.a).toBeGreaterThanOrEqual(blue.a - 0.05);
+    const home = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).backgroundColor,
+      wash: getComputedStyle(document.querySelector('#gl-bg'), '::before').display,
+      pills: [...document.querySelectorAll('#gl-bg i')].slice(0, 2).map(i => ({ display: getComputedStyle(i).display, opacity: +getComputedStyle(i).opacity })),
+    }));
+    expect(home.wash).toBe('none');
+    // faint, not gone: shown, but well under the dark theme's .40
+    for (const pill of home.pills) { expect(pill.display).not.toBe('none'); expect(pill.opacity).toBeGreaterThan(0.1); expect(pill.opacity).toBeLessThanOrEqual(0.35); }
+    await goToPage(page, 'projects');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(home.body);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage)).toBe('none');
+  });
+
+  test('dark theme keeps the blue and champagne corner glow and the two pills on Home', async ({ page }) => {
+    await presetTheme(page, 'dark');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const dark = await page.evaluate(() => ({
+      wash: getComputedStyle(document.querySelector('#gl-bg'), '::before').backgroundImage,
+      pills: [...document.querySelectorAll('#gl-bg i')].slice(0, 2).map(i => getComputedStyle(i).display),
+    }));
+    expect(dark.wash).toContain('radial-gradient');
+    expect(dark.pills).not.toContain('none');
+  });
+
+  test('light theme: the glass widget picks how strong the pills are (plain none, soft glow faint, shapes clearer)', async ({ page }) => {
+    const readPills = async glb => {
+      await page.addInitScript(g => localStorage.setItem('vk-glass', JSON.stringify({ gl: 'on', gls: 'light', glb: g })), glb);
+      await open(page);
+      return page.evaluate(() => ({
+        glb: document.documentElement.getAttribute('data-glb'),
+        wash: getComputedStyle(document.querySelector('#gl-bg'), '::before').display,
+        pills: [...document.querySelectorAll('#gl-bg i')].slice(0, 2).map(i => ({ display: getComputedStyle(i).display, opacity: +getComputedStyle(i).opacity })),
+      }));
+    };
+    await presetTheme(page, 'light');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const glow = await readPills('glow');
+    const shapes = await readPills('shapes');
+    const plain = await readPills('plain');
+    expect([glow.glb, shapes.glb, plain.glb]).toEqual(['glow', 'shapes', 'plain']);
+    expect([glow.wash, shapes.wash, plain.wash]).toEqual(['none', 'none', 'none']);
+    expect(plain.pills.map(p => p.display)).toEqual(['none', 'none']);
+    expect(glow.pills.map(p => p.display)).not.toContain('none');
+    for (let i = 0; i < 2; i++) expect(shapes.pills[i].opacity).toBeGreaterThan(glow.pills[i].opacity);
   });
 });

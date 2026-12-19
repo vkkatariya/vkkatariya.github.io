@@ -3463,10 +3463,11 @@ html:root{--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14)}
 html:root.light{--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85)}
 /* strengths */
 html:root{--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
-html:root.light{--k:.55;--pill:.55}
+html:root.light{--k:.55;--pill:.30}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
 html:root[data-page="home"] #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
-html:root.light[data-page="home"] #gl-bg::before{background:radial-gradient(90vw 70vh at 0% 0%,rgba(135,172,206,.34),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(236,196,156,.34),transparent 70%)}
+/* light: Home sits on the same neutral grey as the other pages, so no blue/champagne corner wash; the two tilted pills stay, but only faintly (--pill is .30 in light, the glass widget's "shapes" choice brings them up) */
+html:root.light[data-page="home"] #gl-bg::before{display:none}
 
 /* the two tilted glass pills, gliding with scroll */
 html:root[data-page="home"] #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
@@ -3544,13 +3545,12 @@ html:root #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px 
 
 html:root:not(.light) #pg-home .grid .chip{color:#E6EDF5}
 html:root:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
-html:root.light[data-page="home"] #gl-bg i:nth-child(2){opacity:calc(var(--pill) * .9)}
 html:root.light[data-page="home"] #gl-bg i:nth-child(3){--gl-glow:20%}
 html:root.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
 @media (max-width:560px){
   html:root:not(.light){--pill:.66}
-  html:root.light{--pill:.8}
+  html:root.light{--pill:.42}
   html:root[data-page="home"] #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
   html:root[data-page="home"] #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
   html:root:not(.light)[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
@@ -7158,7 +7158,9 @@ paintThemeIcon(window.VKAppearance.state().theme);
 // ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
 const g = document.getElementById('cg');
 const L = ['','l1','l2','l3','l4'];
-const cols = window.innerWidth <= 560 ? 20 : 26;
+// matchMedia, not innerWidth: reading innerWidth lays the page out on the spot, which at load ran the first
+// layout inside the parser (PageSpeed "forced reflow")
+const cols = window.matchMedia('(max-width:560px)').matches ? 20 : 26;
 const cells = cols * 5;
 if (g) {
   g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
@@ -7988,11 +7990,14 @@ function sfx(n,a){if(window.VKSound)window.VKSound.play(n,a)}
 /* 0 · live clock (pauses interval when off Home or tab hidden) */
 (function(){
   var timer=0,D=['sun','mon','tue','wed','thu','fri','sat'],M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  /* write only what changed: the minutes and the date are the same on almost every tick, and replacing a text
+     node every second made the first replacement (about 1 s in) count as a late Largest Contentful Paint candidate */
+  function put(el,v){if(el&&el.textContent!==v)el.textContent=v}
   function tick(){
-    var n=new Date(),ch=$('ch'),cm=$('cm'),cd=$('cd');
-    if(ch)ch.textContent=String(n.getHours()).padStart(2,'0');
-    if(cm)cm.textContent=String(n.getMinutes()).padStart(2,'0');
-    if(cd)cd.textContent=D[n.getDay()]+' · '+String(n.getDate()).padStart(2,'0')+' '+M[n.getMonth()]+' '+n.getFullYear();
+    var n=new Date();
+    put($('ch'),String(n.getHours()).padStart(2,'0'));
+    put($('cm'),String(n.getMinutes()).padStart(2,'0'));
+    put($('cd'),D[n.getDay()]+' · '+String(n.getDate()).padStart(2,'0')+' '+M[n.getMonth()]+' '+n.getFullYear());
   }
   function resume(){clearInterval(timer);tick();timer=setInterval(tick,1000)}
   function pause(){clearInterval(timer);timer=0}

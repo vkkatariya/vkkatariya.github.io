@@ -4,6 +4,48 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Claude Code (cloud) — style/home-light-pills · the two tilted pills come back faintly in light mode
+
+**Mode:** Builder
+**Did:**
+- The owner noticed that #77 removed the background pills from light-mode Home entirely and asked for them back, subtly. The corner wash stays off (Home keeps the neutral page of the other pages); the two tilted glass pills are shown again with their light-mode gradients at `--pill:.30` on desktop and `.42` on a phone (it was .55 and .8 before #77). Strengths were chosen from screenshots at .22, .30 and .40 at 1440 and 390 px: .22 is barely there, .30 is visible but faint, .40 is clear.
+- The glass widget's background choice still works in light mode: plain hides them, soft glow shows them faintly, shapes shows them clearer (.50). Writing that test exposed an older bug: a light-only rule scaled the second pill to .9 of `--pill` and outranked the `shapes` boost, so `shapes` never brightened that pill; the rule is gone (at .30 it was meaningless).
+- Tests (`logo-subtle.spec.js`): light Home has no wash and pills that are shown but between .1 and .35 opaque; one test covers plain, glow and shapes in light mode and failed first on the second pill; the dark-mode guard is unchanged. The last test in the file no longer ends with a stray blank line.
+
+**State:** branch `style/home-light-pills` off `dev`; lint, 48 unit tests and the full e2e suite green; PR into `dev`, not merged.
+**Decided:** pills only; the corner wash stays off so tiles keep sitting on the neutral grey. Strength .30 (desktop) and .42 (phone); easy to change in one place (`html:root.light{--pill}`).
+**Blocked / Next:** merge on the owner's word; release PR #78 (`dev` into `main`) picks this up once it is merged into `dev`, and its CI re-runs.
+**Modified:** `index.html`, `tests/e2e/logo-subtle.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-19] Claude Code (cloud) — feat/home-light-neutral · light-mode Home on the same neutral page as the other pages
+
+**Mode:** Execution
+**Did:**
+- Took the owner's branch `feat/home-light-neutral` (one commit, `2004ec9`): in light mode Home no longer paints the blue/champagne corner wash or the two tilted glass pills behind the tiles, so the tiles sit on the same grey as Projects, Roadmap and About and read as near-white cards. Dark mode is unchanged. Two tests in `logo-subtle.spec.js` replace the old "warm corner glow" light test (Home's light background equals Projects, no wash, no pills) and guard that dark Home keeps the glow and pills.
+- Reviewed it for code and security. Security: CSS and test only, no script, markup, header, host or dependency change. Code: one defect. The "Try the glass" widget offers a `shapes` background, and the tilted pills are that background; hiding them in light mode unconditionally would have made the choice do nothing there. The hide rule now carries `:not([data-glb="shapes"])`, and a new test (seen failing first) checks that light + shapes still shows the pills while the wash stays off. Screenshots at 1440 px in light mode for the default and for shapes show the intended result.
+- Merged with a squashed, plain commit message: the branch commit carried AI attribution lines, which CLAUDE.md forbids.
+
+**State:** branch `feat/home-light-neutral` off `dev`; lint, 48 unit tests and the full e2e suite green; PR into `dev`.
+**Decided:** keep the owner's default (neutral light Home) and fix the one regression rather than ask for a redo; squash-merge so `dev` history stays free of attribution lines.
+**Blocked / Next:** release `dev` to `main` (owner); run PSI three times after that release; OpenWiki design-system page refresh (still says four preloaded faces).
+**Modified:** `index.html`, `tests/e2e/logo-subtle.spec.js`, `tasks/DEVLOG.md`
+
+## [2026-12-08] Claude Code (cloud) — perf/clock-writes · the clock writes only what changed, no forced reflow at load
+
+**Mode:** Builder
+**Did:**
+- Read the PageSpeed report taken after #75 (mobile 98, desktop 100; LCP 2.3 s, Speed Index 1.9 s) and reproduced its findings locally with Lighthouse 13.7 (simulated mobile, 5 runs) and Chrome's LCP entries in Playwright.
+- LCP: the Home clock rewrote its three text nodes every second, and the first rewrite (about 1.1 s in) registered as a late LCP candidate (the widgets that fade in are never counted). With the interval removed the only candidate is the logo at about 190 ms. `tick()` now writes through `put(el, v)`, which skips an unchanged value. Local mobile score 96 to 100/100/99/100/100, simulated LCP 2777 to 1727 ms. The page looks the same; the visible load did not change.
+- Forced reflow (40 ms in PSI): one line, `window.innerWidth` in the activity-grid setup, which laid the page out inside the parser. It was there before the flip-board change (38 ms on the old build). `matchMedia('(max-width:560px)')` answers the same question and the insight disappears.
+- Checked and left alone: the non-composited `<i>` ("width") is the flip board's clip-path and showed up identically on the old CSS keyframes; a Home-only document saves about 21 KB compressed with LCP unchanged (the earlier ~45 KiB estimate was uncompressed); minifying inline CSS would save about 14 KB compressed but needs a build step.
+- `tasks/todo.md`: added the design-simplification plan from a friend's feedback (planned, not started): skill scores, fonts 6 to 3, project pop-ups, one card style.
+- Tests (`playful-widgets.spec.js`), the first two seen failing before the change: no DOM writes in the clock for 3.5 s at a fixed time; no `innerWidth` read while the document is still parsing; the clock still follows a minute and date rollover; the activity grid has 20 columns on a phone and 26 on a desktop.
+
+**State:** branch `perf/clock-writes` off `dev`; lint, unit and the full e2e suite green; PR into `dev`, not merged.
+**Decided:** only the clock and the `matchMedia` change. Not done: dropping the entrance animation (also scores 100 but changes the design), the Home-only document, minifying CSS. Owner decisions left in `tasks/todo.md`: logo cache lifetime, HSTS `includeSubDomains`/`preload`, a COOP header, labels on the four identical GITHUB links.
+**Blocked / Next:** merge on the owner's word; run PSI three times after the deploy and compare medians; refresh the OpenWiki design-system page (it says four faces are preloaded).
+**Modified:** `index.html`, `tests/e2e/playful-widgets.spec.js`, `tasks/todo.md`, `tasks/DEVLOG.md`
+
 ## [2026-12-07] Claude Code (cloud) — perf/flip-and-font-preloads · flip board without forced layouts, font preloads per viewport
 
 **Mode:** Builder

@@ -40,6 +40,52 @@ test.describe('playful home widgets', () => {
     await expect(page.locator('#cd')).not.toBeEmpty();
   });
 
+  test('clock: a tick that changes nothing leaves the DOM alone', async ({ page }) => {
+    // Rewriting the three clock text nodes every second made the first rewrite (about 1 s in) count as a late
+    // Largest Contentful Paint candidate, and is three needless DOM writes per second. A fixed time keeps the
+    // minute from rolling over while we watch.
+    await page.clock.install({ time: new Date('2026-12-07T23:10:00') });
+    await open(page);
+    await expect(page.locator('#cd')).toHaveText('mon · 07 dec 2026');
+    const writes = await page.evaluate(() => new Promise(resolve => {
+      let n = 0;
+      new MutationObserver(r => { n += r.length; }).observe(document.querySelector('#home-clock .pz-ft'), { subtree: true, childList: true, characterData: true });
+      setTimeout(() => resolve(n), 3500);
+    }));
+    expect(writes).toBe(0);
+  });
+
+  test('clock: it still follows the time when the minute rolls over', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-07T23:59:58') });
+    await open(page);
+    await expect(page.locator('#ch')).toHaveText('23');
+    await expect(page.locator('#cm')).toHaveText('59');
+    await page.clock.runFor(3000);
+    await expect(page.locator('#ch')).toHaveText('00');
+    await expect(page.locator('#cm')).toHaveText('00');
+    await expect(page.locator('#cd')).toHaveText('tue · 08 dec 2026');
+  });
+
+  test('startup reads the viewport width without forcing a layout while the page is still parsing', async ({ page }) => {
+    // window.innerWidth makes the browser lay the page out on the spot. At load that ran the first layout inside
+    // the parser (PageSpeed: "forced reflow"); matchMedia answers the same question without it.
+    await page.addInitScript(() => {
+      const d = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+      window.__widthReadsWhileParsing = 0;
+      Object.defineProperty(window, 'innerWidth', { configurable: true, get() { if (document.readyState === 'loading') window.__widthReadsWhileParsing++; return d.get.call(window); }, set: d.set });
+    });
+    await open(page);
+    expect(await page.evaluate(() => window.__widthReadsWhileParsing)).toBe(0);
+  });
+
+  test('activity grid: 20 columns on a phone, 26 on a desktop', async ({ page }) => {
+    for (const [width, cols] of [[390, 20], [1440, 26]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page);
+      expect(await page.locator('#cg .cc').count()).toBe(cols * 5);
+    }
+  });
+
   test('flip board: a tap flips the cells without forcing a layout per letter change', async ({ page }) => {
     await open(page);
     const cdp = await page.context().newCDPSession(page);
