@@ -79,4 +79,31 @@ describe('PreferenceStore (Candidate 6)', () => {
     assert.equal(s.dump()['vk-sound'], '0');
     assert.equal(prefs.getSound(), false);
   });
+
+  it('validates assistant outfit, fur tier, and session hello state safely', () => {
+    const local = memoryStorage({ 'vk-outfit': 'cowboy', 'vk-fur': 'ultra' });
+    const session = memoryStorage();
+    const prefs = createPreferenceStore(local, session);
+    assert.equal(prefs.getOutfit(), 'captain');
+    assert.equal(prefs.setOutfit('dev'), 'dev');
+    assert.equal(local.dump()['vk-outfit'], 'dev');
+    assert.equal(prefs.setOutfit('pirate'), 'none');
+
+    assert.equal(prefs.getFur(), 'lite');
+    assert.equal(prefs.setFur('rich'), 'rich');
+    assert.equal(local.dump()['vk-fur'], 'rich');
+    assert.equal(prefs.setFur('invalid'), 'lite');
+
+    assert.equal(prefs.hasSeenHello(), false);
+    assert.equal(prefs.markHelloSeen(), true);
+    assert.equal(session.dump()['vk-hello'], '1');
+    assert.equal(prefs.hasSeenHello(), true);
+
+    // Blocked or absent session storage never throws
+    const blocked = createPreferenceStore(throwingStorage(), throwingStorage());
+    assert.equal(blocked.getOutfit(), 'none');
+    assert.equal(blocked.getFur(), 'lite');
+    assert.equal(blocked.hasSeenHello(), false);
+    assert.equal(blocked.markHelloSeen(), true);
+  });
 });

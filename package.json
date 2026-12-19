@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build": "echo 'No build step required for HTML prototype'",
+    "build:husky": "node src/husky/build.mjs",
     "test": "npx playwright test",
     "test:e2e": "npx playwright test",
     "test:unit": "node --test tests/unit/*.test.mjs",

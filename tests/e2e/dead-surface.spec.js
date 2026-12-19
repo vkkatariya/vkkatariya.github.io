@@ -25,16 +25,27 @@ test.describe('dead surface', () => {
     expect(tracked.filter(name => !text.includes(name)), 'unreferenced files in assets/').toEqual([]);
   });
 
-  test('every class and id a CSS selector names appears in the markup or the JS', () => {
+  test('every class, id, and data-* attribute a CSS selector names appears in the markup or the JS', () => {
     // selectors only: the text before each "{", minus at-rule preludes and attribute selectors (their quoted values hold dots)
     const selectors = [...css.matchAll(/(?:^|[}{;])\s*([^{}@;]+)\{/g)].map(m => m[1]).filter(sel => !/^\s*(from|to|[\d.]+%)(\s*,\s*(from|to|[\d.]+%))*\s*$/.test(sel));
     const tokens = new Set();
+    const dataAttrs = new Set();
     // names inside :is()/:where()/:has()/:not() are optional alternatives, so a dead one does not make the rule dead
     const optional = /:(?:not|is|where|has)\((?:[^()]|\([^()]*\))*\)/g;
-    for (const sel of selectors) for (const m of sel.replace(/\[[^\]]*\]/g, '').replace(optional, '').matchAll(/[.#]([A-Za-z_][\w-]*)/g)) tokens.add(m[1]);
+    for (const sel of selectors) {
+      for (const m of sel.matchAll(/\[data-([a-z][\w-]*)/g)) dataAttrs.add(m[1]);
+      for (const m of sel.replace(/\[[^\]]*\]/g, '').replace(optional, '').matchAll(/[.#]([A-Za-z_][\w-]*)/g)) tokens.add(m[1]);
+    }
     expect(tokens.size).toBeGreaterThan(300); // sanity: the extraction found the stylesheet
     const dead = [...tokens].filter(t => !BUILT_AT_RUN_TIME.includes(t) && !new RegExp(`(?<![\\w-])${t.replace(/[-\\^$*+?.()|[\]{}]/g, '\\$&')}(?![\\w-])`).test(outsideCss));
     expect(dead.sort(), 'CSS names that match nothing in the markup or the JS').toEqual([]);
+    const BUILT_DATA_ATTRS = ['gl', 'gls', 'glb']; // written via root.setAttribute('data-' + k, glass[k]) in Appearance
+    const deadData = [...dataAttrs].filter(a => {
+      if (BUILT_DATA_ATTRS.includes(a)) return false;
+      const camel = a.replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+      return !new RegExp(`data-${a}(?![\\w-])|dataset\\.${camel}(?![\\w-])`).test(outsideCss);
+    });
+    expect(deadData.sort(), 'CSS [data-*] attributes that match nothing in the markup or the JS').toEqual([]);
   });
 
   test('a rule scoped to one page only names classes that page has in its markup or that the script puts into the DOM', () => {

@@ -1,0 +1,16 @@
+{
+  "name": "husky-bundle",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Builds the 3D husky helper bundle (three + anime.js, one IIFE) for assets/husky.<hash>.min.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "animejs": "5.0.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

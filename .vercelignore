@@ -1,6 +1,7 @@
 # vercel.json serves the whole tree (outputDirectory "."), so keep everything that is not the public site out of Vercel deploys.
 # GitHub Pages ignores this file; .github/workflows/pages.yml removes the same paths before upload.
 /tasks
+/src
 /homelab-configs
 /docs
 /tests

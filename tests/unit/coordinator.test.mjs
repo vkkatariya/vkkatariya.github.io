@@ -148,6 +148,11 @@ describe('Deep Navigation and Overlay Manager (Pass 3)', () => {
       mgr.open('modal', opener);
       mgr.handleKeydown({ key: 'Escape', preventDefault() {} });
       assert.equal(opener.focused, 1);
+
+      // Explicit restoreFocus: false skips opener focus (e.g. closing chat to navigate to another page)
+      mgr.open('modal', opener);
+      mgr.close('modal', { restoreFocus: false });
+      assert.equal(opener.focused, 1);
     });
 
     it('dispatches registered shortcuts and routes top-overlay keydowns', () => {

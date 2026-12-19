@@ -22,9 +22,9 @@ async function noGL(page) {
     HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/i.test(String(t)) ? null : g.call(this, t, ...a); };
   });
 }
-/** The tile either has the 3D helper or, without WebGL, a short note. Wait for whichever comes. */
+/** The tile either has the 3D helper or, without WebGL, a visible fallback note. Wait for whichever comes. */
 async function settled(page) {
-  await expect.poll(() => page.evaluate(() => !!window.vkHusky || !!document.querySelector('.hk-none')), { timeout: 20000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => !!window.vkHusky || !!document.querySelector('.hk-none:not([hidden])')), { timeout: 20000 }).toBe(true);
   return page.evaluate(() => !!window.vkHusky);
 }
 
@@ -39,14 +39,45 @@ test.describe('assistant tile', () => {
     expect(errors).toEqual([]);
   });
 
-  test('the 3D bundle is its own file, requested once, after the page is up', async ({ page }) => {
+  test('the 3D bundle is its own content-hashed file, requested once, after the page is up', async ({ page }) => {
     const urls = [];
-    page.on('request', r => { if (/husky\.min\.js/.test(r.url())) urls.push(r.url()); });
+    page.on('request', r => { if (/husky\.[0-9a-f]{8}\.min\.js/.test(r.url())) urls.push(r.url()); });
     await open(page, { url: SOFT });
     await settled(page);
     expect(urls).toHaveLength(1);
-    expect(urls[0]).toMatch(/assets\/husky\.min\.js\?v=[0-9a-f]{8}$/);
-    expect(await page.locator('script[src*="husky.min.js"]').count()).toBe(1);
+    expect(urls[0]).toMatch(/assets\/husky\.[0-9a-f]{8}\.min\.js$/);
+    expect(await page.locator('script[src*="husky."]').count()).toBe(1);
+  });
+
+  test('cost guard: no 3D bundle without GPU or off-Home, and no outfit thumbnails until chat opens', async ({ page }) => {
+    const bundleReqs = [], thumbReqs = [];
+    page.on('request', r => {
+      if (/husky\.[0-9a-f]{8}\.min\.js/.test(r.url())) bundleReqs.push(r.url());
+      if (/assets\/husky\/outfit-.*\.webp/.test(r.url())) thumbReqs.push(r.url());
+    });
+    // 1. Without WebGL on Home: 0 bundle fetches and 0 outfit thumbnails fetched
+    await noGL(page);
+    await open(page);
+    await settled(page);
+    await page.waitForTimeout(300);
+    expect(bundleReqs).toEqual([]);
+    expect(thumbReqs).toEqual([]);
+
+    // 2. Deep-linking to #projects (even with ?hk=soft): 0 bundle fetches and 0 thumbnails
+    await page.goto(SOFT + '#projects');
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    await page.waitForTimeout(300);
+    expect(bundleReqs).toEqual([]);
+    expect(thumbReqs).toEqual([]);
+
+    // 3. Opening chat on Home loads the outfit thumbnails on demand
+    await page.goto(SPA);
+    await expect(page.locator('#pg-home')).toHaveClass(/active/);
+    await settled(page);
+    expect(thumbReqs).toEqual([]);
+    await page.locator('#as-max').click();
+    await expect(page.locator('.asw [role="dialog"]')).toBeVisible();
+    await expect.poll(() => thumbReqs.length).toBeGreaterThanOrEqual(5);
   });
 
   test('a software renderer gets the note instead of a stalled page (unless ?hk=soft)', async ({ page }) => {
@@ -62,6 +93,7 @@ test.describe('assistant tile', () => {
   });
 
   test('fur tier: lite by default, rich only when asked for', async ({ page }) => {
+    test.setTimeout(60_000); // the husky is sculpted twice (lite then rich), slow on software WebGL
     await open(page, { url: SOFT });
     test.skip(!(await settled(page)), 'no WebGL in this browser');
     expect(await page.evaluate(() => window.vkHusky.fur())).toBe('lite');
@@ -121,7 +153,7 @@ test.describe('assistant tile', () => {
     await expect(dlg.locator('.msg').last()).toContainText('I do not have a script for that yet', { timeout: 6000 });
   });
 
-  test('landing hello: first visit only, plays before site reveals, ends by itself, Skip works', async ({ page }) => {
+  test('landing hello: first visit only, plays over painted Home, ends by itself, Skip works', async ({ page }) => {
     const errors = await open(page, { intro: true, url: SOFT });
     test.skip(!(await settled(page)), 'no WebGL in this browser');
     // the hello lasts only 3 s, so find the overlay and press Skip in one step instead of waiting for 'stable'

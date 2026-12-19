@@ -4,6 +4,23 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · deep architecture refactor (Overlay, WidgetHost, PreferenceStore, vk-core Assistant & HuskyLoader, tracked hashed 3D bundle)
+
+**Mode:** Builder
+**Did:**
+- Extended `Preference Store` (`#glass-restore` in `index.html`) with optional `sessionStorage` adapter and validated `getOutfit`/`setOutfit` (`cowboy -> captain`), `getFur`/`setFur`, and `hasSeenHello`/`markHelloSeen`, removing all 5 scattered raw storage calls across `#glass-restore` and Assistant code.
+- Extracted two DOM-free deep modules into `#vk-core`: `createAssistant` (deriving project counts/highlights and contact links from `Catalog.PROJECTS` and `Catalog.CONTACT`, non-repeating reaction selection, outfit/fur policy, hello gate, injected clock/rng seams) and `createHuskyLoader` (single-flight WebGL capability check + script fetch + fallback).
+- Deleted the shallow 4-event DOM bridge (`vk-sfx`, `vk-sfx-paint`, `vk-widget-play`, `vk-sound-on`) and `<script id="as-js">`, folding the thin Assistant browser adapter into `#vk-app`: registered `assistant-chat` and `assistant-hello` on `Overlay` (fixing `/` shortcut isolation, `Ctrl+K` overlay switching, symmetric focus trapping, and scroll-lock ownership), registered `assistant` on `Playable Widget` host (`pause`/`resume`, rAF-coalesced cached-rect `aim()`), and called `Sound Board` directly so `sound.test.mjs` verifies all 7 Assistant voices.
+- Removed the `<head>` pre-paint WebGL veil (`data-hk="pre"`, `preOv`, 5 s `preGuard`), added static `.hk-none` fallback markup inside `#home-clock` (with `.hk-none[hidden]{display:none}`), gated 3D bundle fetching on `IntersectionObserver` + GPU capability (0 bytes fetched without GPU or off-Home), and deferred all 5 outfit `.webp` thumbnails (43 KB) until first chat open.
+- Tracked the 3D Husky source in `src/husky/` (`husky.js`, `package.json`, `package-lock.json`, `build.mjs`), added `"build:husky"` to `package.json`, excluded `/src` in `.vercelignore`, switched to content-hashed `assets/husky.fbec228b.min.js` with 1-year `immutable` caching in `vercel.json`, scoped mutable GPU uniforms per instance, fixed the `guard(now)` first-frame EMA bug, added weight-guarded `huskyPaint`, and implemented power-managed rAF (`0 Hz` when paused/hidden/off-Home) with `pause()`/`resume()`/`dispose()`.
+- Stripped 9 dead `.asw[data-v=b|c]` CSS rules and redundant selectors, tightened `tests/e2e/dead-surface.spec.js` to validate CSS `[data-*]` attributes, updated `GLOSSARY.md`, and added unit (`tests/unit/assistant.test.mjs`, `preference-store.test.mjs`, `coordinator.test.mjs`) and E2E (`assistant.spec.js`, `assistant-chat.spec.js`) coverage.
+- Verified `npm run lint:html` (0 errors), `npm run test:unit` (57/57 pass, ~316 ms), full Playwright E2E (260/260 pass at `--workers=2`), mobile non-GPU LCP measurement (`408 ms`, 0 husky/thumb network requests), and independent code & security review (`PASS`).
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened, nothing merged or deployed.
+**Decided:** Kept `#hi-again` (`▶ REPLAY HELLO`) per owner's explicit styling request and kept `?hk=soft` / `?fur=rich` query switches used by Playwright 3D tests; removed the pre-paint veil so Home paints immediately while first-visit hello plays over the blurred homepage once WebGL boots.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `.vercelignore`, `GLOSSARY.md`, `assets/husky.fbec228b.min.js` (replaced `assets/husky.min.js`), `index.html`, `package.json`, `src/husky/build.mjs`, `src/husky/husky.js`, `src/husky/package-lock.json`, `src/husky/package.json`, `tasks/DEVLOG.md`, `tests/e2e/assistant-chat.spec.js`, `tests/e2e/assistant.spec.js`, `tests/e2e/dead-surface.spec.js`, `tests/unit/assistant.test.mjs`, `tests/unit/coordinator.test.mjs`, `tests/unit/preference-store.test.mjs`, `vercel.json`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · scale chat window to 90% default, rounded mobile outline, fix Captain collar and Engineer vest, uppercase action pill labels
 
 **Mode:** Builder

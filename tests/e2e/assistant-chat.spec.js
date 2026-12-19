@@ -20,7 +20,7 @@ async function noGL(page) {
   });
 }
 async function settled(page) {
-  await expect.poll(() => page.evaluate(() => !!window.vkHusky || !!document.querySelector('.hk-none')), { timeout: 20000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => !!window.vkHusky || !!document.querySelector('.hk-none:not([hidden])')), { timeout: 20000 }).toBe(true);
   return page.evaluate(() => !!window.vkHusky);
 }
 async function openChat(page) {
@@ -138,5 +138,52 @@ test.describe('assistant chat window', () => {
       const r = await page.request.get(`/assets/husky/outfit-${n}.webp`);
       expect(r.status(), n).toBe(200);
     }
+  });
+
+  test('overlay coordination: / stays blocked while chat is open and Ctrl+K switches cleanly to search', async ({ page }) => {
+    await noGL(page);
+    const errors = await open(page);
+    const dlg = await openChat(page);
+    // focus a non-input button inside chat and press /: search must NOT open behind chat
+    await dlg.locator('.asw-close').focus();
+    await page.keyboard.press('/');
+    await expect(page.locator('#sxOv')).toBeHidden();
+    await expect(dlg).toBeVisible();
+    // Ctrl+K closes chat and opens search on top with scroll lock kept intact
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('.asw')).toBeHidden();
+    await expect(page.locator('#sxOv')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#sxOv')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+    expect(errors).toEqual([]);
+  });
+
+  test('widget host lifecycle: leaving Home closes chat and pauses husky, returning resumes it', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__hkEvents = [];
+      const cv = document.createElement('canvas');
+      let fit = 'none';
+      window.createHusky = () => ({
+        canvas: cv,
+        mount(el) { el.append(cv); },
+        look() {}, think() {}, talk() {}, wave() {}, pop() {}, react() {},
+        outfit(id) { if (id) fit = id; return fit; },
+        pause() { window.__hkEvents.push('pause'); },
+        resume() { window.__hkEvents.push('resume'); },
+      });
+    });
+    const errors = await open(page);
+    await expect.poll(() => page.evaluate(() => !!window.vkHusky)).toBe(true);
+    await openChat(page);
+    await page.evaluate(() => { window.__hkEvents.length = 0; window.VKNav.navigate('projects', { syncHash: true }); });
+    await expect(page.locator('#pg-projects')).toHaveClass(/active/);
+    await expect(page.locator('.asw')).toBeHidden();
+    expect(await page.evaluate(() => window.__hkEvents.slice())).toContain('pause');
+    await page.evaluate(() => { window.__hkEvents.length = 0; window.VKNav.navigate('home', { syncHash: true }); });
+    await expect(page.locator('#pg-home')).toHaveClass(/active/);
+    expect(await page.evaluate(() => window.__hkEvents.slice())).toContain('resume');
+    expect(errors).toEqual([]);
   });
 });
