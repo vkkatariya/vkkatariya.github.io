@@ -10,7 +10,7 @@ async function open(page, { intro = false, url = SPA } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   if (!intro) await page.addInitScript(() => { try { sessionStorage.setItem('vk-hello', '1'); } catch (e) { /* blocked */ } });
-  await page.goto(url);
+  await page.goto(url, intro ? { waitUntil: 'domcontentloaded' } : undefined);
   await expect(page.locator('#pg-home')).toHaveClass(/active/);
   return errors;
 }
@@ -124,13 +124,6 @@ test.describe('assistant tile', () => {
   test('landing hello: first visit only, plays before site reveals, ends by itself, Skip works', async ({ page }) => {
     const errors = await open(page, { intro: true, url: SOFT });
     test.skip(!(await settled(page)), 'no WebGL in this browser');
-    // first visit veils the page behind an opaque overlay before the husky pops in and flies to the tile
-    const firstState = await page.evaluate(() => {
-      const o = document.querySelector('.hi-ov');
-      return o ? { first: o.classList.contains('hi-first'), bg: getComputedStyle(o).backgroundColor } : null;
-    });
-    expect(firstState?.first).toBe(true);
-    expect(firstState?.bg).toMatch(/^rgb\(/); // opaque var(--bg), not semi-transparent rgba
     // the hello lasts only 3 s, so find the overlay and press Skip in one step instead of waiting for 'stable'
     await expect.poll(() => page.evaluate(() => {
       const b = [...document.querySelectorAll('.hi-ov button')].find(x => x.textContent === 'Skip');
@@ -144,6 +137,27 @@ test.describe('assistant tile', () => {
     await page.waitForTimeout(800);
     await expect(page.locator('.hi-ov')).toHaveCount(0);
     expect(errors).toEqual([]);
+  });
+
+  test('hello overlay uses a plain blurred backdrop with no oval glow', async ({ page }) => {
+    await noGL(page);
+    await open(page);
+    const st = await page.evaluate(() => {
+      const o = document.createElement('div');
+      o.className = 'hi-ov';
+      document.body.append(o);
+      const cs = getComputedStyle(o);
+      const res = {
+        blur: cs.backdropFilter || cs.webkitBackdropFilter || '',
+        before: getComputedStyle(o, '::before').content,
+        after: getComputedStyle(o, '::after').content,
+      };
+      o.remove();
+      return res;
+    });
+    expect(st.blur).toContain('blur(');
+    expect(st.before).toBe('none');
+    expect(st.after).toBe('none');
   });
 
   test('reduced motion: no landing hello and the bubble text appears at once', async ({ page }) => {

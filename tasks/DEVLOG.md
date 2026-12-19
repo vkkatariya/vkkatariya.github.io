@@ -4,6 +4,21 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · plain blurred homepage backdrop for hello overlay (no oval glow or overlay pills)
+
+**Mode:** Builder
+**Did:**
+- Reverted the two tilted pill pseudo-elements on `.hi-ov` (`::before` / `::after`) and removed the oval radial glow completely.
+- Wired `:root .hi-ov:not(.out)` onto the existing `:root .sx-panel` frosted blur rule (`backdrop-filter: blur(var(--gl-blur)) saturate(1.2)`, zero new blur declarations, staying at `7/7` in `css-budget.spec.js`) with plain translucent scrims (`rgba(15,17,20,.62)` dark / `rgba(236,238,242,.68)` light) so once the husky loads first, the homepage appears cleanly blurred behind him and unblurs smoothly into focus as `.hi-ov.out` flies him into his tile.
+- Kept `html[data-hk="pre"] .hi-ov { background-color: var(--bg); }` opaque only before the husky finishes booting (dropping the now-unneeded `.hi-first` class), and gated the 400 ms / 2300 ms hello timers inside `requestAnimationFrame` so first-frame WebGL shader compile does not consume the greeting window.
+- Updated `tests/e2e/assistant.spec.js` (`open({ intro: true })` uses `domcontentloaded`, plus a deterministic `hello overlay uses a plain blurred backdrop with no oval glow` test).
+- Verified via Playwright dark and light screenshots of `.hi-ov`, `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `css-budget.spec.js` + `dead-surface.spec.js` (8/8), and `assistant.spec.js` hello/motion/storage tests (4/4).
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened.
+**Decided:** Shared `:root .sx-panel`'s `backdrop-filter: blur(var(--gl-blur))` declaration with `:root .hi-ov:not(.out)` so the hello overlay automatically respects the visitor's glass strength (`light`/`medium`/`strong`/`off`) and `prefers-reduced-transparency` while staying within the 7-blur CSS budget.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `index.html`, `tests/e2e/assistant.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · replace hello overlay oval glow with Home's two tilted glass pills
 
 **Mode:** Builder
