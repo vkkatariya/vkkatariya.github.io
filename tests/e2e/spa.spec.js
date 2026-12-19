@@ -581,9 +581,10 @@ test.describe('pop-up + project polish', () => {
   });
 
   test('home timeline icons all carry the one home colour, not neutral white', async ({ page }) => {
-    const strokes = await page.locator('#pg-home .tl-item .tl-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
-    expect(new Set(strokes).size).toBe(1);
-    expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
+    const colors = await page.locator('#pg-home .tl-item .tl-title svg.ico').evaluateAll(els => els.map(e => getComputedStyle(e).color));
+    expect(colors.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(colors).size).toBe(1);
+    expect(colors.some(s => s.includes('255, 255, 255'))).toBe(false);
   });
 });
 
@@ -647,10 +648,10 @@ test.describe('home project icons and /me logo', () => {
   test('all-projects card icons carry the home colour, not neutral white', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    const strokes = await page.locator('#pg-home .pcard .pcard-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
-    expect(strokes.length).toBeGreaterThanOrEqual(3); // several shapes per icon
-    expect(new Set(strokes).size).toBe(1); // one page colour for every project
-    expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
+    const colors = await page.locator('#pg-home .pcard .pcard-title svg.ico').evaluateAll(els => els.map(e => getComputedStyle(e).color));
+    expect(colors.length).toBe(3);
+    expect(new Set(colors).size).toBe(1); // one page colour for every project
+    expect(colors.some(s => s.includes('255, 255, 255'))).toBe(false);
   });
 
   test('/me shows the small logo without a tile or outline, and never pulls the 1.3MB original', async ({ page }) => {
@@ -994,10 +995,10 @@ test.describe('review fixes', () => {
 
   test('vercel.json sends the security headers; private files are excluded from Vercel and Pages', () => {
     const keys = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.flatMap(h => h.headers.map(x => x.key));
-    expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']));
+    expect(keys).toEqual(expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Strict-Transport-Security', 'Cross-Origin-Opener-Policy']));
     const ignore = readFileSync('.vercelignore', 'utf8');
     const pages = readFileSync('.github/workflows/pages.yml', 'utf8');
-    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report']) expect(ignore).toContain('/' + p);
+    for (const p of ['tasks', 'homelab-configs', 'CLAUDE.md', 'AGENTS.md', 'README.md', 'package.json', 'openwiki', 'assets/new-logos', '.gitignore', '.htmlhintrc', '.agents', 'skills-lock.json', 'prototypes/me', 'AGENTS-WORKFLOW.md', '.env', 'test-results', 'playwright-report', 'node_modules', 'prototypes/node_modules', '.vercel']) expect(ignore).toContain('/' + p);
     expect(pages).toContain('.vercelignore'); // Pages deletes exactly what .vercelignore lists
     expect(readFileSync('vercel.json', 'utf8')).toContain("frame-ancestors 'none'");
   });

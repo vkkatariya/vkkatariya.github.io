@@ -25,3 +25,6 @@
 /.env
 /test-results
 /playwright-report
+/node_modules
+/prototypes/node_modules
+/.vercel

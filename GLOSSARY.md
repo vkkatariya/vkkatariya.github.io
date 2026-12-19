@@ -15,7 +15,7 @@ The learning roadmap's data and progress: the Roadmap Topics, the Career Paths, 
 Which Portfolio Page is showing, URL hash alignment, scroll placement, and what follows a route change. Resolves initial hashes with fallback to Home, suppresses top-of-page scrolling when navigating to a specific target element, and notifies subscribers through one mechanism. Navigating to the page already showing, with a follow-up, runs the follow-up only: subscribers are not told again.
 
 ## Overlay
-A modal or blocking surface layered over the active Portfolio Page (the Topic Detail dialog or the Site Search dialog) that enforces stack precedence, locks background scrolling, traps keyboard focus symmetrically while inerting closed dialogs, blocks lower global shortcuts under blocking surfaces, and restores focus to its opener if still attached on dismissal.
+A modal dialog layered over the active Portfolio Page (the Topic Detail dialog or the Site Search dialog) that enforces stack precedence, locks background scrolling, traps keyboard focus symmetrically while inerting closed dialogs, dispatches global overlay shortcuts (`Ctrl/Cmd+K`, `/`, `Escape`), and restores focus to its opener if still attached when the top overlay closes.
 
 ## Preference Store
 Client-side persistence for visitor theme, glass settings, sound choice, roadmap topic completion, recent searches, and game high scores, with safe fallbacks when storage is unavailable or corrupt. The sole owner of browser storage access across the app.

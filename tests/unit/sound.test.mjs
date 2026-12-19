@@ -10,8 +10,19 @@ function prefsWith(sound) {
   return { getSound: () => on, setSound: v => { on = Boolean(v); return on; }, saved: () => on };
 }
 
+function createRecordingSynth() {
+  const synth = {
+    calls: [],
+    unlocks: 0,
+    ready: () => true,
+    unlock() { synth.unlocks++; },
+    play(name, arg) { synth.calls.push(arg === undefined ? [name] : [name, arg]); },
+  };
+  return synth;
+}
+
 describe('Sound board (policy) with a recording synth', () => {
-  const { createSoundBoard, createRecordingSynth, Sound } = loadInlineScript('vk-core');
+  const { createSoundBoard, Sound } = loadInlineScript('vk-core');
   const build = (over = {}) => {
     const synth = createRecordingSynth();
     let t = 1000;

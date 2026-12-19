@@ -4,6 +4,37 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — refactor/architecture-pass-4 · deepen runtime hot paths, unify SVG sprites, collapse CSS eras, prune orphan seams & harden deploy
+
+**Mode:** Mixed (Analytical + Builder + Execution)
+**Did:**
+- Audited `dev@7f4f3f2` across `index.html`, `vercel.json`, `.vercelignore`, and `tests/`, and executed all 5 deepening candidates from the architecture review on `refactor/architecture-pass-4` off `dev`:
+  - **C1 (Hot-path Playable Widgets, Checkerboard Grid & Scroll Chrome):** Cached `Appearance` CSS tokens inside `mountCanvasHost` (refreshed only on resize or `Appearance` subscription), diff-guarded Pong and Blocks DOM writes (`#pz-score`, `#pz-lines`, `#pz-best`, `data-state`, `data-piece`), updated Eyes' 122 SVG `<circle>` nodes in place with a rAF-coalesced pointer tracker and zero-width-safe cached rect, scoped `balanceBars()` to the active Portfolio Page in read-all then write-all phases, and consolidated scroll chrome behind one Roadmap-gated rAF listener.
+  - **C2 (SVG Sprite Unification):** Consolidated all 120 inline `.ico` and JS-string (`TOPIC_ICONS`, `CAREER_ICONS`) SVGs into 78 new `currentColor` `<symbol>` entries in the inline sprite sheet (`37` → `115` symbols), converted the 4 decorative floating SVGs to `currentColor`, and deleted 46 lines of `[stroke*="rgba"]` / `[fill^="rgba"]` CSS overrides and 12 `!important`s.
+  - **C3 (CSS Era Collapse):** Folded `#lg-css` directly into base `<style>` (`3` → `2` `<style>` tags), removed dead `[data-theme="auto"|"dark"|"light"]` blocks, `--bar-ref`, 18 dead `.tl-badge.*` rules (including 6 `:has()` selectors), and superseded Home 28px-radius/4px-bar/hover overrides; fixed `var(--w40)` → `var(--w60)` and light-mode `.flap .r:last-child i` shadow specificity; ratcheted `css-budget.spec.js` `!important` ceiling from `44` down to `<=7` (actual: `6`).
+  - **C4 (VKCore & Script Consolidation):** Removed orphan post-intro `OverlayManager` options (`blocksLowerShortcuts`, `isBlockingShortcuts`, `restoreFocus`) and `window.VKOverlay` (updating `GLOSSARY.md` and `coordinator.test.mjs`), moved test-only `createRecordingSynth` out of `#vk-core` into `tests/unit/sound.test.mjs`, replaced career text scraping with `data-career-id` direct lookup, enforced static `.pi-tags` / `.pi-num` / `.cs-number` sync with `Catalog.PROJECTS` in unit tests (deleting the boot DOM-patching loop), and merged 5 post-core scripts (`#sound-ui`, main SPA script, `#glass-controls`, `#pz-js`, `#lg-js`) into one formatted `<script id="vk-app">` reducing post-boot `window.VK*` globals from `9` to `3` (`VKCore`, `VKNav`, `VKSynth`).
+  - **C5 (Deploy & Runtime Guards):** Added `/node_modules`, `/prototypes/node_modules`, and `/.vercel` to `.vercelignore`; added `Strict-Transport-Security` and `Cross-Origin-Opener-Policy: same-origin` to `vercel.json`; added 3 Playwright `MutationObserver` regression guards for Pong score/state writes, Eyes childList swaps, and hidden `#roadmap-internal-nav` style writes during Home scroll.
+- Ran parallel Standards, Spec, and Security reviews plus a 16-view before/after pixel diff (`about`, `projects`, `roadmap` 0.00% diff; mobile Home <=0.0046% diff); fixed all review findings (light-mode flip-board shadow specificity, Eyes zero-width rect cache, `esc()` on `t.icon`/`c.icon`/`t.badgeType`, `Core` alias consistency, `CLAUDE.md` icon/layer docs).
+
+**State:** Clean branch `refactor/architecture-pass-4` off `dev` (`7f4f3f2`). `index.html` reduced from `502,876 B` to `474,611 B` (`-28.3 KB`), `!important` outside reduced-motion `44` → `6`, `<style>` `3` → `2`, `<script>` `12` → `8`, `window.VK*` `9` → `3`. Verified `npm run lint:html` (0 errors), `npm run test:unit` (48/48 pass), full Playwright E2E suite (229/229 pass), and PR CI.
+**Decided:** Kept static `.pi` HTML in `#pg-projects` for progressive enhancement and zero boot layout shift, enforcing full `Catalog.PROJECTS` tag/counter parity via unit test instead of runtime `innerHTML` patching. Left `openwiki/` uncommitted changes stashed on `dev` (`uncommitted-openwiki-2026-12-10`) for a separate OpenWiki refresh.
+**Blocked / Next:** Owner review/merge of PR into `dev`, then OpenWiki refresh before the next `dev` → `main` release.
+**Modified:** `.vercelignore`, `CLAUDE.md`, `GLOSSARY.md`, `index.html`, `tasks/DEVLOG.md`, `tasks/todo.md`, `tests/e2e/css-budget.spec.js`, `tests/e2e/glass-widget.spec.js`, `tests/e2e/logo-subtle.spec.js`, `tests/e2e/phone-and-legacy.spec.js`, `tests/e2e/playful-widgets.spec.js`, `tests/e2e/spa.spec.js`, `tests/unit/coordinator.test.mjs`, `tests/unit/roadmap.test.mjs`, `tests/unit/search-and-dice.test.mjs`, `tests/unit/sound.test.mjs`, `vercel.json`
+
+## [2026-12-19] Claude Code - Home light controls, look A (flat pills) on a trial branch
+
+**Mode:** Builder
+**Did:**
+- `index.html`: in light mode the Home chips, unselected glass-widget buttons and Blocks controls are the same flat white pills as the other pages (no gradient, no bevel, 100px chip radius); a selected glass button takes the page accent (`--pc`) as a 16% tint with a 50% border, like the Roadmap filter; the main buttons (View, Download resume) are the black NeoPOP button. Dark mode is untouched.
+- `tests/e2e/logo-subtle.spec.js`: one test for the above, seen failing first; it also checks dark keeps its gradient.
+- Flip board keys (light): per the owner, something between looks B and C: quiet white tiles (soft white-to-cool-grey gradient, hairline ring, small drop shadow), last row faintly warm with brown letters. Activity cells and everything else stay as A. Test: `light theme: flip board keys are quiet white tiles...`, seen failing first.
+- This is look A of four being tried one by one (B neutral flip keys and activity cells, C plus accent glow blobs, D controls only). Each lands as its own commit on `style/home-light-controls`.
+
+**State:** pushed as a trial; not merged. Full e2e 229 passed, unit 48, lint clean.
+**Decided:** tint with `--pc` (Home's accent is blue-steel, not sand), so Home follows the same rule the other pages use for their accent.
+**Blocked / Next:** owner to look at A, then B, C, D in turn and pick one; merge only on their word.
+**Modified:** index.html, tests/e2e/logo-subtle.spec.js, tasks/DEVLOG.md
+
 ## [2026-12-19] Claude Code (cloud) — style/home-light-pills · the two tilted pills come back faintly in light mode
 
 **Mode:** Builder

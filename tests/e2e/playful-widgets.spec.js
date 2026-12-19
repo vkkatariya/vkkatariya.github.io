@@ -149,12 +149,38 @@ test.describe('playful home widgets', () => {
     await expect(tet(page)).toHaveAttribute('data-state', 'paused');
   });
 
-  test('eyes follow the pointer', async ({ page }) => {
+  test('eyes follow the pointer without tearing down SVG nodes', async ({ page }) => {
     await open(page);
     await page.mouse.move(5, 5);
     const a = await page.locator('#pz-eyes-art').innerHTML();
+    await page.evaluate(() => {
+      window.__eyeChildSwaps = 0;
+      new MutationObserver(rs => {
+        for (const r of rs) if (r.type === 'childList') window.__eyeChildSwaps++;
+      }).observe(document.getElementById('pz-eyes-art'), { childList: true, subtree: true });
+    });
     await page.mouse.move(1200, 700);
     await expect.poll(() => page.locator('#pz-eyes-art').innerHTML()).not.toBe(a);
+    expect(await page.evaluate(() => window.__eyeChildSwaps)).toBe(0);
+  });
+
+  test('pong: active frames do not rewrite #pz-score or data-state between score changes', async ({ page }) => {
+    await open(page);
+    const pong = page.locator('#pz-canvas');
+    await pong.scrollIntoViewIfNeeded();
+    await pong.click();
+    await expect(pong).toHaveAttribute('data-state', 'playing');
+    const scoreBefore = await page.locator('#pz-score').textContent();
+    const writes = await page.evaluate(() => new Promise(resolve => {
+      let n = 0;
+      const mo = new MutationObserver(rs => { n += rs.length; });
+      mo.observe(document.getElementById('pz-score'), { childList: true, characterData: true, subtree: true });
+      mo.observe(document.getElementById('pz-canvas'), { attributes: true, attributeFilter: ['data-state'] });
+      setTimeout(() => { mo.disconnect(); resolve(n); }, 250);
+    }));
+    if (await page.locator('#pz-score').textContent() === scoreBefore) {
+      expect(writes).toBe(0);
+    }
   });
 
   test('dice rolls a project and opens it', async ({ page }) => {

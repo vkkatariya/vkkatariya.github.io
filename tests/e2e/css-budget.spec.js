@@ -21,8 +21,8 @@ function withoutReducedMotion(text) {
 }
 
 test.describe('css budget', () => {
-  test('`!important` outside reduced-motion blocks stays at or below 44', () => {
-    expect((withoutReducedMotion(css).match(/!important/g) || []).length).toBeLessThanOrEqual(44);
+  test('`!important` outside reduced-motion blocks stays at or below 7', () => {
+    expect((withoutReducedMotion(css).match(/!important/g) || []).length).toBeLessThanOrEqual(7);
   });
 
   test('declarations that set a blur stay at or below 7, and the recipe is the one that reads --gl-blur', () => {
