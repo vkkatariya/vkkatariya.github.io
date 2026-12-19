@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · replace hello overlay oval glow with Home's two tilted glass pills
+
+**Mode:** Builder
+**Did:**
+- Replaced `.hi-ov::before`'s oval radial glow in `index.html` (`<style id="as-css">`) with `.hi-ov::before` and `.hi-ov::after` matching the two tilted steel-blue and champagne glass pills from Home's `#gl-bg` in both dark and light themes, mobile (`<=560px`), `data-glb="shapes"`/`plain`, `data-gl="off"`, and `prefers-reduced-transparency: reduce`.
+- Updated `.hi-ov.out` so both pseudo-element pills fade smoothly to `opacity: 0` as the overlay reveals Home's matching `#gl-bg` pills underneath.
+- Verified visually via Playwright dark and light screenshots of `.hi-ov.hi-first`, `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `css-budget.spec.js` + `dead-surface.spec.js` (8/8), and `assistant.spec.js` landing hello test.
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened.
+**Decided:** Used `.hi-ov`'s own `::before` and `::after` pseudo-elements at identical viewport coordinates to `#gl-bg i:nth-child(1..2)` so no extra DOM nodes, `!important`s, or blurs are added and the transition into Home aligns pixel-for-pixel.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `index.html`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · play husky hello first on initial visit before revealing site
 
 **Mode:** Builder

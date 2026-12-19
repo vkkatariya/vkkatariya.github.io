@@ -3573,8 +3573,26 @@ html.light .hk-stage::before{content:'';position:absolute;inset:4% 12% 2%;border
 /* landing hello */
 html[data-hk="pre"] body > :not(.hi-ov){opacity:0;pointer-events:none}
 .hi-ov{position:fixed;inset:0;z-index:800;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;transition:background-color .55s;background-color:rgba(9,12,15,.86)}
-.hi-ov::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 42% at 50% 50%,rgba(111,150,188,.42),rgba(242,210,174,.1) 55%,transparent 75%);transition:opacity .5s;pointer-events:none}
+/* two tilted glass pills matching Home's #gl-bg backdrop in both dark and light mode */
+.hi-ov::before,.hi-ov::after{content:'';position:absolute;border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:opacity .5s;pointer-events:none}
+.hi-ov::before{width:min(860px,112vw);height:min(330px,52vw);left:calc(50% - min(610px,66vw));top:100px;transform:rotate(-21deg);
+  background:linear-gradient(112deg,rgba(150,188,222,.40),rgba(60,92,120,.30) 34%,rgba(40,50,62,.06) 76%,rgba(169,191,213,.14));
+  box-shadow:inset 2px 2px 2px -1px rgba(222,234,245,.60),inset 0 0 46px rgba(120,160,198,.24),inset -2px -2px 3px -2px rgba(242,213,182,.35),0 0 70px rgba(94,123,148,.20)}
+.hi-ov::after{width:min(880px,116vw);height:min(360px,58vw);left:calc(50% - min(280px,42vw));top:min(480px,56vh);transform:rotate(-17deg);
+  background:linear-gradient(292deg,rgba(242,205,165,.36),rgba(140,112,90,.18) 30%,rgba(50,56,64,.10) 70%,rgba(120,150,178,.24));
+  box-shadow:inset -2px -2px 2px -1px rgba(250,232,202,.62),inset 0 0 46px rgba(220,180,140,.18),inset 2px 2px 3px -2px rgba(169,191,213,.45),0 0 80px rgba(210,165,125,.16)}
 html.light .hi-ov{background-color:rgba(236,240,244,.9)}
+html.light .hi-ov::before{background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
+html.light .hi-ov::after{background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
+html[data-glb="shapes"] .hi-ov::before,html[data-glb="shapes"] .hi-ov::after{filter:none;opacity:calc(var(--pill) + .2)}
+html[data-glb="plain"] .hi-ov::before,html[data-glb="plain"] .hi-ov::after,html[data-gl="off"] .hi-ov::before,html[data-gl="off"] .hi-ov::after{display:none}
+@media (max-width:560px){
+  .hi-ov::before{width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
+  .hi-ov::after{width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
+  html:not(.light) .hi-ov::before{background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
+  html:not(.light) .hi-ov::after{background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
+}
+@media (prefers-reduced-transparency:reduce){.hi-ov::before,.hi-ov::after{display:none}}
 html .hi-ov.hi-first:not(.out){background-color:var(--bg)}
 .hi-bub{position:relative;z-index:1;max-width:min(420px,92vw);text-align:center;padding:14px 24px 16px;border-radius:26px;background:linear-gradient(170deg,#FBFDFF,#DAE5EF 55%,#F5E0C8);color:#15202B;box-shadow:inset 0 2px 0 #fff,0 5px 0 #8797A6,0 22px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(14px) scale(.8);transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1.5)}
 .hi-bub.in{opacity:1;transform:none}
@@ -3589,7 +3607,7 @@ html .hi-ov.hi-first:not(.out){background-color:var(--bg)}
 .hi-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* html prefix: same specificity as "html.light .hi-ov" and later in the sheet, so it wins with no override flag */
 html .hi-ov.out{background-color:transparent;pointer-events:none}
-.hi-ov.out::before,.hi-ov.out .hi-act,.hi-ov.out .hi-snd{opacity:0}
+html .hi-ov.out::before,html .hi-ov.out::after,.hi-ov.out .hi-act,.hi-ov.out .hi-snd{opacity:0}
 .hi-ov.out .hi-bub{opacity:0;transform:translateY(-10px) scale(.9)}
 .hi-ov.out .hi-stage{transition:transform .65s cubic-bezier(.55,.02,.2,1)}
 /* chat window: the husky sits above the conversation */
