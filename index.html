@@ -6102,7 +6102,7 @@ root.VKWebAudio=createWebAudioSynth();
       docs.push({
         t: 'path', pg: 'roadmap', ti: c.title, ic: 'i-briefcase', h: 'indigo',
         tx: [c.title, c.tagline, c.pct + '% CS Fundamentals Required', (c.csReq || []).join(' '), (c.additional || []).join(' ')].join(' '),
-        careerTitle: c.title,
+        careerId: c.id,
         meta: ['career path']
       });
     });
@@ -6385,7 +6385,7 @@ root.VKWebAudio=createWebAudioSynth();
         setSurfaceOpen(spec, false);
         if (stack.length === 0) onLockChange(false);
         if (removed.onClose && removed.onClose !== spec.onClose) removed.onClose();
-        if (isTop && removed.opener && isAttached(removed.opener) && spec.restoreFocus !== false) focusEl(removed.opener);
+        if (isTop && removed.opener && isAttached(removed.opener)) focusEl(removed.opener);
         return removed.opener;
       },
       closeTop: function () {
@@ -6400,24 +6400,16 @@ root.VKWebAudio=createWebAudioSynth();
       },
       topId: function () { return stack.length ? stack[stack.length - 1].id : null; },
       isOpen: function (id) { return stack.some(function (item) { return item.id === id; }); },
-      isBlockingShortcuts: function () {
-        if (!stack.length) return false;
-        return !!stack[stack.length - 1].spec.blocksLowerShortcuts;
-      },
       addShortcut: function (shortcut) { shortcuts.push(shortcut); return mgr; },
       handleKeydown: function (e) {
-        var top = stack.length ? stack[stack.length - 1] : null;
-        var blocking = !!(top && top.spec.blocksLowerShortcuts);
-        if (blocking && top.spec.onKeydown && top.spec.onKeydown(e, top)) return true;
-        if (!blocking) {
-          for (var s = 0; s < shortcuts.length; s++) {
-            if (shortcuts[s].match(e, mgr)) {
-              if (e.preventDefault) e.preventDefault();
-              shortcuts[s].run(e, mgr);
-              return true;
-            }
+        for (var s = 0; s < shortcuts.length; s++) {
+          if (shortcuts[s].match(e, mgr)) {
+            if (e.preventDefault) e.preventDefault();
+            shortcuts[s].run(e, mgr);
+            return true;
           }
         }
+        var top = stack.length ? stack[stack.length - 1] : null;
         if (!top) return false;
         if (e.key === 'Escape') {
           if (e.preventDefault) e.preventDefault();
@@ -6988,11 +6980,6 @@ var CAREERS = [
     };
     return board;
   }
-  function createRecordingSynth() {
-    var synth = { calls: [], unlocks: 0, ready: function () { return true; }, unlock: function () { synth.unlocks++; },
-      play: function (name, arg) { synth.calls.push(arg === undefined ? [name] : [name, arg]); } };
-    return synth;
-  }
 
   var VKCore = {
     esc: esc,
@@ -7002,7 +6989,6 @@ var CAREERS = [
     createNavigation: createNavigation,
     settle: settle,
     createSoundBoard: createSoundBoard,
-    createRecordingSynth: createRecordingSynth,
     Sound: { EVENTS: SOUND_EVENTS, GAP: SOUND_GAP },
     createOverlayManager: createOverlayManager,
     createWidgetHost: createWidgetHost,
@@ -7028,26 +7014,55 @@ var CAREERS = [
   else rootScope.VKCore = VKCore;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script id="sound-ui">
-/* The sound button and the page-wide gesture hook, around VKCore's Sound board. A test (or another host) can
-   put its own synth on window.VKSynth before this runs; otherwise the WebAudio adapter is used. */
-(function(){
-var board=window.VKCore.createSoundBoard({prefs:window.VKPrefs,synth:window.VKSynth||window.VKWebAudio,hidden:function(){return document.hidden}});
-window.VKSound=board;
-['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){addEventListener(n,board.unlock,true)});
-function icon(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>'}
-function paint(on){[].forEach.call(document.querySelectorAll('[data-sfx]'),function(b){b.innerHTML=icon(on)+(b.hasAttribute('data-label')?'<span>'+(on?'sound on':'sound off')+'</span>':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')})}
-board.subscribe(paint);
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sfx]');if(b)board.toggle()});
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.type='button';b.className='sfx-fab';b.setAttribute('data-sfx','');b.setAttribute('data-label','');document.body.append(b);paint(board.isOn())});
-})();
-</script>
-<script>
+<script id="vk-app">
 (function () {
-/* === portfolio-v4 JS === */
+const Core = window.VKCore;
+const prefs = window.VKPrefs;
+const appearance = window.VKAppearance;
+const webAudio = window.VKWebAudio;
+delete window.VKPrefs;
+delete window.VKAppearance;
+delete window.VKWebAudio;
+
+// ── Sound UI (a test may supply window.VKSynth before load; otherwise WebAudio adapter) ──
+const soundBoard = Core.createSoundBoard({
+  prefs,
+  synth: window.VKSynth || webAudio,
+  hidden: () => document.hidden
+});
+const sfx = (name, arg) => soundBoard.play(name, arg);
+['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev =>
+  window.addEventListener(ev, soundBoard.unlock, true)
+);
+function soundIcon(on) {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>' +
+    (on ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>' : '<path d="M17 9.5l5 5M22 9.5l-5 5"/>') +
+    '</svg>';
+}
+function paintSoundButtons(on) {
+  document.querySelectorAll('[data-sfx]').forEach(btn => {
+    btn.innerHTML = soundIcon(on) + (btn.hasAttribute('data-label') ? '<span>' + (on ? 'sound on' : 'sound off') + '</span>' : '');
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+  });
+}
+soundBoard.subscribe(paintSoundButtons);
+document.addEventListener('click', e => {
+  const btn = e.target.closest && e.target.closest('[data-sfx]');
+  if (btn) soundBoard.toggle();
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'sfx-fab';
+  btn.setAttribute('data-sfx', '');
+  btn.setAttribute('data-label', '');
+  document.body.append(btn);
+  paintSoundButtons(soundBoard.isOn());
+});
 
 const themeBtnEl = document.getElementById('themeBtn');
-if (themeBtnEl) themeBtnEl.addEventListener('click', () => window.VKAppearance.toggleTheme());
+if (themeBtnEl) themeBtnEl.addEventListener('click', () => appearance.toggleTheme());
 
 // ── Scroll chrome: single rAF-gated listener for topbar scroll-swap + Roadmap progress bar ──
 (function(){
@@ -7098,8 +7113,8 @@ function paintThemeIcon(theme) {
   const ico = document.getElementById('theme-ico');
   if (ico) ico.setAttribute('href', theme === 'light' ? '#ic-sun' : '#ic-moon');
 }
-window.VKAppearance.subscribe(st => paintThemeIcon(st.theme));
-paintThemeIcon(window.VKAppearance.state().theme);
+appearance.subscribe(st => paintThemeIcon(st.theme));
+paintThemeIcon(appearance.state().theme);
 
 // ── Decorative activity grid: random cells, not real GitHub data (the widget says so) ──
 const g = document.getElementById('cg');
@@ -7126,9 +7141,9 @@ if (g) {
 // ═══════════════════════════════════════════
 // DATA
 // ═══════════════════════════════════════════
-const TOPICS = window.VKCore.Roadmap.TOPICS;   // data lives in vk-core (Roadmap) so search, progress and render share one list
-const CAREERS = window.VKCore.Roadmap.CAREERS;
-const roadmap = window.VKCore.Roadmap.createProgress(window.VKPrefs);
+const TOPICS = Core.Roadmap.TOPICS;   // data lives in vk-core (Roadmap) so search, progress and render share one list
+const CAREERS = Core.Roadmap.CAREERS;
+const roadmap = Core.Roadmap.createProgress(prefs);
 
 // ═══════════════════════════════════════════
 // HELPERS
@@ -7227,6 +7242,7 @@ function updateProgressWidget() {
   CAREERS.forEach((c, idx) => {
     const card = document.createElement('article');
     card.className = 'pcard career-card glass-card';
+    card.dataset.careerId = String(c.id);
     card.dataset.pct = c.pct;
     card.setAttribute('data-anim', '');
     card.style.animationDelay = (idx * 0.06) + 's';
@@ -7275,7 +7291,6 @@ const overlayManager = window.VKCore.createOverlayManager({
   contains: (box, el) => !!(box && el && box.contains && box.contains(el)),
   isAttached: el => !!(el && document.contains(el))
 });
-window.VKOverlay = overlayManager;
 
 overlayManager.register('modal', {
   el: modalOverlayEl,
@@ -7555,22 +7570,9 @@ observeAnimElements();
 
 
 /* === shared SPA helpers === */
-const CAT = window.VKCore.Catalog;
+const CAT = Core.Catalog;
 
-// Keep DOM project counters and index tags synced with Catalog.PROJECTS as single source of truth.
-CAT.PROJECTS.forEach(p => {
-  const cs = document.querySelector('#' + p.id + ' .cs-number');
-  if (cs) cs.textContent = p.num;
-  const pi = document.querySelector('#pg-projects .pi[data-scroll="' + p.id + '"]');
-  if (pi) {
-    const num = pi.querySelector('.pi-num');
-    if (num) num.textContent = p.num;
-    const tags = pi.querySelector('.pi-tags');
-    if (tags) tags.innerHTML = p.tags.map(t => '<span class="pi-tag">' + window.VKCore.esc(t) + '</span>').join('');
-  }
-});
-
-const nav = window.VKCore.createNavigation({
+const nav = Core.createNavigation({
   routes: CAT.ROUTES,
   initial: 'home',
   hashAdapter: {
@@ -7637,14 +7639,13 @@ const chartObserver = new IntersectionObserver((entries) => {
 const financeChartWrap = document.getElementById('finance-buddy');
 if (financeChartWrap) chartObserver.observe(financeChartWrap);
 
-const widgetHost = window.VKCore.createWidgetHost({
+const widgetHost = Core.createWidgetHost({
   isHome: () => nav.getCurrent() === 'home',
   isHidden: () => document.hidden,
   onRoute: fn => nav.subscribe(id => fn(id)),
   onVisibility: fn => document.addEventListener('visibilitychange', () => fn(document.hidden)),
-  onAppearance: fn => window.VKAppearance.subscribe(fn)
+  onAppearance: fn => appearance.subscribe(fn)
 });
-window.VKWidgets = widgetHost;
 
 // Route effects, one small subscriber each, run in this order after every route change.
 nav.subscribe(id => {   // the active page on the root: CSS reads this instead of matching :has(#pg-x.active) across the document
@@ -7732,8 +7733,8 @@ document.addEventListener('click', (e) => {
 
   function ensureSession() {
     if (session) return session;
-    session = window.VKCore.createSearchSession({
-      prefs: window.VKPrefs,
+    session = Core.createSearchSession({
+      prefs,
       catalogOpts: {
         readProject: p => {
           const el = document.getElementById(p.id);
@@ -7772,8 +7773,8 @@ document.addEventListener('click', (e) => {
   function wireRuntimeDoc(d) {
     if (d.t === 'topic' && d.topicId != null) return () => openTopic(d.topicId);
     if (d.open) return d.open;
-    if (d.careerTitle && !d.el) {
-      d.el = [...document.querySelectorAll('#careers-grid .career-card')].find(c => textOf(c.querySelector('.career-title')) === d.careerTitle) || null;
+    if (d.careerId != null && !d.el) {
+      d.el = document.querySelector('#careers-grid .career-card[data-career-id="' + d.careerId + '"]');
     }
     return null;
   }
@@ -7902,182 +7903,536 @@ document.addEventListener('click', (e) => {
   });
 })();
 
+// ── Glass controls widget (#home-glass) ──
+(function () {
+  const wrap = document.getElementById('home-glass');
+  if (!wrap) return;
+  function sync() {
+    const st = appearance.state();
+    const na = !st.glassAvailable;
+    wrap.querySelector('.gx-na').hidden = !na;
+    wrap.querySelectorAll('button').forEach(btn => {
+      const k = btn.dataset.key;
+      btn.setAttribute('aria-pressed', String(st.glass[k] === btn.dataset.val));
+      btn.disabled = na || (k !== 'gl' && st.glass.gl === 'off');
+    });
+  }
+  wrap.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    appearance.setGlass({ [btn.dataset.key]: btn.dataset.val });
+  });
+  appearance.subscribe(sync);
+  sync();
+})();
+
+// ── Playable Home Widgets (Live Clock, Flip Board, Blocks, Pong, Eyes, Project Dice) ──
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const L_COLOR = 'var(--c-home)', W_COLOR = 'var(--w)';
+
+  function dots(cols, rows, step, fn) {
+    let o = '<svg class="dm" viewBox="0 0 ' + (cols * step) + ' ' + (rows * step) +
+      '" width="' + (cols * step) + '" height="' + (rows * step) + '" aria-hidden="true">';
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const c = fn(x, y);
+        if (c) o += '<circle cx="' + ((x + 0.5) * step) + '" cy="' + ((y + 0.5) * step) + '" r="' + (step * 0.38) + '" style="fill:' + c + '"/>';
+      }
+    }
+    return o + '</svg>';
+  }
+
+  /* 0 · live clock (pauses interval when off Home or tab hidden) */
+  (function () {
+    let timer = 0;
+    const days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    // Write only what changed so unchanged minute/date nodes do not trigger late LCP candidates
+    function put(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+    function tick() {
+      const n = new Date();
+      put($('ch'), String(n.getHours()).padStart(2, '0'));
+      put($('cm'), String(n.getMinutes()).padStart(2, '0'));
+      put($('cd'), days[n.getDay()] + ' · ' + String(n.getDate()).padStart(2, '0') + ' ' + months[n.getMonth()] + ' ' + n.getFullYear());
+    }
+    function resume() { clearInterval(timer); tick(); timer = setInterval(tick, 1000); }
+    function pause() { clearInterval(timer); timer = 0; }
+    tick();
+    widgetHost.register('clock', { interactive: false, pause, resume });
+    if (widgetHost.isActive()) resume();
+  })();
+
+  /* 1 · flip board (Web Animations avoid per-letter forced layouts) */
+  (function () {
+    const msgs = [
+      ['HALLO', 'I BUILD', 'THINGS', 'THAT RUN'],
+      ['ML', 'INFRA', 'FULL', 'STACK'],
+      ['CS', 'STUDENT', 'IN', 'GERMANY'],
+      ['OPEN TO', 'INTERN', 'ROLES', 'SAY HI']
+    ];
+    const box = $('pz-flap');
+    let n = 0, timers = [], html = '';
+    for (let r = 0; r < 4; r++) {
+      html += '<span class="r">';
+      for (let c = 0; c < 8; c++) html += '<i></i>';
+      html += '</span>';
+    }
+    box.innerHTML = html;
+    const cells = [...box.querySelectorAll('i')];
+    const FLIP = [
+      { clipPath: 'inset(-12px -12px round 7px)' },
+      { clipPath: 'inset(42% 0 round 7px)' },
+      { clipPath: 'inset(-12px -12px round 7px)' }
+    ];
+    function target(m) {
+      const a = [];
+      m.forEach(w => {
+        const p = Math.floor((8 - w.length) / 2);
+        let s = ' '.repeat(p) + w;
+        while (s.length < 8) s += ' ';
+        a.push(...s.slice(0, 8).split(''));
+      });
+      return a;
+    }
+    function flipOnce(el) {
+      el.getAnimations().forEach(a => a.cancel());
+      el.animate(FLIP, { duration: 120, easing: 'linear' });
+    }
+    function stop() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      cells.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    }
+    function show(anim) {
+      const t = target(msgs[n]);
+      stop();
+      $('pz-flip').setAttribute('aria-label', 'Flip board: ' + msgs[n].join(' ').trim() + '. Press for the next message.');
+      cells.forEach((el, i) => {
+        if (!anim || reduce) { el.textContent = t[i].trim(); return; }
+        const steps = 3 + (i % 8);
+        for (let s = 1; s <= steps; s++) {
+          const last = s === steps;
+          timers.push(setTimeout(() => {
+            el.textContent = last ? t[i].trim() : 'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random() * 23 | 0];
+            flipOnce(el);
+          }, s * 65));
+        }
+      });
+    }
+    widgetHost.register('flip-board', { interactive: false, pause: () => { stop(); show(false); } });
+    $('pz-flip').addEventListener('click', () => { sfx('flip'); n = (n + 1) % msgs.length; show(true); });
+    show(false);
+    setTimeout(() => { if (widgetHost.isActive()) show(true); }, 600);
+  })();
+
+  /* Shared canvas host: caches Appearance tokens and refreshes only on resize or Appearance changes */
+  function mountCanvasHost(cv, opts) {
+    const ctx = cv.getContext('2d');
+    let W0 = 0, H = 0, tok = null;
+    function readTokens() {
+      const s = getComputedStyle(cv);
+      tok = {
+        acc: s.color,
+        fg: s.getPropertyValue('--w').trim(),
+        dim12: s.getPropertyValue('--w12').trim(),
+        dim30: s.getPropertyValue('--w30').trim(),
+        bg: s.getPropertyValue('--bg').trim()
+      };
+    }
+    function size() {
+      if (!cv.offsetWidth) return;
+      const d = devicePixelRatio || 1;
+      W0 = cv.offsetWidth;
+      H = cv.offsetHeight;
+      cv.width = W0 * d;
+      cv.height = H * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      readTokens();
+      if (opts.onSize) opts.onSize(W0, H);
+      draw();
+    }
+    function draw() {
+      if (!W0) return;
+      if (!tok) readTokens();
+      opts.onDraw(ctx, W0, H, tok);
+    }
+    function redraw() { if (!W0) return; readTokens(); draw(); }
+    const reg = widgetHost.register(opts.name, { interactive: true, pause: opts.onPause, redraw });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(en => {
+        if (!en[en.length - 1].isIntersecting) opts.onPause();
+        else size();
+      }).observe(cv.closest('.pz') || cv);
+    }
+    if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
+    return { size, draw, dims: () => ({ w: W0, h: H }), notifyPlay: () => reg.notifyPlay() };
+  }
+
+  /* 2 · falling blocks */
+  (function () {
+    const cv = $('pz-tet-cv'), linesEl = $('pz-lines'), bestEl = $('pz-best');
+    let timer = 0, cell = 0, ox = 0, oy = 0, lastLines = '', lastBest = '', lastState = '', lastPiece = '';
+    const drag = Core.createBlocksDragTracker();
+    const game = Core.createBlocksGame({
+      best: prefs.getTetrisBest(),
+      onBestChange: b => prefs.setTetrisBest(b),
+      onEvent: sfx
+    });
+    function footer() {
+      const s = game.getSnapshot();
+      const lt = 'lines ' + s.lines, bt = 'best ' + s.best;
+      if (lt !== lastLines) { lastLines = lt; linesEl.textContent = lt; }
+      if (bt !== lastBest) { lastBest = bt; bestEl.textContent = bt; }
+    }
+    function syncState() {
+      const s = game.getSnapshot();
+      if (s.state !== lastState) { lastState = s.state; cv.dataset.state = s.state; }
+      if (s.state !== 'playing') clearTimeout(timer);
+      footer();
+      host.draw();
+    }
+    function tick() {
+      clearTimeout(timer);
+      if (game.getSnapshot().state !== 'playing') return;
+      timer = setTimeout(() => { game.down(); syncState(); tick(); }, game.tickDelay());
+    }
+    function start() { if (!game.start()) return; host.notifyPlay(); syncState(); tick(); }
+    function pause() { if (game.pause()) syncState(); }
+    function act(a) {
+      if (game.getSnapshot().state !== 'playing') { start(); return false; }
+      if (a === 'left') game.move(-1);
+      else if (a === 'right') game.move(1);
+      else if (a === 'rot') game.rotate();
+      else if (a === 'down') { sfx('tdown'); game.down(); }
+      else game.drop();
+      syncState();
+      return true;
+    }
+    const host = mountCanvasHost(cv, {
+      name: 'blocks',
+      onPause: pause,
+      onSize: (W0, H) => {
+        cell = Math.floor(Math.min(W0 / game.cols, H / game.rows));
+        ox = (W0 - cell * game.cols) / 2;
+        oy = (H - cell * game.rows) / 2;
+      },
+      onDraw: (ctx, W0, H, tok) => {
+        const s = game.getSnapshot();
+        if (s.piece) {
+          const pk = s.piece.x + ',' + s.piece.y + ',' + s.piece.m[0].length;
+          if (pk !== lastPiece) { lastPiece = pk; cv.dataset.piece = pk; }
+        }
+        const dot = (x, y, c) => {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(ox + (x + 0.5) * cell, oy + (y + 0.5) * cell, cell * 0.38, 0, 7);
+          ctx.fill();
+        };
+        ctx.clearRect(0, 0, W0, H);
+        for (let y = 0; y < game.rows; y++) {
+          for (let x = 0; x < game.cols; x++) dot(x, y, s.board && s.board[y][x] ? tok.fg : tok.dim12);
+        }
+        if (s.piece) {
+          s.piece.m.forEach((row, r) => row.forEach((v, c) => { if (v) dot(s.piece.x + c, s.piece.y + r, tok.acc); }));
+        }
+        if (s.state !== 'playing') {
+          const t = s.state === 'over' ? 'game over · tap' : s.state === 'paused' ? 'paused · tap' : 'tap to play';
+          ctx.font = '11px "JetBrains Mono",monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const w = ctx.measureText(t).width + 16;
+          ctx.fillStyle = tok.bg;
+          ctx.fillRect((W0 - w) / 2, H / 2 - 12, w, 24);
+          ctx.fillStyle = tok.fg;
+          ctx.fillText(t, W0 / 2, H / 2);
+        }
+      }
+    });
+    cv.addEventListener('pointerdown', e => {
+      drag.down(e.clientX, e.clientY, game.getSnapshot().state !== 'playing');
+      try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    cv.addEventListener('pointermove', e => {
+      if (game.getSnapshot().state !== 'playing') return;
+      const steps = drag.move(e.clientX, cell);
+      if (!steps.length) return;
+      steps.forEach(d => game.move(d));
+      syncState();
+    });
+    cv.addEventListener('pointerup', e => {
+      const a = drag.up(e.clientX, e.clientY, cell);
+      if (a === 'start') start();
+      else if (a === 'drop' && game.getSnapshot().state === 'playing') { game.drop(); syncState(); }
+      else if (a === 'rotate' && game.getSnapshot().state === 'playing') { game.rotate(); syncState(); }
+    });
+    cv.addEventListener('pointercancel', () => drag.cancel());
+    cv.addEventListener('keydown', e => {
+      const k = e.key;
+      const a = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'rot', ArrowDown: 'down', ' ': 'drop' }[k];
+      if (k === 'Enter' || k === 'p') {
+        e.preventDefault(); e.stopPropagation();
+        game.getSnapshot().state === 'playing' ? pause() : start();
+        return;
+      }
+      if (!a || (game.getSnapshot().state !== 'playing' && k !== ' ')) return;
+      e.preventDefault(); e.stopPropagation(); act(a);
+    });
+    document.querySelectorAll('#pz-tet [data-act]').forEach(btn => {
+      const a = btn.dataset.act;
+      let wait = 0, rep = 0;
+      const stopRep = () => { clearTimeout(wait); clearInterval(rep); };
+      btn.addEventListener('pointerdown', e => {
+        if (e.button) return;
+        stopRep();
+        if (act(a) && a !== 'rot') {
+          wait = setTimeout(() => {
+            rep = setInterval(() => { if (game.getSnapshot().state === 'playing') act(a); else stopRep(); }, 100);
+          }, 250);
+        }
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, stopRep));
+      btn.addEventListener('click', e => { if (e.detail === 0) act(a); });
+      btn.addEventListener('contextmenu', e => e.preventDefault());
+    });
+    syncState();
+    host.size();
+  })();
+
+  /* 3 · pong */
+  (function () {
+    const cv = $('pz-canvas'), scoreEl = $('pz-score');
+    let raf = 0, last = 0, lastScore = '', lastState = '';
+    const game = Core.createPongGame({ onEvent: sfx });
+    function syncScore() {
+      const s = game.getSnapshot();
+      const txt = 'you ' + s.score[1] + ' : ' + s.score[0] + ' cpu';
+      if (txt !== lastScore) { lastScore = txt; scoreEl.textContent = txt; }
+      if (s.state !== lastState) { lastState = s.state; cv.dataset.state = s.state; }
+    }
+    const host = mountCanvasHost(cv, {
+      name: 'pong',
+      onPause: pause,
+      onDraw: (ctx, W0, H, tok) => {
+        const s = game.getSnapshot();
+        const dot = (x, y, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fill(); };
+        ctx.clearRect(0, 0, W0, H);
+        for (let x = 6; x < W0; x += 14) dot(x, H / 2, tok.dim30);
+        for (let i = -2; i <= 2; i++) { dot(s.cpu * W0 + i * 8, 8, tok.fg); dot(s.me * W0 + i * 8, H - 8, tok.acc); }
+        if (s.ball) [[0, 0], [7, 0], [0, 7], [7, 7]].forEach(o => dot(s.ball.x * W0 + o[0] - 3.5, s.ball.y * H + o[1] - 3.5, tok.acc));
+        if (s.state !== 'playing') {
+          ctx.fillStyle = tok.fg;
+          ctx.font = '11px "JetBrains Mono",monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(s.msg, W0 / 2, H / 2 - 14);
+        }
+      }
+    });
+    function step(t) {
+      const d = host.dims();
+      if (game.getSnapshot().state !== 'playing') return;
+      game.step((t - last) / 1000, d.w, d.h);
+      last = t;
+      syncScore();
+      host.draw();
+      if (game.getSnapshot().state === 'playing') raf = requestAnimationFrame(step);
+    }
+    function start() {
+      if (!game.start()) return;
+      host.notifyPlay();
+      syncScore();
+      last = performance.now();
+      raf = requestAnimationFrame(step);
+    }
+    function pause() {
+      if (!game.pause()) return;
+      cancelAnimationFrame(raf);
+      syncScore();
+      host.draw();
+    }
+    function move(e) {
+      const r = cv.getBoundingClientRect();
+      game.setPlayer((e.clientX - r.left) / r.width, host.dims().w);
+      if (game.getSnapshot().state !== 'playing') host.draw();
+    }
+    cv.addEventListener('pointermove', move);
+    cv.addEventListener('pointerdown', e => { move(e); start(); });
+    cv.addEventListener('keydown', e => {
+      const s = game.getSnapshot().state;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        game.movePlayer(e.key === 'ArrowLeft' ? -0.12 : 0.12, host.dims().w);
+        if (s !== 'playing') host.draw();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        s === 'playing' ? pause() : start();
+      }
+    });
+    syncScore();
+    host.size();
+  })();
+
+  /* 4 · eyes (updates fixed circle nodes in place + rAF-coalesced pointer tracking with cached rect) */
+  (function () {
+    const host = $('pz-eyes-art');
+    let px = 0, py = 0, blink = false, key = '', blinkTimer = 0, rect = null, ptrX = 0, ptrY = 0, moveRaf = 0;
+    const cells = [];
+    host.innerHTML = dots(19, 9, 8.6, (x, y) => {
+      const c = x < 9.5 ? 4 : 14;
+      return Math.hypot(x - c, y - 4) <= 4.4 ? W_COLOR : null;
+    });
+    {
+      let ci = 0;
+      const els = host.querySelectorAll('circle');
+      for (let y = 0; y < 9; y++) {
+        for (let x = 0; x < 19; x++) {
+          const c = x < 9.5 ? 4 : 14;
+          if (Math.hypot(x - c, y - 4) <= 4.4) cells.push({ el: els[ci++], x, y, c, fill: W_COLOR });
+        }
+      }
+    }
+    function draw() {
+      const k = px + ',' + py + ',' + blink;
+      if (k === key) return;
+      key = k;
+      for (let i = 0; i < cells.length; i++) {
+        const it = cells[i];
+        const f = blink ? (it.y === 4 ? W_COLOR : 'none') : (Math.hypot(it.x - it.c - px, it.y - 4 - py) <= 1.6 ? L_COLOR : W_COLOR);
+        if (it.fill !== f) { it.fill = f; it.el.style.fill = f; }
+      }
+    }
+    const dropRect = () => { rect = null; };
+    function look(x, y) {
+      if (!widgetHost.isActive()) return;
+      if (!rect) rect = host.getBoundingClientRect();
+      if (!rect.width) return;
+      const dx = x - (rect.left + rect.width / 2), dy = y - (rect.top + rect.height / 2);
+      const m = Math.hypot(dx, dy) || 1, s = Math.min(1, m / 160);
+      px = Math.round(dx / m * s * 2);
+      py = Math.round(dy / m * s * 2);
+      draw();
+    }
+    function queueLook(e) {
+      if (!widgetHost.isActive()) return;
+      ptrX = e.clientX;
+      ptrY = e.clientY;
+      if (!moveRaf) moveRaf = requestAnimationFrame(() => { moveRaf = 0; look(ptrX, ptrY); });
+    }
+    window.addEventListener('pointermove', queueLook, { passive: true });
+    window.addEventListener('pointerdown', queueLook, { passive: true });
+    window.addEventListener('scroll', dropRect, { passive: true });
+    window.addEventListener('resize', dropRect);
+    function wink() { blink = true; draw(); setTimeout(() => { blink = false; draw(); }, 150); }
+    function pauseBlink() { clearInterval(blinkTimer); blinkTimer = 0; cancelAnimationFrame(moveRaf); moveRaf = 0; rect = null; }
+    function resumeBlink() { pauseBlink(); if (!reduce) blinkTimer = setInterval(() => { if (Math.random() < 0.5) wink(); }, 2600); }
+    $('pz-eyes-hit').addEventListener('click', () => { sfx('wink'); wink(); });
+    widgetHost.register('eyes', { interactive: false, pause: pauseBlink, resume: resumeBlink, redraw: () => { key = ''; draw(); } });
+    if (widgetHost.isActive()) resumeBlink();
+    draw();
+  })();
+
+  /* 5 · project dice (backed by Catalog + createProjectDice) */
+  (function () {
+    const dice = Core.createProjectDice(CAT.PROJECTS);
+    const spots = {
+      1: [[5, 5]], 2: [[2, 2], [8, 8]], 3: [[2, 2], [5, 5], [8, 8]],
+      4: [[2, 2], [8, 2], [2, 8], [8, 8]], 5: [[2, 2], [8, 2], [5, 5], [2, 8], [8, 8]],
+      6: [[2, 2], [8, 2], [2, 5], [8, 5], [2, 8], [8, 8]]
+    };
+    let rollTimer = 0;
+    const cnt = $('pz-proj-count');
+    if (cnt) cnt.textContent = CAT.PROJECTS.length + ' projects shipped';
+    function face(n) {
+      $('pz-die').innerHTML = dots(11, 11, 6, (x, y) => {
+        if (spots[n].some(p => Math.abs(x - p[0]) + Math.abs(y - p[1]) <= 1)) return L_COLOR;
+        if ((x === 0 || x === 10 || y === 0 || y === 10) && !((x === 0 || x === 10) && (y === 0 || y === 10))) return W_COLOR;
+        return null;
+      });
+    }
+    const go = $('pz-open'), rollBtn = $('pz-roll');
+    function pauseRoll() {
+      clearTimeout(rollTimer);
+      rollTimer = 0;
+      rollBtn.classList.remove('roll');
+      dice.cancel();
+      const st = dice.getState();
+      go.disabled = !st.selected;
+      go.textContent = st.selected ? st.selected.indexTitle + ' →' : 'tap the die';
+    }
+    widgetHost.register('dice', { interactive: false, pause: pauseRoll });
+    rollBtn.addEventListener('click', () => {
+      if (!dice.startRoll()) return;
+      go.disabled = true;
+      go.textContent = 'rolling…';
+      sfx('roll');
+      rollBtn.classList.remove('roll');
+      void rollBtn.offsetWidth;
+      rollBtn.classList.add('roll');
+      rollTimer = setTimeout(() => {
+        rollBtn.classList.remove('roll');
+        const res = dice.finishRoll();
+        if (!res) return;
+        face(res.face);
+        sfx('rollend');
+        go.textContent = res.project.indexTitle + ' →';
+        go.disabled = false;
+      }, reduce ? 0 : 500);
+    });
+    go.addEventListener('click', () => {
+      const st = dice.getState();
+      if (!st.selected) return;
+      sfx('go');
+      scrollToAnchor(st.selected.id);
+    });
+    face(5);
+  })();
+})();
+
+// ── Background glass pill glide (native scroll-driven animation with rAF fallback) ──
+(function () {
+  const root = document.documentElement;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const native = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+  let qp = false, pf = null;
+  function span() {
+    root.style.setProperty('--sp', String(Math.max(0, Math.round(root.scrollHeight - window.innerHeight))));
+  }
+  function factors(p) {
+    if (pf) return pf;
+    pf = [0, 1].map(n => {
+      const cs = p[n] && getComputedStyle(p[n]);
+      return cs ? ['--fy', '--fx', '--fr'].map(k => parseFloat(cs.getPropertyValue(k)) || 0) : [0, 0, 0];
+    });
+    return pf;
+  }
+  function pills() {
+    qp = false;
+    if (calm || native) return;
+    const s = window.scrollY, p = document.querySelectorAll('#gl-bg i'), f = factors(p);
+    f.forEach((k, n) => {
+      if (!p[n]) return;
+      p[n].style.setProperty('--dy', (s * k[0]).toFixed(1) + 'px');
+      p[n].style.setProperty('--dx', (s * k[1]).toFixed(1) + 'px');
+      p[n].style.setProperty('--dr', (s * k[2]).toFixed(2) + 'deg');
+    });
+  }
+  function askPills() { if (!qp) { qp = true; requestAnimationFrame(pills); } }
+  if (!native) {
+    window.addEventListener('scroll', askPills, { passive: true });
+  } else {
+    span();
+    if (window.ResizeObserver) new ResizeObserver(span).observe(document.body);
+    window.addEventListener('load', span);
+  }
+  window.addEventListener('resize', () => { if (native) span(); });
+  nav.subscribe(() => settle(() => { if (native) span(); }));
+  setTimeout(pills, 60);
+  setTimeout(() => { pills(); if (native) span(); }, 900);
+})();
+
 window.addEventListener('DOMContentLoaded', () => nav.start());
 })();
-</script>
-
-<script id="glass-controls">(function(){var w=document.getElementById('home-glass'),A=window.VKAppearance;
-function sync(){var st=A.state(),na=!st.glassAvailable;w.querySelector('.gx-na').hidden=!na;
-w.querySelectorAll('button').forEach(function(b){var k=b.dataset.key;b.setAttribute('aria-pressed',String(st.glass[k]===b.dataset.val));
-b.disabled=na||(k!=='gl'&&st.glass.gl==='off')})}
-w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var patch={};patch[b.dataset.key]=b.dataset.val;A.setGlass(patch)});
-A.subscribe(sync);sync()})();</script>
-<script id="pz-js">
-(function(){
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var $=function(id){return document.getElementById(id)};
-var WH=window.VKWidgets;
-function dots(cols,rows,step,fn){var o='<svg class="dm" viewBox="0 0 '+cols*step+' '+rows*step+'" width="'+cols*step+'" height="'+rows*step+'" aria-hidden="true">';
-for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var c=fn(x,y);if(c)o+='<circle cx="'+(x+.5)*step+'" cy="'+(y+.5)*step+'" r="'+step*.38+'" style="fill:'+c+'"/>'}return o+'</svg>'}
-var L='var(--c-home)',W='var(--w)',D='var(--w12)';
-function sfx(n,a){if(window.VKSound)window.VKSound.play(n,a)}
-
-/* 0 · live clock (pauses interval when off Home or tab hidden) */
-(function(){
-  var timer=0,D=['sun','mon','tue','wed','thu','fri','sat'],M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-  /* write only what changed: the minutes and the date are the same on almost every tick, and replacing a text
-     node every second made the first replacement (about 1 s in) count as a late Largest Contentful Paint candidate */
-  function put(el,v){if(el&&el.textContent!==v)el.textContent=v}
-  function tick(){
-    var n=new Date();
-    put($('ch'),String(n.getHours()).padStart(2,'0'));
-    put($('cm'),String(n.getMinutes()).padStart(2,'0'));
-    put($('cd'),D[n.getDay()]+' · '+String(n.getDate()).padStart(2,'0')+' '+M[n.getMonth()]+' '+n.getFullYear());
-  }
-  function resume(){clearInterval(timer);tick();timer=setInterval(tick,1000)}
-  function pause(){clearInterval(timer);timer=0}
-  tick();
-  if(WH){WH.register('clock',{interactive:false,pause:pause,resume:resume});if(WH.isActive())resume()}else resume();
-})();
-
-/* 1 · flip board (clears pending timers on leave/hide) */
-(function(){var msgs=[['HALLO','I BUILD','THINGS','THAT RUN'],['ML','INFRA','FULL','STACK'],['CS','STUDENT','IN','GERMANY'],['OPEN TO','INTERN','ROLES','SAY HI']];
-var box=$('pz-flap'),n=0,timers=[],html='';
-for(var r=0;r<4;r++){html+='<span class="r">';for(var c=0;c<8;c++)html+='<i></i>';html+='</span>'}box.innerHTML=html;
-var cells=[].slice.call(box.querySelectorAll('i'));
-function target(m){var a=[];m.forEach(function(w){var p=Math.floor((8-w.length)/2),s=Array(p+1).join(' ')+w;while(s.length<8)s+=' ';a=a.concat(s.slice(0,8).split(''))});return a}
-/* one flip of a cell: the same keyframes as @keyframes flip, started as a Web Animation so restarting it never reads layout */
-var FLIP=[{clipPath:'inset(-12px -12px round 7px)'},{clipPath:'inset(42% 0 round 7px)'},{clipPath:'inset(-12px -12px round 7px)'}];
-function flipOnce(el){el.getAnimations().forEach(function(a){a.cancel()});el.animate(FLIP,{duration:120,easing:'linear'})}
-function stop(){timers.forEach(clearTimeout);timers=[];cells.forEach(function(el){el.getAnimations().forEach(function(a){a.cancel()})})}
-function show(anim){var t=target(msgs[n]);stop();
-$('pz-flip').setAttribute('aria-label','Flip board: '+msgs[n].join(' ').trim()+'. Press for the next message.');
-cells.forEach(function(el,i){if(!anim||reduce){el.textContent=t[i].trim();return}
-var steps=3+(i%8);for(var s=1;s<=steps;s++)timers.push(setTimeout(function(last){el.textContent=last?t[i].trim():'ABCDEFGHIJKLMNOPRSTUVWY'[Math.random()*23|0];flipOnce(el)}.bind(null,s===steps),s*65));
-})}
-if(WH)WH.register('flip-board',{interactive:false,pause:function(){stop();show(false)}});
-$('pz-flip').addEventListener('click',function(){sfx('flip');n=(n+1)%msgs.length;show(true)});show(false);setTimeout(function(){if(!WH||WH.isActive())show(true)},600)})();
-
-function mountCanvasHost(cv,opts){var g=cv.getContext('2d'),W0=0,H=0,tok=null;
-function readTokens(){var s=getComputedStyle(cv);tok={acc:s.color,fg:s.getPropertyValue('--w').trim(),dim12:s.getPropertyValue('--w12').trim(),dim30:s.getPropertyValue('--w30').trim(),bg:s.getPropertyValue('--bg').trim()}}
-function size(){if(!cv.offsetWidth)return;var d=devicePixelRatio||1;W0=cv.offsetWidth;H=cv.offsetHeight;cv.width=W0*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
-readTokens();if(opts.onSize)opts.onSize(W0,H);draw()}
-function draw(){if(!W0)return;if(!tok)readTokens();opts.onDraw(g,W0,H,tok)}
-function redraw(){if(!W0)return;readTokens();draw()}
-var reg=WH?WH.register(opts.name,{interactive:true,pause:opts.onPause,redraw:redraw}):null;
-if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[en.length-1].isIntersecting)opts.onPause();else size()}).observe(cv.closest('.pz')||cv);
-if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
-return{size:size,draw:draw,dims:function(){return{w:W0,h:H}},notifyPlay:function(){if(reg)reg.notifyPlay()}}}
-
-/* 2 · falling blocks */
-(function(){var cv=$('pz-tet-cv'),timer=0,cell=0,ox=0,oy=0,lastLines='',lastBest='',lastState='',lastPiece='',
-linesEl=$('pz-lines'),bestEl=$('pz-best'),
-drag=window.VKCore.createBlocksDragTracker(),
-game=window.VKCore.createBlocksGame({best:window.VKPrefs.getTetrisBest(),onBestChange:function(b){window.VKPrefs.setTetrisBest(b)},onEvent:sfx});
-function footer(){var s=game.getSnapshot(),lt='lines '+s.lines,bt='best '+s.best;if(lt!==lastLines){lastLines=lt;linesEl.textContent=lt}if(bt!==lastBest){lastBest=bt;bestEl.textContent=bt}}
-function syncState(){var s=game.getSnapshot();if(s.state!==lastState){lastState=s.state;cv.dataset.state=s.state}if(s.state!=='playing')clearTimeout(timer);footer();host.draw()}
-function tick(){clearTimeout(timer);if(game.getSnapshot().state!=='playing')return;timer=setTimeout(function(){game.down();syncState();tick()},game.tickDelay())}
-function start(){if(!game.start())return;host.notifyPlay();syncState();tick()}
-function pause(){if(game.pause())syncState()}
-function act(a){if(game.getSnapshot().state!=='playing'){start();return false}
-if(a==='left')game.move(-1);else if(a==='right')game.move(1);else if(a==='rot')game.rotate();else if(a==='down'){sfx('tdown');game.down()}else game.drop();syncState();return true}
-var host=mountCanvasHost(cv,{name:'blocks',onPause:pause,
-onSize:function(W0,H){cell=Math.floor(Math.min(W0/game.cols,H/game.rows));ox=(W0-cell*game.cols)/2;oy=(H-cell*game.rows)/2},
-onDraw:function(g,W0,H,tok){var s=game.getSnapshot();if(s.piece){var pk=s.piece.x+','+s.piece.y+','+s.piece.m[0].length;if(pk!==lastPiece){lastPiece=pk;cv.dataset.piece=pk}}
-function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(ox+(x+.5)*cell,oy+(y+.5)*cell,cell*.38,0,7);g.fill()}
-g.clearRect(0,0,W0,H);for(var y=0;y<game.rows;y++)for(var x=0;x<game.cols;x++)dot(x,y,s.board&&s.board[y][x]?tok.fg:tok.dim12);
-if(s.piece)s.piece.m.forEach(function(row,r){row.forEach(function(v,c){if(v)dot(s.piece.x+c,s.piece.y+r,tok.acc)})});
-if(s.state!=='playing'){var t=s.state==='over'?'game over · tap':s.state==='paused'?'paused · tap':'tap to play';
-g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.textBaseline='middle';
-var w=g.measureText(t).width+16;g.fillStyle=tok.bg;g.fillRect((W0-w)/2,H/2-12,w,24);g.fillStyle=tok.fg;g.fillText(t,W0/2,H/2)}}});
-/* board gestures: tap rotates, drag moves, swipe down drops */
-cv.addEventListener('pointerdown',function(e){drag.down(e.clientX,e.clientY,game.getSnapshot().state!=='playing');try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',function(e){if(game.getSnapshot().state!=='playing')return;
-var steps=drag.move(e.clientX,cell);if(!steps.length)return;steps.forEach(function(d){game.move(d)});syncState()});
-cv.addEventListener('pointerup',function(e){var a=drag.up(e.clientX,e.clientY,cell);
-if(a==='start')start();else if(a==='drop'&&game.getSnapshot().state==='playing'){game.drop();syncState()}else if(a==='rotate'&&game.getSnapshot().state==='playing'){game.rotate();syncState()}});
-cv.addEventListener('pointercancel',function(){drag.cancel()});
-cv.addEventListener('keydown',function(e){var k=e.key,a={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rot',ArrowDown:'down',' ':'drop'}[k];
-if(k==='Enter'||k==='p'){e.preventDefault();e.stopPropagation();game.getSnapshot().state==='playing'?pause():start();return}
-if(!a||(game.getSnapshot().state!=='playing'&&k!==' '))return;e.preventDefault();e.stopPropagation();act(a)});
-[].forEach.call(document.querySelectorAll('#pz-tet [data-act]'),function(b){var a=b.dataset.act,wait=0,rep=0;
-function stop(){clearTimeout(wait);clearInterval(rep)}
-b.addEventListener('pointerdown',function(e){if(e.button)return;stop();if(act(a)&&a!=='rot')wait=setTimeout(function(){rep=setInterval(function(){if(game.getSnapshot().state==='playing')act(a);else stop()},100)},250)});
-['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,stop)});
-b.addEventListener('click',function(e){if(e.detail===0)act(a)});b.addEventListener('contextmenu',function(e){e.preventDefault()})});
-syncState();host.size()})();
-
-/* 3 · pong */
-(function(){var cv=$('pz-canvas'),scoreEl=$('pz-score'),raf=0,last=0,lastScore='',lastState='',game=window.VKCore.createPongGame({onEvent:sfx});
-function syncScore(){var s=game.getSnapshot(),txt='you '+s.score[1]+' : '+s.score[0]+' cpu';if(txt!==lastScore){lastScore=txt;scoreEl.textContent=txt}if(s.state!==lastState){lastState=s.state;cv.dataset.state=s.state}}
-var host=mountCanvasHost(cv,{name:'pong',onPause:pause,onDraw:function(g,W0,H,tok){var s=game.getSnapshot();
-function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
-g.clearRect(0,0,W0,H);for(var x=6;x<W0;x+=14)dot(x,H/2,tok.dim30);
-for(var i=-2;i<=2;i++){dot(s.cpu*W0+i*8,8,tok.fg);dot(s.me*W0+i*8,H-8,tok.acc)}
-if(s.ball)[[0,0],[7,0],[0,7],[7,7]].forEach(function(o){dot(s.ball.x*W0+o[0]-3.5,s.ball.y*H+o[1]-3.5,tok.acc)});
-if(s.state!=='playing'){g.fillStyle=tok.fg;g.font='11px "JetBrains Mono",monospace';g.textAlign='center';g.fillText(s.msg,W0/2,H/2-14)}}});
-function step(t){var d=host.dims();if(game.getSnapshot().state!=='playing')return;
-game.step((t-last)/1000,d.w,d.h);last=t;syncScore();host.draw();if(game.getSnapshot().state==='playing')raf=requestAnimationFrame(step)}
-function start(){if(!game.start())return;host.notifyPlay();syncScore();last=performance.now();raf=requestAnimationFrame(step)}
-function pause(){if(!game.pause())return;cancelAnimationFrame(raf);syncScore();host.draw()}
-function move(e){var r=cv.getBoundingClientRect();game.setPlayer((e.clientX-r.left)/r.width,host.dims().w);if(game.getSnapshot().state!=='playing')host.draw()}
-cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',function(e){move(e);start()});
-cv.addEventListener('keydown',function(e){var s=game.getSnapshot().state;
-if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();game.movePlayer(e.key==='ArrowLeft'?-.12:.12,host.dims().w);if(s!=='playing')host.draw()}
-else if(e.key==='Enter'||e.key===' '){e.preventDefault();s==='playing'?pause():start()}});
-syncScore();host.size()})();
-
-/* 4 · eyes (updates fixed circle nodes in place + rAF-coalesced pointer tracking with cached rect) */
-(function(){var host=$('pz-eyes-art'),px=0,py=0,blink=false,key='',blinkTimer=0,rect=null,ptrX=0,ptrY=0,moveRaf=0,cells=[];
-host.innerHTML=dots(19,9,8.6,function(x,y){var c=x<9.5?4:14;return Math.hypot(x-c,y-4)<=4.4?W:null});
-(function(){var ci=0,els=host.querySelectorAll('circle');
-for(var y=0;y<9;y++)for(var x=0;x<19;x++){var c=x<9.5?4:14;if(Math.hypot(x-c,y-4)<=4.4)cells.push({el:els[ci++],x:x,y:y,c:c,fill:W})}})();
-function draw(){var k=px+','+py+','+blink;if(k===key)return;key=k;
-for(var i=0;i<cells.length;i++){var it=cells[i],f=blink?(it.y===4?W:'none'):(Math.hypot(it.x-it.c-px,it.y-4-py)<=1.6?L:W);
-if(it.fill!==f){it.fill=f;it.el.style.fill=f}}}
-function dropRect(){rect=null}
-function look(x,y){if(WH&&!WH.isActive())return;if(!rect)rect=host.getBoundingClientRect();if(!rect.width)return;
-var dx=x-(rect.left+rect.width/2),dy=y-(rect.top+rect.height/2),m=Math.hypot(dx,dy)||1,s=Math.min(1,m/160);
-px=Math.round(dx/m*s*2);py=Math.round(dy/m*s*2);draw()}
-function queueLook(e){if(WH&&!WH.isActive())return;ptrX=e.clientX;ptrY=e.clientY;
-if(!moveRaf)moveRaf=requestAnimationFrame(function(){moveRaf=0;look(ptrX,ptrY)})}
-addEventListener('pointermove',queueLook,{passive:true});
-addEventListener('pointerdown',queueLook,{passive:true});
-addEventListener('scroll',dropRect,{passive:true});
-addEventListener('resize',dropRect);
-function wink(){blink=true;draw();setTimeout(function(){blink=false;draw()},150)}
-function pauseBlink(){clearInterval(blinkTimer);blinkTimer=0;cancelAnimationFrame(moveRaf);moveRaf=0;rect=null}
-function resumeBlink(){pauseBlink();if(!reduce)blinkTimer=setInterval(function(){if(Math.random()<.5)wink()},2600)}
-$('pz-eyes-hit').addEventListener('click',function(){sfx('wink');wink()});
-if(WH){WH.register('eyes',{interactive:false,pause:pauseBlink,resume:resumeBlink,redraw:function(){key='';draw()}});if(WH.isActive())resumeBlink()}else resumeBlink();
-draw()})();
-
-/* 5 · project dice (backed by Catalog + createProjectDice) */
-(function(){var CAT=window.VKCore.Catalog,dice=window.VKCore.createProjectDice(CAT.PROJECTS);
-var spots={1:[[5,5]],2:[[2,2],[8,8]],3:[[2,2],[5,5],[8,8]],4:[[2,2],[8,2],[2,8],[8,8]],5:[[2,2],[8,2],[5,5],[2,8],[8,8]],6:[[2,2],[8,2],[2,5],[8,5],[2,8],[8,8]]},rollTimer=0;
-var cnt=$('pz-proj-count');if(cnt)cnt.textContent=CAT.PROJECTS.length+' projects shipped';
-function face(n){$('pz-die').innerHTML=dots(11,11,6,function(x,y){if(spots[n].some(function(p){return Math.abs(x-p[0])+Math.abs(y-p[1])<=1}))return L;if((x===0||x===10||y===0||y===10)&&!((x===0||x===10)&&(y===0||y===10)))return W;return null})}
-var go=$('pz-open'),rollBtn=$('pz-roll');
-function pauseRoll(){clearTimeout(rollTimer);rollTimer=0;rollBtn.classList.remove('roll');dice.cancel();var st=dice.getState();go.disabled=!st.selected;go.textContent=st.selected?st.selected.indexTitle+' →':'tap the die'}
-if(WH)WH.register('dice',{interactive:false,pause:pauseRoll});
-rollBtn.addEventListener('click',function(){var started=dice.startRoll();if(!started)return;
-go.disabled=true;go.textContent='rolling…';
-sfx('roll');rollBtn.classList.remove('roll');void rollBtn.offsetWidth;rollBtn.classList.add('roll');
-rollTimer=setTimeout(function(){rollBtn.classList.remove('roll');var res=dice.finishRoll();if(!res)return;face(res.face);sfx('rollend');go.textContent=res.project.indexTitle+' →';go.disabled=false},reduce?0:500)});
-go.addEventListener('click',function(){var st=dice.getState();if(!st.selected)return;sfx('go');
-window.VKNav.navigate('projects',{scrollTo:st.selected.id},function(){var el=$(st.selected.id);if(el)el.scrollIntoView({behavior:'smooth'})})});face(5)})();
-})();</script>
-<script id="lg-js">(function(){var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,qp=false;
-/* pills glide and tilt a little with scroll (two small layers; still under reduced motion) */
-var native=window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
-function span(){root.style.setProperty('--sp',String(Math.max(0,Math.round(document.documentElement.scrollHeight-innerHeight))))}
-var pf=null; /* the same factors the CSS keyframes use, read once from the custom properties */
-function factors(p){return pf||(pf=[0,1].map(function(n){var cs=p[n]&&getComputedStyle(p[n]);return cs?['--fy','--fx','--fr'].map(function(k){return parseFloat(cs.getPropertyValue(k))||0}):[0,0,0]}))}
-function pills(){qp=false;if(calm||native)return;var s=window.scrollY,p=document.querySelectorAll('#gl-bg i'),f=factors(p);f.forEach(function(k,n){if(!p[n])return;p[n].style.setProperty('--dy',(s*k[0]).toFixed(1)+'px');p[n].style.setProperty('--dx',(s*k[1]).toFixed(1)+'px');p[n].style.setProperty('--dr',(s*k[2]).toFixed(2)+'deg')})}
-function askPills(){if(!qp){qp=true;requestAnimationFrame(pills)}}
-if(!native)addEventListener('scroll',askPills,{passive:true});else{span();if(window.ResizeObserver)new ResizeObserver(span).observe(document.body);addEventListener('load',span)}
-addEventListener('resize',function(){if(native)span()});if(window.VKNav)window.VKNav.subscribe(function(){VKCore.settle(function(){if(native)span()})});
-setTimeout(pills,60);setTimeout(function(){pills();if(native)span()},900)})();
 </script>
 </body>
 </html>

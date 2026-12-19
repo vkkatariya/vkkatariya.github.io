@@ -150,42 +150,31 @@ describe('Deep Navigation and Overlay Manager (Pass 3)', () => {
       assert.equal(opener.focused, 1);
     });
 
-    it('blocks lower shortcuts like Ctrl+K while a blocking overlay is top-most', () => {
+    it('dispatches registered shortcuts and routes top-overlay keydowns', () => {
       const { mgr, locks } = buildEnv();
       let openedSearch = 0;
-      let blockerDismissed = 0;
+      let handledArrow = 0;
       mgr.addShortcut({
         match: e => (e.key === 'k' || e.key === 'K') && e.ctrlKey,
-        run: () => { openedSearch++; },
+        run: () => { openedSearch++; mgr.open('search', null); },
       });
-      mgr.register('blocker', {
-        blocksLowerShortcuts: true,
+      mgr.register('search', {
         onKeydown: e => {
-          if (e.ctrlKey || e.metaKey) return true;
-          blockerDismissed++;
-          mgr.close('blocker');
-          return true;
+          if (e.key === 'ArrowDown') { handledArrow++; return true; }
+          return false;
         },
       });
-      mgr.open('blocker', null);
-      assert.equal(mgr.isBlockingShortcuts(), true);
-      mgr.handleKeydown({ key: 'k', ctrlKey: true, preventDefault() {} });
-      assert.equal(openedSearch, 0);
-      assert.equal(blockerDismissed, 0);
 
-      mgr.handleKeydown({ key: ' ', preventDefault() {} });
-      assert.equal(blockerDismissed, 1);
+      assert.equal(mgr.handleKeydown({ key: 'k', ctrlKey: true, preventDefault() {} }), true);
+      assert.equal(openedSearch, 1);
+      assert.equal(mgr.topId(), 'search');
+
+      assert.equal(mgr.handleKeydown({ key: 'ArrowDown', preventDefault() {} }), true);
+      assert.equal(handledArrow, 1);
+
+      assert.equal(mgr.handleKeydown({ key: 'Escape', preventDefault() {} }), true);
       assert.equal(mgr.topId(), null);
       assert.deepEqual(locks, [true, false]);
-
-      mgr.handleKeydown({ key: 'k', ctrlKey: true, preventDefault() {} });
-      assert.equal(openedSearch, 1);
-
-      // Blocking overlay without custom Escape handler still closes on Escape
-      mgr.register('escBlocker', { blocksLowerShortcuts: true });
-      mgr.open('escBlocker', null);
-      mgr.handleKeydown({ key: 'Escape', preventDefault() {} });
-      assert.equal(mgr.topId(), null);
     });
   });
 });

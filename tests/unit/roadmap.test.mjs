@@ -81,6 +81,6 @@ describe('Roadmap (topics, careers and progress)', () => {
   it('search documents come from the same catalogue by default', () => {
     const docs = Catalog.buildDocs({});
     assert.equal(docs.filter(d => d.t === 'topic').length, TOPICS.length);
-    assert.equal(docs.filter(d => d.t === 'path' && d.careerTitle).length, CAREERS.length);
+    assert.equal(docs.filter(d => d.t === 'path' && d.careerId != null).length, CAREERS.length);
   });
 });
