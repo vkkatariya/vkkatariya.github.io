@@ -8649,7 +8649,7 @@ skip.focus({preventScroll:true});intro={greet:greet}}
 /* fur tier: 'lite' (default) or 'rich'. ?fur=rich or localStorage vk-fur=rich switches it on for testing */
 function pickFur(){var q=/[?&]fur=(rich|lite)/.exec(location.search);if(q)return q[1];try{var v=localStorage.getItem('vk-fur');if(v==='rich'||v==='lite')return v}catch(e){}return'lite'}
 /* the 3D bundle is a separate file, fetched immediately for the first-visit hello and lazily on repeat visits */
-function loadHusky(cb){if(window.createHusky)return cb();var s=document.createElement('script');s.src='assets/husky.min.js?v=ba3d8801';s.async=true;s.onload=cb;s.onerror=cb;document.head.append(s)}
+function loadHusky(cb){if(window.createHusky)return cb();var s=document.createElement('script');s.src='assets/husky.min.js?v=6fe97ed4';s.async=true;s.onload=cb;s.onerror=cb;document.head.append(s)}
 function whenIdle(f){if(window.requestIdleCallback)requestIdleCallback(f,{timeout:1500});else setTimeout(f,300)}
 function boot(){clearTimeout(preGuard);preGuard=0;husky=window.createHusky?window.createHusky({reduce:reduce,fur:pickFur(),software:/[?&]hk=soft/.test(location.search)}):null;window.vkHusky=husky;
 if(!husky){clearPre();stage.append(el('div','hk-none','The 3D helper needs a graphics card with WebGL. The chat still works.'));ov.classList.add('nogl');big.append(el('div','hk-none','The 3D helper needs WebGL. The chat still works.'));return}

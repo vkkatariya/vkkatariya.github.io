@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · fix Developer outfit headphones placement (in front of ears)
+
+**Mode:** Builder
+**Did:**
+- Fixed the Developer outfit headphones in `tasks/husky-assistant/husky/husky.js`: moved the headband arch forward (`z = 0.08 + sin(a) * 0.11`, 17-point curve) so it rests cleanly in front of both ears and connects directly into the earcups at `[±0.65, 1.47, 0.08]` (previously disconnected at `z = -0.17` behind the ears), flipped the earcup champagne outer trim ring (`-sx * 0.048`) and inward dark cushion (`+sx * 0.05`) which had been reversed under `rotZ = Math.PI/2`, and added subtle earcup yaw (`-sx * 0.14`) to follow the head contour.
+- Rebuilt `tasks/husky-assistant/dist/husky.min.js`, copied to `assets/husky.min.js` (`641.2 KB`, sha1 `6fe97ed4`), updated `?v=6fe97ed4` in `index.html`, and re-rendered `assets/husky/outfit-dev.webp` (112×112 transparent WebP) so the outfit switcher thumbnail and topbar avatar match the live 3D model.
+- Verified via Playwright front and 3/4 renders (`dev-front.png`, `dev-angle.png`), `outfit-dev.webp` visual check, `npm run lint:html` (0 errors), `npm run test:unit` (48/48), and Playwright bundle + outfit switcher tests.
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened.
+**Decided:** Re-rendered `assets/husky/outfit-dev.webp` alongside the rebuilt 3D bundle so the chat avatar and outfit switcher button match the updated front-of-ears headphones.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `assets/husky.min.js`, `assets/husky/outfit-dev.webp`, `index.html`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · husky side panel chat window with outfit switcher
 
 **Mode:** Execution
