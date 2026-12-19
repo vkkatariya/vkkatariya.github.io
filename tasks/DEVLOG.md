@@ -4,6 +4,18 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · remove dark-mode oval halo behind husky stage
+
+**Mode:** Builder
+**Did:**
+- Scoped `.hk-stage::before` in `index.html` (`<style id="as-css">`) to `html.light .hk-stage::before` so dark mode no longer renders the muddy blue/champagne oval radial halo behind the 3D husky while light mode stays unchanged.
+- Verified visually via Playwright dark and light screenshots of `#home-clock` (`?hk=soft`) plus `npm run lint:html` (0 errors), `npm run test:unit` (48/48), and `css-budget.spec.js` + `dead-surface.spec.js` (8/8).
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened.
+**Decided:** Scoped the stage backdrop halo to `html.light` rather than lowering opacity in dark mode because the husky silhouette already reads cleanly against the dark frosted glass tile and matches the other Home tiles.
+**Blocked / Next:** Owner review on GPU machine; open PR to `dev` on owner's word.
+**Modified:** `index.html`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · replace flip board on Home with 3D husky assistant
 
 **Mode:** Execution
