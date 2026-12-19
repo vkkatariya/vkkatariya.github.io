@@ -4,6 +4,18 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · remove egg-shaped loading shimmer placeholder
+
+**Mode:** Builder
+**Did:**
+- Removed `.hk-stage.loading::after`, `@keyframes hkld`, and the `stage.classList.add/remove('loading')` toggles from `index.html` (`#as-css` and `#as-js`) so the Assistant tile no longer shows an egg-shaped silhouette placeholder while the 3D bundle lazy-loads.
+- Verified `npm run lint:html` (0 errors), `npm run test:unit` (48/48), `css-budget.spec.js`, `dead-surface.spec.js`, and targeted `assistant.spec.js` checks.
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened.
+**Decided:** Leave the stage empty until the husky mounts rather than drawing a placeholder silhouette over the frosted glass tile.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `index.html`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · remove dark-mode oval halo behind husky stage
 
 **Mode:** Builder
