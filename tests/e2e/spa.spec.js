@@ -581,9 +581,10 @@ test.describe('pop-up + project polish', () => {
   });
 
   test('home timeline icons all carry the one home colour, not neutral white', async ({ page }) => {
-    const strokes = await page.locator('#pg-home .tl-item .tl-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
-    expect(new Set(strokes).size).toBe(1);
-    expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
+    const colors = await page.locator('#pg-home .tl-item .tl-title svg.ico').evaluateAll(els => els.map(e => getComputedStyle(e).color));
+    expect(colors.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(colors).size).toBe(1);
+    expect(colors.some(s => s.includes('255, 255, 255'))).toBe(false);
   });
 });
 
@@ -647,10 +648,10 @@ test.describe('home project icons and /me logo', () => {
   test('all-projects card icons carry the home colour, not neutral white', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(SPA);
-    const strokes = await page.locator('#pg-home .pcard .pcard-title svg [stroke]').evaluateAll(els => els.map(e => getComputedStyle(e).stroke));
-    expect(strokes.length).toBeGreaterThanOrEqual(3); // several shapes per icon
-    expect(new Set(strokes).size).toBe(1); // one page colour for every project
-    expect(strokes.some(s => s.includes('255, 255, 255'))).toBe(false);
+    const colors = await page.locator('#pg-home .pcard .pcard-title svg.ico').evaluateAll(els => els.map(e => getComputedStyle(e).color));
+    expect(colors.length).toBe(3);
+    expect(new Set(colors).size).toBe(1); // one page colour for every project
+    expect(colors.some(s => s.includes('255, 255, 255'))).toBe(false);
   });
 
   test('/me shows the small logo without a tile or outline, and never pulls the 1.3MB original', async ({ page }) => {
