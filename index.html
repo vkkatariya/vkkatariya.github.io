@@ -143,6 +143,23 @@
   rootScope.VKAppearance = appearance;
   appearance.restore();
   document.addEventListener('DOMContentLoaded', appearance.syncMeta); // the metas below this script did not exist yet
+  // First visit on Home with WebGL: veil the site before first paint so the husky hello runs first, then reveals the site.
+  (function () {
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var h = location.hash;
+    if (rm || (h && h !== '#' && h !== '#home')) return;
+    try { if (sessionStorage.getItem('vk-hello') === '1') return; } catch (e) { /* blocked */ }
+    var soft = /[?&]hk=soft/.test(location.search);
+    try {
+      var c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return;
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      var ren = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+      var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+      if (!soft && /swiftshader|llvmpipe|softpipe|software/i.test(ren)) return;
+    } catch (e) { return; }
+    document.documentElement.dataset.hk = 'pre';
+  })();
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
@@ -3554,9 +3571,11 @@ html.light .hk-stage::before{content:'';position:absolute;inset:4% 12% 2%;border
 #pg-home #home-clock{min-height:480px}
 @media (min-width:561px){#pg-home #home-clock{min-height:350px}.hk{grid-template-columns:minmax(0,132px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:4px}.hk .a-bub{grid-column:1;grid-row:1;align-self:center;min-height:96px}.hk .a-bub::after{left:auto;right:-8px;bottom:50%;margin:0 0 -8px;border:8px solid transparent;border-right:0;border-left-color:#E4E4DE}.hk .hk-stage{grid-column:2;grid-row:1/3;min-height:0;margin-top:-26px}.hk .as-chips{grid-column:1;grid-row:2;justify-content:flex-start}}
 /* landing hello */
+html[data-hk="pre"] body > :not(.hi-ov){opacity:0;pointer-events:none}
 .hi-ov{position:fixed;inset:0;z-index:800;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;transition:background-color .55s;background-color:rgba(9,12,15,.86)}
 .hi-ov::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 42% at 50% 50%,rgba(111,150,188,.42),rgba(242,210,174,.1) 55%,transparent 75%);transition:opacity .5s;pointer-events:none}
 html.light .hi-ov{background-color:rgba(236,240,244,.9)}
+html .hi-ov.hi-first:not(.out){background-color:var(--bg)}
 .hi-bub{position:relative;z-index:1;max-width:min(420px,92vw);text-align:center;padding:14px 24px 16px;border-radius:26px;background:linear-gradient(170deg,#FBFDFF,#DAE5EF 55%,#F5E0C8);color:#15202B;box-shadow:inset 0 2px 0 #fff,0 5px 0 #8797A6,0 22px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(14px) scale(.8);transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1.5)}
 .hi-bub.in{opacity:1;transform:none}
 .hi-bub b{display:block;font:700 40px/1.1 var(--sans);letter-spacing:-.02em}
@@ -8528,15 +8547,19 @@ function close(){SFX('close');ov.hidden=true;delete document.documentElement.dat
 mx.onclick=open;ov.querySelector('.asw-close').onclick=close;ov.addEventListener('click',function(e){if(e.target===ov)close()});
 ov.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close()}if(e.key==='Tab'){var f=[].slice.call(ov.querySelectorAll('button,input,a[href]'));if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
 /* ---- landing hello: big in the middle, then settles into the widget ---- */
-function runIntro(){if(intro||!husky||reduce||!ov.hidden||!document.getElementById('pg-home').classList.contains('active'))return;
-var o=el('div','hi-ov'),b=el('div','hi-bub'),s=el('div','hi-stage'),a=el('div','hi-act'),go=el('button','go','Chat with me'),skip=el('button','','Skip'),snd=el('button','hi-snd'),done=false,t=[];
+var preOv=null,preGuard=0,preCancelled=false;
+function clearPre(cancel){clearTimeout(preGuard);preGuard=0;if(cancel)preCancelled=true;if(preOv){preOv.remove();preOv=null}if(document.documentElement.dataset.hk==='pre')delete document.documentElement.dataset.hk}
+function runIntro(first){if(intro||!husky||reduce||!ov.hidden||!document.getElementById('pg-home').classList.contains('active')){clearPre();if(husky&&!husky.canvas.isConnected)husky.mount(stage);return}
+var r=stage.getBoundingClientRect();if(!r.width||!r.height){clearPre();if(!husky.canvas.isConnected)husky.mount(stage);return}
+var o=preOv||el('div','hi-ov'+(first?' hi-first':'')),b=el('div','hi-bub'),s=el('div','hi-stage'),a=el('div','hi-act'),go=el('button','go','Chat with me'),skip=el('button','','Skip'),snd=el('button','hi-snd'),done=false,t=[];
+clearTimeout(preGuard);preGuard=0;preOv=null;o.onclick=null;
 o.setAttribute('role','dialog');o.setAttribute('aria-label','Hello from the assistant');
 b.innerHTML='<b>Hello!</b><span>I am Vishal\u2019s little helper.</span>';
 go.type=skip.type=snd.type='button';snd.setAttribute('data-sfx','');snd.setAttribute('data-label','');a.append(go,skip);o.append(snd,b,s,a);
-card.scrollIntoView({block:'nearest'});
-var r=stage.getBoundingClientRect(),k=Math.max(1,Math.min(innerWidth*(innerWidth<561?1.4:.96)/r.width,innerHeight*.5/r.height,2.4));
+if(!first)card.scrollIntoView({block:'nearest'});
+var k=Math.max(1,Math.min(innerWidth*(innerWidth<561?1.4:.96)/r.width,innerHeight*.5/r.height,2.4));
 s.style.width=r.width*k+'px';s.style.height=r.height*k+'px';
-document.body.append(o);document.documentElement.dataset.hk='hello';paintSfx();playing();
+if(!o.isConnected)document.body.append(o);document.documentElement.dataset.hk='hello';paintSfx();playing();
 husky.mount(s);husky.pop();SFX('chip');
 function at(f,ms){t.push(setTimeout(f,ms))}
 function greet(){SFX('bark');husky.wave(1700);husky.talk(1100)}
@@ -8552,24 +8575,25 @@ addEventListener('keydown',key,true);addEventListener('wheel',skipIt,{passive:tr
 skip.onclick=skipIt;go.onclick=function(){SFX('chip');settle(open)};o.addEventListener('click',function(e){if(!e.target.closest('button'))settle()});
 s.addEventListener('click',function(e){e.stopPropagation();greet()});
 skip.focus({preventScroll:true});intro={greet:greet}}
-/* ---- start: let the page paint first, then sculpt the model ---- */
+/* ---- start: first visit plays hello first, then reveals the site; repeat visits load lazily on idle ---- */
 /* fur tier: 'lite' (default) or 'rich'. ?fur=rich or localStorage vk-fur=rich switches it on for testing */
 function pickFur(){var q=/[?&]fur=(rich|lite)/.exec(location.search);if(q)return q[1];try{var v=localStorage.getItem('vk-fur');if(v==='rich'||v==='lite')return v}catch(e){}return'lite'}
-/* the 3D bundle is a separate file, fetched only after the page is idle (the inlined mockup already has it) */
+/* the 3D bundle is a separate file, fetched immediately for the first-visit hello and lazily on repeat visits */
 function loadHusky(cb){if(window.createHusky)return cb();var s=document.createElement('script');s.src='assets/husky.min.js?v=ba3d8801';s.async=true;s.onload=cb;s.onerror=cb;document.head.append(s)}
 function whenIdle(f){if(window.requestIdleCallback)requestIdleCallback(f,{timeout:1500});else setTimeout(f,300)}
-function boot(){husky=window.createHusky?window.createHusky({reduce:reduce,fur:pickFur(),software:/[?&]hk=soft/.test(location.search)}):null;window.vkHusky=husky;
-if(!husky){stage.append(el('div','hk-none','The 3D helper needs a graphics card with WebGL. The chat still works.'));return}
+function boot(){clearTimeout(preGuard);preGuard=0;husky=window.createHusky?window.createHusky({reduce:reduce,fur:pickFur(),software:/[?&]hk=soft/.test(location.search)}):null;window.vkHusky=husky;
+if(!husky){clearPre();stage.append(el('div','hk-none','The 3D helper needs a graphics card with WebGL. The chat still works.'));return}
 husky.canvas.classList.add('hk-cv');/* the bundle sets it too; named here so the page's dead-CSS check can see it */
-husky.mount(stage);var TAPG=['wave','turn','cheer','nod','clap','love','wink','tilt'],tp=0;husky.canvas.addEventListener('click',function(){if(intro)return;SFX('bark');var g=TAPG[tp++%TAPG.length];husky.react(g);if(ov.hidden)say(SAY[0],900)});
+var TAPG=['wave','turn','cheer','nod','clap','love','wink','tilt'],tp=0;husky.canvas.addEventListener('click',function(){if(intro)return;SFX('bark');var g=TAPG[tp++%TAPG.length];husky.react(g);if(ov.hidden)say(SAY[0],900)});
 var seen=false;try{seen=sessionStorage.getItem('vk-hello')==='1';sessionStorage.setItem('vk-hello','1')}catch(e){}
-if(!seen&&!reduce&&scrollY<80)runIntro();else{husky.wave(2000);husky.talk(900)}
+if(!seen&&!reduce&&!preCancelled&&scrollY<80){runIntro(!!preOv)}else{clearPre();husky.mount(stage);husky.wave(2000);husky.talk(900)}
 if(!reduce){addEventListener('pointermove',aim,{passive:true});addEventListener('pointerdown',aim,{passive:true})}}
 function aim(e){if(!husky)return;var c=husky.canvas.getBoundingClientRect();if(!c.width)return;husky.look((e.clientX-c.left-c.width/2)/Math.max(220,innerWidth*.35),(e.clientY-c.top-c.height*.4)/300)}
 var again=el('button','','\u25b6 replay hello');again.id='hi-again';again.type='button';again.onclick=function(){scrollTo(0,0);runIntro()};document.body.append(again);
 document.addEventListener('vk-sound-on',function(){if(intro)setTimeout(intro.greet,380);else if(ov.hidden)setTimeout(hello,380)});
 paintSfx();
-requestAnimationFrame(function(){setTimeout(function(){whenIdle(function(){loadHusky(boot)})},60)});
+if(document.documentElement.dataset.hk==='pre'){preOv=el('div','hi-ov hi-first');preOv.onclick=function(){clearPre(true)};document.body.append(preOv);preGuard=setTimeout(function(){clearPre(true)},5000);loadHusky(boot)}
+else{requestAnimationFrame(function(){setTimeout(function(){whenIdle(function(){loadHusky(boot)})},60)})}
 })();
 </script>
 </body>

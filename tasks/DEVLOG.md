@@ -4,6 +4,22 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — feat/husky-assistant · play husky hello first on initial visit before revealing site
+
+**Mode:** Builder
+**Did:**
+- Reversed the first-visit sequence in `index.html` so the 3D husky greeting plays first and reveals the site as the husky flies into the tile (instead of showing the full site first and popping the overlay up 1–2 s later):
+  - Added a synchronous first-visit WebGL pre-check in `#glass-restore` (runs before first paint, after `appearance.restore()`): on a fresh tab landing on Home with hardware WebGL (or `?hk=soft`), no reduced-motion preference, and no `vk-hello=1`, sets `html[data-hk="pre"]`.
+  - Added `html[data-hk="pre"] body > :not(.hi-ov){opacity:0;pointer-events:none}` and `html .hi-ov.hi-first:not(.out){background-color:var(--bg)}` in `#as-css` (zero new `!important` or backdrop blur; `html .hi-ov.out` still fades to `transparent`).
+  - Updated `#as-js` to mount an opaque `.hi-ov.hi-first` veil immediately and fetch `assets/husky.min.js` without the `60ms + requestIdleCallback` delay on first visits (keeping lazy idle loading on repeat visits, deep links, reduced motion, and non-GPU devices), with a 5 s fetch failsafe and click-to-dismiss guard so the page can never hang.
+- Extended `landing hello` in `tests/e2e/assistant.spec.js` to assert `.hi-ov.hi-first` with an opaque `rgb(...)` backdrop covers the site on first visit before revealing it on `Skip`.
+- Verified `npm run lint:html` (0 errors), `npm run test:unit` (48/48), and 40/40 Playwright tests across `index.spec.js`, `css-budget.spec.js`, `dead-surface.spec.js`, `font-preload.spec.js`, and `assistant.spec.js`.
+
+**State:** Committed and pushed to `origin/feat/husky-assistant`; no PR opened.
+**Decided:** Kept `html[data-hk="pre"]` strictly gated on Home hash + unseen `vk-hello` + hardware WebGL (matching `husky.js`'s exact software-renderer check) so repeat visits, deep links, reduced-motion visitors, and software-WebGL environments land straight on the page with zero delay.
+**Blocked / Next:** Owner preview check on Vercel (`feat/husky-assistant`); open PR to `dev` on owner's word.
+**Modified:** `index.html`, `tests/e2e/assistant.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — feat/husky-assistant · remove egg-shaped loading shimmer placeholder
 
 **Mode:** Builder

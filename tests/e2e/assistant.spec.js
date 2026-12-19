@@ -121,9 +121,16 @@ test.describe('assistant tile', () => {
     await expect(dlg.locator('.msg').last()).toContainText('I do not have a script for that yet', { timeout: 6000 });
   });
 
-  test('landing hello: first visit only, ends by itself, Skip works', async ({ page }) => {
+  test('landing hello: first visit only, plays before site reveals, ends by itself, Skip works', async ({ page }) => {
     const errors = await open(page, { intro: true, url: SOFT });
     test.skip(!(await settled(page)), 'no WebGL in this browser');
+    // first visit veils the page behind an opaque overlay before the husky pops in and flies to the tile
+    const firstState = await page.evaluate(() => {
+      const o = document.querySelector('.hi-ov');
+      return o ? { first: o.classList.contains('hi-first'), bg: getComputedStyle(o).backgroundColor } : null;
+    });
+    expect(firstState?.first).toBe(true);
+    expect(firstState?.bg).toMatch(/^rgb\(/); // opaque var(--bg), not semi-transparent rgba
     // the hello lasts only 3 s, so find the overlay and press Skip in one step instead of waiting for 'stable'
     await expect.poll(() => page.evaluate(() => {
       const b = [...document.querySelectorAll('.hi-ov button')].find(x => x.textContent === 'Skip');
