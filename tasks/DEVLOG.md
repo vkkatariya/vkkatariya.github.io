@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Claude Code - Home light controls, look A (flat pills) on a trial branch
+
+**Mode:** Builder
+**Did:**
+- `index.html`: in light mode the Home chips, unselected glass-widget buttons and Blocks controls are the same flat white pills as the other pages (no gradient, no bevel, 100px chip radius); a selected glass button takes the page accent (`--pc`) as a 16% tint with a 50% border, like the Roadmap filter; the main buttons (View, Download resume) are the black NeoPOP button. Dark mode is untouched.
+- `tests/e2e/logo-subtle.spec.js`: one test for the above, seen failing first; it also checks dark keeps its gradient.
+- This is look A of four being tried one by one (B neutral flip keys and activity cells, C plus accent glow blobs, D controls only). Each lands as its own commit on `style/home-light-controls`.
+
+**State:** pushed as a trial; not merged. Full e2e 229 passed, unit 48, lint clean.
+**Decided:** tint with `--pc` (Home's accent is blue-steel, not sand), so Home follows the same rule the other pages use for their accent.
+**Blocked / Next:** owner to look at A, then B, C, D in turn and pick one; merge only on their word.
+**Modified:** index.html, tests/e2e/logo-subtle.spec.js, tasks/DEVLOG.md
+
 ## [2026-12-19] Claude Code (cloud) — style/home-light-pills · the two tilted pills come back faintly in light mode
 
 **Mode:** Builder
