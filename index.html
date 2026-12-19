@@ -3379,19 +3379,24 @@ html.light[data-page="home"] body .top .pill{border-top-color:rgba(70,112,150,.3
 .flap .r:last-child i{color:#FFF0DC;background:linear-gradient(166deg,rgba(252,240,225,calc(.08 + var(--k)*.38)),rgba(160,134,112,.22) 48%,rgba(96,78,66,.32) 64%,rgba(250,214,172,calc(.10 + var(--k)*.46)));
   box-shadow:inset 0 1px 0 rgba(255,250,242,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(255,226,192,calc(.14 + var(--k)*.62)),0 7px 14px -7px rgba(0,0,0,.7),0 0 15px -4px rgba(240,195,150,var(--k))}
 .flap i::after{background:rgba(6,10,15,.38)}
-html.light .flap i, html.light .flap .r:last-child i{box-shadow:inset 0 0 0 1px rgba(70,105,140,.13),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(205,150,100,.26),0 7px 13px -8px rgba(34,56,82,.38)}
-html.light .flap i{background:linear-gradient(166deg,#fff,rgba(226,236,246,.85) 55%,rgba(246,230,214,.92));color:#14202C;text-shadow:none}
-html.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(166deg,#fff,rgba(247,232,217,.92) 55%,rgba(236,205,175,.92))}
+/* light flip keys: quiet white tiles with a soft lift, the last row faintly warm */
+html.light .flap i, html.light .flap .r:last-child i{box-shadow:inset 0 0 0 1px rgba(13,13,15,.10),inset 0 1px 0 #fff,0 4px 8px -6px rgba(13,13,15,.30)}
+html.light .flap i{background:linear-gradient(180deg,#fff,rgba(238,243,248,.95));color:#14202C;text-shadow:none}
+html.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(180deg,#fff,rgba(247,236,224,.95))}
 html.light .flap i::after{background:rgba(255,255,255,.8)}
 
 /* selected pills and main button: the V and K gradient */
 :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A;border-color:transparent;
   box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(190,135,90,.28),-5px -3px 15px -9px rgba(130,180,225,.7),7px 7px 17px -9px rgba(240,190,140,.6),0 9px 16px -11px #000}
-html.light :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#FFFFFF,#F7E3C6 46%,#E8BC84);color:#1A2430;border-color:rgba(170,120,66,.55);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(196,142,92,.30),-4px -2px 12px -8px rgba(120,165,208,.55),6px 6px 14px -8px rgba(214,158,98,.65),0 8px 14px -10px rgba(70,50,30,.45)}
+/* light: the same flat controls as the other pages. Chips and unselected buttons are white pills; a selected
+   button takes the page accent as a tint (--pc, the way the Roadmap filter does); the main button is the black NeoPOP one used on Roadmap */
+html.light #home-glass button[aria-pressed="true"]{background:color-mix(in srgb,var(--pc) 16%,transparent);border-color:color-mix(in srgb,var(--pc) 50%,transparent);color:var(--w);box-shadow:none}
+html.light #pg-home .np:not(.np-ghost){background:#0d0d0f;color:#ececec;border-color:transparent;box-shadow:4px 4px 0 rgba(13,13,15,.22)}
 :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(228,240,250,.10),rgba(120,140,160,.04) 55%,rgba(242,213,182,.10));border-color:rgba(222,234,245,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 12px -9px rgba(0,0,0,.7)}
-html.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(244,242,240,.62) 55%,rgba(246,226,204,.85));border-color:rgba(150,112,76,.30);box-shadow:inset 0 1px 0 #fff,0 6px 12px -9px rgba(70,50,30,.40)}
+html.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:rgba(255,255,255,.45);border-color:rgba(13,13,15,.12);box-shadow:none}
+html.light #pg-home .chip{border-radius:100px}
 .tet-ctl button:active{background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A}
-html.light .tet-ctl button:active{background:linear-gradient(170deg,#fff,#F7E3C6 46%,#E8BC84)}
+html.light .tet-ctl button:active{background:color-mix(in srgb,var(--pc) 16%,transparent)}
 
 /* name and logo */
 #home-identity .hn-name{filter:drop-shadow(0 6px 13px rgba(104,156,202,calc(var(--k)*.55)))}
@@ -3414,7 +3419,6 @@ html.light :is(#pz-tet-cv,#pz-canvas,#pz-eyes svg.dm,#pz-dice svg.dm),html.light
 html:not(.light) #pg-home .grid .chip{color:#E6EDF5}
 html:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
 html.light[data-page="home"] #gl-bg i:nth-child(3){--gl-glow:20%}
-html.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
 @media (max-width:560px){
   html:not(.light){--pill:.66}

@@ -224,6 +224,42 @@ test.describe('game sounds', () => {
     });
   }
 
+  test('light theme: Home chips and buttons are the same flat pills as the other pages, with the page accent as a tint when selected', async ({ page }) => {
+    await presetTheme(page, 'light');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const css = (sel, p) => page.locator(sel).first().evaluate((e, k) => getComputedStyle(e)[k], p);
+    for (const sel of ['#pg-home .chip', '#home-glass button[aria-pressed="false"]', '.tet-ctl button']) {
+      expect(await css(sel, 'backgroundImage'), sel + ' has no gradient').toBe('none');
+      expect(await css(sel, 'boxShadow'), sel + ' has no bevel').toBe('none');
+    }
+    expect(await css('#pg-home .chip', 'borderTopLeftRadius')).toBe('100px'); // the same pill shape as the other pages
+    const on = '#home-glass button[aria-pressed="true"]';
+    expect(await css(on, 'backgroundImage'), 'selected has no gold gradient').toBe('none');
+    expect(await css(on, 'boxShadow')).toBe('none');
+    expect(await css(on, 'backgroundColor'), 'selected carries a tint').not.toMatch(/rgba\(\d+, \d+, \d+, 0\)|transparent/);
+    expect(await css('#pg-home a.np', 'backgroundColor')).toBe('rgb(13, 13, 15)'); // the black main button, like Roadmap
+    await page.evaluate(() => document.documentElement.classList.remove('light')); // dark keeps its own look
+    expect(await css('#pg-home a.np', 'backgroundImage')).toContain('linear-gradient');
+  });
+
+  test('light theme: flip board keys are quiet white tiles with a soft lift, the last row faintly warm', async ({ page }) => {
+    await presetTheme(page, 'light');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const css = (sel, p) => page.locator(sel).first().evaluate((e, k) => getComputedStyle(e)[k], p);
+    for (const sel of ['#pz-flap .r:first-child i', '#pz-flap .r:last-child i']) {
+      const bg = await css(sel, 'backgroundImage');
+      expect(bg, sel + ' is a soft white gradient').toMatch(/^linear-gradient\(rgb\(255, 255, 255\), rgba\(2[34]\d, 2[34]\d, 2[2-5]\d, 0\.95\)\)$/);
+      expect(bg, sel + ' lost the strong blue and champagne bevel').not.toMatch(/226, 236, 246|218, 232, 245|236, 205, 175/);
+      const sh = await css(sel, 'boxShadow');
+      expect(sh, sel + ' keeps a soft lift').toMatch(/0px 4px 8px -6px/);
+      expect(sh, sel + ' lost the champagne inner bevel').not.toContain('205, 150, 100');
+    }
+    expect(await css('#pz-flap .r:last-child i', 'color')).toBe('rgb(122, 78, 36)'); // warm brown letters on the last row
+    expect(await css('#pz-flap .r:first-child i', 'color')).toBe('rgb(20, 32, 44)');
+  });
+
   test('light theme: Home sits on the same neutral page as the other pages, with no corner wash and only faint tilted pills', async ({ page }) => {
     await presetTheme(page, 'light');
     await page.setViewportSize({ width: 1440, height: 900 });
