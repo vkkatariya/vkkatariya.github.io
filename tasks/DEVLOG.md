@@ -4,6 +4,22 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Antigravity — fix/logo-pill-scroll-transition · smooth topbar scroll-up expand/collapse without rightward jolt
+
+**Mode:** Builder
+**Did:**
+- Diagnosed why the top-left `.brand` logo pill did not expand/collapse smoothly when scrolling back up on desktop: when `#shared-nav` lost `.scrolled`, `#shared-nav:not(.scrolled) .tbtn.srch:not(:focus-visible) .srch-label, kbd { display: none; }` removed the search label and shortcut badge in 0ms (bypassing `max-width` transition). Because `.tb` is horizontally centred (`margin: 0 auto; max-width: fit-content`), collapsing `.tbtn.srch` by `122px` in one frame teleported `.brand` `+61.1px` to the right on frame 0 before `.brand` expanded back `-94px` to the left.
+- Updated `index.html` topbar CSS and scroll handler:
+  - Replaced `display: none` on collapsed `.tbtn.srch .srch-label` and `kbd` with opacity fade (`opacity: 0; pointer-events: none; transition: opacity .25s ease`) and matched `.tbtn.srch`'s `max-width` (`185px`, `120px` at `<=1100px`), `padding` (`0 13.5px` collapsed with `justify-content: flex-start` keeping the 13px icon dead-centred at `14.5px / 14.5px`), and `gap` transitions to `.brand`'s `.35s cubic-bezier(.22,.61,.36,1)` timing curve so both pills animate in lockstep (`0px` rightward jump on scroll-up).
+  - Raised `.nav-logo-name` `max-width` from `200px` to `210px` (measured natural width `200.3px`) to prevent right-edge clipping, and matched `#shared-nav.scrolled .brand { padding: 0 11px }` inside `@media (max-width: 700px)` to eliminate a 2px width wobble on narrow screens.
+  - Added scroll-threshold hysteresis (`> 80px` collapse, `<= 48px` expand) and initial-load sync in the `#shared-nav` scroll handler so minor scroll jitter around 80px cannot flap the pill.
+- Added a Playwright regression test in `tests/e2e/spa.spec.js` verifying non-clipped wordmark, smooth expand/collapse on scroll down and back up, hysteresis at `60px`, animated `max-width` on `.tbtn.srch`, and `<= 2px` rightward shift on `.brand` during scroll-up.
+
+**State:** Branch `fix/logo-pill-scroll-transition` off `dev` (`55aa3cd`). Verified `npm run lint:html` (0 errors), `npm run test:unit` (48/48 pass), and targeted Playwright E2E suites (`css-budget`, `dead-surface`, `route-attribute`, `search`, `phone-and-legacy` 26/26 pass; `spa.spec.js` nav/topbar/final fixes 45/45 pass).
+**Decided:** Kept `display: none` on `.tbtn.srch` children inside `@media (max-width: 700px)` where the search button stays icon-only, and used `opacity` + `max-width` clipping above `700px` so the button keeps its existing `aria-label` while collapsing smoothly alongside `.brand`.
+**Blocked / Next:** Push `fix/logo-pill-scroll-transition`, open PR to `dev` for full CI run, and await owner confirmation to merge into `dev` and release to `main`.
+**Modified:** `index.html`, `tests/e2e/spa.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Antigravity — refactor/architecture-pass-4 · deepen runtime hot paths, unify SVG sprites, collapse CSS eras, prune orphan seams & harden deploy
 
 **Mode:** Mixed (Analytical + Builder + Execution)

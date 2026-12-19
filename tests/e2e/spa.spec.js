@@ -294,7 +294,58 @@ test.describe('final fixes', () => {
     expect((await box.boundingBox()).width).toBeLessThanOrEqual(44);
     await box.focus();
     await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); // force :focus-visible
-    await expect.poll(async () => (await box.boundingBox()).width).toBeGreaterThan(100); // width eases open over .3s
+    await expect.poll(async () => (await box.boundingBox()).width).toBeGreaterThan(100); // width eases open over .35s
+  });
+
+  test('top-left logo pill expands and collapses smoothly on scroll without rightward snap on scroll-up', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(SPA);
+    await settled(page);
+
+    const nav = page.locator('#shared-nav');
+    const brand = nav.locator('.brand');
+    const name = nav.locator('.nav-logo-name');
+    const srch = nav.locator('.tbtn.srch');
+
+    const topBrandW = (await brand.boundingBox()).width;
+    expect(topBrandW).toBeGreaterThan(200);
+    expect(await name.evaluate(el => el.scrollWidth <= Math.ceil(el.getBoundingClientRect().width))).toBe(true);
+
+    // Scroll down past threshold: brand collapses to logo mark, search pill expands
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+    await expect(nav).toHaveClass(/\bscrolled\b/);
+    await expect.poll(async () => (await brand.boundingBox()).width).toBeLessThan(65);
+    await expect.poll(async () => (await srch.boundingBox()).width).toBeGreaterThan(120);
+
+    // Hysteresis: minor bounce to 60px keeps .scrolled without flapping
+    await page.evaluate(() => window.scrollTo({ top: 60, behavior: 'instant' }));
+    await page.waitForTimeout(80);
+    await expect(nav).toHaveClass(/\bscrolled\b/);
+
+    // Scroll back up to top: search pill must animate max-width (not display:none snap) so brand never jolts right
+    const scrolledLeft = (await brand.boundingBox()).x;
+    const upTrace = await page.evaluate(() => new Promise(resolve => {
+      const navEl = document.getElementById('shared-nav');
+      const brandEl = navEl.querySelector('.brand');
+      const srchEl = navEl.querySelector('.tbtn.srch');
+      let maxLeft = brandEl.getBoundingClientRect().left;
+      let sawSrchMaxWAnim = false;
+      const t0 = performance.now();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      function step(now) {
+        maxLeft = Math.max(maxLeft, brandEl.getBoundingClientRect().left);
+        if (srchEl.getAnimations().some(a => a.transitionProperty === 'max-width')) sawSrchMaxWAnim = true;
+        if (now - t0 < 500) requestAnimationFrame(step);
+        else resolve({ maxLeft, sawSrchMaxWAnim });
+      }
+      requestAnimationFrame(step);
+    }));
+
+    expect(upTrace.sawSrchMaxWAnim, 'search pill animates max-width on scroll-up instead of snapping').toBe(true);
+    expect(upTrace.maxLeft - scrolledLeft, 'brand pill must not jump rightward on scroll-up').toBeLessThanOrEqual(2);
+    await expect(nav).not.toHaveClass(/\bscrolled\b/);
+    await expect.poll(async () => (await brand.boundingBox()).width).toBeGreaterThan(200);
+    await expect.poll(async () => (await srch.boundingBox()).width).toBeLessThanOrEqual(44);
   });
 
   test('every home widget label carries a hue (Dice, About and Contact included)', async ({ page }) => {
