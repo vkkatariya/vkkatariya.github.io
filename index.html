@@ -202,10 +202,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-/* === design-system tokens (source: tasks/germany-tax-map.html lines 9-59) ===
-   Dark is the default. Light is applied via html.light (JS toggle + e2e depend on it)
-   and [data-theme="light"]. The OS-driven block is opt-in via [data-theme="auto"] so the
-   site stays dark-by-default for visitors whose OS prefers light. === */
+/* === design-system tokens ===
+   Dark is the default. Light is applied via html.light (Appearance + e2e depend on it). === */
 :root {
   --bg:#1B1C1D; --bg2:#222425; --bg3:#161718; --bg4:#2B2D2E;
   --w:#F4F4F5; --w80:#CCCED0; --w60:#A4A7AB; --w30:#5C5E62;
@@ -213,7 +211,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   --acc:#2FD9BE; --acc-dim:rgba(47,217,190,.12);
   --blue:#5E9BFF; --teal:#2FD9BE; --cyan:#4CCBF0; --indigo:#9A9DFF; --purple:#BC92FF; --pink:#FF7CC0; --orange:#FF9A5C; --lime:#B4E34D; --sand:#E0C08A;
   --green:#4ADE80; --amber:#F2B84B; --red:#FF6B6B;
-  --bar-ref:#80848A; --shadow:0 12px 32px rgba(0,0,0,.42); --scrim:rgba(8,9,10,.62);
+  --shadow:0 12px 32px rgba(0,0,0,.42); --scrim:rgba(8,9,10,.62);
   --glass-top:rgba(34,36,37,.86); --glass-bottom:rgba(27,28,29,.78); --glass-border:rgba(255,255,255,.14);
   --display:'Syne','Space Grotesk','Syne Fallback','Space Grotesk Fallback',system-ui,sans-serif;
   --sans:'Space Grotesk','Space Grotesk Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -223,39 +221,14 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   color-scheme:dark;
   --np-off: 4px; /* NeoPOP press offset */
 }
-@media (prefers-color-scheme: light) {
-  :root[data-theme="auto"] {
-    --bg:#ECECEC; --bg2:#FFFFFF; --bg3:#F0F0F1; --bg4:#E6E6E8;
-    --w:#0D0D0F; --w80:#2B2D30; --w60:#54575B; --w30:#A3A6AA;
-    --w12:rgba(13,13,15,.12); --w06:rgba(13,13,15,.06);
-    --acc:#007860; --acc-dim:rgba(0,120,96,.10);
-    --blue:#0C65DF; --teal:#007860; --cyan:#00708F; --indigo:#4A4DD1; --purple:#7338CC; --pink:#BE2379; --orange:#B04800; --lime:#4B7600; --sand:#85601F;
-    --green:#1B7A3A; --amber:#8A5600; --red:#C42B2B;
-    --bar-ref:#8A8E94; --shadow:0 12px 32px rgba(13,13,15,.16); --scrim:rgba(13,13,15,.38);
-    --glass-top:rgba(255,255,255,.92); --glass-bottom:rgba(250,250,250,.86); --glass-border:rgba(13,13,15,.12);
-    color-scheme:light;
-  }
-}
-:root[data-theme="dark"] {
-  --bg:#1B1C1D; --bg2:#222425; --bg3:#161718; --bg4:#2B2D2E;
-  --w:#F4F4F5; --w80:#CCCED0; --w60:#A4A7AB; --w30:#5C5E62;
-  --w12:rgba(255,255,255,.12); --w06:rgba(255,255,255,.06);
-  --acc:#2FD9BE; --acc-dim:rgba(47,217,190,.12);
-  --blue:#5E9BFF; --teal:#2FD9BE; --cyan:#4CCBF0; --indigo:#9A9DFF; --purple:#BC92FF; --pink:#FF7CC0; --orange:#FF9A5C; --lime:#B4E34D; --sand:#E0C08A;
-  --green:#4ADE80; --amber:#F2B84B; --red:#FF6B6B;
-  --bar-ref:#80848A; --shadow:0 12px 32px rgba(0,0,0,.42); --scrim:rgba(8,9,10,.62);
-  --glass-top:rgba(34,36,37,.86); --glass-bottom:rgba(27,28,29,.78); --glass-border:rgba(255,255,255,.14);
-  color-scheme:dark;
-}
-html.light,
-:root[data-theme="light"] {
+html.light {
   --bg:#ECECEC; --bg2:#FFFFFF; --bg3:#F0F0F1; --bg4:#E6E6E8;
   --w:#0D0D0F; --w80:#2B2D30; --w60:#54575B; --w30:#A3A6AA;
   --w12:rgba(13,13,15,.12); --w06:rgba(13,13,15,.06);
   --acc:#007860; --acc-dim:rgba(0,120,96,.10);
   --blue:#0C65DF; --teal:#007860; --cyan:#00708F; --indigo:#4A4DD1; --purple:#7338CC; --pink:#BE2379; --orange:#B04800; --lime:#4B7600; --sand:#85601F;
   --green:#1B7A3A; --amber:#8A5600; --red:#C42B2B;
-  --bar-ref:#8A8E94; --shadow:0 12px 32px rgba(13,13,15,.16); --scrim:rgba(13,13,15,.38);
+  --shadow:0 12px 32px rgba(13,13,15,.16); --scrim:rgba(13,13,15,.38);
   --glass-top:rgba(255,255,255,.92); --glass-bottom:rgba(250,250,250,.86); --glass-border:rgba(13,13,15,.12);
   color-scheme:light;
 }
@@ -420,7 +393,7 @@ html.light body::before {
 #shared-nav:not(.scrolled) .tbtn.srch:not(:focus-visible) .srch-label,
 #shared-nav:not(.scrolled) .tbtn.srch:not(:focus-visible) kbd { display: none; }
 .tbtn.srch:focus-visible { outline: 2px solid color-mix(in srgb, var(--acc) 35%, transparent); outline-offset: 3px; }
-.tbtn.srch .srch-label { font-family: var(--mono); font-size: 12px; letter-spacing: .3px; color: var(--w40); white-space: nowrap; }
+.tbtn.srch .srch-label { font-family: var(--mono); font-size: 12px; letter-spacing: .3px; color: var(--w60); white-space: nowrap; }
 .tbtn.srch kbd {
   font-family: var(--mono); font-size: 11px; line-height: 1; letter-spacing: 0; white-space: nowrap;
   color: var(--w60); background: var(--bg3); border: 1px solid var(--w12); border-radius: 5px; padding: 3px 7px;
@@ -2039,13 +2012,6 @@ footer {
 /* ── Home/projects accent palette (tinted-pill formula) ── */
 /* Numbered items: sequential = acc */
 .proj-num, .pcard-num, .pi-num, .cs-number { color: var(--acc); }
-/* Timeline badges: edu=blue, lab=amber, proj=green, collab=purple, ai=green, goal=acc */
-.tl-badge.edu { border-color: rgba(91,156,246,.25); background: rgba(91,156,246,.1); color: var(--blue); }
-.tl-badge.lab { border-color: rgba(245,181,95,.2); background: rgba(245,181,95,.08); color: var(--amber); }
-.tl-badge.proj { border-color: rgba(52,199,123,.2); background: rgba(52,199,123,.08); color: var(--green); }
-.tl-badge.collab { border-color: rgba(167,139,250,.25); background: rgba(167,139,250,.1); color: var(--purple); }
-.tl-badge.ai { border-color: rgba(52,199,123,.2); background: rgba(52,199,123,.08); color: var(--green); }
-.tl-badge.goal { border-color: rgba(0,212,170,.25); background: rgba(0,212,170,.1); color: var(--acc); }
 /* Project footer labels: app=blue, collab=purple, ai=green */
 .pfoot-type.app { color: var(--blue); }
 .pfoot-type.collab { color: var(--purple); }
@@ -2356,14 +2322,6 @@ html.light .w .sub { color: var(--w60); }
 html.light .w [style*="color:rgba(240,240,240,.85)"],
 html.light .w [style*="color: rgba(240,240,240,.85)"] { color: var(--w) !important; }
 
-/* Light-mode overrides for home/projects tinted timeline badges */
-html.light .tl-badge.edu { background: rgba(91,156,246,.1); border-color: rgba(91,156,246,.25); color: var(--blue); }
-html.light .tl-badge.lab { background: rgba(245,181,95,.08); border-color: rgba(245,181,95,.2); color: var(--amber); }
-html.light .tl-badge.proj { background: rgba(52,199,123,.08); border-color: rgba(52,199,123,.2); color: var(--green); }
-html.light .tl-badge.collab { background: rgba(167,139,250,.1); border-color: rgba(167,139,250,.25); color: var(--purple); }
-html.light .tl-badge.ai { background: rgba(52,199,123,.08); border-color: rgba(52,199,123,.2); color: var(--green); }
-html.light .tl-badge.goal { background: rgba(0,212,170,.1); border-color: rgba(0,212,170,.25); color: var(--acc); }
-
 html.light .dp span { background: rgba(0,0,0,.12); }
 html.light .dp span.on { background: var(--w); }
 
@@ -2384,7 +2342,7 @@ html.light .career-card p { color: var(--w); }
 /* ══════════════════════════════════════════
    GLOBAL WIDGET HOVER EFFECT (All Pages)
 ══════════════════════════════════════════ */
-.widget, .pcard, .skill-group, .lang-card, .edu-card, .tl-badge, .card, .panel, .w {
+.widget, .pcard, .skill-group, .lang-card, .edu-card, .tl-badge, .card, .panel {
   transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
 }
 
@@ -2476,13 +2434,11 @@ html.light .career-card p { color: var(--w); }
   transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1);
 }
 
-/* --- Homepage: Widget zone (glass dashboard tiles) ---
-   The 12 .w tiles, .about-contact and the .pcard project cards are glass surfaces: fill, blur and shadow come from the
-   GLASSMORPHISM block at the end of the stylesheet (one recipe for every outer surface). 28px radius stays here. --- */
+/* --- Homepage: Widget zone (flat glass tiles: 20px corners, 1px outline, no left bars) --- */
 #pg-home .w,
 #pg-home .about-contact {
-  border: 1px solid var(--w12);
-  border-radius: 28px;
+  border: 1px solid var(--ol);
+  border-radius: 20px;
 }
 #home-identity {
   text-decoration: none;
@@ -2505,40 +2461,12 @@ html.light .career-card p { color: var(--w); }
   border: 1px solid var(--glass-border);
 }
 
-/* Widget hover: the one place the overshoot spring belongs (.34,1.46,.64,1). The global
-   `.w:hover { ... !important }` rule is out-ranked here by the #pg-home id. */
-#pg-home .w:hover {
-  transform: translateY(-3px) scale(1.015) !important;
-  box-shadow: inset 0 0 0 1px var(--gl-line), inset 0 1px 0 var(--gl-hi), var(--gl-drop) !important;
-  border-color: var(--w12) !important;
-}
-@media (prefers-reduced-motion: no-preference) {
-  #pg-home .w {
-    transition: transform .24s cubic-bezier(.34,1.46,.64,1), box-shadow .24s cubic-bezier(.2,.7,.2,1), border-color .24s cubic-bezier(.2,.7,.2,1) !important;
-  }
-}
-
 /* Homepage all-projects cards hover */
 #pg-home .pcard:hover {
   transform: translateY(-3px);
   border-color: var(--glass-border);
 }
 
-/* --- Homepage: topic hues (every widget now carries one: Hermes pink = its Projects-page hue, About purple = its nav hue, Contact blue) ---
-   neutral surface; label + icon + 4px left bar read the hue from --h. */
-#pg-home .w[class*="hue-"] {
-  /* neutral Widget surface; the hue shows only on the label/icon and a 4px accent bar along the left edge */
-  background: var(--bg2);
-  border-color: var(--w12);
-}
-/* accent = a 4px left border, so it follows the 28px corner radius (same recipe as the left edge on .pi / .skill-group).
-   It replaces the 1px outline on that side, so padding-left is 3px smaller than the widget padding to keep the content where it was
-   (20px base, 16px <=560px, 14px <=380px; the two inline-padded widgets carry their own). */
-#pg-home .w[class*="hue-"] { border-left: 4px solid var(--h); padding-left: 17px; }
-#pg-home .w[class*="hue-"]:hover { border-left-color: var(--h) !important; }
-#pg-home .w[class*="hue-"][data-nobar]:hover { border-left-color: transparent !important; } /* alternate widgets keep the edge empty on hover/click */
-@media (max-width: 560px) { #pg-home .w[class*="hue-"] { padding-left: 13px; } }
-@media (max-width: 380px) { #pg-home .w[class*="hue-"] { padding-left: 11px; } }
 #pg-home .w[class*="hue-"] .wlbl-row { color: var(--h); }
 #pg-home .w[class*="hue-"] .wlbl-row svg.ico { color: var(--h); }
 
@@ -2550,13 +2478,6 @@ html.light .career-card p { color: var(--w); }
 #pg-home .proj-num, #pg-home .pcard-num, #pg-home .tl-year { font-family: var(--data); }
 #pg-home .proj-title { font-family: var(--sans); font-weight: 700; color: var(--w); }
 #pg-home .pcard-title, #pg-home .tl-title { font-family: var(--sans); font-weight: 700; color: var(--w); }
-/* timeline: one hue per entry type; it colours the icon, the badge and the dot */
-#pg-home .tl-item:has(.tl-badge.edu) { --h: var(--blue); }
-#pg-home .tl-item:has(.tl-badge.lab) { --h: var(--teal); }
-#pg-home .tl-item:has(.tl-badge.proj) { --h: var(--purple); }
-#pg-home .tl-item:has(.tl-badge.collab) { --h: var(--cyan); }
-#pg-home .tl-item:has(.tl-badge.ai) { --h: var(--pink); }
-#pg-home .tl-item:has(.tl-badge.goal) { --h: var(--lime); }
 #pg-home .tl-item .tl-title svg.ico { color: var(--h, var(--w60)); }
 #pg-home .tl-item[class] .tl-badge { color: var(--h, var(--w60)); border-color: color-mix(in srgb, var(--h, var(--w12)) 35%, transparent); background: color-mix(in srgb, var(--h, var(--w)) 10%, transparent); }
 #pg-home .tl-item:not(.future) .tl-dot { background: var(--h, var(--w)); }
@@ -2968,8 +2889,9 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; min-width: 0; }
 #pg-roadmap .career-card:hover { transform: translateY(-3px); border-color: var(--w12); border-left-color: var(--h); }
 /* alternating accent bars: GridAlternation solver tags every other visible card; its 4px hue edge turns transparent (same width,
-   so nothing shifts). !important beats the per-card :hover edge rules across Projects, Roadmap, About, and Home. */
-[data-nobar], [data-nobar]:hover { border-left-color: transparent !important; }
+   so nothing shifts). !important beats the per-card :hover edge rules across Projects, Roadmap, and About (Home has no hue bars). */
+:is(#pg-projects, #pg-roadmap, #pg-about) [data-nobar],
+:is(#pg-projects, #pg-roadmap, #pg-about) [data-nobar]:hover { border-left-color: transparent !important; }
 #pg-roadmap .career-title { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--w); }
 #pg-roadmap .career-title svg.ico { width: 22px; height: 22px; }
 #pg-roadmap .career-tagline { font-family: var(--read); font-size: 15px; letter-spacing: 0; color: var(--w80); margin-top: 4px; }
@@ -3067,7 +2989,7 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 }
 @media (max-width: 559px) {
   /* same row and height as the shared topbar pills (14px from the top, 50px tall); 4 icons fit the 134-198px slot between the brand and the tools */
-  #roadmap-internal-nav { --rn-item: 38px; top: 14px !important; bottom: auto; width: fit-content; max-width: none; height: 50px; padding: 4px; gap: 0; }
+  #roadmap-internal-nav { --rn-item: 38px; top: 14px; bottom: auto; width: fit-content; max-width: none; height: 50px; padding: 4px; gap: 0; }
   #roadmap-internal-nav .nav-logo { display: none; }
   #roadmap-internal-nav .nav-links { width: auto; gap: 2px; }
   #roadmap-internal-nav .nav-links li { flex: none; }
@@ -3246,7 +3168,6 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
 #pg-about .hue-blue, #pg-about .hue-teal, #pg-about .hue-cyan, #pg-about .hue-indigo, #pg-about .hue-purple, #pg-about .hue-pink, #pg-about .hue-orange, #pg-about .hue-lime, #pg-about .hue-sand { --h: var(--pc); }
 /* home timeline: one colour, the badge text already names the entry type */
 #pg-home .tl-item { --h: var(--pc); }
-#pg-home .tl-item:has(.tl-badge) { --h: var(--pc); }
 /* tinted pills with hardcoded rgba() fills/borders */
 #pg-home .tl-badge, #pg-about .lang-card.native, #pg-about .edu-badge {
   border-color: color-mix(in srgb, var(--pc) 28%, transparent); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pc);
@@ -3267,7 +3188,6 @@ html.light #pg-projects .vis-wrap:hover, html.light #pg-projects .feat:hover, ht
    grey so text keeps AA contrast. Status colours (green/amber/red badges) collapse to the grey as on the other pages. */
 :root { --c-roadmap: #888780; }
 html.light { --c-roadmap: #66655F; }
-:root[data-theme="light"] { --c-roadmap: #66655F; }
 #pg-roadmap section:not(#timeline):not(#careers), .modal, #progress-widget, #progress-bar, #roadmap-internal-nav .nav-links a {
   --pc: var(--c-roadmap);
   --blue: var(--pc); --teal: var(--pc); --cyan: var(--pc); --indigo: var(--pc); --purple: var(--pc); --pink: var(--pc);
@@ -3410,120 +3330,112 @@ html:root[data-gl="off"] #gl-bg{display:none}
 #pg-home .grid{grid-auto-flow:row dense}
 @media (max-width:560px){#pg-home #home-clock{min-height:300px}.flap{gap:6px}.flap .r{gap:4px}.tet-ctl button{height:36px}}
 @media (max-width:380px){#pg-home #pz-pong-w,#pg-home #pz-tet{grid-row:span 2;min-height:340px}}
-</style>
-<style id="lg-css">
-/* ══ LOGO LOOK (subtle): the V and K logo's steel blue and champagne, in tiles, pills, buttons, name and toys. Selectors start with html:root (same weight the old html.lg flag had). ══ */
-html:root{--c-home:#B4CBE3;--lg-steel:#A9BFD5;--lg-warm:#F2D2AE}
-html:root.light{--c-home:#2F5272;--lg-steel:#4E6F8E;--lg-warm:#8C5E30}
-/* tile outline: the same edge the project cards use (1px border plus a 1px inner ring) */
-html:root{--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14)}
-html:root.light{--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85)}
-/* strengths */
-html:root{--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
-html:root.light{--k:.55;--pill:.30}
+/* ── LOGO LOOK (subtle): V/K steel blue and champagne tokens, Home tiles, pills, buttons, name and toys ── */
+:root{--c-home:#B4CBE3;--lg-steel:#A9BFD5;--lg-warm:#F2D2AE;--ol:rgba(255,255,255,.14);--ol-in:rgba(255,255,255,.14);--k:.36;--pill:.40;--corner-c:.17;--corner-w:.11}
+html.light{--c-home:#2F5272;--lg-steel:#4E6F8E;--lg-warm:#8C5E30;--ol:rgba(13,13,15,.12);--ol-in:rgba(255,255,255,.85);--k:.55;--pill:.30}
 /* corner glow lives on the fixed #gl-bg layer (composited), not as a fixed-attachment body background, which repaints on every scroll frame */
-html:root[data-page="home"] #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
-/* light: Home sits on the same neutral grey as the other pages, so no blue/champagne corner wash; the two tilted pills stay, but only faintly (--pill is .30 in light, the glass widget's "shapes" choice brings them up) */
-html:root.light[data-page="home"] #gl-bg::before{display:none}
+html[data-page="home"] #gl-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90vw 70vh at 0% 0%,rgba(50,86,120,var(--corner-c)),transparent 70%),radial-gradient(80vw 70vh at 100% 100%,rgba(165,118,78,var(--corner-w)),transparent 70%)}
+/* light: Home sits on the same neutral grey as the other pages, so no blue/champagne corner wash; the two tilted pills stay, but only faintly */
+html.light[data-page="home"] #gl-bg::before{display:none}
 
 /* the two tilted glass pills, gliding with scroll */
-html:root[data-page="home"] #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
+html[data-page="home"] #gl-bg i:nth-child(-n+2){border-radius:170px;opacity:var(--pill);filter:blur(2px);transition:none;will-change:transform;
   transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(calc(var(--rot) + var(--dr,0deg)))}
-html:root[data-page="home"] #gl-bg i:nth-child(1){--rot:-21deg;width:min(860px,112vw);height:min(330px,52vw);left:calc(50% - min(610px,66vw));top:100px;
+html[data-page="home"] #gl-bg i:nth-child(1){--rot:-21deg;width:min(860px,112vw);height:min(330px,52vw);left:calc(50% - min(610px,66vw));top:100px;
   background:linear-gradient(112deg,rgba(150,188,222,.40),rgba(60,92,120,.30) 34%,rgba(40,50,62,.06) 76%,rgba(169,191,213,.14));
   box-shadow:inset 2px 2px 2px -1px rgba(222,234,245,.60),inset 0 0 46px rgba(120,160,198,.24),inset -2px -2px 3px -2px rgba(242,213,182,.35),0 0 70px rgba(94,123,148,.20)}
-html:root[data-page="home"] #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,116vw);height:min(360px,58vw);left:calc(50% - min(280px,42vw));top:min(480px,56vh);
+html[data-page="home"] #gl-bg i:nth-child(2){--rot:-17deg;width:min(880px,116vw);height:min(360px,58vw);left:calc(50% - min(280px,42vw));top:min(480px,56vh);
   background:linear-gradient(292deg,rgba(242,205,165,.36),rgba(140,112,90,.18) 30%,rgba(50,56,64,.10) 70%,rgba(120,150,178,.24));
   box-shadow:inset -2px -2px 2px -1px rgba(250,232,202,.62),inset 0 0 46px rgba(220,180,140,.18),inset 2px 2px 3px -2px rgba(169,191,213,.45),0 0 80px rgba(210,165,125,.16)}
-html:root[data-page="home"] #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
-html:root[data-page="home"] #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
-html:root[data-glb="shapes"][data-page="home"] #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
-html:root.light[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
-html:root.light[data-page="home"] #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
+html[data-page="home"] #gl-bg i:nth-child(3){--gl-a:#E9C29A;width:560px;height:560px;left:auto;right:-220px;top:auto;bottom:-240px}
+html[data-page="home"] #gl-bg i:nth-child(4){--gl-a:#9CC2E4;width:520px;height:520px;left:-220px;top:-220px}
+html[data-glb="shapes"][data-page="home"] #gl-bg i:nth-child(-n+2){filter:none;opacity:calc(var(--pill) + .2)}
+html.light[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(110,152,192,.44),rgba(160,192,220,.28) 45%,rgba(255,255,255,.12));box-shadow:inset 2px 2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(60,95,130,.16)}
+html.light[data-page="home"] #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(226,172,118,.46),rgba(244,218,192,.30) 40%,rgba(150,185,215,.28));box-shadow:inset -2px -2px 2px -1px #fff,inset 0 0 46px rgba(255,255,255,.6),0 26px 60px rgba(150,100,60,.14)}
 
-/* tiles: project-card style (flat glass, 20px corners, 1px outline + inner ring, one soft shadow) */
-html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
-  border-radius:20px!important;border:1px solid var(--ol)!important;
-  background:var(--gl-fill)!important;
-  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.10),0 10px 32px rgba(0,0,0,.30)!important}
-html:root.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
-  background:var(--gl-fill)!important;
-  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.90),0 10px 30px rgba(30,32,36,.10)!important}
-
-/* no left colour bars */
-html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{border-left-width:1px!important;padding-left:20px!important}
-html:root[data-gl="off"] #pg-home .grid > .w[class*="hue-"]{border-left-color:var(--w12)!important}
-html:root #pg-home .grid{overflow:visible}
-html:root:not(.light) #pg-home .grid .wlbl-row{color:#E3EEF9;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-html:root:not(.light) #pg-home .grid .wlbl-row svg.ico{color:#CFE0F1}
-html:root.light #pg-home .grid .wlbl-row svg.ico{color:#2F5272}
+/* Home tiles: flat glass, 20px corners, 1px outline + inner ring, one soft shadow */
+html:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),
+html:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
+  border-radius:20px;border:1px solid var(--ol);background:var(--gl-fill);
+  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.10),0 10px 32px rgba(0,0,0,.30)}
+html.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),
+html.light:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{
+  background:var(--gl-fill);
+  box-shadow:inset 0 0 0 1px var(--ol-in),inset 0 1px 0 rgba(255,255,255,.90),0 10px 30px rgba(30,32,36,.10)}
+html[data-gl="off"] #pg-home .grid > :is(.w,.about-contact){border-color:var(--w12)}
+#pg-home .grid{overflow:visible}
+html:not(.light) #pg-home .grid .wlbl-row{color:#E3EEF9;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+html:not(.light) #pg-home .grid .wlbl-row svg.ico{color:#CFE0F1}
+html.light #pg-home .grid .wlbl-row svg.ico{color:#2F5272}
 
 /* nav: same two lights on the pill edges, home page only */
-html:root[data-page="home"] body .top .pill{border-top-color:rgba(190,218,244,.34);border-left-color:rgba(190,218,244,.22);border-bottom-color:rgba(242,210,174,.34);border-right-color:rgba(242,210,174,.22)}
-html:root.light[data-page="home"] body .top .pill{border-top-color:rgba(70,112,150,.30)!important;border-left-color:rgba(70,112,150,.20)!important;border-bottom-color:rgba(196,142,94,.36)!important;border-right-color:rgba(196,142,94,.24)!important}
+html[data-page="home"] body .top .pill{border-top-color:rgba(190,218,244,.34);border-left-color:rgba(190,218,244,.22);border-bottom-color:rgba(242,210,174,.34);border-right-color:rgba(242,210,174,.22)}
+html.light[data-page="home"] body .top .pill{border-top-color:rgba(70,112,150,.30);border-left-color:rgba(70,112,150,.20);border-bottom-color:rgba(196,142,94,.36);border-right-color:rgba(196,142,94,.24)}
 
 /* frosted flip keys, softened */
-html:root .flap i{background:linear-gradient(166deg,rgba(228,240,250,calc(.08 + var(--k)*.34)),rgba(100,122,144,.18) 48%,rgba(70,80,92,.30) 64%,rgba(242,213,182,calc(.06 + var(--k)*.34)));
+.flap i{background:linear-gradient(166deg,rgba(228,240,250,calc(.08 + var(--k)*.34)),rgba(100,122,144,.18) 48%,rgba(70,80,92,.30) 64%,rgba(242,213,182,calc(.06 + var(--k)*.34)));
   color:#fff;text-shadow:0 1px 2px rgba(6,10,15,.65);
   box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(252,232,206,calc(.12 + var(--k)*.50)),0 7px 14px -7px rgba(0,0,0,.7),0 0 13px -5px rgba(150,190,225,var(--k))}
-html:root .flap .r:last-child i{color:#FFF0DC;background:linear-gradient(166deg,rgba(252,240,225,calc(.08 + var(--k)*.38)),rgba(160,134,112,.22) 48%,rgba(96,78,66,.32) 64%,rgba(250,214,172,calc(.10 + var(--k)*.46)));
+.flap .r:last-child i{color:#FFF0DC;background:linear-gradient(166deg,rgba(252,240,225,calc(.08 + var(--k)*.38)),rgba(160,134,112,.22) 48%,rgba(96,78,66,.32) 64%,rgba(250,214,172,calc(.10 + var(--k)*.46)));
   box-shadow:inset 0 1px 0 rgba(255,250,242,calc(.18 + var(--k)*.55)),inset 0 -2px 3px rgba(255,226,192,calc(.14 + var(--k)*.62)),0 7px 14px -7px rgba(0,0,0,.7),0 0 15px -4px rgba(240,195,150,var(--k))}
-html:root .flap i::after{background:rgba(6,10,15,.38)}
-html:root.light .flap i{background:linear-gradient(166deg,#fff,rgba(226,236,246,.85) 55%,rgba(246,230,214,.92));color:#14202C;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(70,105,140,.13),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(205,150,100,.26),0 7px 13px -8px rgba(34,56,82,.38)!important}
-html:root.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(166deg,#fff,rgba(247,232,217,.92) 55%,rgba(236,205,175,.92))}
-html:root.light .flap i::after{background:rgba(255,255,255,.8)}
+.flap i::after{background:rgba(6,10,15,.38)}
+html.light .flap i{background:linear-gradient(166deg,#fff,rgba(226,236,246,.85) 55%,rgba(246,230,214,.92));color:#14202C;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(70,105,140,.13),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(205,150,100,.26),0 7px 13px -8px rgba(34,56,82,.38)}
+html.light .flap .r:last-child i{color:#7A4E24;background:linear-gradient(166deg,#fff,rgba(247,232,217,.92) 55%,rgba(236,205,175,.92))}
+html.light .flap i::after{background:rgba(255,255,255,.8)}
 
 /* selected pills and main button: the V and K gradient */
-html:root :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A;border-color:transparent;
+:is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A;border-color:transparent;
   box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(190,135,90,.28),-5px -3px 15px -9px rgba(130,180,225,.7),7px 7px 17px -9px rgba(240,190,140,.6),0 9px 16px -11px #000}
-html:root.light :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#FFFFFF,#F7E3C6 46%,#E8BC84)!important;color:#1A2430!important;border-color:rgba(170,120,66,.55)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(196,142,92,.30),-4px -2px 12px -8px rgba(120,165,208,.55),6px 6px 14px -8px rgba(214,158,98,.65),0 8px 14px -10px rgba(70,50,30,.45)}
-html:root :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(228,240,250,.10),rgba(120,140,160,.04) 55%,rgba(242,213,182,.10));border-color:rgba(222,234,245,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 12px -9px rgba(0,0,0,.7)}
-html:root.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(244,242,240,.62) 55%,rgba(246,226,204,.85));border-color:rgba(150,112,76,.30);box-shadow:inset 0 1px 0 #fff,0 6px 12px -9px rgba(70,50,30,.40)}
-html:root .tet-ctl button:active{background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A}
-html:root.light .tet-ctl button:active{background:linear-gradient(170deg,#fff,#F7E3C6 46%,#E8BC84)}
+html.light :is(#home-glass button[aria-pressed="true"],#pg-home .np:not(.np-ghost)){background:linear-gradient(170deg,#FFFFFF,#F7E3C6 46%,#E8BC84);color:#1A2430;border-color:rgba(170,120,66,.55);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(196,142,92,.30),-4px -2px 12px -8px rgba(120,165,208,.55),6px 6px 14px -8px rgba(214,158,98,.65),0 8px 14px -10px rgba(70,50,30,.45)}
+:is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(228,240,250,.10),rgba(120,140,160,.04) 55%,rgba(242,213,182,.10));border-color:rgba(222,234,245,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 12px -9px rgba(0,0,0,.7)}
+html.light :is(.tet-ctl button,#home-glass button[aria-pressed="false"],#pg-home .np-ghost,#pg-home .chip){background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(244,242,240,.62) 55%,rgba(246,226,204,.85));border-color:rgba(150,112,76,.30);box-shadow:inset 0 1px 0 #fff,0 6px 12px -9px rgba(70,50,30,.40)}
+.tet-ctl button:active{background:linear-gradient(170deg,#F5F9FD,#D3DFEA 52%,#F2DCC2);color:#0B121A}
+html.light .tet-ctl button:active{background:linear-gradient(170deg,#fff,#F7E3C6 46%,#E8BC84)}
 
 /* name and logo */
-html:root #home-identity .hn-name{filter:drop-shadow(0 6px 13px rgba(104,156,202,calc(var(--k)*.55)))}
-html:root #home-identity .hn-name > div{background:linear-gradient(168deg,#FFFFFF 22%,#BDD1E4 56%,#F4D8BA 92%);-webkit-background-clip:text;background-clip:text;color:#EAF1F8;-webkit-text-fill-color:transparent}
-html:root #home-identity .hn-name > div *{color:inherit;-webkit-text-fill-color:transparent}
-html:root.light #home-identity .hn-name{filter:drop-shadow(0 4px 8px rgba(80,132,182,.18))}
-html:root.light #home-identity .hn-name > div{background-image:linear-gradient(168deg,#0F1A25 28%,#2F5272 64%,#8C6038 96%);color:#14202C}
-html:root #home-identity .home-identity-mark{opacity:1;width:54px;height:54px;border-radius:15px;filter:drop-shadow(-4px -3px 10px rgba(120,170,215,.30)) drop-shadow(5px 5px 11px rgba(240,190,140,.26))}
+#home-identity .hn-name{filter:drop-shadow(0 6px 13px rgba(104,156,202,calc(var(--k)*.55)))}
+#home-identity .hn-name > div{background:linear-gradient(168deg,#FFFFFF 22%,#BDD1E4 56%,#F4D8BA 92%);-webkit-background-clip:text;background-clip:text;color:#EAF1F8;-webkit-text-fill-color:transparent}
+#home-identity .hn-name > div *{color:inherit;-webkit-text-fill-color:transparent}
+html.light #home-identity .hn-name{filter:drop-shadow(0 4px 8px rgba(80,132,182,.18))}
+html.light #home-identity .hn-name > div{background-image:linear-gradient(168deg,#0F1A25 28%,#2F5272 64%,#8C6038 96%);color:#14202C}
+#home-identity .home-identity-mark{opacity:1;width:54px;height:54px;border-radius:15px;filter:drop-shadow(-4px -3px 10px rgba(120,170,215,.30)) drop-shadow(5px 5px 11px rgba(240,190,140,.26))}
 
 /* toys and activity squares */
-html:root :is(#pz-tet-cv,#pz-canvas),html:root #pz-pong-w canvas{color:var(--lg-warm);filter:drop-shadow(0 0 4px rgba(242,205,165,.28))}
-html:root #pz-dice{--c-home:var(--lg-warm)}
-html:root #pz-eyes{--c-home:#8FBBE2}
-html:root.light #pz-eyes{--c-home:#5B8DBA}
-html:root :is(#pz-eyes,#pz-dice) svg.dm{filter:drop-shadow(-2px -2px 4px rgba(140,190,235,.32)) drop-shadow(3px 3px 6px rgba(240,190,140,.28))}
-html:root.light :is(#pz-tet-cv,#pz-canvas,#pz-eyes svg.dm,#pz-dice svg.dm),html:root.light #pz-pong-w canvas{filter:drop-shadow(0 3px 3px rgba(40,60,85,.14))}
-html:root #pg-home .cc{box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-html:root #pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px -2px var(--pc)}
+:is(#pz-tet-cv,#pz-canvas),#pz-pong-w canvas{color:var(--lg-warm);filter:drop-shadow(0 0 4px rgba(242,205,165,.28))}
+#pz-dice{--c-home:var(--lg-warm)}
+#pz-eyes{--c-home:#8FBBE2}
+html.light #pz-eyes{--c-home:#5B8DBA}
+:is(#pz-eyes,#pz-dice) svg.dm{filter:drop-shadow(-2px -2px 4px rgba(140,190,235,.32)) drop-shadow(3px 3px 6px rgba(240,190,140,.28))}
+html.light :is(#pz-tet-cv,#pz-canvas,#pz-eyes svg.dm,#pz-dice svg.dm),html.light #pz-pong-w canvas{filter:drop-shadow(0 3px 3px rgba(40,60,85,.14))}
+#pg-home .cc{box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+#pg-home .cc.l4{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px -2px var(--pc)}
 
-html:root:not(.light) #pg-home .grid .chip{color:#E6EDF5}
-html:root:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
-html:root.light[data-page="home"] #gl-bg i:nth-child(3){--gl-glow:20%}
-html:root.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
+html:not(.light) #pg-home .grid .chip{color:#E6EDF5}
+html:not(.light) #pg-home .grid .pz-ft{color:#E9F0F7}
+html.light[data-page="home"] #gl-bg i:nth-child(3){--gl-glow:20%}
+html.light .flap .r:not(:last-child) i{background:linear-gradient(166deg,#fff,rgba(218,232,245,.9) 58%,rgba(228,236,244,.95))}
 /* phone: identity hidden, contact spans full width, pills get brighter edge and sit narrower */
 @media (max-width:560px){
-  html:root:not(.light){--pill:.66}
-  html:root.light{--pill:.42}
-  html:root[data-page="home"] #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
-  html:root[data-page="home"] #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
-  html:root:not(.light)[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
-  html:root:not(.light)[data-page="home"] #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
-  html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:16px!important}
-  html:root #pg-home #home-identity{display:none}
+  html:not(.light){--pill:.66}
+  html.light{--pill:.42}
+  html[data-page="home"] #gl-bg i:nth-child(1){width:96vw;height:46vw;left:-4vw;top:150px;filter:blur(1px)}
+  html[data-page="home"] #gl-bg i:nth-child(2){width:100vw;height:50vw;left:12vw;top:58vh;filter:blur(1px)}
+  html:not(.light)[data-page="home"] #gl-bg i:nth-child(1){background:linear-gradient(112deg,rgba(160,200,236,.62),rgba(72,112,146,.46) 34%,rgba(40,52,66,.14) 76%,rgba(169,191,213,.26))}
+  html:not(.light)[data-page="home"] #gl-bg i:nth-child(2){background:linear-gradient(292deg,rgba(246,208,166,.56),rgba(158,124,98,.32) 30%,rgba(52,58,68,.14) 70%,rgba(124,156,186,.38))}
+  #pg-home #home-identity{display:none}
   #pg-home .grid > .about-contact{width:auto;grid-column:1/-1;grid-row:auto;justify-self:stretch}
 }
-@media (max-width:380px){html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"],html:root #pg-home .grid > :is(.w,.about-contact)[class*="hue-"]:hover{padding-left:14px!important}}
-@media (prefers-reduced-transparency:reduce){html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),html:root:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)!important}html:root #gl-bg{display:none}}
+@media (prefers-reduced-transparency:reduce){
+  html:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact),
+  html:not([data-gl="off"]) #pg-home .grid > :is(.w,.about-contact):hover{background:var(--bg2)}
+  #gl-bg{display:none}
+}
 /* pills glide with scroll on the compositor (no script runs per scroll frame); --sp is the scrollable distance in px, set by the script. Browsers without scroll-driven animation use the script fallback. */
 @supports (animation-timeline:scroll()){
-html:root[data-page="home"] #gl-bg i:nth-child(1){animation:lg-pill linear both;animation-timeline:scroll(root block)}
-html:root[data-page="home"] #gl-bg i:nth-child(2){animation:lg-pill linear both;animation-timeline:scroll(root block)}
-@keyframes lg-pill{to{transform:translate3d(calc(var(--sp,0)*var(--fx)*1px),calc(var(--sp,0)*var(--fy)*1px),0) rotate(calc(var(--rot) + var(--sp,0)*var(--fr)*1deg))}}
-@media (prefers-reduced-motion:reduce){html:root[data-page="home"] #gl-bg i:nth-child(-n+2){animation:none}}
+  html[data-page="home"] #gl-bg i:nth-child(1){animation:lg-pill linear both;animation-timeline:scroll(root block)}
+  html[data-page="home"] #gl-bg i:nth-child(2){animation:lg-pill linear both;animation-timeline:scroll(root block)}
+  @keyframes lg-pill{to{transform:translate3d(calc(var(--sp,0)*var(--fx)*1px),calc(var(--sp,0)*var(--fy)*1px),0) rotate(calc(var(--rot) + var(--sp,0)*var(--fr)*1deg))}}
+  @media (prefers-reduced-motion:reduce){html[data-page="home"] #gl-bg i:nth-child(-n+2){animation:none}}
 }
 
 /* sound button: bottom right, home page only; hidden while the search dialog is open */
