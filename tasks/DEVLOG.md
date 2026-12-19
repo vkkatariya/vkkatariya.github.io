@@ -4,6 +4,21 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Claude Code (cloud) — docs/openwiki-refresh-3 · full OpenWiki update after architecture pass 4
+
+**Mode:** Builder
+**Did:**
+- Ran a full `update` of the OpenWiki (14 pages, all submitted, run finished `complete`). Focus: concise pages, Mermaid diagrams and mental models.
+- New pages: `concepts/mental-models.md` (seven models and a map) and `operations/performance-model.md` (symptom, cause, fix and guard-spec table; measurements labelled local or simulated, with what was not reproduced).
+- Rewrote the pages that pass 4 made stale: application-and-runtime (four scripts, boot order, route-change sequence), core-modules, deployment-model, design-system, routes-and-site-map (16 redirects: 3 permanent, 13 temporary), hosting-and-network-gating (HSTS, COOP, cache table, allowed and denied request sequence), runtime-services, testing-and-release (four guard specs with their current limits; 231 e2e tests in 10 files and 48 unit tests in 8 files, counted), tooling-and-validation (command-to-proof table), editing-the-portfolio (if you change X, expect guard Y), user-facing-application (journeys, overlay and search state diagram, action-to-module table) and quickstart (mind map and routing table).
+- Reconciled the existing Claims: stale line ranges re-pointed, claims about removed things retracted (the old `prototypes/portfolio-combined.html` surface, the tracked skill collection, the Vercel rewrites note), new claims added with `repo://` evidence.
+- Three diagrams were auto-converted to text fences because their labels used `<br/>`; replaced with plain separators and restored as `mermaid` fences. No tailnet hostname or private identifier is in any page.
+
+**State:** wiki regenerated and consistent with `dev` at 55aa3cd; lint (3 files) and unit tests (48) pass. Docs only, no source change.
+**Decided:** "interactive" is read as Mermaid diagrams (flowchart, sequence, state, mind map); nothing is clickable beyond normal links.
+**Blocked / Next:** PR into `dev`; the optional PageSpeed re-run (3 runs, compare medians) after the next release still open.
+**Modified:** `openwiki/**` (pages, claims, manifest, last-update), `tasks/DEVLOG.md`.
+
 ## [2026-12-19] Antigravity — refactor/architecture-pass-4 · deepen runtime hot paths, unify SVG sprites, collapse CSS eras, prune orphan seams & harden deploy
 
 **Mode:** Mixed (Analytical + Builder + Execution)

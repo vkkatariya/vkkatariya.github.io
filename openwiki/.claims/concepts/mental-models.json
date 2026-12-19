@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:170365c3dfa90d2614e27f058adbfec6ab56ccd2e492a2369002f2fc09cf5383",
+  "claims": [
+    {
+      "id": "claim_44e0fb0687f447d0a62e503c1eb8f38c",
+      "statement": "The public site is static files served from Vercel and a GitHub Pages mirror, and anything private is excluded from both by .vercelignore (which the Pages workflow applies by deleting the same paths); private access is enforced at the network layer by the home server's gate, not by page-level passwords or client-side checks.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/pages.yml#L57-L58",
+          "version": "repo-lines-v1:sha256:04bd1d33d5f983da50a6fffbae45626fde2e8688910293ff7eb26c7e7ca03b77:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUzNzdhZmJkNTQ4ZjM4M2M2NzQ2Zjc1ZGY5ZTVjMjE4ZDk5YmZjZDIwNTY1ODllZjgzMDc4MjYwMGNiYjk1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiNzdhMzNjOTViYjdiZjQ4NDA0MzkzNjM0OTZhZGUwM2FiODVmMDQyMjVhNjFmMTczZDQ0NDFiYzUyYTUzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJkMDQ4YjNiMTJmYTU1NDA5MzY4NWY2ZGUxNzVhMzliNmM0ZGYwNTNhYTZlNWY5N2UwYjMwYjcyN2Y2Yzk4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYyODQ1Y2EzYjJiZWQzZWE4NGQyNGJhZTE0NDIzZTI1NTM2NDEwZWFjNmEzN2UwOWY3NjljMzJmMmRlYTk0ZSJ9"
+        },
+        {
+          "resource": "repo://.vercelignore#L1-L30",
+          "version": "repo-lines-v1:sha256:d3f5a7a74532170be66527ae76676561389674abf496b85cfa5a9bec92f6c5c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMTM2OTgxOThmMGE2YmU2ZTJhMDA5M2MzMmFhNmRkNzkwODFlOTdiNzQ4MWU5YTA5NjM5NzFlYjBhMjE4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiODg5Y2Y5MjJkOTkwZDA1ZGEwZGE0ODIyZjk4ODI5MzJmNWY2NDk3YWRkZmU0YjhjNDA4OGQ2MDI4YTJjNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://homelab-configs/me-tailscale-caddy.conf#L6-L24",
+          "version": "repo-lines-v1:sha256:8d0c7416ead33e241e2626d9ea4c58041f79608cf358d51df454f0078f43d8f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YzMwNDMxYTZjYzExYjY2YmZlNjk0NzAyY2YwZjYzODM0NGRjMDU4Y2ZkNDA3OGY1YzQyMzYyZTJjZGQxNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YzE2NDJmMmNmMzZiODkxMzY5ZWM2MjMyMjM2MTg0M2RhMmFkOGNiYzk3MDZkYjhmZjc2NGQ2MGY2Y2UxMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTMyNzQxZGQ5NzcxYTA0YWI0OWZkMmQ3YzFkZWM4N2QzYmE0OGM4OWFiNDZjMmRiMmEzZTZmY2JmNzAzZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ebc2e9b6fb84ea089242a01094391ea",
+      "statement": "index.html is both the app and the shipped artifact with no build step, and its page-independent logic is exposed as one VKCore object of factories that take their dependencies in, which unit tests load by evaluating the same inline scripts under Node.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L6991-L7022",
+          "version": "repo-lines-v1:sha256:ce73b2fe314396f158e9a1c07eb27bbc2e41b1d2aa755aa7cc33382d54618a73:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNTZhMWQwODRhMDRmZjY1NGY3ZTFjZmY2MDMxMzJmMzM2YTNmOGQ5OTcyYzg1MmY2ZDA2NzhkMmQ5MjY4YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NGRhNTU0MjlkOGQ2YzFhMzA0N2YxODNkMGRkNzZiYjk1OTI3MTY4NTljZmEzMzEzMzUwYTcwYTI3MGY0YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxN2QyYWViYTc2ZjM4Yjc4Y2RjODg5Mzg2YTVhMTVmOWIzNDgwMDU2NGU0NTA2ZGIyNWYxOGVmZWMyNmVjYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxYjcwY2Q3MjQ5ZGQzYzE5MGUwZDc2Yzg1MGEyMzU4ZmU2YTE0NTc2MzhmODMzZjY1OGU2ZDM4ZmYyYmM5ZGEifQ"
+        },
+        {
+          "resource": "repo://package.json#L6-L12",
+          "version": "repo-lines-v1:sha256:1bf7e9b966400fee2bb69cb559ba19ed3063e9bb1c5ec621282a8bb0e97c5bb3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmNTYyZWNmODdlNThiMjc1NDdmZGM2ZjIzYjQ3YjJlMzU3ZDRhN2ZiNjc5ZmRiZWY4ZTQ1NTdmYjFkODIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVkZjViZTI4OGM3MGFjYTYwZGJkZmE3Y2NjNjc1NmI4NjBkNTRlM2MxNjQzNTVhYzAxMmYyZWNkN2RmMmJiOCJ9"
+        },
+        {
+          "resource": "repo://tests/unit/_loader.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:36867cfa8c9b9ee7078e1a0d404f4b18f0297fbd1d2b0143da0000c008726c84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNjYyZmJjYzBkNGQ4YzExOTY4M2RhMTk0N2IxMjA0NjgwM2Q0OGI0NDc5ODgxOTdlYzMwOTJmZmU1YThiNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bab33143a4b048fbbf8a2ce908ac25f9",
+      "statement": "The active page is data-page on the root element, written once by the first navigation subscriber, and route-attribute.spec.js fails the build if the stylesheet matches the active page with :has(#pg-...) or adds root or body rules that query the rest of the document.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L7657-L7660",
+          "version": "repo-lines-v1:sha256:ad5a5e545fde8d371e256ec059cd5dae425865c20e63b714d4d826256c9e8695:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIzNzdhYTgyMzdkNzBlNTYxMjM2NmFmYTI5MmU1NDBjYTFhYTgwN2NhNzNhODJhNTdmODVkOTNmMDA3MmM0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY4MmRjMTcyYWMxMGVlMjMyN2ExMjg3NTY4YzEwZDRkZjczMDkzNjRjMTk2NGVjNjVlOTY0ZDlkNTU3YzVhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVkYTU3NGEzYzRkZGRiMWJkYTc1NzExNWUwYTY3MjM5ZGM0ZGUwZGY5MDliNThiOTZjYTdhOWY5MGMyZWRmNCJ9"
+        },
+        {
+          "resource": "repo://tests/e2e/route-attribute.spec.js#L59-L73",
+          "version": "repo-lines-v1:sha256:ba7c5cb908c52af03b75de0e0e923d8d115675394bfcdd18c25f2ceee521b016:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZTdkMWU5MDc2YmY2MTAyMzc5NDcxNzM0YjRhNjI4NzFmOTliOTM2MDhkNmY0YjJiYjQ0OTY4NzExNzM0NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZWQxZGRkNjgxNWM2MDllNDNhM2JhMjJkY2MxZmMxNTRjNTJkNjQ3YmM5ZTFhMGFhMjQzYTI2YTg4ZGE1YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxMzM3MGQzNDMyY2RhNWNhYzExM2ZlYmUxYTkyZTQ1NjNkNmU3MjYzN2ZkMjA1ZTE1ZGJlYTZiMDc4ODJhMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyOGFiZDIzYTAwMTkwMGI1NzU3Y2I3ODM2YTMzMzdiMGRlZDdkOWRhYWNhMDFlMWI0OWRlZjM5NDM2Yzc2OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d2a5c4c60284d8ab1041c19afff33ac",
+      "statement": "css-budget caps !important outside reduced-motion blocks at 7 and blur declarations at 7 and forbids the html:root:root patch and no-op rules, while dead-surface fails on selectors naming classes or ids that exist nowhere in the markup or script.",
+      "evidence": [
+        {
+          "resource": "repo://tests/e2e/css-budget.spec.js#L22-L59",
+          "version": "repo-lines-v1:sha256:700db456b871f6070015ef3f95531f3a9c8cf75fedc88e21a03abc371c5b5c3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmIwNjM5YjQ4ZDhlZTJmYjhhYTY4Y2I2Nzg0ODJlZDdkNjg4MjIyYWM3OTE0Mzk3MmE4Mjg3ZTg5ZmFlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/dead-surface.spec.js#L19-L57",
+          "version": "repo-lines-v1:sha256:14d5ab97b0f1509100605608d9d5ff4a1e40d73a83a412b8cd56fde2009f8de9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNmE1ZDAxYTI1OWQ4NTgzMzQ5NmZiMzVmOTZmODAwMjhmOTk5Yzk1ZWM4NTFhMWEwMzVhNDY0MTk2YzhhN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NzgwNjAxOWQ5NzEyNDdkN2VlMDM5NmVjNDIxOWYzZTk0NTM0MjI0ZDkxNTM3MDMzMWQ4ZDg4OWMwYmJiZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4ce03d24ca4479f9aef9b8730b5f263",
+      "statement": "Fill, blur and shadow for every outer surface are set once in the GLASSMORPHISM block, with pop-ups mostly solid, nested items tinted without a second blur, and the reduced-transparency and no-backdrop-filter fallbacks placed last so no saved choice overrides them.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L3209-L3248",
+          "version": "repo-lines-v1:sha256:aab563d48f4201b8025adc1c4b56edfa31ef2c112fe6e421687b5a1d5bf0d5d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMzk0MDI3NDcxYWY0ZGNjOGIzNGVlZmVlMWY5NzcxYmFjZmNhZjE4MmQ3ZGFlODVlMmY1MDgzZTFlOTRmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMzZhNmFhMzdjMDNhYmQ5NTUxNmRiNDIxYmM5OWExMzNjMjRiN2M0MTNmYWNjMTUwY2JhNDJiZDA2NjA0NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2NDg1N2FkYjE3MGZhOGVjZWQzNmI1OGFmNjQzN2EzODAwNTQ1NzBmMDAxZDRkYjlhMTU4Y2M1ZDliMzc2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZjhhZWYxZDljMTYyZTk3ZjQ2NjJjYjgzNzg5MTZkM2JmY2YwNDQxN2Q4ZjE3ZTYwMjRmZDlmMzAzMzFlMjMifQ"
+        },
+        {
+          "resource": "repo://index.html#L3274-L3298",
+          "version": "repo-lines-v1:sha256:a304402cd9e60f9d5cf24f50e155e3263612096cf86e6c2596507e0686bcf97f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYWY0MDE3NTY5MGE0M2VmNGMyN2Q2YzczNjBhY2QzOWFmNjM4NmVkYmM3YmMxMDNmMWE1Mjc1ZDAzMDUwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZGU1MjQxYzNhN2JjOTYxOWVmODEzZTE0ODdlOGY3NmJmMGM2NTBlZDNlNzUwYzIxZmVmNWE3YTA1ZWRhMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTZjYzE5YjI5MmZjYTUzYjA5ZTlmNjJlNDhmNzQ2OGRlYTVhYjdlNGNmNzdhOTQwMzQ5NjY2NjA2N2YwYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNGFkY2Q1MGUzMDZiNjk1NmJlN2QwNjVjNTIxMWRiODYwNmE2MTE4MDhiN2NjMmUwODQ1ZTEzODlhZGVhMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30066190db094c18877546ec904a9ed5",
+      "statement": "The Home clock writes a text node only when its value changed, the flip board plays a Web Animation per cell instead of forcing a layout, the activity grid uses matchMedia instead of reading innerWidth during parse, and grid checks batch layout reads before writes; specs cover the clock's DOM writes and the load-time innerWidth read.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L7131-L7131",
+          "version": "repo-lines-v1:sha256:cd7e2d2bb1950eb8b6c6e9cbe9071ed672f51cc078c8da4867cd1fcdd7f78acd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q3ZTJkMmJiMTk1MGViOGI2YzZlOWNiZTkwNzFlZDY3MmY1MWNjMDc4YzhkYTQ4NjdjZDFmY2RkN2Y3OGFjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q3ZTJkMmJiMTk1MGViOGI2YzZlOWNiZTkwNzFlZDY3MmY1MWNjMDc4YzhkYTQ4NjdjZDFmY2RkN2Y3OGFjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQxNTlkMTQzZDdkZjU2ZDllMWQ2ZTBmZTM0NDQzNzFlNzIwYTdhNTNhMTc0ZTM0ODA3NzZhMDRlNWExZjdhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc5MjQxMGJmZTZlYzI4YzU2OTAyOWJjOGNhZjczYjkyOTIzYzRkZjI5ODQ5OWE4YjU3NDRmN2RkYjgwNmJjNiJ9"
+        },
+        {
+          "resource": "repo://index.html#L7418-L7431",
+          "version": "repo-lines-v1:sha256:40f7546d7869b9a70bfdd76572d5f8ac6cbe874b25bc3a1897c5ee784b64a9a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NzNkZDFhYTg0MTRhY2Q5NjRkMzI5MDQwNzE5MjZkNWNhNTZhYmUyZWYzZjM2NmFkNjMzZWQyNjUyMTYxOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMTVkYzRkMTAwOTY1NzhlMzQ1OTIxNjdlN2IzOTY0OTM0ZTA4NmYzNmIxYWZjYzQxMTEyMjg1N2M3NDk0MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlOWEwMWJmOTc3OWU4Y2U4YjEwZTQ4ZWJkMDJmMGRlNWY3OTk1NmNkNzg5M2QzOTNkMzEyMDc4YjVhYjUwMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlOGUxNzU0MmNkNThmNzM1M2E3N2I1Mjc0OTM3Y2E4YzUyZjI3OWM5NGIwNzQ1ZjU5MjQzNzk0NzdhYjE3MzUifQ"
+        },
+        {
+          "resource": "repo://index.html#L7960-L7960",
+          "version": "repo-lines-v1:sha256:4312ad5fa7a1d765707ae9f87a25d1662133935917d6017b8e5b17e78374d4f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMxMmFkNWZhN2ExZDc2NTcwN2FlOWY4N2EyNWQxNjYyMTMzOTM1OTE3ZDYwMTdiOGU1YjE3ZTc4Mzc0ZDRmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMxMmFkNWZhN2ExZDc2NTcwN2FlOWY4N2EyNWQxNjYyMTMzOTM1OTE3ZDYwMTdiOGU1YjE3ZTc4Mzc0ZDRmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk0NTVkN2Y1NGM4MTY2M2RiNzI4YzMzNmRlNGIwZTk1YjhjYjY5NDdmYjQwYjc5YjcwYjUyYzIyOGRhMjQyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGZiOGMzOGQ0OWUyM2VjODUwMGRkODA0MzA5MjA3NzIzODI2NDA3ZTlhZTgzNjJlODc4ZDg5NTVjMzM1NTFkMCJ9"
+        },
+        {
+          "resource": "repo://index.html#L8008-L8008",
+          "version": "repo-lines-v1:sha256:866db403fa6990985d15549924778820f4a7facd74de46fa7f126fae9605d80e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY2ZGI0MDNmYTY5OTA5ODVkMTU1NDk5MjQ3Nzg4MjBmNGE3ZmFjZDc0ZGU0NmZhN2YxMjZmYWU5NjA1ZDgwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY2ZGI0MDNmYTY5OTA5ODVkMTU1NDk5MjQ3Nzg4MjBmNGE3ZmFjZDc0ZGU0NmZhN2YxMjZmYWU5NjA1ZDgwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg2YzAzYzdlZDAyYzJjZDRhYTE2NzcwMThkNjJlZDE2NTYzMjUxNDU4MmQ5ZGEzYjI3ZGE4ZjBjYmNlMDE4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgyMjNkZWY0OTc3Y2UzYWUxMTdkMDI2YTIzNjAyZGE0ODQzNjdjYjMyZDg4OTJhNGIzY2IxMTBmN2Q2NzRkYSJ9"
+        },
+        {
+          "resource": "repo://tests/e2e/playful-widgets.spec.js#L43-L81",
+          "version": "repo-lines-v1:sha256:21b7d8f55136f8c18b7373decf8c496f263742ec2f2a5ccf2882c71054a23674:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOGU5ZWQzYTFkNWU0NGNkYjk1ZGVlMGJiNzJlMzQ2NWI1NjY2ZjliZjUyYjM4NGU4ZmNkN2QwYTc2NTg0MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NTA3YTAwN2FkMWU5NDZiZGQ2YWYxZTg1YjY0OWE2ZmJlZTJlOTQzNzJmZTYyMzcxMjdiMDlhMzFiNzMxNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMDFkYmFhNjM4YWYyYjFiZGI5YWNlODM1YTE2MjRhMjgzYjVkMzIxMzZjMDNmZTRjYTdlNjliZjU0YWNiZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMWY4N2UxY2U5ZmRiZWQwYjNjMTFlZDk1ZTViZDAzZjk2NGY2MDFkNWFhODA1ZWU3YzZhM2NjZThhZWYyNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92312def9d044b27930250bd9db0eb42",
+      "statement": "A fixed-position element inside a CSS-transformed page container does not stay fixed to the viewport, so the project rule is to keep fixed UI as direct children of body outside every page, recorded as lesson L-015.",
+      "evidence": [
+        {
+          "resource": "repo://tasks/lessons.md#L885-L893",
+          "version": "repo-lines-v1:sha256:afdf575a10c04c1270c50e768e425d1848212589eb58b5d7f62342501599fcf7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M5NDc5ZjNmNGExZWQ0YWE5ZDkyMzE3NmZhYzc2NjM3YjFkNjE3OGM1N2I0MTkyOWFlNGU4NGE3YzgyMDU5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOThmM2I0ZDYxNDgwYTFhOWJmMDgyOWVmNzNlZDM0YzlhYWM2NTIwYTBhMTg1YjBkMGExYmVjODBiODYxNDU1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE4ZmZjYTA4NDZkMmMzZGY4MmVlODI3Y2E0MDZlZjk3Y2YzMTQ0ZTIwZGNkMjk5N2Q3MjI5NmNlYjgyYjI2MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-19T18:36:07.811Z"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f7c13408fc41269283755bac405919ad8d3d33190e9c3574b67a04e880b5b047",
+  "claims": [
+    {
+      "id": "claim_75a2852fd1714b78ab226479357a8244",
+      "statement": "The Home clock writes through put(el, v), which assigns textContent only when the value differs, because rewriting its three text nodes every second made the first rewrite (about 1.1 s in) a late largest-contentful-paint candidate; a spec asserts a no-change tick causes zero DOM mutations and another that the minute rollover still updates.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L7960-L7965",
+          "version": "repo-lines-v1:sha256:d4268dcd8864adc755e7e14326c2f3901b27fb1087d7aa66806b6397ea7f88d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMxMmFkNWZhN2ExZDc2NTcwN2FlOWY4N2EyNWQxNjYyMTMzOTM1OTE3ZDYwMTdiOGU1YjE3ZTc4Mzc0ZDRmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4OWRhYmViYjJjYTAwMjdiOTZjMDI2NGIzNTMyNDAxZWVjNGExOWU1YzZjMWZlYjk1YjM2Mzk4MTQ4ZTA2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk0NTVkN2Y1NGM4MTY2M2RiNzI4YzMzNmRlNGIwZTk1YjhjYjY5NDdmYjQwYjc5YjcwYjUyYzIyOGRhMjQyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTgxOTE1M2VhMmI0MGYwZGMyNTE4Y2NlNDkyMWQxMDU0YzY1ZWRjMWJiNmU0OWI0ZmRhYjg5MWQxNzM3MjU2ZSJ9"
+        },
+        {
+          "resource": "repo://tasks/DEVLOG.md#L64-L71",
+          "version": "repo-lines-v1:sha256:19dbec130707fa0dad06e58d214d667e2bc2a9dd91fa7a1109c33a0d1275bc5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFkZTgxZjE0N2ZlZjQ0MjQ5NzlmN2E2NTg1NWZlMGY1NmY4MjZmNjY1ZDVjMzllMjIzZjJiYmNkYTExY2E5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDlhYTRlZjY1ZjEwZDA5NzEyMzZiMWJmYjM1ZjNhYThlNzYxMjA3ZjU1MzYyNTE0N2VjNDE0MDFkNTVmNTQzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzA4MTk2ZTQ2NjZiZTgyZWQxN2ZiZGZlYzZkNjdhOWJlMWEyNTA4OTVlZDhmMDFhOGYzYWJlZGM0ODBhYmViYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY4ODRlMzBkOWJhNGFjNWVhMWI3MzM4MmE2YzIwZTNjNzc0MTlmMzU4MTRhODdiMjM4MmM0OTNjNTA0MjhjYSJ9"
+        },
+        {
+          "resource": "repo://tests/e2e/playful-widgets.spec.js#L43-L67",
+          "version": "repo-lines-v1:sha256:fc1e78db1db251b86d86efcbed22953d86319ca69f48dcd3f7bbc0b4babcff5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOGU5ZWQzYTFkNWU0NGNkYjk1ZGVlMGJiNzJlMzQ2NWI1NjY2ZjliZjUyYjM4NGU4ZmNkN2QwYTc2NTg0MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMDFkYmFhNjM4YWYyYjFiZGI5YWNlODM1YTE2MjRhMjgzYjVkMzIxMzZjMDNmZTRjYTdlNjliZjU0YWNiZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YmIxYTMwN2MzYTBkMTdjODU0ODA0NjJmZTY0YjllNDI5NTJhM2ZlMzM1MDM5M2YxM2QwMDJkNDJjZmY3ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_952558fbb2144d93a0f77e81bd611fda",
+      "statement": "The activity grid chooses 20 columns on a phone and 26 on a desktop with matchMedia('(max-width:560px)') instead of window.innerWidth, because reading innerWidth while the page was still parsing forced a layout inside the parser; a spec fails if innerWidth is read while readyState is loading.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L7131-L7131",
+          "version": "repo-lines-v1:sha256:cd7e2d2bb1950eb8b6c6e9cbe9071ed672f51cc078c8da4867cd1fcdd7f78acd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q3ZTJkMmJiMTk1MGViOGI2YzZlOWNiZTkwNzFlZDY3MmY1MWNjMDc4YzhkYTQ4NjdjZDFmY2RkN2Y3OGFjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q3ZTJkMmJiMTk1MGViOGI2YzZlOWNiZTkwNzFlZDY3MmY1MWNjMDc4YzhkYTQ4NjdjZDFmY2RkN2Y3OGFjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQxNTlkMTQzZDdkZjU2ZDllMWQ2ZTBmZTM0NDQzNzFlNzIwYTdhNTNhMTc0ZTM0ODA3NzZhMDRlNWExZjdhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc5MjQxMGJmZTZlYzI4YzU2OTAyOWJjOGNhZjczYjkyOTIzYzRkZjI5ODQ5OWE4YjU3NDRmN2RkYjgwNmJjNiJ9"
+        },
+        {
+          "resource": "repo://tests/e2e/playful-widgets.spec.js#L69-L87",
+          "version": "repo-lines-v1:sha256:51104e47b1028d54336eec6cb94e2183fe331a4aed571bd0121eb85433a2af3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmM4M2UyMmE4NGJmOGViMzQ0ODQxMjNjZGMzYmRiNjhiZTNjMzhiYmQ5MmMxYjc5YzZlMTMwMjczNzYyOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMDNmMTdiZGFhZDM0ZTI4YzQ0Mzg5Y2JiODRmMGFjYWQ4MjM2MjA1MmU5YTQ2MWI2OGY4NTMyZDg0NmZmYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMjU4MGY0NjBiOTM0OTg4NzQ2ZjEzNmFhOTcyN2RjYWVjNjIyYzI4ZTU3YWE4OTM3MjQ3YjZkZDAzOGY1NWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_815cfc8fb9534a01b4a4ff953a7906e1",
+      "statement": "The flip board restarts a cell with a Web Animation (cancel then animate with the same keyframes, 120 ms) instead of toggling a class around a forced layout, and a spec requires fewer than 60 layouts across a tap; DEVLOG records layouts in the first 4 s after load falling from 232 to 22 on desktop and 236 to 34 on a phone.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L7991-L8009",
+          "version": "repo-lines-v1:sha256:bb8e328677e0defee5f0c0e344084f67028bc7c15c20603da3b58db18def4e35:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZjM4ZjA5ZjcyMjdiNWEwZThkYjIzMjFjNmMwODc1Njk5ZTE2MWJiZjFmNTdkM2FjNDY0MjAyNTJkMzlkOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZDRlZjg1YjE2NWU5NWU1MTQzZjZkNDUzOGY2YTY3YmI5MWVjNmIwOTJhYjAxNGU0YWExODY3MzI2ZDcxYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YjYyYzI3NGJlZGY5ZmYzNzhmYWVhYWFjMDg2ZDgxNzk3MDgxZTQ1Y2UzNmE5MDY5YThhYmMyODYxMTg5NGYifQ"
+        },
+        {
+          "resource": "repo://tasks/DEVLOG.md#L84-L86",
+          "version": "repo-lines-v1:sha256:22cde8308a3664a9f8ab34aba40262761cee7ce10d4102a82dc8088be16d2b31:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRjZDcxOTAxMmExMDQ2ZDYwODMyNWFkYTQwNmY3NGEzZjNlNGQyZGVlYjJmYTkxZjBkNTkzNjY5MjhlZTk0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwYjQ1NDkzODg2YTY2YzAwNGRlNTA1ZTk2MGM1ZWQ2YmVmMjQzNmQzNzdkMzBmNWJjMDQ3MWY3OWJjNWMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBmNDYyNGUxZjMyMGNlNDNmOTBlYmU5ZDcxNDQwNmU5ZGUwOTg5ZTkwYzI5YjJhNWM0MDM3ZGNkNmFmOTUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ1OTQyMTljMmY5YzAzYjQ2OWY4NzU3NDczZjJiMjhjNTgxYjJkZWE0NmM2MDUyMGM0NWQwODhjYjc0NTg5NyJ9"
+        },
+        {
+          "resource": "repo://tests/e2e/playful-widgets.spec.js#L89-L100",
+          "version": "repo-lines-v1:sha256:fbf4279a55a85fdffc617cbe0573edc1bc73f04e95da1ff31d59184db925f756:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMTgxYzk1NWIzZmY1N2UxMTY0ZmJmMTJkNzVhNzVmNjM4NDEwNjQyZWU5OWYzOTRjYmE3MjM0NGY2NTdjZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMGZjOWU2N2RiMDdlZDIzOWJiM2FkMjMxMmVhYWI5YTcwZTFmNmZiYTAxMjg4YjBiYTZlNjFkN2Y4ZWU3ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyM2QxM2ZhNzMxNWIwMWZjOTY3YjFkMDY1YmEyNmE4MWUwMDVkMDk0MDZmNmExOWE0OGEwMDM2ZDM5OTBlZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3961a19a0a04e3a859c4fc5d77c1b5f",
+      "statement": "Font preloads follow the viewport: the Syne and Cormorant initials preloads apply only at 561px and above, the other five fonts preload everywhere, and font-preload.spec.js requires the applicable preloads to equal the fonts actually loaded on both a phone and a desktop.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L179-L185",
+          "version": "repo-lines-v1:sha256:e35075623650c0025fe3c976624b21a659b33819dd988fff106d0f3cc6049185:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYwYzEyOTE0M2I4MWU2ZTVlMWY1NzE0Y2JiNzU2ZjYzZTRkZjNhZWE2MTc2YjEyMDE3NDQyOGFjZWNiZjE5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzZDM1NjU0ZWY2YTk5NWY0MDk2YTcyYzdiOGRhNzVkNjM0ZDY1ZWUyNDU3M2U0ZDEwMGU5MTQ2ZGVkZWY1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVkNjgzOTU2YjljYTI3OTZjNTY1MDVmODFlNTE0ZWFhMTZmYmM5MzY1NDU1YjYzMmU0ODZjYWZiMzY0NzVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIxYzNiZDdlMGJhYmU1MTI1ZGM4YmI3MzU3YzVjZmJmMmUzZDU1YzEzNzE0OTk5ZTlmN2FmMjQ4YzE3MzliMiJ9"
+        },
+        {
+          "resource": "repo://tests/e2e/font-preload.spec.js#L18-L33",
+          "version": "repo-lines-v1:sha256:a15acec5898d93f39676dab51c4c99c7259b066532c3e688357e9b650d45bcb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MzBmZjY3NWMwMjYwMTQ0ZThhOGQzZjg3MDE1OWFiMWMwZDIwZTcwMTRjYzE4NThkZGE2ZWYwNTJjNGU5MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0OGEyMGE3NzE2N2RjMWJiZDNmYzMwNGJiMDY5N2QyYzdjZjM4N2Q5MmNlODczODMxMmMxOTAzNjZkNDFkZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZWVhYWI0M2Q0ZmI5MTZhMWIzMzFiNWQ3YjcyYjM4NGFiOTkzYzJkZTIyNDBlNDM3YTUyNmVkYjc5ZWUzZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c5a302561714c2ab70c8789fadcca74",
+      "statement": "balanceBars collects all layout reads before writing and writes only changed data-nobar attributes, so checking grids does not force a reflow; no spec covers the batching itself.",
+      "evidence": [
+        {
+          "resource": "repo://index.html#L7418-L7432",
+          "version": "repo-lines-v1:sha256:04282e7eb0474d4a72f85ed48f5cf7eb57d4f902345a377ac7b707e81a57fd37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NzNkZDFhYTg0MTRhY2Q5NjRkMzI5MDQwNzE5MjZkNWNhNTZhYmUyZWYzZjM2NmFkNjMzZWQyNjUyMTYxOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MzM4NTE1MTE3ZjY1YTE1ZGE1OTExMDU1YjM2MDNmMWU1MzNjNGFiNDZkOWNkZmU2MzRiNTU1ZDliMTg3N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlOWEwMWJmOTc3OWU4Y2U4YjEwZTQ4ZWJkMDJmMGRlNWY3OTk1NmNkNzg5M2QzOTNkMzEyMDc4YjVhYjUwMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMjY2Yjg2ZjIwZGQyZmEyYjViNDFiNWExYTgyZGUxYTNiNTg5ZmQ2MmNkYTQwYjAxNjQ4YjY4YjE5Nzg2MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f14d11c0899549b8a6f24e4c4af2c22c",
+      "statement": "The recorded performance numbers are local or simulated (Lighthouse simulated mobile over five runs, Playwright at 4x CPU) plus one PageSpeed run on the released site (mobile 98, desktop 100, LCP 2.3 s, Speed Index 1.9 s); the earlier 4.5 s mobile Speed Index was not reproduced locally (1.1 s locally, 1.9 s live).",
+      "evidence": [
+        {
+          "resource": "repo://tasks/DEVLOG.md#L64-L71",
+          "version": "repo-lines-v1:sha256:19dbec130707fa0dad06e58d214d667e2bc2a9dd91fa7a1109c33a0d1275bc5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFkZTgxZjE0N2ZlZjQ0MjQ5NzlmN2E2NTg1NWZlMGY1NmY4MjZmNjY1ZDVjMzllMjIzZjJiYmNkYTExY2E5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDlhYTRlZjY1ZjEwZDA5NzEyMzZiMWJmYjM1ZjNhYThlNzYxMjA3ZjU1MzYyNTE0N2VjNDE0MDFkNTVmNTQzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzA4MTk2ZTQ2NjZiZTgyZWQxN2ZiZGZlYzZkNjdhOWJlMWEyNTA4OTVlZDhmMDFhOGYzYWJlZGM0ODBhYmViYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY4ODRlMzBkOWJhNGFjNWVhMWI3MzM4MmE2YzIwZTNjNzc0MTlmMzU4MTRhODdiMjM4MmM0OTNjNTA0MjhjYSJ9"
+        },
+        {
+          "resource": "repo://tasks/DEVLOG.md#L84-L86",
+          "version": "repo-lines-v1:sha256:22cde8308a3664a9f8ab34aba40262761cee7ce10d4102a82dc8088be16d2b31:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRjZDcxOTAxMmExMDQ2ZDYwODMyNWFkYTQwNmY3NGEzZjNlNGQyZGVlYjJmYTkxZjBkNTkzNjY5MjhlZTk0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwYjQ1NDkzODg2YTY2YzAwNGRlNTA1ZTk2MGM1ZWQ2YmVmMjQzNmQzNzdkMzBmNWJjMDQ3MWY3OWJjNWMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBmNDYyNGUxZjMyMGNlNDNmOTBlYmU5ZDcxNDQwNmU5ZGUwOTg5ZTkwYzI5YjJhNWM0MDM3ZGNkNmFmOTUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ1OTQyMTljMmY5YzAzYjQ2OWY4NzU3NDczZjJiMjhjNTgxYjJkZWE0NmM2MDUyMGM0NWQwODhjYjc0NTg5NyJ9"
+        },
+        {
+          "resource": "repo://tasks/todo.md#L188-L191",
+          "version": "repo-lines-v1:sha256:107977a7c07f4984bee6cb766107d75df064f437c5bc9ff6a3516aeb44a5327e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM2NGU4MzRlMDYxZmQ5MDlhZTBhY2FlYzI1YWQzZWRjNWNlY2UxNjgwNjFkZDZhZjg3MTNkZDNlNThjZWVmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNjMzcyYzdmZGRiOWZjMzIxNzg0YmNjZjVmNmEwNzA1MTc1ZTU5MThjNGY1NTg4NjdhMTYwZDQ2N2E1ZTI0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM3Zjc3YTBjZjZkMDA3ZWY1ZmJkZWYzNTI1YWZkOTY4NDQ1NGE2ZjkzM2FkYjFiODM0YjVhNTkzMDg3ZTAyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzBjNzlhMzYzYmE2ZGM5ZGRmM2YxN2UyY2Q5NzMyYWEyNTg2ZTg5OWNkYWY1YTA4MGU4NTFjMTBhMjljMTYyMyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-19T18:36:07.811Z"
+  }
+}
