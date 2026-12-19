@@ -4,6 +4,19 @@
 > **Order: NEWEST at top, oldest at bottom** (2026-06-27 first, working backward).
 > Agents: append a new entry at the TOP for each session.
 
+## [2026-12-19] Claude Code (cloud) — style/home-light-pills · the two tilted pills come back faintly in light mode
+
+**Mode:** Builder
+**Did:**
+- The owner noticed that #77 removed the background pills from light-mode Home entirely and asked for them back, subtly. The corner wash stays off (Home keeps the neutral page of the other pages); the two tilted glass pills are shown again with their light-mode gradients at `--pill:.30` on desktop and `.42` on a phone (it was .55 and .8 before #77). Strengths were chosen from screenshots at .22, .30 and .40 at 1440 and 390 px: .22 is barely there, .30 is visible but faint, .40 is clear.
+- The glass widget's background choice still works in light mode: plain hides them, soft glow shows them faintly, shapes shows them clearer (.50). Writing that test exposed an older bug: a light-only rule scaled the second pill to .9 of `--pill` and outranked the `shapes` boost, so `shapes` never brightened that pill; the rule is gone (at .30 it was meaningless).
+- Tests (`logo-subtle.spec.js`): light Home has no wash and pills that are shown but between .1 and .35 opaque; one test covers plain, glow and shapes in light mode and failed first on the second pill; the dark-mode guard is unchanged. The last test in the file no longer ends with a stray blank line.
+
+**State:** branch `style/home-light-pills` off `dev`; lint, 48 unit tests and the full e2e suite green; PR into `dev`, not merged.
+**Decided:** pills only; the corner wash stays off so tiles keep sitting on the neutral grey. Strength .30 (desktop) and .42 (phone); easy to change in one place (`html:root.light{--pill}`).
+**Blocked / Next:** merge on the owner's word; release PR #78 (`dev` into `main`) picks this up once it is merged into `dev`, and its CI re-runs.
+**Modified:** `index.html`, `tests/e2e/logo-subtle.spec.js`, `tasks/DEVLOG.md`
+
 ## [2026-12-19] Claude Code (cloud) — feat/home-light-neutral · light-mode Home on the same neutral page as the other pages
 
 **Mode:** Execution
